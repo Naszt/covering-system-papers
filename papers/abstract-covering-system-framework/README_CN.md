@@ -8,7 +8,7 @@ Chunyin Zhao · Jiachen Bi · [DOI 10.5281/zenodo.24838013](https://doi.org/10.5
 
 英文在前，中文自第 22 页开始。
 
-[中英合订 PDF](abstract-covering-system-framework.pdf) · [XeLaTeX 源码](abstract-covering-system-framework.tex) · [矢量图](figures/) · [TeX 同步记录](tex-sync.md)
+[中英合订 PDF](abstract-covering-system-framework.pdf) · [XeLaTeX 源码](abstract-covering-system-framework.tex) · [矢量图](figures/)
 
 在本目录运行两次以下命令编译。
 

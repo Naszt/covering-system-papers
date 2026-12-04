@@ -8,7 +8,7 @@ Labelled products of trees model coverings over the integers, Dedekind domains, 
 
 The English text comes first. The full Chinese text starts on page 22.
 
-[Bilingual PDF](abstract-covering-system-framework.pdf) · [XeLaTeX source](abstract-covering-system-framework.tex) · [Vector figures](figures/) · [TeX synchronization notes](tex-sync-en.md)
+[Bilingual PDF](abstract-covering-system-framework.pdf) · [XeLaTeX source](abstract-covering-system-framework.tex) · [Vector figures](figures/)
 
 Run the following command twice in this directory.
 
