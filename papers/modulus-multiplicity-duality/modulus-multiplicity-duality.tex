@@ -1,0 +1,358 @@
+% Compile twice from this directory with XeLaTeX. 
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={Modulus-Use and Covering Multiplicity in Abstract Covering Systems},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Asymptotic covering multiplicity, DOI 10.5281/zenodo.24840860},pdfkeywords={covering systems, covering multiplicity, Mertens products, distortion method},bookmarksnumbered=true}
+\newtheorem*{dualityEN}{Theorem 1}
+\newtheorem*{dualityZH}{定理 1}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.24840860}{doi:10.5281/zenodo.24840860}}
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+
+\pdfbookmark[0]{English text}{editionEN}
+
+\title{Modulus-Use and Covering Multiplicity in Abstract Covering Systems}\maketitle
+
+\begin{abstract}
+
+Suppose the labelled branching spectrum has a Mertens-type product with asymptotic main term $C(\log x)^\delta$. If each modulus may be used at most $s$ times, the maximum guaranteed multiplicity of a finite cover is $(C+o(1))s(\log s)^\delta$. For the lower bound, we adjoin trees one at a time and greedily create as many new covering layers as possible. The upper bound uses a distorted measure and allows arbitrary depths.
+
+Companion papers and materials accompany this paper at \url{https://github.com/Naszt/covering-system-papers}.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, covering multiplicity, Mertens products, distortion method.
+
+\section{Introduction}
+
+Let $P=(p_i)$ be a labelled branching spectrum with integer branching degrees $p_i\ge2$ such that for each $x$ only finitely many indices $i$ satisfy $p_i\le x$. Write $r_P(s)$ for the maximum multiplicity achievable by a finite cover in which each proper modulus is used at most $s$ times. In terms of the minimum modulus norm parameter $M(P;r,s)$ of [1, §3.2],
+
+\[
+r_P(s)=\max\bigl(\{0\}\cup\{r\in\mathbb Z_{\ge1}:M(P;r,s)\ge1\}\bigr).
+\]
+
+For a fixed spectrum we also write $r_s$.
+
+On coordinate $i$, a cylinder specifies a finite prefix in the alphabet $\{0,\dots,p_i-1\}$. Only finitely many coordinates of a cylinder are restricted. Its cylinder measure is the product of the prefix measures $p_i^{-e_i}$, where $e_i$ is the length on axis $i$.
+
+\textbf{Notation.} We follow the conventions for product trees, prefixes and arrows in [1, §§2–4]. The full nonzero depth vector specifies a modulus, and coordinates of the same branching degree are counted separately. The covering multiplicity is the minimum, over all points, of the number of classes containing the point. If a class is listed twice, it contributes twice both to the point counts and to the count for its modulus.
+
+Put
+
+\[
+\mathcal M_P(x)=\prod_{p_i\le x}(1-p_i^{-1})^{-1}.
+\]
+
+\begin{dualityEN}
+If $C,\delta>0$ exist such that $\mathcal M_P(x)\sim C(\log x)^\delta$, then
+
+\[
+r_P(s)\sim Cs(\log s)^\delta\qquad(s\to\infty).
+\]
+
+\end{dualityEN}
+
+For the spectrum of rational primes, Mertens’s product theorem gives $r_{\mathbb Z}(s)\sim e^\gamma s\log s$.
+
+In the construction we enlarge the set of available moduli by adjoining one unused tree at a time. Section 2 uses greedy copying to increase the number of covering layers. Section 3 uses a distorted measure to bound the multiplicity of an arbitrary finite family.
+
+\section{Greedy construction}
+
+\subsection{The greedy step}
+
+Start with $s$ copies of $1$. Each $1$ covers the whole space and counts as a layer. Subsequently take the whole arrow expression for a layer as a single input. When adjoining a new $p$-ary tree use the copy notation $p^\uparrow c m$ of [1, §4.5]. Take $p-1$ old layers in each group and use them as the inputs at the $p-1$ nonrecursive exits of the new arrow. At each exit, the old input covers almost everywhere, so the group produces an additional layer. Retain all original layers.
+
+\Needspace{10\baselineskip}
+For example, over the integers take $s=10000$ and start with $10000$ copies of $1$.
+
+\[
+\begin{array}{c|l|r}
+\text{New prime} & \text{New layers} & \text{Total layers}\\ \hline
+\text{Start} & 10000\cdot 1         & 10000\\
+2  & 10000\cdot 2^\uparrow & 20000\\
+3  & 3^\uparrow c\,10000  & 30000\\
+5  & 5^\uparrow c\,7500   & 37500\\
+7  & 7^\uparrow c\,6250   & 43750\\
+11 & 11^\uparrow c\,4375  & 48125
+\end{array}
+\]
+
+When adjoining the prime $3$, group the existing layers into $10000$ pairs $(1,2^\uparrow)$. Thus $3^\uparrow c\,10000$ adds $10000$ copies of $3^\uparrow(1,2^\uparrow)$. When adjoining $5$, take four old layers at a time. Each input is still an entire expression.
+
+Form as many complete groups as possible, with each old layer entering at most one group. If there are $R$ layers before adjoining the new tree, take in $p^\uparrow c m$
+
+\[
+m=\left\lfloor\frac{R}{p-1}\right\rfloor,\qquad
+R'=R+\left\lfloor\frac{R}{p-1}\right\rfloor.
+\]
+
+At fixed positive depth on the new axis, each occurrence of an old class contributes at most one copy. Counting by old modulus and new depth shows that each new modulus is used at most $s$ times. Each new modulus contains the new coordinate and therefore differs from every earlier modulus.
+
+\subsection{Iteration and finite completion}
+
+Put $x=s/\log s$ and adjoin all coordinates with $p_i\le x$ in turn. Since $R\ge s$ and $(p_i-1)/R\le1/\log s$, writing $\varepsilon=1/\log s$ gives
+
+\[
+R'\ge R\left(1+\frac{1-\varepsilon}{p_i-1}\right)
+=R(1-p_i^{-1})^{-1}(1-\varepsilon/p_i).
+\]
+
+Using $\sum_{p_i\le x}p_i^{-1}\le\log\mathcal M_P(x)=O(\log\log x)$, we obtain
+
+\[
+R\ge s\mathcal M_P(x)\prod_{p_i\le x}(1-\varepsilon/p_i)
+=(C-o(1))s(\log s)^\delta.
+\]
+
+The product hypothesis with $\delta>0$ forces the spectrum to have infinitely many coordinates, so an unused coordinate is available.
+
+Delete the first $s$ unit-modulus classes, leaving $k=R-s$ layers. To turn this into a finite $k$-fold cover, take a new $q$-ary tree and truncate every old arrow at depth $qk$. Such arrows start at the root of their own axes and recurse along digit $p_i-1$. If a point has a nonrecursive digit on every old coordinate by depth $qk$, it is still covered at least $k$ times after truncation.
+
+For branch $j$ of the new tree, with $0\le j<q$, choose on each old axis the $k$ ancestors of the recursive tail at depths $jk+1,\ldots,jk+k$, and pair them with $q_j$. Take the root on the other axes. This is the ancestor pairing of [1, Lemma 1] applied to multiple covering. If an old axis is still on its recursive branch at depth $qk$, this batch of $k$ new classes covers the point. Ancestor depths distinguish new moduli on the same old axis, and support distinguishes moduli coming from different old axes. Every new modulus uses the new axis and thus differs from all retained moduli.
+
+In the integer example, delete the $10000$ copies of $1$ and use the prime $13$ for this completion. This gives a finite cover of multiplicity at least $38125$ with each modulus used at most $10000$ times. In general the deleted $s$ layers contribute $o(s(\log s)^\delta)$, so the finite covering has multiplicity at least $(C-o(1))s(\log s)^\delta$.
+
+\section{The upper bound by distortion}
+
+Suppose a finite family has covering multiplicity $r$ and each modulus is used at most $s$ times. Order the coordinates by increasing branching degree and group the classes by their last positive-depth coordinate. Take $y>1$, keep the uniform measure for $p_i\le y$, and use parameter $\delta_i=1/2$ for $p_i>y$. The layers and fibre reweighting are those of Balister et al. [2], as described in [1, Appendix A.1–A.2]. Let $W_i$ count the classes containing a point in layer $i$. Later steps preserve the joint distribution on earlier coordinates, so under the final measure
+
+\[
+r\le\sum_i\mathbb EW_i,\qquad
+\sum_{p_i\le y}\mathbb EW_i\le s\bigl(\mathcal M_P(y)-1\bigr).
+\]
+
+The second inequality sums over the coordinates of branching degree at most $y$. The uniform mass of each nonzero depth vector is counted at most $s$ times.
+
+For $p_i>y$, fix the first $i-1$ coordinates. On axis $i$, let $\alpha_i$ be the fraction covered by the layer and $\beta_i$ the uniform mean of the covering count. Every covered point contributes at least one, so $\alpha_i\le\beta_i$. When $\alpha_i\le1/2$, the layer has conditional mean zero under the distorted measure. When $\alpha_i>1/2$, the density on the covered region relative to the uniform measure is $(2\alpha_i-1)/\alpha_i\le1$, so the conditional mean is at most $\beta_i\le2\beta_i^2$. Integrating over the old coordinates gives $\mathbb EW_i\le2\mathbb E\beta_i^2$.
+
+Expand $\beta_i^2$ by summing over ordered pairs of classes in the layer. On axis $i$ the weights of all positive depths sum to $1/(p_i-1)$. On each previous coordinate the intersection of compatible prefixes is the longer prefix. There are $2e+1$ ordered depth pairs with maximum $e\ge1$. The second-moment estimate in [1, Appendix A.3] gives
+
+\[
+\mathbb E\beta_i^2
+\le\frac{s^2}{(p_i-1)^2}
+\prod_{j<i}\left(1+\frac{3p_j-1}{(1-\delta_j)(p_j-1)^2}\right).
+\]
+
+Put $a_p=(3p-1)/(p-1)^2$. Since $1+2a_p\le(1+a_p)^2\le(1-1/p)^{-6}$, the product above is at most $\mathcal M_P(p_i)^6$. Hence
+
+\[
+\mathbb EW_i\ll \frac{s^2(\log p_i)^{6\delta}}{p_i^2}.
+\]
+
+\Needspace{17\baselineskip}
+Since $\log\mathcal M_P(2t)-\log\mathcal M_P(t)=O(1)$, each interval $(t,2t]$ satisfies $\sum_{t<p_i\le2t}p_i^{-1}=O(1)$. Summing over the intervals $(2^j y,2^{j+1}y]$ gives
+
+\[
+\sum_{p_i>y}\mathbb EW_i
+\ll s^2\sum_{j\ge0}\frac{(\log(2^{j+1}y))^{6\delta}}{2^j y}
+\ll \frac{s^2(\log y)^{6\delta}}{y}.
+\]
+
+Take $y=s(\log s)^{6\delta+2}$. Then $\log y\sim\log s$ and the tail is $O(s/(\log s)^2)$. Consequently,
+
+\[
+r\le s\bigl(\mathcal M_P(y)-1\bigr)+o\bigl(s(\log s)^\delta\bigr)
+=(C+o(1))s(\log s)^\delta.
+\]
+
+These two bounds prove the theorem. $\square$
+
+\section*{References}
+
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{Companion page}.
+
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, and M. Tiba. On the Erdős covering problem: the density of the uncovered set. \emph{Invent. Math.} \textbf{228} (2022), 377–414. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{Journal article}.
+
+\end{enumerate}
+
+\clearpage
+
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+
+\setcounter{section}{0}
+
+\renewcommand{\abstractname}{摘要}
+
+\pdfbookmark[0]{中文全文}{editionZH}
+
+\begin{center}{\LARGE 抽象覆盖系统的次数重数对偶定理\par}\medskip{\small 中文全文\par}\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}\smallskip{\small\paperdoi\par}\end{center}
+
+\begin{abstract}
+
+设有标号的叉数谱满足一个 Mertens 型乘积渐近式，主项为 $C(\log x)^\delta$。在每个模数至多使用 $s$ 次的条件下，有限覆盖能保证的最大重数为 $(C+o(1))s(\log s)^\delta$。构造逐棵加入新树，每次贪心生成尽可能多的覆盖层。上界用扭曲测度，允许任意深度。
+
+配套论文与材料见 GitHub 仓库 \href{https://github.com/Naszt/covering-system-papers}{\nolinkurl{Naszt/covering-system-papers}}。
+
+\end{abstract}
+
+\noindent\textbf{关键词：} 覆盖系统，覆盖重数，Mertens 型乘积，扭曲方法。
+
+\section{引言}
+
+给定有标号的叉数谱 $P=(p_i)$，其中 $p_i\ge2$ 为整数，并且对每个 $x$ 只有有限多个 $i$ 满足 $p_i\le x$。每个真模至多使用 $s$ 次时，记有限覆盖能达到的最大重数为 $r_P(s)$。以 [1, §3.2] 的最小模范数参数 $M(P;r,s)$ 表示，
+
+\[
+r_P(s)=\max\bigl(\{0\}\cup\{r\in\mathbb Z_{\ge1}:M(P;r,s)\ge1\}\bigr).
+\]
+
+固定谱时也写作 $r_s$。
+
+第 $i$ 轴上的柱集条件是从字母表 $\{0,\dots,p_i-1\}$ 中取一个有限前缀。一个柱集只限制有限多个坐标。若第 $i$ 轴所取前缀的长度为 $e_i$，则柱集的测度是各轴前缀测度 $p_i^{-e_i}$ 的乘积。
+
+\textbf{约定与记号。} 乘积树、前缀和箭头采用 [1, §§2–4] 的约定。模数由完整的非零深度向量确定，叉数相同的坐标分别计数。覆盖重数是各点被覆盖次数的最小值。同一个类列两次，该类覆盖的点各计两次，该模数也计两次。
+
+记
+
+\[
+\mathcal M_P(x)=\prod_{p_i\le x}(1-p_i^{-1})^{-1}.
+\]
+
+\begin{dualityZH}
+若存在 $C,\delta>0$ 使 $\mathcal M_P(x)\sim C(\log x)^\delta$，则
+
+\[
+r_P(s)\sim Cs(\log s)^\delta\qquad(s\to\infty).
+\]
+
+\end{dualityZH}
+
+取整数素数谱，由 Mertens 乘积公式得到 $r_{\mathbb Z}(s)\sim e^\gamma s\log s$。
+
+构造时分步引入可用的模，每一步只加入一棵此前未用的树。§2 通过贪心复制增加覆盖层数，§3 用扭曲测度限制任意有限类族的覆盖重数。
+
+\section{贪心构造}
+
+\subsection{贪心步骤}
+
+从 $s$ 个 $1$ 开始。每个 $1$ 盖住整个空间，算作一层。以后将每一层的整个箭头式当作一个输入。加入新 $p$ 叉树时，用 [1, §4.5] 的复制记号 $p^\uparrow c m$。每组取 $p-1$ 个旧层，分别放入新箭头的 $p-1$ 个非递归分支。到达其中一个分支后，读到的旧层几乎处处覆盖，故每组又生成一层。原有的层都保留。
+
+\Needspace{10\baselineskip}
+例如，在整数上令 $s=10000$，从 $10000$ 个 $1$ 开始。
+
+\[
+\begin{array}{c|l|r}
+\text{New prime} & \text{New layers} & \text{Total layers}\\ \hline
+\text{Start} & 10000\cdot 1         & 10000\\
+2  & 10000\cdot 2^\uparrow & 20000\\
+3  & 3^\uparrow c\,10000  & 30000\\
+5  & 5^\uparrow c\,7500   & 37500\\
+7  & 7^\uparrow c\,6250   & 43750\\
+11 & 11^\uparrow c\,4375  & 48125
+\end{array}
+\]
+
+加入素数 $3$ 时，将已有的层配成 $10000$ 对 $(1,2^\uparrow)$，所以 $3^\uparrow c\,10000$ 加入的是 $10000$ 个 $3^\uparrow(1,2^\uparrow)$。到素数 $5$ 时，每次取四个旧层作为输入，每个输入仍是一整个表达式。
+
+把已有的层尽量分成完整的组，每层至多进一组。若加入新树前有 $R$ 层，则在 $p^\uparrow c m$ 中取
+
+\[
+m=\left\lfloor\frac{R}{p-1}\right\rfloor,\qquad
+R'=R+\left\lfloor\frac{R}{p-1}\right\rfloor.
+\]
+
+固定新轴的一个正深度后，每个旧类至多贡献一份副本。于是新添的类按旧模和新轴深度计数，每个新模至多使用 $s$ 次。新模都含新坐标，和此前的模分开。
+
+\subsection{迭代与结论}
+
+令 $x=s/\log s$，依次加入所有 $p_i\le x$ 的坐标。因 $R\ge s$ 且 $(p_i-1)/R\le1/\log s$，令 $\varepsilon=1/\log s$，有
+
+\[
+R'\ge R\left(1+\frac{1-\varepsilon}{p_i-1}\right)
+=R(1-p_i^{-1})^{-1}(1-\varepsilon/p_i).
+\]
+
+由 $\sum_{p_i\le x}p_i^{-1}\le\log\mathcal M_P(x)=O(\log\log x)$，
+
+\[
+R\ge s\mathcal M_P(x)\prod_{p_i\le x}(1-\varepsilon/p_i)
+=(C-o(1))s(\log s)^\delta.
+\]
+
+因 $\delta>0$，乘积渐近式要求谱中有无穷多个坐标，故总能另选一棵未用的树。
+
+删去最初的 $s$ 个单位模类，余下 $k=R-s$ 层。为得到有限的 $k$ 重覆盖，取一棵新 $q$ 叉树，将各旧箭头统一截到深度 $qk$。每个旧箭头从本轴的根开始，沿数码 $p_i-1$ 递归。若各旧坐标均在深度 $qk$ 以内取到非递归分支，截断后该点仍至少被盖 $k$ 次。
+
+对新树的第 $j$ 支，$0\le j<q$，在每根旧轴上分别取递归尾柱集在深度 $jk+1,\ldots,jk+k$ 的 $k$ 个祖先，与 $q_j$ 配对，其他轴取根。这是 [1, 引理 1] 中祖先配对的多重覆盖用法。若某个旧坐标到深度 $qk$ 仍沿递归分支，就有这一批 $k$ 个新类覆盖该点。同一旧轴的新增模以祖先深度区分，不同旧轴的新增模以支撑区分。新增模全含新轴，故与截断后保留的模不同。
+
+在上面的整数例子中，删去 $10000$ 个 $1$，再取素数 $13$ 按此法收尾，便得到至少 $38125$ 重的有限覆盖，每个模至多使用 $10000$ 次。一般情形中，删去的 $s$ 层是 $o(s(\log s)^\delta)$，故有限覆盖的重数至少为 $(C-o(1))s(\log s)^\delta$。
+
+\section{扭曲上界}
+
+设一个有限类族的覆盖重数为 $r$，每个模数至多使用 $s$ 次。将坐标按叉数从小到大排列，按最后一个正深度坐标分层。取 $y>1$，对 $p_i\le y$ 保留均匀测度，对 $p_i>y$ 用参数 $\delta_i=1/2$ 作扭曲。分层和纤维内的重加权采用 Balister 等 [2] 的方法，见 [1, 附录 A.1–A.2]。记 $W_i$ 为第 $i$ 层的覆盖次数。后续步骤保持此前坐标的联合分布，故在最终测度下
+
+\[
+r\le\sum_i\mathbb EW_i,\qquad
+\sum_{p_i\le y}\mathbb EW_i\le s\bigl(\mathcal M_P(y)-1\bigr).
+\]
+
+第二式对叉数不超过 $y$ 的坐标求和。每个非零深度向量对应的均匀质量按至多 $s$ 次计入。
+
+对 $p_i>y$，固定前 $i-1$ 个坐标。在第 $i$ 轴上，记 $\alpha_i$ 为该层覆盖的比例，$\beta_i$ 为覆盖次数的均匀平均。每个被盖住的点至少计一次，故 $\alpha_i\le\beta_i$。当 $\alpha_i\le1/2$ 时，这一层在扭曲后的条件平均为零。当 $\alpha_i>1/2$ 时，并集内相对均匀测度的条件密度为 $(2\alpha_i-1)/\alpha_i\le1$，因而该条件平均至多为 $\beta_i\le2\beta_i^2$。对旧坐标测度积分，得 $\mathbb EW_i\le2\mathbb E\beta_i^2$。
+
+展开 $\beta_i^2$，对该层的有序类对求和。在第 $i$ 轴上对所有正深度求和，权重之和为 $1/(p_i-1)$。在先前的坐标上，相容前缀的交由较长的前缀决定。深度最大值为 $e\ge1$ 的有序深度对有 $2e+1$ 个。应用 [1, 附录 A.3] 的二阶矩估计得到
+
+\[
+\mathbb E\beta_i^2
+\le\frac{s^2}{(p_i-1)^2}
+\prod_{j<i}\left(1+\frac{3p_j-1}{(1-\delta_j)(p_j-1)^2}\right).
+\]
+
+令 $a_p=(3p-1)/(p-1)^2$。由 $1+2a_p\le(1+a_p)^2\le(1-1/p)^{-6}$，上式的乘积至多为 $\mathcal M_P(p_i)^6$。从而
+
+\[
+\mathbb EW_i\ll \frac{s^2(\log p_i)^{6\delta}}{p_i^2}.
+\]
+
+由 $\log\mathcal M_P(2t)-\log\mathcal M_P(t)=O(1)$，每个区间 $(t,2t]$ 都满足 $\sum_{t<p_i\le2t}p_i^{-1}=O(1)$。对 $(2^j y,2^{j+1}y]$ 逐段求和，得
+
+\[
+\sum_{p_i>y}\mathbb EW_i
+\ll s^2\sum_{j\ge0}\frac{(\log(2^{j+1}y))^{6\delta}}{2^j y}
+\ll \frac{s^2(\log y)^{6\delta}}{y}.
+\]
+
+取 $y=s(\log s)^{6\delta+2}$，则 $\log y\sim\log s$，尾项为 $O(s/(\log s)^2)$。于是
+
+\[
+r\le s\bigl(\mathcal M_P(y)-1\bigr)+o\bigl(s(\log s)^\delta\bigr)
+=(C+o(1))s(\log s)^\delta.
+\]
+
+两侧合并即得定理。$\square$
+
+\section*{参考文献}
+
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{配套页面}.
+
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, and M. Tiba. On the Erdős covering problem: the density of the uncovered set. \emph{Invent. Math.} \textbf{228} (2022), 377–414. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{期刊论文}.
+
+\end{enumerate}
+\end{document}

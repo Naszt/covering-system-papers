@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="105" viewBox="0 0 664 105" role="img">
+  <title>Binary arrow, specified ternary arrow and unspecified ternary arrow</title>
+  <rect x="0" y="0" width="664" height="105" fill="#fff" />
+  <line x1="59" x2="30" y1="26" y2="75" stroke="#24313b" stroke-width="2" />
+  <circle cx="30" cy="75" r="5" fill="#24313b" />
+  <line x1="59" x2="85" y1="26" y2="41" stroke="#496a83" stroke-width="2" />
+  <polygon points="85.000,41.000 77.000,40.500 81.000,34.500" fill="#496a83" />
+  <line x1="105" x2="121" y1="49" y2="49" stroke="#596872" stroke-width="1.7" />
+  <line x1="105" x2="121" y1="55" y2="55" stroke="#596872" stroke-width="1.7" />
+  <polygon points="152.000,42.000 162.000,60.000 142.000,60.000" fill="#386b8f" />
+  <line x1="278" x2="249" y1="26" y2="75" stroke="#24313b" stroke-width="2" />
+  <circle cx="249" cy="75" r="5" fill="#24313b" />
+  <line x1="278" x2="284" y1="26" y2="75" stroke="#24313b" stroke-width="2" />
+  <polygon points="284.000,68.000 291.000,80.600 277.000,80.600" fill="#386b8f" />
+  <line x1="278" x2="304" y1="26" y2="41" stroke="#496a83" stroke-width="2" />
+  <polygon points="304.000,41.000 296.000,40.500 300.000,34.500" fill="#496a83" />
+  <line x1="324" x2="340" y1="49" y2="49" stroke="#596872" stroke-width="1.7" />
+  <line x1="324" x2="340" y1="55" y2="55" stroke="#596872" stroke-width="1.7" />
+  <polygon points="371.000,42.000 381.000,52.000 371.000,62.000 361.000,52.000" fill="#8f3851" stroke="#8f3851" stroke-width="2.4" />
+  <line x1="497" x2="468" y1="26" y2="75" stroke="#24313b" stroke-width="2" />
+  <rect x="463.5" y="70.5" width="9" height="9" fill="white" stroke="#24313b" stroke-width="2" />
+  <line x1="497" x2="503" y1="26" y2="75" stroke="#24313b" stroke-width="2" />
+  <rect x="498.5" y="70.5" width="9" height="9" fill="white" stroke="#24313b" stroke-width="2" />
+  <line x1="497" x2="523" y1="26" y2="41" stroke="#496a83" stroke-width="2" />
+  <polygon points="523.000,41.000 515.000,40.500 519.000,34.500" fill="#496a83" />
+  <line x1="543" x2="559" y1="49" y2="49" stroke="#596872" stroke-width="1.7" />
+  <line x1="543" x2="559" y1="55" y2="55" stroke="#596872" stroke-width="1.7" />
+  <polygon points="590.000,42.000 600.000,52.000 590.000,62.000 580.000,52.000" fill="#fff" stroke="#8f3851" stroke-width="2.4" />
+</svg>

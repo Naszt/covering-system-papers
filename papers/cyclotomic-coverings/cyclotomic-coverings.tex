@@ -1,0 +1,1482 @@
+% Compile twice from this directory with XeLaTeX. 
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={Classification of Covering Systems in Cyclotomic and Maximal Real Cyclotomic Integer Rings},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Covering systems in cyclotomic and real cyclotomic integer rings, DOI 10.5281/zenodo.24839657},pdfkeywords={covering systems, cyclotomic fields, maximal real subfields, distortion method},bookmarksnumbered=true}
+\newtheorem*{classificationEN}{Theorem 1}
+\newtheorem*{classificationZH}{定理 1}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.24839657}{doi:10.5281/zenodo.24839657}}
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+
+\pdfbookmark[0]{English text}{editionEN}
+
+\title{Classification of Covering Systems in Cyclotomic and Maximal Real Cyclotomic Integer Rings}\maketitle
+
+\begin{abstract}
+We classify by conductor the cyclotomic integer rings and the rings of integers of maximal real cyclotomic subfields that admit a finite covering with distinct moduli. The cyclotomic cases are $n=2^a$ and $n=3,6$, and the maximal real cases are $n=2^a$ and $n=3\cdot2^a$, with $a\ge0$. We construct coverings on prime-ideal coordinates, use splitting types to control the distortion moments and norm tails, and rule out the two remaining small real fields by bounding the positive part of the load on each fibre.
+
+Construction and verification code accompanies the paper at \url{https://github.com/Naszt/covering-system-papers}. Appendix~A gives the commands.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, cyclotomic fields, maximal real subfields, distortion method.
+
+\section{Introduction}
+
+Let $n\ge1$ and write $R_n=\mathbb Z[\zeta_n]$ and $R_n^+=\mathbb Z[\zeta_n+\zeta_n^{-1}]$. A covering is a finite family of residue classes whose union is the entire ring of integers. The moduli are pairwise distinct nonzero proper ideals. Prime ideals with equal norms have separate tree coordinates, and the full vector of prime-ideal exponents specifies the modulus.
+
+\begin{classificationEN}
+In the following sets, $a$ ranges over the nonnegative integers.
+
+\begin{itemize}
+
+\item $R_n$ admits a finite covering with distinct moduli if and only if $n\in\{2^a:a\ge0\}\cup\{3,6\}$.
+
+\item $R_n^+$ admits a finite covering with distinct moduli if and only if $n\in\{2^a,\;3\cdot2^a:a\ge0\}$.
+
+\end{itemize}
+
+\end{classificationEN}
+
+Li, Wang and Yi [3] studied the minimum norm in coverings by distinct ideals in number fields. Here we determine existence for cyclotomic spectra. Section 2 gives constructions. Sections 3 and 4 use prime splitting to handle the general conductors. Section 5 rules out $R_9^+=R_{18}^+$ and $R_5^+=R_{10}^+$. Both proofs were added after the manuscript was archived and were in our repository by September 26, 2026.
+
+\textbf{Notation.} We use the product trees, prefixes and arrows of [1, §§2–4]. Stars distinguish trees of equal branching degree, as in $7,{}^*7$. A prefix before an arrow starts the expansion at the indicated node. The finite completions use [1, Theorems 1 and 2].
+
+For the exclusion proofs, we use the distortion method of Balister et al. [2] and group the classes by their last positive-depth coordinate. The reweighting, noncoverage criterion and second-moment recurrence are recalled in [1, Appendix A]. Write $U$ for the cumulative upper bound on covered mass and $F$ for the second-moment prefix product, starting at $(U,F)=(0,1)$. If we first condition on a block of coordinates, we initialize these quantities with a union bound and an estimate for pairs of cylinders on that block. Distortion acts only on the finitely many coordinates and depths used by a candidate covering. The bounds below are uniform over those choices and account for the entire norm tail.
+
+\section{Constructions in the positive cases}
+
+\subsection{\texorpdfstring{$\mathbb{Z}[\zeta_{2^a}]$}{Power-of-two conductors}}
+
+For $a\ge1$, the ideal $(1-\zeta_{2^a})$ is prime of norm $2$. Use
+
+\[
+2^\uparrow
+\]
+
+This expression covers almost everywhere and uses each positive depth once. Introduce an unused prime-ideal coordinate and complete the covering by [1, Theorem 1]. When $a=0$, use the coordinate of the rational prime $2$. The remaining case $R_3=R_6$ is constructed in the next subsection.
+
+\subsection{The Eisenstein integers}
+
+Write $\omega=\zeta_3$ and take the following four prime-ideal coordinates.
+
+\[
+\begin{array}{l|cccc}
+\text{Coordinate} & 3 & 4 & 7 & {}^*7\\ \hline
+\text{Prime ideal} & (1-\omega) & (2) & (3+\omega) & (3+\omega^2)
+\end{array}
+\]
+
+The two seven-way trees correspond to conjugate prime ideals.
+
+\subsubsection{Completion with a coordinate of norm thirteen}
+
+On the four original coordinates take the arrow expression
+
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0,0)\\
++\ &{}^*7^\uparrow\bigl(
+1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,\,
+7_4^\uparrow+7_5^\uparrow3_1^\uparrow,\,
+7_4^\uparrow4_2^\uparrow+7_5^\uparrow3_1^\uparrow4_2^\uparrow
+\bigr).
+\end{aligned}
+\]
+
+Apart from a null set of recursive paths, the first line leaves only $3_1^\uparrow4_2^\uparrow$. The second line covers this region at each of the first four exits of $7$, reserving exit $4,5$ for the third line. The third line covers the remainder on the first four exits of the second seven-way tree. Its last two exits cover the remainder within branches $4$ and $5$ of $7$, respectively. Each of the fifteen nonempty supports on the four coordinates occurs once. All positive depths on a fixed support vary independently, so the expanded moduli are distinct.
+
+Adjoining the prime ideal $(4+\omega)$ of norm thirteen allows us to apply the completion theorem [1, Theorem 1]. We now give the completion classes explicitly and count the resulting residue classes.
+
+First take $13_0$. For $1\le j\le12$ add
+
+\[
+13_j3_{2^j},\qquad 13_j4_{3^{13-j}},\qquad
+13_j7_{6^{13-j}},\qquad 13_j\,{}^*7_{6^j}.
+\]
+
+Exponents in a word denote digit repetition. Each original axis uses depth $1,\ldots,12$ once among the completion classes, so these moduli are distinct. A point on $13_j$ missed by these four classes exits the recursion on each original axis by depth $j,13-j,13-j,j$. It is therefore covered by the arrow expression above.
+
+Retain the old classes needed on at least one $13_j$. Let $a$ be the maximum of the depths on axes $3,{}^*7$ and let $b$ be the maximum on axes $4,7$. Retain depth vectors satisfying $0\le a,b\le12$ and $a+b\le13$, excluding the zero vector. A pair of depths with maximum $a$ has $2a+1$ choices. This gives
+
+\[
+1+4\cdot12-1+\sum_{\substack{0\le a,b\le12\\a+b\le13}}
+(2a+1)(2b+1)=7379
+\]
+
+classes. Another option is to retain the first twelve layers of each original arrow and give all four completion prefixes on $13_j$ depth $j$, giving $(1+12)^4-1+1+4\cdot12=28609$ classes.
+
+All fifteen supports are necessary in this type of construction with at most one branch pattern per support. Among the $2\times3$ pairs of nonrecursive branches on the ternary and four-way axes, the three nonempty supports cover at most five cells. Over any uncovered pair the two seven-way trees form a grid of size $6\times6$. At most four rows, four columns and four individual points are available, and each allowance must be exhausted to cover the grid. A row using $3,4,7$ can contribute over only one of the ternary and four-way pairs. Consequently exactly one such pair must remain.
+
+\subsubsection{Completion on the four original coordinates}
+
+To stay within the four original prime ideals, allocate the seven-way branches according to the first ternary digit:
+
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow(1,3_1,4_2^\uparrow,4_2^\uparrow3_1,3_13_0^\uparrow+3_13_1^\uparrow4_2^\uparrow,0)\\
++\ &{}^*7^\uparrow(1,3_2,3_23_1^\uparrow,4_2^\uparrow,3_24_2^\uparrow,3_23_1^\uparrow4_2^\uparrow)\\
++\ &7_5^\uparrow{}^*7^\uparrow(0,1,3_1,0,4_2^\uparrow,3_14_2^\uparrow)
+\end{aligned}
+\]
+
+The first line leaves $3_1^\uparrow4_2^\uparrow$ on the ternary and four-way coordinates, apart from the null recursive paths. Split this region by the first ternary digit.
+
+\begin{itemize}
+
+\item If the first ternary digit is $1$, the first four exits of $7$ each cover the region. Exit $4$ continues inside $3_1$ through ternary branch $0,1$, also covering the region. Only exit $5$ of $7$ then remains. On this exit the third line covers branch $0,3$ of the second seven-way tree, and the fourth line covers branch $1,2,4,5$.
+
+\item If the first ternary digit is $2$, the ternary suffix must still belong to $3_1^\uparrow$. All six nonrecursive exits in the third line contain this part.
+
+\end{itemize}
+
+Thus the expansion covers almost everywhere under the uniform product measure. The first line uses neither seven-way coordinate. The second uses only the first seven-way coordinate. At a fixed depth on it, group terms by whether the four-way coordinate is used. The ternary depths in each group are $0$, $1$ and $2,3,\ldots$. The third line uses only the second seven-way coordinate and the same three ranges of ternary depths. The fourth line uses both seven-way coordinates. At fixed depths on these two axes, the four terms are distinguished by ternary depth $0$ or $1$ and by whether the four-way depth is zero or positive. Hence the full moduli are distinct.
+
+Every modulus using both seven-way trees has ternary depth at most $1$, so $3^2\,7\,{}^*7$ is unused. The four coordinates are fixed, the arrows are finitely nested, and the allowed nonunit moduli are closed under multiples on these coordinates. By [1, Theorem 2], there is a finite covering on these same four prime ideals in which all new moduli are multiples of $3^2\,7\,{}^*7$.
+
+\subsection{The Gaussian integers}
+
+The power-of-two conductor construction already covers $R_4=\mathbb Z[i]$. Here we construct a covering whose smallest modulus norm is exactly five. Use the following prime ideals.
+
+\[
+\begin{array}{l|cccc}
+\text{Coordinate} & 2 & 5 & {}^*5 & 9\\ \hline
+\text{Prime ideal} & (1+i) & (2+i) & (2-i) & (3)
+\end{array}
+\]
+
+The arrow expression is
+
+\[
+\begin{aligned}
+&2_{11}2^\uparrow\\
++\ &5^\uparrow(1,2_1,2_{10},2_{10}2^\uparrow)\\
++\ &{}^*5^\uparrow\bigl(1,2_0,2_02^\uparrow,5^\uparrow(0,1,2_0,2_02^\uparrow)\bigr).
+\end{aligned}
+\]
+
+The first line covers $2_{11}$. The second covers $2_{10}$ on every nonrecursive branch of the first five-way tree, and also covers $2_0$ on branch $0$. The remainder is handled inside $2_0$. In the third line, the first three branches of the second five-way tree cover $2_0$ directly. Branch $3$ is completed using branch $1,2,3$ of the first five-way tree. Paths that never leave the recursion form a null set.
+
+The three lines use only $2$, use the first five-way tree with zero depth on the second, or use the second five-way tree, respectively. At each fixed five-way depth in the second line, the binary depths are $0,1,2$ and $3,4,\ldots$. In the third line, first separate the terms by whether they use both five-way trees. For fixed depths on the active five-way coordinates, the nonempty inputs use binary depths $0,1$ and $2,3,\ldots$. The moduli are therefore distinct. The first line has smallest norm $8$. Every modulus in the other two lines contains a prime ideal of norm five, and the first such ideal itself occurs as a modulus. The smallest norm is therefore five.
+
+The expansion exhausts every modulus of norm at least five on these three axes. The allowed purely binary depths are exactly $3,4,\ldots$. Once the positive depths on either or both five-way coordinates are fixed, every binary depth from $0$ onward occurs once. Further expansion merely spells out the same moduli, so none becomes available for [1, Theorem 2]. We also tried deeper expansions and large searches for a finite cover of minimum norm at least five using just these three prime ideals. That case remains open here.
+
+Adjoin the prime ideal $(3)$ of norm nine to complete the cover by [1, Theorem 1]. All new moduli have norm at least nine. We now list the completion classes and count the result.
+
+Use $9_0$ to cover branch $0$ of the auxiliary coordinate. For $1\le j\le8$, add the ancestors at the indicated depths of the tail words in the table, within $9_j$.
+
+\begin{center}\small\begin{tabular}{@{}lcr@{}}\toprule
+
+Coordinate & Tail word & Ancestor depth \\
+
+\midrule
+
+$5$ & $4^8$ & $j$ \\
+
+${}^*5$ & $4^8$ & $9-j$ \\
+
+$2$ & $01^7$ & $j$ \\
+
+$2$ & $10\,1^{14}$ & $17-j$ \\
+
+$2$ & $11\,1^{22}$ & $16+j$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+Word exponents again denote repeated digits. The binary ancestors use depths $1,\ldots,8$, $9,\ldots,16$ and $17,\ldots,24$, so the new moduli are distinct and all contain the prime ideal of norm nine. Points missed by these ancestors exit the recursion within the corresponding depths. Retain only the old classes needed on at least one $9_j$. Let $(a,b,c)$ be the depth vector on $2,5,{}^*5$ and count by cases.
+
+\begin{itemize}
+
+\item For $b=c=0$ we have $3\le a\le24$, giving $22$ classes.
+
+\item For $b>0,c=0$ we need some $j$ with $b\le j$ and $a\le17-j$, giving $\sum_{b=1}^8(18-b)=108$ classes.
+
+\item For $c>0$ we need some $j$ with $c\le9-j$ and $a,b\le j$, giving $\sum_{c=1}^8(10-c)^2=284$ classes.
+
+\end{itemize}
+
+Including $1+5\cdot8=41$ completion classes, the total is $455$. Another option is to retain eight layers of each five-way arrow, retain $7,14,22$ binary layers starting from $0,10,11$, respectively, and replace depths $9-j,17-j$ by $j,8+j$ in the table. This gives $22+8(3+14)+8(2+7)(1+8)+41=847$ classes.
+
+\section{Exclusion for cyclotomic integer rings}
+
+\subsection{Prime-ideal norms}
+
+Put $R_n=\mathbb{Z}[\zeta_n]$. For a rational prime $\ell$ write
+
+\[
+n=\ell^{a_\ell}m_\ell,\qquad(\ell,m_\ell)=1,\qquad
+f_\ell=\operatorname{ord}_{m_\ell}(\ell),\qquad
+q_\ell=\ell^{f_\ell},\qquad g_\ell=\frac{\varphi(m_\ell)}{f_\ell}.
+\]
+
+Set $\operatorname{ord}_1(\ell)=1$ by convention. The spectrum $P(R_n)$ counts each prime ideal separately. Above each rational prime $\ell$ there are $g_\ell$ prime ideals of norm $q_\ell$.
+
+The ramification index does not count towards this multiplicity. In particular, $2\in P(R_n)$ if and only if $n$ is a power of $2$.
+
+If $\ell\nmid n$, then $q_\ell\equiv1\pmod n$ and $g_\ell\le\varphi(n)$.
+
+\subsection{A uniform parameter and the norm tail}
+
+Take $\delta_i=1/4$ and put
+
+\[
+v(q)=1+\frac{4(3q-1)}{3(q-1)^2},\qquad b(q)=\frac4{3(q-1)^2}.
+\]
+
+The second-moment recurrence in [1, Appendix A.3] bounds the total layer mass by
+
+\[
+\mathcal U=\sum_i b(q_i)\prod_{j<i}v(q_j).
+\]
+
+If $\mathcal U<1$, the desired covering cannot exist.
+
+When norm $q$ occurs $g$ times consecutively, update the cumulative mass bound $U$ and the prefix product $F$ by
+
+\[
+(U,F)\longmapsto\left(U+F\frac{v(q)^g-1}{3q-1},\ Fv(q)^g\right),
+\qquad (U_0,F_0)=(0,1).
+\]
+
+First process the ideals above $\ell\mid210n$. All remaining norms are of the form $kn+1$ with $(kn+1,210)=1$. Put
+
+\[
+d=(n,210),\quad L=\frac{210}{d},\quad c=\frac{48}{\varphi(d)},\quad
+\theta=\frac cL,\quad\gamma=\frac{\varphi(n)}n,\quad a=4\gamma\theta\le\frac{32}{35}<1.
+\]
+
+Exactly $c$ in each period of length $L$ are admissible values of $k$. Consequently,
+
+\[
+\#\{K<j\le t:(jn+1,210)=1\}\le\theta(t-K)+c,
+\]
+
+\[
+\sum_{\substack{K<j\le k\\(jn+1,210)=1}}\frac1j
+\le\theta\log\frac kK+\frac cK.
+\]
+
+Also $\log v(q)\le4/(q-1)$. After all exceptional ideals and all ordinary norms $k\le K$ have been processed, the remaining layer mass satisfies
+
+\[
+T\le F\frac{4\varphi(n)}{3n^2}
+e^{4\gamma c/K}\left(\frac{\theta}{(1-a)K}+\frac c{K^2}\right).
+\]
+
+To bound the ordinary portion uniformly, define for $r\pmod{210}$
+
+\[
+d_r=(r,210),\quad\gamma_r=\frac{\varphi(d_r)}{d_r},\quad
+S_r=\{k\ge1:(rk+1,210)=1\},\quad
+H_r(k)=\sum_{\substack{j\le k\\j\in S_r}}\frac1j,
+\]
+
+\[
+D_r=\gamma_r\sum_{k\in S_r}\frac{e^{4\gamma_rH_r(k)}}{k^2}.
+\]
+
+Put $L_r=210/d_r$, $c_r=48/\varphi(d_r)$ and $\theta_r=c_r/L_r$. Taking $K=2100$, the same tail bound gives
+
+\[
+\begin{aligned}
+D_r\le{}&\gamma_r\sum_{\substack{k\le K\\k\in S_r}}\frac{e^{4\gamma_rH_r(k)}}{k^2}\\
+&+\gamma_r e^{4\gamma_r(H_r(K)+c_r/K)}
+\left(\frac{35\theta_r}{3K}+\frac{c_r}{K^2}\right)
+<19\qquad(0\le r<210).
+\end{aligned}
+\]
+
+By $\gamma\le\gamma_r$, the layer mass of the ordinary portion is at most $76F/(3n)$.
+
+\subsection{Uniform estimates for large conductors}
+
+Suppose $n$ is not a power of $2$, so every norm satisfies $q_\ell>2$. From $m_\ell\mid q_\ell-1$ we obtain
+
+\[
+g_\ell\le\frac{q_\ell-1}{2}.
+\]
+
+For $f_\ell\ge2$ this follows directly. If $f_\ell=1$, then $q_\ell$ is an odd prime and the claim follows by separating the parity of $m_\ell$. Thus any block of equal norm satisfies
+
+\[
+V(q,g):=v(q)^g\le e^2,\qquad B(q,g):=\frac{v(q)^g-1}{3q-1}\le\frac13.
+\]
+
+The second inequality follows from $e^2<15/2$ for $q\ge7$. It remains to check $(q,g)=(3,1),(4,1),(5,2)$.
+
+Choose the largest prime-power factor $T=\ell_0^{a_{\ell_0}}$ of $n$ and process the corresponding norm block first. Put $M=n/T$.
+
+The remaining primes $\ell\mid n$ satisfy $m_\ell\ge M$ and $m_\ell\ge\sqrt n$. If $M>1$, then
+
+\[
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell}{q_\ell-1}
+\le\sum_{\ell\mid M}\frac1{f_\ell}
+\le\frac{\sum_{\ell\mid M}\log\ell}{\log M}\le1,
+\qquad
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell}{(q_\ell-1)^2}\le\frac1{\sqrt n}.
+\]
+
+If $M=1$ both sums are empty. Also put $L_n=\log210/\log(n+1)$. It follows that
+
+\[
+\sum_{\substack{\ell\mid210\\\ell\nmid n}}\frac{g_\ell}{q_\ell-1}\le L_n,
+\qquad
+\sum_{\substack{\ell\mid210\\\ell\nmid n}}\frac{g_\ell}{(q_\ell-1)^2}\le\frac{L_n}{n}.
+\]
+
+Processing the other exceptional blocks and then the ordinary portion gives
+
+\[
+\mathcal U_n\le\frac13+\frac43e^{6+4L_n}
+\left(\frac1{\sqrt n}+\frac{L_n+19}{n}\right).
+\]
+
+For $n\ge10^7$ we have $L_n<1/3$ and $e^{22/3}<1531$. Thus
+
+\[
+\mathcal U_n<\frac13+\frac{4\cdot1531}{3}
+\left(\frac1{3162}+\frac{58}{3\cdot10^7}\right)<0.983<1.
+\]
+
+\subsection{The finite range of conductors}
+
+For odd $m$ we have $R_{2m}=R_m$, so it suffices to check $n\not\equiv2\pmod4$. For $n\le1000$ with $n\ne12$, insert all exceptional blocks and ordinary blocks of norm at most $10^5$ into the recurrence. When necessary increase the cutoff to $10^6$. For $501\le n<10^7$, process the exceptional blocks and bound the ordinary portion by $76F/(3n)$.
+
+If $n=12$, the first two coordinates have norms $4,9$, each occurring once. Delete all pure-power classes supported on either coordinate. On a $q$-ary coordinate the removed mass is at most $1/(q-1)$, so under the conditional uniform measure a prefix of depth $e$ has mass at most $q^{-e}(q-1)/(q-2)$. The classes still to be charged in the first two coordinates use both. Distinctness bounds their union by $1/[(4-2)(9-2)]=1/14$. Their contribution to the second-moment prefix product is
+
+\[
+\left(1+\frac{3\cdot4-1}{(4-1)(4-2)}\right)
+\left(1+\frac{3\cdot9-1}{(9-1)(9-2)}\right)=\frac{697}{168}.
+\]
+
+Use $\delta=1/4$ on the remaining coordinates, evaluate through norm $10^6$ and append the analytic tail. The two conductor ranges in the table omit the positive cases.
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}r@{}}\toprule
+
+Reduced conductor $n$ & Upper bound incl. tail \\
+
+\midrule
+
+$5$ & $0.939740$ \\
+
+$7$ & $0.508505$ \\
+
+$9$ & $0.937846$ \\
+
+$11$ & $0.236798$ \\
+
+$12$ & $0.996025$ \\
+
+$13\le n\le1000$ & $0.645847$ \\
+
+$501\le n<10^7$ & $0.999870$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+The table uses outward-rounded certificates. Appendix A gives the reproduction commands. Together with the large-conductor bound, this proves the exclusion for $R_n$ in Theorem 1.
+
+\section{The maximal real cyclotomic subfield}
+
+\subsection{Norms and positive cases}
+
+For a rational prime $\ell$, again write $n=\ell^{a_\ell}m_\ell$ with $(\ell,m_\ell)=1$. When $m_\ell>2$, set
+
+\[
+f_\ell^+=\min\{f\ge1:\ell^f\equiv\pm1\pmod{m_\ell}\},\qquad
+q_\ell=\ell^{f_\ell^+},\qquad g_\ell^+=\frac{\varphi(m_\ell)}{2f_\ell^+}.
+\]
+
+When $m_\ell\le2$, set $f_\ell^+=g_\ell^+=1$. In the spectrum $P(R_n^+)$ each rational prime $\ell$ contributes $g_\ell^+$ prime ideals of norm $q_\ell$.
+
+This replaces the order of Frobenius by its order in $(\mathbb{Z}/m_\ell\mathbb{Z})^*/\{\pm1\}$. The ramified part changes only the ramification index.
+
+Write $n=2^am$ with $m$ odd. A prime ideal of norm $2$ exists exactly when $m=1$ or $2\equiv\pm1\pmod m$. Thus
+
+\[
+2\in P(R_n^+)\quad\Longleftrightarrow\quad m\in\{1,3\}.
+\]
+
+In both families apply $2^\uparrow$ on the norm-two coordinate, then use an unused prime ideal for finite completion by [1, Theorem 1].
+
+\subsection{Tail bounds for the two congruence classes}
+
+For conductors outside the positive families use $\delta=1/4$ throughout. Again process the exceptional blocks above $\ell\mid210n$ first.
+
+Ordinary norms satisfy $q=kn\pm1$ and have multiplicity at most $\varphi(n)/2$.
+
+For $r\pmod{210}$ retain the notation $d_r,\gamma_r,L_r,c_r,\theta_r$ and put
+
+\[
+s_r(k)=[(rk+1,210)=1]+[(rk-1,210)=1],\qquad
+H_r^+(k)=\sum_{j\le k}\frac{s_r(j)}j.
+\]
+
+The total weight in one period is $2c_r$. For $n\ge202$ take $h=101/100$, so $kn-2\ge kn/h$. Define
+
+\[
+D_r^+=\frac{h^2\gamma_r}{2}\sum_{k\ge1}\frac{s_r(k)e^{2h\gamma_rH_r^+(k)}}{k^2}.
+\]
+
+Then $a=4h\gamma_r\theta_r=808/875<1$. Take $K=2100$. The same counting argument and partial summation give
+
+\[
+\begin{aligned}
+D_r^+\le\frac{h^2\gamma_r}{2}\Bigg(&\sum_{k\le K}\frac{s_r(k)e^{2h\gamma_rH_r^+(k)}}{k^2}\\
+&+e^{2h\gamma_r(H_r^+(K)+2c_r/K)}
+\left(\frac{2\theta_r}{(1-a)K}+\frac{2c_r}{K^2}\right)\Bigg)<8.
+\end{aligned}
+\]
+
+The cost of the ordinary portion after any prefix product $F$ is therefore at most
+
+\[
+\frac{4F}{3n}D_r^+<\frac{32F}{3n}.
+\]
+
+For small conductors, first process through norm $X$ and take $K=\lfloor(X-1)/n\rfloor$ and $h=X/(X-2)$.
+
+Write $\gamma=\varphi(n)/n$, $c=c_r$, $\theta=\theta_r$ and $a=4h\gamma\theta<1$. The remaining tail satisfies
+
+\[
+T\le F\frac{2\varphi(n)h^2}{3n^2}
+e^{4h\gamma c/K}\left(\frac{2\theta}{(1-a)K}+\frac{2c}{K^2}\right).
+\]
+
+\subsection{Large conductors and the finite range}
+
+Every exceptional block still satisfies $g\le(q-1)/2$, so $B(q,g)\le1/3$ and $V(q,g)\le e^2$.
+
+Indeed, if $m>2$ and $f\ge2$, then $g\le m/4\le(q+1)/4$. If $f=1$, the conditions $m\mid q\pm1$ and that $q$ is odd give $g\le(q+1)/4$ as well. If $m\le2$ use $g=1$ directly.
+
+Begin with the block corresponding to the largest prime-power factor $T=\ell_0^{a_{\ell_0}}$. Put $M=n/T$.
+
+For the remaining $\ell\mid n$, we have $m_\ell\ge M$ and $m_\ell\ge\sqrt n$, while $q_\ell\ge m_\ell-1$. If $m=m_\ell\ge32$, then
+
+\[
+\frac{g_\ell^+}{q_\ell-1}
+\le\frac{m}{2(m-2)f_\ell^+}
+\le\frac{m(m-1)}{2(m-2)^2}\frac{\log\ell}{\log m}
+\le\frac35\frac{\log\ell}{\log m}.
+\]
+
+Here we used $\log m/\log(m-1)\le(m-1)/(m-2)$. Summing over $\ell\mid M$ gives
+
+\[
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell^+}{q_\ell-1}\le\frac35,\qquad
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell^+}{(q_\ell-1)^2}\le\frac{3}{5(\sqrt n-2)}.
+\]
+
+If $M=1$ both sums are empty. Also put $L_n=\log210/\log(n-1)$. For $\ell\mid210$ not dividing $n$ we have
+
+\[
+\sum\frac{g_\ell^+}{q_\ell-1}\le\frac{51}{100}L_n,\qquad
+\sum\frac{g_\ell^+}{(q_\ell-1)^2}\le\frac{51L_n}{100(n-2)}.
+\]
+
+Thus for $n\ge1000$,
+
+\[
+\mathcal U_n^+\le\frac13+\frac43e^{2+4(3/5+51L_n/100)}
+\left(\frac{3}{5(\sqrt n-2)}+\frac{51L_n}{100(n-2)}+\frac8n\right).
+\]
+
+For $n\ge10^5$ we have $L_n<1/2$ and $e^{271/50}<227$. Consequently,
+
+\[
+\mathcal U_n^+<\frac13+\frac{4\cdot227}{3}
+\left(\frac3{5\cdot314}+\frac{51}{200\cdot99998}+\frac8{10^5}\right)<0.937<1.
+\]
+
+It remains to reduce $n\equiv2\pmod4$ to $n/2$. For $202\le n<10^5$, use the recurrence in norm order for the exceptional blocks and $32F/(3n)$ for the ordinary portion.
+
+For $5\le n<202$ take $X=10^5$, run the recurrence with the actual norms and apply the tail bound. After excluding the two positive families and $n=5,9$, we get
+
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule
+
+Reduced $n$ & Total mass upper bound \\
+
+\midrule
+
+$5\le n<202$ & $0.935259$ \\
+
+$202\le n<10^5$ & $0.494285$ \\
+
+$n\ge10^5$ & $0.936663$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+The bounds in all three ranges are below one. The remaining reduced conductors $5,9$ are treated in Section 5.
+
+\section{The two small real cyclotomic integer rings}
+
+\subsection{Prime-ideal norms}
+
+For rational primes $\ell$, the prime-ideal norms and multiplicities in the two fields are as follows.
+
+\begin{center}\small\begin{tabular}{@{}llrr@{}}\toprule
+
+Ring & Condition & Norm & Multiplicity \\
+
+\midrule
+
+$R_5^+$ & $\ell=5$ & $5$ & $1$ \\
+
+$R_5^+$ & $\ell\equiv\pm1\pmod5$ & $\ell$ & $2$ \\
+
+$R_5^+$ & $\ell\equiv\pm2\pmod5$ & $\ell^2$ & $1$ \\
+
+$R_9^+$ & $\ell=3$ & $3$ & $1$ \\
+
+$R_9^+$ & $\ell\equiv\pm1\pmod9$ & $\ell$ & $3$ \\
+
+$R_9^+$ & $\ell\equiv\pm2,\pm4\pmod9$ & $\ell^3$ & $1$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+It follows that
+
+\[
+P(R_5^+)=(4,5,9,11,11,19,19,29,29,\ldots),
+\]
+
+\[
+P(R_9^+)=(3,8,17,17,17,19,19,19,37,\ldots).
+\]
+
+\subsection{Single-layer bounds after pure-power deletion}
+
+On each axis of a finite candidate, delete all its actual pure-power classes independently. The removed uniform mass is at most $1/(p_i-1)$. Use the conditional uniform measure on the complement as reference and distort it as in [1, Appendix A.2]. Given all previous coordinates, the conditional probability of a prefix of depth $e$ on the new coordinate is at most
+
+\[
+t_i(e)=\frac{p_i-1}{p_i^e(p_i-2)(1-\delta_i)}\quad(e\ge1),
+\qquad t_i(0)=1 .
+\]
+
+The first layer was deleted entirely, so take $\delta_1=0$. Below we use only parameters for which $t_i(1)\le1$.
+
+We prove the scalar convex comparison used here. See [4] for background on the convex order of comonotonic sums. If $\mathbb P(A_j)\le u_j$ and $w_j\ge0$, put $D=\{\sum_jw_j\mathbf1_{A_j}>b\}$ and $m=\mathbb P(D)$. Then
+
+\[
+\mathbb E\left(\sum_jw_j\mathbf1_{A_j}-b\right)_+
+\le\sum_jw_j\min(m,u_j)-bm
+\le\int_0^1\left(\sum_jw_j\mathbf1_{\{u\le u_j\}}-b\right)_+\,du.
+\]
+
+Apply this comparison to the old axes in reverse order, conditioning each time on the preceding coordinates. The conditional prefix bound $t_j(e)$ is uniform in the old point. We may therefore use independent auxiliary variables $Y_j$ and replace each prefix indicator by $\mathbf1_{\{Y_j\ge e\}}$, where $\mathbb P(Y_j\ge e)=t_j(e)$.
+
+Put $V_i=\prod_{j\le i}(1+Y_j)$ and $V_0=1$. For a fixed positive depth on the current axis, distinctness of moduli allows at most one class for each nonzero depth vector on the previous axes. The zero vector was removed with the pure powers. The sum of the reference weights of all positive depths on the current axis is $1/(p_i-2)$. Apply the fibre union bound and then the convex comparison to bound the mass of layer $i$ by
+
+\[
+H_i=\frac{\mathbb E(V_{i-1}-T_i)_+}{(p_i-2)(1-\delta_i)},
+\qquad T_i=1+\delta_i(p_i-2).
+\]
+
+Put $M_{r,i}=\mathbb E V_i^r$. Discrete summation by parts gives
+
+\[
+M_{r,i}=M_{r,i-1}\left(1+\frac{r_r(p_i)}{1-\delta_i}\right),
+\qquad M_{r,0}=1,
+\]
+
+where
+
+\[
+r_1(p)=\frac1{p-2},\qquad
+r_2(p)=\frac{3p-1}{(p-1)(p-2)},\qquad
+r_3(p)=\frac{7p^2-2p+1}{(p-1)^2(p-2)}.
+\]
+
+\subsection{The finite distribution and the norm tail}
+
+Fix the auxiliary depth $h$ and state cap $L$. Starting at $\widehat V_0=1$, iterate
+
+\[
+\widehat V_i=\min\{L,\widehat V_{i-1}(1+\min(Y_i,h))\}.
+\]
+
+The transition probabilities are $t_i(a)-t_i(a+1)$ for $0\le a<h$ and $t_i(h)$ for $a=h$. The latter includes the entire depth tail. Since $\widehat V_i\le V_i$,
+
+\[
+\mathbb E(V_{i-1}-T_i)_+
+\le M_{1,i-1}-\mathbb E\min(\widehat V_{i-1},T_i).
+\]
+
+The finite recurrence evaluates the second term on the right. The first uses the full expectation.
+
+For the norm tail take $\delta=1/4$. The second moment bounds each layer by $4M_{2,i-1}/[3(p_i-2)^2]$. Let $A(t)$ count prime ideals of norm at most $t$, with multiplicity. If $A(t)-A(X)\le\theta(t-X)+c$, put
+
+\[
+C=\frac43\left(3+\frac{10}{X}\right),\qquad
+a=C\theta,\qquad b=\frac4{3(1-2/X)^2}.
+\]
+
+Below we have $X\ge10^5$ and $a<1$. From $r_2(p)\le(3+10/X)/p$ and partial summation in $\sum_{X<p\le t}p^{-1}$,
+
+\[
+\prod_{X<p\le t}\left(1+\frac43r_2(p)\right)
+\le e^{Cc/X}(t/X)^a .
+\]
+
+The product includes all coordinates of the current norm. A second partial summation in $\sum_{p>X}p^{a-2}$ bounds the tail by
+
+\[
+\operatorname{Tail}_X
+\le M_{2,X}b e^{Cc/X}
+\left(\frac{\theta}{(1-a)X}+\frac c{X^2}\right).
+\]
+
+Here $M_{2,X}$ denotes the second moment after all coordinates of norm at most $X$ have been processed.
+
+\subsection{\texorpdfstring{Real conductor $9$}{Real conductor 9}}
+
+After the first coordinate take $\delta_i=1/4$. The initial moments are $(M_{1,1},M_{2,1},M_{3,1})=(2,5,31/2)$. For $p_i\le997$, compute the positive part with $h=12,L=251$. For $997<p_i\le X=10^5$, use $(z-d)_+\le4z^3/(27d^2)$, which bounds the layer mass by
+
+\[
+\frac{256}{81(p_i-2)^3}\,\mathbb E(V_{i-1}-1)^3 .
+\]
+
+Here $\mathbb E(V_{i-1}-1)^3$ is computed from the moments of the same auxiliary distribution. Norms above $X$ are coprime to $210$ and congruent to $\pm1$ modulo $9$. There are $48$ allowed residues modulo $630$, and each norm occurs at most three times, so take $\theta=8/35,c=144$. There are $9584$ coordinates of norm at most $X$. Interval verification gives strict upper bounds on the sum over each range of norms.
+
+\[
+\begin{array}{c|r}
+\text{Norm range} & \text{Upper bound}\\ \hline
+p_i\le997 & 0.54725541\\
+997<p_i\le X & 0.17711924\\
+p_i>X & 0.13121208
+\end{array}
+\]
+
+Hence $J<0.85558673<1$, which rules out $R_9^+=R_{18}^+$.
+
+\subsection{\texorpdfstring{Real conductor $5$}{Real conductor 5}}
+
+Take $X=10^6$, $h=7$ and $L=500002$. Use the threshold positive-part bound throughout the finite range. Apart from the endpoint $L$, the states are the $2^a3^b5^c7^d$ below $L$, since each transition multiplies by $1,\ldots,8$. With the endpoint there are $1071$ states.
+
+After $p_1=4$, the norms of the first twenty coordinates are
+
+\[
+\begin{aligned}
+&(5,9,11,11,19,19,29,29,31,31,\\
+&\qquad41,41,49,59,59,61,61,71,71,79).
+\end{aligned}
+\]
+
+Use the following parameters in the same order.
+
+\[
+\begin{aligned}
+&(0,1/7,1/9,1/9,3/17,3/17,7/27,7/27,7/29,7/29,\\
+&\qquad11/39,11/39,11/47,15/57,15/57,15/59,15/59,17/69,17/69,23/77).
+\end{aligned}
+\]
+
+For the remaining coordinates $p_i\le10^6$, starting with the second occurrence of norm $79$, find the unique integer $k$ such that
+
+\[
+79^2 2^k\le p_i^2<79^2 2^{k+1},\qquad 0\le k\le27,
+\]
+
+Take $\delta_i=a_k/1000$, with the integers indexed by $k=0,\ldots,27$ given by
+
+\[
+\begin{aligned}
+(a_k)=(&313,320,333,341,334,354,355,365,358,355,349,356,344,334,\\
+&318,298,279,258,243,223,203,183,163,143,125,107,92,100).
+\end{aligned}
+\]
+
+The displayed integer test determines the groups. Beyond $X$ take $\delta_i=1/4$.
+
+Norms above $X$ are coprime to $30030$ and congruent to $\pm1$ modulo $5$. There are $2880$ allowed residues modulo $30030$, and each norm occurs at most twice. Take $\theta=5760/30030,c=5760$ and apply the tail estimate of Section 5.3. There are $78510$ coordinates of norm at most $X$. Round the probability recurrence and truncated expectations downwards and round the full moments, layer masses and tail bound upwards. This gives
+
+\[
+\sum_{2\le i,\ p_i\le X}H_i<0.979016958,\qquad
+\operatorname{Tail}_X<0.013703188.
+\]
+
+The full-precision upper endpoint gives $J<0.992720145<1$, ruling out $R_5^+=R_{10}^+$. This completes the proof of Theorem 1. $\square$
+
+\setcounter{subsection}{0}\renewcommand{\thesection}{A}\renewcommand{\theHsection}{EN.appendix.A}
+
+\section{Reproduction}
+
+From the repository root at \url{https://github.com/Naszt/covering-system-papers}, run
+
+\begin{verbatim}
+python -B verifier/checks/verify_exit_constructions.py --cyclotomic
+python -B verifier/checks/cyclotomic/verify_general_cyclotomic.py
+python -B verifier/checks/cyclotomic/verify_all_cyclotomic.py
+python -B verifier/checks/cyclotomic/verify_real_cyclotomic.py
+python -B verifier/checks/cyclotomic/verify_small_real.py
+\end{verbatim}
+
+The first command checks the two Eisenstein constructions and the finite Gaussian construction. The next three check the small cyclotomic conductors, the intermediate cyclotomic conductors and large-conductor constants, and the general range for maximal real subfields, respectively. The third command requires g++ with C++17. The last uses NumPy, Numba and mpmath to reproduce the interval bounds for the two exceptional real conductors. Parameters and rules for generating the spectra are specified in the scripts.
+
+\section*{References}
+
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{Companion page}.
+
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, and M. Tiba. On the Erdős covering problem: the density of the uncovered set. \emph{Invent. Math.} \textbf{228} (2022), 377–414. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{Journal article}.
+
+\item H. Li, B. Wang, and S. Yi. On the minimum modulus problem in number fields. \biblink{https://arxiv.org/abs/2302.05946v2}{arXiv:2302.05946v2}.
+
+\item R. Kaas, J. Dhaene, D. Vyncke, M. J. Goovaerts, and M. Denuit. A simple geometric proof that comonotonic risks have the convex-largest sum. \emph{ASTIN Bull.} \textbf{32} (2002), 71--80. \biblink{https://doi.org/10.2143/AST.32.1.1015}{DOI}.
+
+\end{enumerate}
+
+\clearpage
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+
+\setcounter{section}{0}
+
+\renewcommand{\thesection}{\arabic{section}}
+
+\renewcommand{\abstractname}{摘要}
+
+\pdfbookmark[0]{中文全文}{editionZH}
+
+\begin{center}{\LARGE 分圆整数环及最大实分圆子域整数环的覆盖系统分类\par}\medskip{\small 中文全文\par}\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}\smallskip{\small\paperdoi\par}\end{center}
+
+\begin{abstract}
+我们按导子分类分圆整数环及最大实分圆子域整数环上的有限模互异覆盖。分圆整数环的存在情形为 $n=2^a$ 和 $n=3,6$，最大实子域整数环的存在情形为 $n=2^a$ 和 $n=3\cdot2^a$，其中 $a\ge0$。我们在素理想坐标上构造覆盖，用素理想的分解型控制扭曲矩和范数尾，并通过纤维上的正部估计排除两个小实分圆域。
+
+构造和数值核验程序见配套 GitHub 仓库 \href{https://github.com/Naszt/covering-system-papers}{\nolinkurl{Naszt/covering-system-papers}}，运行方式见附录 A。
+\end{abstract}
+
+\noindent\textbf{关键词：} 覆盖系统，分圆域，最大实分圆子域，扭曲方法。
+
+\section{引言}
+
+设 $n\ge1$，写 $R_n=\mathbb Z[\zeta_n]$、$R_n^+=\mathbb Z[\zeta_n+\zeta_n^{-1}]$。覆盖指有限个理想剩余类的并等于整个整数环，模数为两两不同的非零真理想。相同范数的不同素理想分别对应一棵树，模理想由完整的素理想指数向量确定。
+
+\begin{classificationZH}
+设下列集合中的 $a$ 取非负整数。
+
+\begin{itemize}
+
+\item $R_n$ 有有限模互异覆盖，当且仅当 $n\in\{2^a:a\ge0\}\cup\{3,6\}$。
+
+\item $R_n^+$ 有有限模互异覆盖，当且仅当 $n\in\{2^a,\;3\cdot2^a:a\ge0\}$。
+
+\end{itemize}
+
+\end{classificationZH}
+
+Li、Wang 与 Yi [3] 研究了数域中互异理想模的最小范数问题。这里对给定的分圆谱判定覆盖的存在性。§2 给出构造，§3 和 §4 按分解型处理一般导子，§5 排除 $R_9^+=R_{18}^+$ 和 $R_5^+=R_{10}^+$。两份排除证明均为封存后的补证，最迟于 2026 年 9 月 26 日已入库。
+
+\textbf{约定与记号。} 全文采用 [1, §§2–4] 的乘积树、前缀和箭头记号。叉数相同的树用星号区分，例如 $7,{}^*7$；写在箭头前的前缀表示从该节点继续展开。有限化直接使用 [1, 定理 1、2]。
+
+排除部分使用 Balister 等 [2] 的扭曲方法，按最后一个正深度坐标分层。重加权、未覆盖判据和二阶矩递推见 [1, 附录 A]。记 $U$ 为已处理各层的质量上界之和，$F$ 为二阶矩的前缀乘积，从 $(U,F)=(0,1)$ 起算。如先对一块坐标作条件化，就用该块的并集质量上界及成对柱集估计作初值。扭曲只在候选覆盖实际使用的有限坐标和深度上进行。下文估计覆盖任意这类候选的一致上界，计入全部范数尾。
+
+\section{存在族的构造}
+
+\subsection{\texorpdfstring{$\mathbb{Z}[\zeta_{2^a}]$}{二的幂导子}}
+
+$a\ge1$ 时，$(1-\zeta_{2^a})$ 是范数为 $2$ 的素理想。因此只需：
+
+\[
+2^\uparrow
+\]
+
+该表达式几乎处处覆盖，每个正深度只用一次。引入一棵未使用的素理想坐标，按 [1, 定理 1] 收尾。$a=0$ 时取整数环中素数 $2$ 的坐标。余下的 $R_3=R_6$ 在下一小节构造。
+
+\subsection{爱森斯坦整环}
+
+记 $\omega=\zeta_3$，取以下四个素理想坐标。
+
+\[
+\begin{array}{l|cccc}
+\text{Coordinate} & 3 & 4 & 7 & {}^*7\\ \hline
+\text{Prime ideal} & (1-\omega) & (2) & (3+\omega) & (3+\omega^2)
+\end{array}
+\]
+
+两棵七叉树对应共轭素理想。
+
+\subsubsection{用范数十三的坐标收尾}
+
+先用四根旧轴给出箭头式：
+
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0,0)\\
++\ &{}^*7^\uparrow\bigl(
+1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,\,
+7_4^\uparrow+7_5^\uparrow3_1^\uparrow,\,
+7_4^\uparrow4_2^\uparrow+7_5^\uparrow3_1^\uparrow4_2^\uparrow
+\bigr).
+\end{aligned}
+\]
+
+除递归分支上的零测集外，第一行只留下 $3_1^\uparrow4_2^\uparrow$。第二行在 $7$ 的前四支各盖住这个余区，第 $4,5$ 支留给第三行。第三行在第二棵七叉树的前四支各盖住余区，最后两支各在 $7$ 的第 $4$ 和第 $5$ 支盖住余区。四根树的十五种非空支撑各出现一次，同一支撑上的正深度独立取遍，故展开后的模互异。
+
+由收尾定理 [1, 定理 1]，引入范数十三的素理想 $(4+\omega)$ 即可得到有限覆盖。下面直接写出收尾类，并计算所得覆盖的剩余类数。
+
+先取 $13_0$，再对 $1\le j\le12$ 加入
+
+\[
+13_j3_{2^j},\qquad 13_j4_{3^{13-j}},\qquad
+13_j7_{6^{13-j}},\qquad 13_j\,{}^*7_{6^j}.
+\]
+
+下标的幂表示数码重复。每根旧轴在收尾类中各用深度 $1,\ldots,12$ 一次，故新模互异。在 $13_j$ 上，还未被这四类覆盖的点，四根旧轴分别在深度 $j,13-j,13-j,j$ 以内到达非递归分支，故由上面的箭头覆盖。
+
+只保留在至少一个 $13_j$ 上用得到的旧类。记 $a$ 为 $3,{}^*7$ 两轴深度的最大值，$b$ 为 $4,7$ 两轴深度的最大值。保留 $0\le a,b\le12$、$a+b\le13$ 的深度向量并去掉零向量。每对深度的最大值为 $a$ 时有 $2a+1$ 种取法，因此共得
+
+\[
+1+4\cdot12-1+\sum_{\substack{0\le a,b\le12\\a+b\le13}}
+(2a+1)(2b+1)=7379
+\]
+
+个类。若统一保留每个旧箭头的前十二层，也可在 $13_j$ 上将四个收尾前缀的深度都取为 $j$，得到 $(1+12)^4-1+1+4\cdot12=28609$ 个类。
+
+在每个支撑至多选一个分支组合的构造中，这十五种支撑都是必需的。三叉、四叉的 $2\times3$ 个非递归分支组合中，三个非空支撑至多盖五格。固定一个未覆盖的组合，两棵七叉树构成 $6\times6$ 网格，至多可取四行、四列和四个点，三类均取满才能覆盖。含 $3,4,7$ 的那一行只在一个三叉、四叉组合上起作用，所以三叉、四叉上只能恰留一格。
+
+\subsubsection{只用原四轴的自收尾}
+
+若希望只用原四个素理想，可改按三叉首位分配两棵七叉树的分支：
+
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow(1,3_1,4_2^\uparrow,4_2^\uparrow3_1,3_13_0^\uparrow+3_13_1^\uparrow4_2^\uparrow,0)\\
++\ &{}^*7^\uparrow(1,3_2,3_23_1^\uparrow,4_2^\uparrow,3_24_2^\uparrow,3_23_1^\uparrow4_2^\uparrow)\\
++\ &7_5^\uparrow{}^*7^\uparrow(0,1,3_1,0,4_2^\uparrow,3_14_2^\uparrow)
+\end{aligned}
+\]
+
+第一行在三叉、四叉坐标上只留下 $3_1^\uparrow4_2^\uparrow$，另有递归分支上的零测集。把留下的部分按三叉首位分开。
+
+\begin{itemize}
+
+\item 三叉首位为 $1$ 时，$7$ 的前四支各盖住余区。第 $4$ 支在 $3_1$ 内继续展开三叉树的第 $0,1$ 支，也盖住余区。于是只剩 $7$ 的第 $5$ 支。在这一支上，第三行用第二棵七叉树的第 $0,3$ 支覆盖，第四行覆盖第 $1,2,4,5$ 支。
+
+\item 三叉首位为 $2$ 时，三叉词在下一位起仍须属于 $3_1^\uparrow$。第三行的六个非递归分支都含住这一部分。
+
+\end{itemize}
+
+因此展开式在均匀乘积测度下几乎处处覆盖。第一行不用七叉坐标。第二行只用第一棵七叉树，固定其深度后，按是否用四叉轴将各项分组，每组的三叉深度依次为 $0$、$1$、$2,3,\ldots$。第三行只用第二棵七叉树，三叉深度也按同样三段使用。第四行同时使用两棵七叉树，固定这两轴的深度后，四项由三叉深度 $0$ 或 $1$、四叉深度为零或正来区分。故完整模两两不同。
+
+同时使用两棵七叉树的模，三叉深度至多为 $1$，所以 $3^2\,7\,{}^*7$ 未用。四根轴有限，箭头有限嵌套，允许的非单位模在原坐标内对取倍数封闭。由 [1, 定理 2]，可在原四个素理想坐标内得到有限覆盖，新增模都可取为 $3^2\,7\,{}^*7$ 的倍数。
+
+\subsection{高斯整环}
+
+$R_4=\mathbb Z[i]$ 已由幂二导子的构造得到覆盖。本节给出进一步的构造，使最小模范数恰为五。取以下素理想坐标。
+
+\[
+\begin{array}{l|cccc}
+\text{Coordinate} & 2 & 5 & {}^*5 & 9\\ \hline
+\text{Prime ideal} & (1+i) & (2+i) & (2-i) & (3)
+\end{array}
+\]
+
+箭头式为
+
+\[
+\begin{aligned}
+&2_{11}2^\uparrow\\
++\ &5^\uparrow(1,2_1,2_{10},2_{10}2^\uparrow)\\
++\ &{}^*5^\uparrow\bigl(1,2_0,2_02^\uparrow,5^\uparrow(0,1,2_0,2_02^\uparrow)\bigr).
+\end{aligned}
+\]
+
+第一行覆盖 $2_{11}$。第二行在第一棵五叉树的每个非递归分支上盖住 $2_{10}$，在第 $0$ 支上也盖住 $2_0$。余下在 $2_0$ 内处理。第三行中，第二棵五叉树的前三支直接盖住 $2_0$，第 $3$ 支再用第一棵五叉树的第 $1,2,3$ 支补齐。一直沿递归分支的点组成零测集。
+
+三行的模分别只用 $2$，用第一棵五叉树且第二棵深度为零，以及用第二棵五叉树。第二行固定五叉深度后，二叉深度分别为 $0,1,2$ 及 $3,4,\ldots$。第三行先按是否使用两棵五叉树区分；固定所用五叉坐标的深度后，每个非空输入分别使用二叉深度 $0,1$ 及 $2,3,\ldots$，所以模互异。第一行的最小范数为 $8$，后两行的模都含范数五的素理想，且第一棵五叉树的素理想本身用作模。故最小模范数为五。
+
+这套展开式用尽三轴上范数至少五的模。纯二叉模的允许深度恰为 $3,4,\ldots$。固定任一个或两个五叉轴的正深度后，从二叉深度 $0$ 开始的每个深度都出现一次。对这个式子继续展开，只会显式写出同一批模，仍无未用模可应用 [1, 定理 2]。 我们也试过多层展开和大规模搜索，仍未找到只用这三个素理想、最小模范数至少为五的有限覆盖。
+
+由收尾定理 [1, 定理 1]，引入范数九的素理想 $(3)$ 即可得到有限覆盖，新增模的范数均至少为九。下面直接写出收尾类，并计算所得覆盖的剩余类数。
+
+用 $9_0$ 盖住辅助坐标的第 $0$ 支。对 $1\le j\le8$，在 $9_j$ 中加入下表各尾词的指定深度祖先。
+
+\begin{center}\small\begin{tabular}{@{}lcr@{}}\toprule
+
+Coordinate & Tail word & Ancestor depth \\
+
+\midrule
+
+$5$ & $4^8$ & $j$ \\
+
+${}^*5$ & $4^8$ & $9-j$ \\
+
+$2$ & $01^7$ & $j$ \\
+
+$2$ & $10\,1^{14}$ & $17-j$ \\
+
+$2$ & $11\,1^{22}$ & $16+j$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+数码的幂仍表示重复。二叉轴的祖先深度分别取遍 $1,\ldots,8$、$9,\ldots,16$、$17,\ldots,24$，故新增模互异，且都含范数九的素理想。未被这些祖先覆盖的点会在对应深度以内取到非递归分支。只保留在至少一个 $9_j$ 上用得到的旧类。设 $(a,b,c)$ 是 $2,5,{}^*5$ 的深度向量，分别计数。
+
+\begin{itemize}
+
+\item $b=c=0$ 时，$3\le a\le24$，共 $22$ 类。
+
+\item $b>0,c=0$ 时，须对某个 $j$ 有 $b\le j$、$a\le17-j$，共 $\sum_{b=1}^8(18-b)=108$ 类。
+
+\item $c>0$ 时，须对某个 $j$ 有 $c\le9-j$、$a,b\le j$，共 $\sum_{c=1}^8(10-c)^2=284$ 类。
+
+\end{itemize}
+
+加上 $1+5\cdot8=41$ 个收尾类，总数为 $455$。若先保留两个五叉箭头各八层，二叉箭头从 $0,10,11$ 起分别保留 $7,14,22$ 层，再把表中的深度 $9-j,17-j$ 分别换成 $j,8+j$，可得到 $22+8(3+14)+8(2+7)(1+8)+41=847$ 个类。
+
+\section{分圆整数环的排除}
+
+\subsection{素理想范数}
+
+记 $R_n=\mathbb{Z}[\zeta_n]$。对有理素数 $\ell$，写：
+
+\[
+n=\ell^{a_\ell}m_\ell,\qquad(\ell,m_\ell)=1,\qquad
+f_\ell=\operatorname{ord}_{m_\ell}(\ell),\qquad
+q_\ell=\ell^{f_\ell},\qquad g_\ell=\frac{\varphi(m_\ell)}{f_\ell}.
+\]
+
+约定 $\operatorname{ord}_1(\ell)=1$。范数谱 $P(R_n)$ 按素理想的重数记录。每个有理素数 $\ell$ 上方有 $g_\ell$ 个范数为 $q_\ell$ 的素理想。
+
+分歧指数不计入重数。特别地，$2\in P(R_n)$ 当且仅当 $n$ 为 $2$ 的幂；
+
+若 $\ell\nmid n$，则 $q_\ell\equiv1\pmod n$，且 $g_\ell\le\varphi(n)$。
+
+\subsection{统一参数与尾项}
+
+取 $\delta_i=1/4$，记：
+
+\[
+v(q)=1+\frac{4(3q-1)}{3(q-1)^2},\qquad b(q)=\frac4{3(q-1)^2}.
+\]
+
+由 [1, 附录 A.3] 的二阶矩递推，总层质量的上界为
+
+\[
+\mathcal U=\sum_i b(q_i)\prod_{j<i}v(q_j).
+\]
+
+若 $\mathcal U<1$，则不存在所求的覆盖。
+
+同范数 $q$ 连续出现 $g$ 次时，累计层质量上界 $U$ 与前缀乘积 $F$ 的更新为：
+
+\[
+(U,F)\longmapsto\left(U+F\frac{v(q)^g-1}{3q-1},\ Fv(q)^g\right),
+\qquad (U_0,F_0)=(0,1).
+\]
+
+先处理 $\ell\mid210n$ 的素理想。余下范数均形如 $kn+1$，且 $(kn+1,210)=1$。令：
+
+\[
+d=(n,210),\quad L=\frac{210}{d},\quad c=\frac{48}{\varphi(d)},\quad
+\theta=\frac cL,\quad\gamma=\frac{\varphi(n)}n,\quad a=4\gamma\theta\le\frac{32}{35}<1.
+\]
+
+允许的 $k$ 每 $L$ 个中恰有 $c$ 个。因此：
+
+\[
+\#\{K<j\le t:(jn+1,210)=1\}\le\theta(t-K)+c,
+\]
+
+\[
+\sum_{\substack{K<j\le k\\(jn+1,210)=1}}\frac1j
+\le\theta\log\frac kK+\frac cK.
+\]
+
+又 $\log v(q)\le4/(q-1)$。若已处理全部例外素理想及所有 $k\le K$ 的普通范数，剩余层质量满足：
+
+\[
+T\le F\frac{4\varphi(n)}{3n^2}
+e^{4\gamma c/K}\left(\frac{\theta}{(1-a)K}+\frac c{K^2}\right).
+\]
+
+为了统一控制普通部分，对 $r\pmod{210}$ 记：
+
+\[
+d_r=(r,210),\quad\gamma_r=\frac{\varphi(d_r)}{d_r},\quad
+S_r=\{k\ge1:(rk+1,210)=1\},\quad
+H_r(k)=\sum_{\substack{j\le k\\j\in S_r}}\frac1j,
+\]
+
+\[
+D_r=\gamma_r\sum_{k\in S_r}\frac{e^{4\gamma_rH_r(k)}}{k^2}.
+\]
+
+令 $L_r=210/d_r$、$c_r=48/\varphi(d_r)$、$\theta_r=c_r/L_r$。取 $K=2100$，同一尾界给出：
+
+\[
+\begin{aligned}
+D_r\le{}&\gamma_r\sum_{\substack{k\le K\\k\in S_r}}\frac{e^{4\gamma_rH_r(k)}}{k^2}\\
+&+\gamma_r e^{4\gamma_r(H_r(K)+c_r/K)}
+\left(\frac{35\theta_r}{3K}+\frac{c_r}{K^2}\right)
+<19\qquad(0\le r<210).
+\end{aligned}
+\]
+
+由 $\gamma\le\gamma_r$，普通部分的层质量至多为 $76F/(3n)$。
+
+\subsection{大导子的统一估计}
+
+以下设 $n$ 不是 $2$ 的幂，因此所有 $q_\ell>2$。由 $m_\ell\mid q_\ell-1$ 可得：
+
+\[
+g_\ell\le\frac{q_\ell-1}{2}.
+\]
+
+事实上，$f_\ell\ge2$ 时显然；$f_\ell=1$ 时，$q_\ell$ 为奇素数，再按 $m_\ell$ 的奇偶性讨论即可。故任一范数块均满足：
+
+\[
+V(q,g):=v(q)^g\le e^2,\qquad B(q,g):=\frac{v(q)^g-1}{3q-1}\le\frac13.
+\]
+
+后一个不等式在 $q\ge7$ 时由 $e^2<15/2$ 得到；余下只需检查 $(q,g)=(3,1),(4,1),(5,2)$。
+
+选取 $n$ 的最大素数幂因子 $T=\ell_0^{a_{\ell_0}}$，先处理对应的范数块。记 $M=n/T$。
+
+其余 $\ell\mid n$ 满足 $m_\ell\ge M$、$m_\ell\ge\sqrt n$；若 $M>1$，则：
+
+\[
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell}{q_\ell-1}
+\le\sum_{\ell\mid M}\frac1{f_\ell}
+\le\frac{\sum_{\ell\mid M}\log\ell}{\log M}\le1,
+\qquad
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell}{(q_\ell-1)^2}\le\frac1{\sqrt n}.
+\]
+
+$M=1$ 时两个和均为空。再记 $L_n=\log210/\log(n+1)$，则：
+
+\[
+\sum_{\substack{\ell\mid210\\\ell\nmid n}}\frac{g_\ell}{q_\ell-1}\le L_n,
+\qquad
+\sum_{\substack{\ell\mid210\\\ell\nmid n}}\frac{g_\ell}{(q_\ell-1)^2}\le\frac{L_n}{n}.
+\]
+
+依次处理其余例外块和普通部分，得到：
+
+\[
+\mathcal U_n\le\frac13+\frac43e^{6+4L_n}
+\left(\frac1{\sqrt n}+\frac{L_n+19}{n}\right).
+\]
+
+当 $n\ge10^7$ 时，$L_n<1/3$、$e^{22/3}<1531$，故：
+
+\[
+\mathcal U_n<\frac13+\frac{4\cdot1531}{3}
+\left(\frac1{3162}+\frac{58}{3\cdot10^7}\right)<0.983<1.
+\]
+
+\subsection{有限导子}
+
+若 $m$ 为奇数，则 $R_{2m}=R_m$，故只核验 $n\not\equiv2\pmod4$。对 $n\le1000$ 且 $n\ne12$，将全部例外块和范数不超过 $10^5$ 的普通块代入递推。若有需要，将截断提高到 $10^6$。对 $501\le n<10^7$，处理例外块后用 $76F/(3n)$ 控制普通部分。
+
+当 $n=12$ 时，前两轴的范数为 $4,9$，各有一个坐标。分别删去仅支撑在该轴上的全部纯幂类。叉数为 $q$ 的轴删去的质量至多为 $1/(q-1)$，故条件均匀测度下，深度 $e$ 的前缀质量至多为 $q^{-e}(q-1)/(q-2)$。尚未计入的类同时使用这两轴，模互异使前两轴上的并集质量至多为 $1/[(4-2)(9-2)]=1/14$。前两轴对二阶矩的乘积因子为
+
+\[
+\left(1+\frac{3\cdot4-1}{(4-1)(4-2)}\right)
+\left(1+\frac{3\cdot9-1}{(9-1)(9-2)}\right)=\frac{697}{168}.
+\]
+
+其余坐标取 $\delta=1/4$，计算至范数 $10^6$ 后接解析尾。下表的两个导子区间均排除存在族。
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.39\linewidth}r@{}}\toprule
+
+Reduced conductor $n$ & Upper bound including tail \\
+
+\midrule
+
+$5$ & $0.939740$ \\
+
+$7$ & $0.508505$ \\
+
+$9$ & $0.937846$ \\
+
+$11$ & $0.236798$ \\
+
+$12$ & $0.996025$ \\
+
+$13\le n\le1000$ & $0.645847$ \\
+
+$501\le n<10^7$ & $0.999870$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+表中各值取自向上舍入证书，复算方式见附录 A。合并大导子界，得到定理 1 对 $R_n$ 的排除结论。
+
+\section{最大实分圆子域}
+
+\subsection{范数与存在性}
+
+对有理素数 $\ell$，仍写 $n=\ell^{a_\ell}m_\ell$、$(\ell,m_\ell)=1$。当 $m_\ell>2$ 时：
+
+\[
+f_\ell^+=\min\{f\ge1:\ell^f\equiv\pm1\pmod{m_\ell}\},\qquad
+q_\ell=\ell^{f_\ell^+},\qquad g_\ell^+=\frac{\varphi(m_\ell)}{2f_\ell^+}.
+\]
+
+当 $m_\ell\le2$ 时，$f_\ell^+=g_\ell^+=1$。在范数谱 $P(R_n^+)$ 中，每个有理素数 $\ell$ 贡献 $g_\ell^+$ 个范数 $q_\ell$。
+
+这是将 Frobenius 的阶改为在 $(\mathbb{Z}/m_\ell\mathbb{Z})^*/\{\pm1\}$ 中的阶；分歧部分只改变分歧指数。
+
+写 $n=2^am$，$m$ 为奇数。出现范数 $2$ 等价于 $m=1$ 或 $2\equiv\pm1\pmod m$，即：
+
+\[
+2\in P(R_n^+)\quad\Longleftrightarrow\quad m\in\{1,3\}.
+\]
+
+这两族均可在范数二的坐标上作 $2^\uparrow$，再用一个未使用的素理想按 [1, 定理 1] 收尾。
+
+\subsection{两侧同余条件的尾界}
+
+以下处理上述存在族以外的导子，统一取 $\delta=1/4$。仍先处理 $\ell\mid210n$ 的例外块。
+
+普通范数现在满足 $q=kn\pm1$，每个范数的重数至多为 $\varphi(n)/2$。
+
+对 $r\pmod{210}$，沿用 $d_r,\gamma_r,L_r,c_r,\theta_r$，令：
+
+\[
+s_r(k)=[(rk+1,210)=1]+[(rk-1,210)=1],\qquad
+H_r^+(k)=\sum_{j\le k}\frac{s_r(j)}j.
+\]
+
+每个周期的总权重为 $2c_r$。当 $n\ge202$ 时，取 $h=101/100$，有 $kn-2\ge kn/h$。定义：
+
+\[
+D_r^+=\frac{h^2\gamma_r}{2}\sum_{k\ge1}\frac{s_r(k)e^{2h\gamma_rH_r^+(k)}}{k^2}.
+\]
+
+此时 $a=4h\gamma_r\theta_r=808/875<1$。取 $K=2100$，由同一计数与分部求和：
+
+\[
+\begin{aligned}
+D_r^+\le\frac{h^2\gamma_r}{2}\Bigg(&\sum_{k\le K}\frac{s_r(k)e^{2h\gamma_rH_r^+(k)}}{k^2}\\
+&+e^{2h\gamma_r(H_r^+(K)+2c_r/K)}
+\left(\frac{2\theta_r}{(1-a)K}+\frac{2c_r}{K^2}\right)\Bigg)<8.
+\end{aligned}
+\]
+
+因此，任意前缀乘积 $F$ 之后的普通部分代价至多为：
+
+\[
+\frac{4F}{3n}D_r^+<\frac{32F}{3n}.
+\]
+
+对于小导子，先处理至范数 $X$，取 $K=\lfloor(X-1)/n\rfloor$、$h=X/(X-2)$。
+
+记 $\gamma=\varphi(n)/n$、$c=c_r$、$\theta=\theta_r$、$a=4h\gamma\theta<1$，则余下尾项满足：
+
+\[
+T\le F\frac{2\varphi(n)h^2}{3n^2}
+e^{4h\gamma c/K}\left(\frac{2\theta}{(1-a)K}+\frac{2c}{K^2}\right).
+\]
+
+\subsection{大导子与有限范围}
+
+任一例外块仍满足 $g\le(q-1)/2$，故 $B(q,g)\le1/3$、$V(q,g)\le e^2$。
+
+事实上，$m>2$ 时，若 $f\ge2$，则 $g\le m/4\le(q+1)/4$；若 $f=1$，由 $m\mid q\pm1$ 及 $q$ 为奇素数，同样有 $g\le(q+1)/4$。$m\le2$ 时直接用 $g=1$。
+
+仍先处理最大素数幂因子 $T=\ell_0^{a_{\ell_0}}$ 对应的块。记 $M=n/T$。
+
+对其余 $\ell\mid n$，有 $m_\ell\ge M$、$m_\ell\ge\sqrt n$，而 $q_\ell\ge m_\ell-1$。当 $m=m_\ell\ge32$ 时：
+
+\[
+\frac{g_\ell^+}{q_\ell-1}
+\le\frac{m}{2(m-2)f_\ell^+}
+\le\frac{m(m-1)}{2(m-2)^2}\frac{\log\ell}{\log m}
+\le\frac35\frac{\log\ell}{\log m}.
+\]
+
+这里用到 $\log m/\log(m-1)\le(m-1)/(m-2)$。对 $\ell\mid M$ 求和，得到：
+
+\[
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell^+}{q_\ell-1}\le\frac35,\qquad
+\sum_{\substack{\ell\mid n\\\ell\ne\ell_0}}\frac{g_\ell^+}{(q_\ell-1)^2}\le\frac{3}{5(\sqrt n-2)}.
+\]
+
+$M=1$ 时两个和为空。再记 $L_n=\log210/\log(n-1)$。对不整除 $n$ 的 $\ell\mid210$，有：
+
+\[
+\sum\frac{g_\ell^+}{q_\ell-1}\le\frac{51}{100}L_n,\qquad
+\sum\frac{g_\ell^+}{(q_\ell-1)^2}\le\frac{51L_n}{100(n-2)}.
+\]
+
+所以对 $n\ge1000$：
+
+\[
+\mathcal U_n^+\le\frac13+\frac43e^{2+4(3/5+51L_n/100)}
+\left(\frac{3}{5(\sqrt n-2)}+\frac{51L_n}{100(n-2)}+\frac8n\right).
+\]
+
+当 $n\ge10^5$ 时，$L_n<1/2$、$e^{271/50}<227$，故：
+
+\[
+\mathcal U_n^+<\frac13+\frac{4\cdot227}{3}
+\left(\frac3{5\cdot314}+\frac{51}{200\cdot99998}+\frac8{10^5}\right)<0.937<1.
+\]
+
+剩下将 $n\equiv2\pmod4$ 约化为 $n/2$。对 $202\le n<10^5$，例外块按范数递推，普通部分用 $32F/(3n)$；
+
+对 $5\le n<202$，取 $X=10^5$，按实际范数递推，再用上面的尾界。排除两族存在情形及 $n=5,9$ 后，有：
+
+\begin{center}\small\begin{tabular}{@{}lr@{}}\toprule
+
+Reduced $n$ & Total mass upper bound \\
+
+\midrule
+
+$5\le n<202$ & $0.935259$ \\
+
+$202\le n<10^5$ & $0.494285$ \\
+
+$n\ge10^5$ & $0.936663$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+三个范围的上界均小于一。余下的约化导子 $5,9$ 在 §5 处理。
+
+\section{两个小实分圆整数环}
+
+\subsection{素理想范数}
+
+对有理素数 $\ell$，两个数域的素理想范数及重数为：
+
+\begin{center}\small\begin{tabular}{@{}llrr@{}}\toprule
+
+Ring & Condition & Norm & Multiplicity \\
+
+\midrule
+
+$R_5^+$ & $\ell=5$ & $5$ & $1$ \\
+
+$R_5^+$ & $\ell\equiv\pm1\pmod5$ & $\ell$ & $2$ \\
+
+$R_5^+$ & $\ell\equiv\pm2\pmod5$ & $\ell^2$ & $1$ \\
+
+$R_9^+$ & $\ell=3$ & $3$ & $1$ \\
+
+$R_9^+$ & $\ell\equiv\pm1\pmod9$ & $\ell$ & $3$ \\
+
+$R_9^+$ & $\ell\equiv\pm2,\pm4\pmod9$ & $\ell^3$ & $1$ \\
+
+\bottomrule\end{tabular}\end{center}
+
+因此
+
+\[
+P(R_5^+)=(4,5,9,11,11,19,19,29,29,\ldots),
+\]
+
+\[
+P(R_9^+)=(3,8,17,17,17,19,19,19,37,\ldots).
+\]
+
+\subsection{删纯幂后的单层上界}
+
+在有限候选族所用的各轴上，独立删去全部实际纯幂类。所删均匀质量至多为 $1/(p_i-1)$。以余集上的条件均匀测度为参考，按 [1, 附录 A.2] 扭曲。给定全部旧坐标，新坐标的深度 $e$ 前缀条件概率至多为
+
+\[
+t_i(e)=\frac{p_i-1}{p_i^e(p_i-2)(1-\delta_i)}\quad(e\ge1),
+\qquad t_i(0)=1 .
+\]
+
+第一层已删空，取 $\delta_1=0$。以下只使用使 $t_i(1)\le1$ 的参数。
+
+下面证明所需的标量凸比较。同向和的凸序背景见 [4]。若 $\mathbb P(A_j)\le u_j$ 且 $w_j\ge0$，令 $D=\{\sum_jw_j\mathbf1_{A_j}>b\}$、$m=\mathbb P(D)$。则
+
+\[
+\mathbb E\left(\sum_jw_j\mathbf1_{A_j}-b\right)_+
+\le\sum_jw_j\min(m,u_j)-bm
+\le\int_0^1\left(\sum_jw_j\mathbf1_{\{u\le u_j\}}-b\right)_+\,du.
+\]
+
+固定先前坐标，从最后一个旧轴向前逐轴应用此式。条件前缀上界 $t_j(e)$ 对旧点一致，因此可用独立辅助变量 $Y_j$，将各前缀的指示量替为 $\mathbf1_{\{Y_j\ge e\}}$，其中 $\mathbb P(Y_j\ge e)=t_j(e)$。
+
+记 $V_i=\prod_{j\le i}(1+Y_j)$，$V_0=1$。对固定的当前正深度，模互异使每个非零旧深度向量至多对应一个类。旧零向量已经随纯幂删去。当前轴正深度的参考权重和为 $1/(p_i-2)$，故先用纤维并集界，再用凸比较，得到第 $i$ 层质量上界
+
+\[
+H_i=\frac{\mathbb E(V_{i-1}-T_i)_+}{(p_i-2)(1-\delta_i)},
+\qquad T_i=1+\delta_i(p_i-2).
+\]
+
+记 $M_{r,i}=\mathbb E V_i^r$。由离散分部求和，
+
+\[
+M_{r,i}=M_{r,i-1}\left(1+\frac{r_r(p_i)}{1-\delta_i}\right),
+\qquad M_{r,0}=1,
+\]
+
+其中
+
+\[
+r_1(p)=\frac1{p-2},\qquad
+r_2(p)=\frac{3p-1}{(p-1)(p-2)},\qquad
+r_3(p)=\frac{7p^2-2p+1}{(p-1)^2(p-2)}.
+\]
+
+\subsection{有限分布与范数尾}
+
+给定辅助深度 $h$ 和状态上限 $L$，从 $\widehat V_0=1$ 递推
+
+\[
+\widehat V_i=\min\{L,\widehat V_{i-1}(1+\min(Y_i,h))\}.
+\]
+
+转移概率是 $t_i(a)-t_i(a+1)$（$0\le a<h$）和 $t_i(h)$（$a=h$）。后一项收集完整的深度尾。由 $\widehat V_i\le V_i$，
+
+\[
+\mathbb E(V_{i-1}-T_i)_+
+\le M_{1,i-1}-\mathbb E\min(\widehat V_{i-1},T_i).
+\]
+
+有限递推给出右端第二项，第一项使用完整均值。
+
+在范数尾取 $\delta=1/4$。由二阶矩，每层质量至多为 $4M_{2,i-1}/[3(p_i-2)^2]$。设 $A(t)$ 是范数不超过 $t$ 的素理想数，包含重数。若 $A(t)-A(X)\le\theta(t-X)+c$，令
+
+\[
+C=\frac43\left(3+\frac{10}{X}\right),\qquad
+a=C\theta,\qquad b=\frac4{3(1-2/X)^2}.
+\]
+
+以下 $X\ge10^5$ 且 $a<1$。由 $r_2(p)\le(3+10/X)/p$ 及对 $\sum_{X<p\le t}p^{-1}$ 分部求和，
+
+\[
+\prod_{X<p\le t}\left(1+\frac43r_2(p)\right)
+\le e^{Cc/X}(t/X)^a .
+\]
+
+乘积含当前范数的全部坐标。再对 $\sum_{p>X}p^{a-2}$ 分部求和，尾部至多为
+
+\[
+\operatorname{Tail}_X
+\le M_{2,X}b e^{Cc/X}
+\left(\frac{\theta}{(1-a)X}+\frac c{X^2}\right).
+\]
+
+此处 $M_{2,X}$ 指处理完范数不超过 $X$ 的全部坐标后的二阶矩。
+
+\subsection{\texorpdfstring{实导子 $9$}{实导子 9}}
+
+第一个坐标之外取 $\delta_i=1/4$。初始矩为 $(M_{1,1},M_{2,1},M_{3,1})=(2,5,31/2)$。对 $p_i\le997$，用 $h=12,L=251$ 计算正部。对 $997<p_i\le X=10^5$，用 $(z-d)_+\le4z^3/(27d^2)$，层质量至多为
+
+\[
+\frac{256}{81(p_i-2)^3}\,\mathbb E(V_{i-1}-1)^3 .
+\]
+
+其中 $\mathbb E(V_{i-1}-1)^3$ 由同一辅助分布的矩计算。超过 $X$ 的范数与 $210$ 互素，且模 $9$ 同余于 $\pm1$。模 $630$ 有 $48$ 个允许余数，每个范数至多出现三次，故取 $\theta=8/35,c=144$。范数不超过 $X$ 有 $9584$ 个坐标。区间核验给出各范数范围内层质量总和的严格上界。
+
+\[
+\begin{array}{c|r}
+\text{Norm range} & \text{Upper bound}\\ \hline
+p_i\le997 & 0.54725541\\
+997<p_i\le X & 0.17711924\\
+p_i>X & 0.13121208
+\end{array}
+\]
+
+于是 $J<0.85558673<1$，排除 $R_9^+=R_{18}^+$。
+
+\subsection{\texorpdfstring{实导子 $5$}{实导子 5}}
+
+取 $X=10^6$、$h=7$、$L=500002$，在整个有限部分使用阈值正部界。除端点 $L$ 外，状态为小于 $L$ 的 $2^a3^b5^c7^d$，因为转移只乘 $1,\ldots,8$。包括端点共有 $1071$ 个状态。
+
+在 $p_1=4$ 后，前二十个坐标的范数依次为
+
+\[
+\begin{aligned}
+&(5,9,11,11,19,19,29,29,31,31,\\
+&\qquad41,41,49,59,59,61,61,71,71,79).
+\end{aligned}
+\]
+
+对应参数依次取
+
+\[
+\begin{aligned}
+&(0,1/7,1/9,1/9,3/17,3/17,7/27,7/27,7/29,7/29,\\
+&\qquad11/39,11/39,11/47,15/57,15/57,15/59,15/59,17/69,17/69,23/77).
+\end{aligned}
+\]
+
+其余 $p_i\le10^6$ 的坐标（从第二个范数 $79$ 起），由唯一整数 $k$ 满足
+
+\[
+79^2 2^k\le p_i^2<79^2 2^{k+1},\qquad 0\le k\le27,
+\]
+
+取 $\delta_i=a_k/1000$，其中按 $k=0,\ldots,27$ 排列的整数为
+
+\[
+\begin{aligned}
+(a_k)=(&313,320,333,341,334,354,355,365,358,355,349,356,344,334,\\
+&318,298,279,258,243,223,203,183,163,143,125,107,92,100).
+\end{aligned}
+\]
+
+分组由上式的整数比较确定。超过 $X$ 后取 $\delta_i=1/4$。
+
+超过 $X$ 的范数与 $30030$ 互素，且模 $5$ 同余于 $\pm1$。模 $30030$ 有 $2880$ 个允许余数，每个范数至多出现两次。取 $\theta=5760/30030,c=5760$，应用 §5.3 的尾界。范数不超过 $X$ 有 $78510$ 个坐标。概率递推和截断期望向下舍入，完整矩、层质量及尾界向上舍入，得到
+
+\[
+\sum_{2\le i,\ p_i\le X}H_i<0.979016958,\qquad
+\operatorname{Tail}_X<0.013703188.
+\]
+
+使用完整精度的区间上端，$J<0.992720145<1$，排除 $R_5^+=R_{10}^+$。至此定理 1 得证。$\square$
+
+\setcounter{subsection}{0}\renewcommand{\thesection}{A}\renewcommand{\theHsection}{ZH.appendix.A}
+
+\section{复算}
+
+从 \href{https://github.com/Naszt/covering-system-papers}{\nolinkurl{Naszt/covering-system-papers}} 根目录运行：
+
+\begin{verbatim}
+python -B verifier/checks/verify_exit_constructions.py --cyclotomic
+python -B verifier/checks/cyclotomic/verify_general_cyclotomic.py
+python -B verifier/checks/cyclotomic/verify_all_cyclotomic.py
+python -B verifier/checks/cyclotomic/verify_real_cyclotomic.py
+python -B verifier/checks/cyclotomic/verify_small_real.py
+\end{verbatim}
+
+第一条核验两种爱森斯坦构造和高斯整环的有限构造。中间三条分别核验分圆域的小导子、中间导子及大导子的常数、最大实子域的一般导子。第三条需要支持 C++17 的 g++。最后一条使用 NumPy、Numba 和 mpmath，复算两个例外实导子的区间上界。各程序的参数和范数谱生成规则均在脚本中。
+
+\section*{参考文献}
+
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{配套页面}.
+
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, and M. Tiba. On the Erdős covering problem: the density of the uncovered set. \emph{Invent. Math.} \textbf{228} (2022), 377–414. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{期刊论文}.
+
+\item H. Li, B. Wang, and S. Yi. On the minimum modulus problem in number fields. \biblink{https://arxiv.org/abs/2302.05946v2}{arXiv:2302.05946v2}.
+
+\item R. Kaas, J. Dhaene, D. Vyncke, M. J. Goovaerts, and M. Denuit. A simple geometric proof that comonotonic risks have the convex-largest sum. \emph{ASTIN Bull.} \textbf{32} (2002), 71--80. \biblink{https://doi.org/10.2143/AST.32.1.1015}{DOI}.
+
+\end{enumerate}
+\end{document}

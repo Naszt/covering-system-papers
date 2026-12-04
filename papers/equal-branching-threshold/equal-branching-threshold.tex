@@ -1,0 +1,288 @@
+% Compile twice from this directory with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={The Asymptotic Covering Threshold for Products of Trees of Equal Branching Degree},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Covering thresholds for equal branching degrees, DOI 10.5281/zenodo.24841288},pdfkeywords={covering systems, products of trees, greedy coverings, Lovász local lemma},bookmarksnumbered=true}
+\newtheorem*{thresholdEN}{Theorem 1}
+\newtheorem*{thresholdZH}{定理 1}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.24841288}{doi:10.5281/zenodo.24841288}}
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+
+\pdfbookmark[0]{English text}{editionEN}
+
+\title{The Asymptotic Covering Threshold for Products of Trees of Equal Branching Degree}\maketitle
+
+\begin{abstract}
+
+Consider a product of labelled $n$-ary trees. The least number of coordinates that admit a finite covering with distinct moduli is $(1+o(1))n\log n$. For the upper bound, we process the nonempty supports at the first level in turn and greedily choose a class that covers as many remaining points as possible. For the lower bound, we use the local lemma and allow arbitrary depths.
+
+Companion papers and materials are available at \url{https://github.com/Naszt/covering-system-papers}.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, products of trees, greedy coverings, Lovász local lemma.
+
+\section{Introduction}
+
+Let $P(n,m)$ be the product of $m$ labelled $n$-ary trees. We ask for the smallest number of coordinates $m_{\mathrm{crit}}(n)$ that suffice to cover the product. Increasing the number of coordinates preserves existence, since each class in an existing cover can take depth zero on every added axis. The greedy construction in Section 2 provides a finite $m$ for each $n\ge2$.
+
+\textbf{Notation.} We use the tree, prefix and modulus conventions of [1, §2]. A class specifies a prefix of length $e_i$ on axis $i$, where $e_i=0$ leaves that axis unrestricted. Its modulus is the nonzero depth vector $(e_1,\ldots,e_m)$. Throughout, a covering consists of finitely many cylinders with pairwise distinct moduli, and $\log$ is the natural logarithm.
+
+\begin{thresholdEN}
+
+For all sufficiently large $n$ the following hold.
+
+\begin{itemize}
+
+\item If $m\le n(\log n-\log\log n-2)$, then $P(n,m)$ admits no covering.
+
+\item If $m\ge\lceil n(\log n+2\log\log n+1)\rceil$, then $P(n,m)$ admits a covering.
+
+\end{itemize}
+
+\end{thresholdEN}
+
+Consequently $m_{\mathrm{crit}}(n)=(1+o(1))n\log n$. The construction introduces moduli one support at a time, using each support once. Section 2 shows that greedy choices suffice to cover the first-level grid. Section 3 applies the local lemma to exclude coverings with fewer coordinates.
+
+\section{The greedy construction}
+
+\subsection{The greedy step}
+
+Start with the empty family on the first-level grid $\Omega=\{0,\ldots,n-1\}^m$ and process every nonempty support $S\subseteq\{1,\ldots,m\}$ in turn. Specifying the first digit of each coordinate in $S$ gives $n^{|S|}$ classes that partition $\Omega$. Choose one that covers the most currently uncovered points. If the uncovered sets before and after the choice are $U$ and $U'$, then
+
+\[
+|U'|\le(1-n^{-|S|})|U|.
+\]
+
+Indeed, a candidate class covers $|U|/n^{|S|}$ previously uncovered points on average. Each chosen class has depth one on its support and depth zero elsewhere. Because each support is processed once, all selected moduli are distinct.
+
+\subsection{Iteration and the upper bound}
+
+Let $U_{\mathrm{final}}$ be the set of points left uncovered after processing all nonempty supports. Multiplying the bounds for the successive steps yields
+
+\[
+\begin{aligned}
+|U_{\mathrm{final}}|
+&\le n^m\prod_{k=1}^m(1-n^{-k})^{\binom mk}\\
+&\le\exp\left(m\log n-\left(1+\frac1n\right)^m+1\right).
+\end{aligned}
+\]
+
+If $(1+1/n)^m-1>m\log n$, the right-hand side is less than one, so every point is covered. The right-hand side of the first line is also the expected number of uncovered points when the class on each support is chosen independently and uniformly.
+
+Put $L=\log n$ and take $m=\lceil n(L+2\log L+1)\rceil$. Then
+
+\[
+\left(1+\frac1n\right)^m=(e+o(1))nL^2,
+\qquad m\log n=(1+o(1))nL^2.
+\]
+
+Thus a covering exists at this number of coordinates and at every larger number.
+
+\section{The lower bound from the local lemma}
+
+Given a finite family $\mathcal A$ with distinct moduli, truncate each tree at the largest depth used on that axis, taking depth zero on any unused axis. Equip this finite product with the uniform measure. Write $S_A=\{i:e_i(A)>0\}$. Join two events in the dependency graph when their supports intersect. Each $A$ is independent of the events jointly generated by its nonneighbours, since they depend only on coordinates outside $S_A$.
+
+Choose $1<\beta<n$ and put
+
+\[
+x_A=\beta^{|S_A|}\mathbb P(A)
+=\beta^{|S_A|}n^{-\sum_i e_i(A)}\le\beta/n<1.
+\]
+
+Each depth vector occurs at most once. Fixing a coordinate $i$ and summing over all possible positive depths there gives
+
+\[
+\sum_{A:\,i\in S_A} x_A
+\le\frac{\beta}{n-1}
+\left(1+\frac{\beta}{n-1}\right)^{m-1}
+=:T.
+\]
+
+Axis $i$ contributes only positive depths, whereas every other axis can also contribute depth zero. If $\Gamma(A)$ is the neighbourhood of $A$, then $\sum_{B\in\Gamma(A)}x_B\le |S_A|T$. Using $-\log(1-u)\le u/(1-\beta/n)$ for $0\le u\le\beta/n$ gives
+
+\[
+x_A\prod_{B\in\Gamma(A)}(1-x_B)
+\ge\mathbb P(A)\exp\left(
+|S_A|\left(\log\beta-\frac{T}{1-\beta/n}\right)\right).
+\]
+
+Thus if $T\le(1-\beta/n)\log\beta$, the asymmetric Lovász local lemma [2, 3] gives a point outside every class.
+
+\Needspace{9\baselineskip}
+Take $\beta=1+1/L$ and $m=\lfloor n(L-\log L-2)\rfloor$. From
+
+\[
+(m-1)\log\left(1+\frac{\beta}{n-1}\right)
+=L-\log L-1+o(1)
+\]
+
+we obtain $T=(e^{-1}+o(1))/L$ and $(1-\beta/n)\log\beta=(1+o(1))/L$. The local-lemma condition follows for all sufficiently large $n$ at the indicated value of $m$. Since a covering on fewer coordinates would also give a covering at that value of $m$, the same exclusion holds for every smaller number of coordinates. This proves the theorem. $\square$
+
+\section*{References}
+
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{Companion page}.
+
+\item P. Erdős and L. Lovász. Problems and results on 3-chromatic hypergraphs and some related questions. \emph{Infinite and Finite Sets}, Colloq. Math. Soc. János Bolyai \textbf{10} (1975), 609–627. \biblink{https://emis.muni.cz/classics/Erdos/cit/31505117.htm}{Bibliographic record}.
+
+\item J. Spencer. Asymptotic lower bounds for Ramsey functions. \emph{Discrete Math.} \textbf{20} (1977), 69–76. \biblink{https://doi.org/10.1016/0012-365X(77)90044-9}{Journal article}.
+
+\end{enumerate}
+
+\clearpage
+
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+
+\setcounter{section}{0}
+
+\renewcommand{\abstractname}{摘要}
+
+\pdfbookmark[0]{中文全文}{editionZH}
+
+\begin{center}{\LARGE 同叉树乘积覆盖系统的渐近阈值\par}\medskip{\small 中文全文\par}\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}\smallskip{\small\paperdoi\par}\end{center}
+
+\begin{abstract}
+
+设乘积中的每棵树都是有标号的 $n$ 叉树。有限模互异覆盖所需的最少坐标数为 $(1+o(1))n\log n$。构造逐个处理首层支撑，每次贪心选取盖住最多未覆盖点的类。下界用局部引理，允许任意深度。
+
+配套论文与材料见 GitHub 仓库 \href{https://github.com/Naszt/covering-system-papers}{\nolinkurl{Naszt/covering-system-papers}}。
+
+\end{abstract}
+
+\noindent\textbf{关键词：} 覆盖系统，乘积树，贪心覆盖，Lovász 局部引理。
+
+\section{引言}
+
+设 $P(n,m)$ 为 $m$ 棵有标号的 $n$ 叉树的乘积。我们研究覆盖整个乘积所需的最少坐标数 $m_{\mathrm{crit}}(n)$。在已有的覆盖上增加坐标，只需让各类在新轴上取深度零。§2 的贪心构造表明，每个 $n\ge2$ 都有某个有限的 $m$ 可以覆盖。
+
+\textbf{约定与记号。} 树、前缀和模数采用 [1, §2] 的约定。一个类在第 $i$ 轴指定长度为 $e_i$ 的前缀，$e_i=0$ 表示该轴不受限制。模数为非零深度向量 $(e_1,\ldots,e_m)$。下文只考虑由有限个模互异柱集组成的覆盖，$\log$ 为自然对数。
+
+\begin{thresholdZH}
+
+对充分大的 $n$，有以下两条结论。
+
+\begin{itemize}
+
+\item 若 $m\le n(\log n-\log\log n-2)$，则 $P(n,m)$ 不存在覆盖。
+
+\item 若 $m\ge\lceil n(\log n+2\log\log n+1)\rceil$，则 $P(n,m)$ 存在覆盖。
+
+\end{itemize}
+
+\end{thresholdZH}
+
+因此 $m_{\mathrm{crit}}(n)=(1+o(1))n\log n$。构造时分步引入可用的模，每一步只处理一个此前未用的支撑。§2 证明这种贪心选择足以覆盖首层网格，§3 用局部引理排除坐标较少的覆盖。
+
+\section{贪心构造}
+
+\subsection{贪心步骤}
+
+在首层网格 $\Omega=\{0,\ldots,n-1\}^m$ 上，从空族开始，依次处理各个非空支撑 $S\subseteq\{1,\ldots,m\}$。指定 $S$ 上各坐标的首位，得到 $n^{|S|}$ 个类，它们分割 $\Omega$。从中选一个盖住当前未覆盖点最多的类。若选类前的未覆盖集为 $U$，选类后为 $U'$，则
+
+\[
+|U'|\le(1-n^{-|S|})|U|.
+\]
+
+因为平均每个候选类盖住 $|U|/n^{|S|}$ 个未覆盖点。每个所选类在支撑上的深度恰为一，其余坐标的深度为零。每个支撑只处理一次，所以所选类的模数两两不同。
+
+\subsection{迭代与结论}
+
+设 $U_{\mathrm{final}}$ 为处理全部非空支撑后剩下的点集。由上式逐步相乘，
+
+\[
+\begin{aligned}
+|U_{\mathrm{final}}|
+&\le n^m\prod_{k=1}^m(1-n^{-k})^{\binom mk}\\
+&\le\exp\left(m\log n-\left(1+\frac1n\right)^m+1\right).
+\end{aligned}
+\]
+
+若 $(1+1/n)^m-1>m\log n$，右端小于一，故所有点都被覆盖。若对每个支撑独立均匀地选类，第一行的右端同样给出未覆盖点数的期望。
+
+令 $L=\log n$，取 $m=\lceil n(L+2\log L+1)\rceil$。此时
+
+\[
+\left(1+\frac1n\right)^m=(e+o(1))nL^2,
+\qquad m\log n=(1+o(1))nL^2.
+\]
+
+因此这个坐标数可以覆盖。
+
+\section{局部引理给出的下界}
+
+给定有限的模互异类族 $\mathcal A$，把每根树截到该族所用的最大深度，未使用的轴取深度零。在这个有限乘积上取均匀测度。记 $S_A=\{i:e_i(A)>0\}$。两个类的支撑有交时，在依赖图中连边。$A$ 独立于由其非邻居生成的每个事件，因为这些事件只依赖于 $S_A$ 之外的坐标。
+
+取 $1<\beta<n$，令
+
+\[
+x_A=\beta^{|S_A|}\mathbb P(A)
+=\beta^{|S_A|}n^{-\sum_i e_i(A)}\le\beta/n<1.
+\]
+
+每个深度向量至多出现一次。固定坐标 $i$，对全部可能的正深度求和，得
+
+\[
+\sum_{A:\,i\in S_A} x_A
+\le\frac{\beta}{n-1}
+\left(1+\frac{\beta}{n-1}\right)^{m-1}
+=:T.
+\]
+
+其中第 $i$ 轴只对正深度求和，其余轴还计入深度零。若 $\Gamma(A)$ 是 $A$ 的邻域，则 $\sum_{B\in\Gamma(A)}x_B\le |S_A|T$。由 $-\log(1-u)\le u/(1-\beta/n)$（$0\le u\le\beta/n$），
+
+\[
+x_A\prod_{B\in\Gamma(A)}(1-x_B)
+\ge\mathbb P(A)\exp\left(
+|S_A|\left(\log\beta-\frac{T}{1-\beta/n}\right)\right).
+\]
+
+故 $T\le(1-\beta/n)\log\beta$ 时，非对称 Lovász 局部引理 [2, 3] 给出一个避开全部类的点。
+
+取 $\beta=1+1/L$、$m=\lfloor n(L-\log L-2)\rfloor$。由
+
+\[
+(m-1)\log\left(1+\frac{\beta}{n-1}\right)
+=L-\log L-1+o(1)
+\]
+
+可得 $T=(e^{-1}+o(1))/L$，而 $(1-\beta/n)\log\beta=(1+o(1))/L$。因此，对充分大的 $n$，此处所取的 $m$ 满足局部引理的条件。更少坐标上的覆盖可扩展到 $m$ 个坐标，故同样不存在。定理得证。$\square$
+
+\section*{参考文献}
+
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{配套页面}.
+
+\item P. Erdős and L. Lovász. Problems and results on 3-chromatic hypergraphs and some related questions. \emph{Infinite and Finite Sets}, Colloq. Math. Soc. János Bolyai \textbf{10} (1975), 609–627. \biblink{https://emis.muni.cz/classics/Erdos/cit/31505117.htm}{文献记录}.
+
+\item J. Spencer. Asymptotic lower bounds for Ramsey functions. \emph{Discrete Math.} \textbf{20} (1977), 69–76. \biblink{https://doi.org/10.1016/0012-365X(77)90044-9}{期刊论文}.
+
+\end{enumerate}
+\end{document}
