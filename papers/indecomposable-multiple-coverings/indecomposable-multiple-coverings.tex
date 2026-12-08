@@ -194,17 +194,16 @@ On $5_4$, the class $2_0$ also fills branch $0$ of the binary coordinate on the 
 \includegraphics[width=1\linewidth]{figures/tree-30.pdf}\par\smallskip\raggedright\small
 \textbf{Figure 3.} The four trees of the 30-class construction.\end{minipage}\par\medskip
 
-\textbf{Shortening the ternary layer further.} Truncate the outer ternary arrow after two levels and rearrange the binary and ternary branches. The two inner tails then lie on $2_{100}$, and the tail of the binary layer is $2_{1010}$. These tails are disjoint, and all lie in $2_{10}$. On an appropriate base-five branch, a single ancestor can fill all three.
+\textbf{Shortening the ternary layer further.} Truncate the outer ternary arrow after two levels and put the two inner tails on $2_{110}$. The tail of the binary layer is $2_{1111}$. These tails are disjoint, and all lie in $2_{11}$. On an appropriate base-five branch, a single ancestor can fill all three.
 
 \[
 \begin{aligned}
-&2\bigl(1,2(2(1,2(0,1)),1)\bigr)\\
-+\ &3\bigl(3(2_{1010},2(1,2(2(0,1),1)),1),2(1,2(2(0,1),1)),1\bigr)\\
-+\ &5\bigl(1,3(1,2_{10},2_{1010}),2_{10}2(1,2_0)+3_{00},2_{10}+3_{00}2(1,2_1),2_1+3_0 2_0\bigr).
+&2^{\uparrow[4]}+3\bigl(1,2(1,2(1,2(0,1))),3(1,2(1,2(1,2(0,1))),2_{1111})\bigr)\\
++\ &5\bigl(1,3(2_{1111},2_{11},1),2_{11}2(1,2_1)+3_{22},2_{11}+3_{22}2(1,2_0),2_1+3_2 2_0\bigr).
 \end{aligned}
 \]
 
-The three trees contribute $4,9,12$ classes, for a total of \textbf{$25$ classes}. Appendix A gives a residue table and a direct proof.
+The three trees contribute $4,9,12$ classes, for a total of \textbf{$25$ classes}. Appendix A gives a self-contained congruence proof for the version with the binary and ternary branches rearranged.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \includegraphics[width=1\linewidth]{figures/tree-25.pdf}\par\smallskip\raggedright\small
@@ -213,10 +212,10 @@ The three trees contribute $4,9,12$ classes, for a total of \textbf{$25$ classes
 Denote the first two trees by $A,B$. Their superposition covers each point at least once. Subtracting one layer gives
 
 \[
-A+B-1=3\bigl(3(0,2(1,2(2_{11},1)),A),2(1,2(2_{11},1)),A\bigr).
+A+B-1=3\bigl(2^{\uparrow[4]},2(1,2(1,2_{10})),3(2^{\uparrow[4]},2(1,2(1,2_{10})),0)\bigr).
 \]
 
-Thus it suffices to use the completion classes to fill the gaps of this expression. Value $1$ indicates that two layers are already present. Value $0$ indicates a missing layer. One can first fill several gaps by a larger prefix and then use $+$ to fill the remaining pieces. For example, on $5_3$ use $2_{10}$ to fill the binary tail and both inner tails simultaneously. The remaining gaps inside $3_{00}$ are $2_0$ and $2_{11}$, so we use $3_{00}2(1,2_1)$.
+Thus it suffices to use the completion classes to fill the gaps of this expression. Value $1$ indicates that two layers are already present. Value $0$ indicates a missing layer. One can first fill several gaps by a larger prefix and then use $+$ to fill the remaining pieces. For example, on $5_3$ use $2_{11}$ to fill the binary tail and both inner tails simultaneously. The remaining gaps inside $3_{22}$ are $2_0$ and $2_{10}$, so we use $3_{22}2(1,2_0)$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \includegraphics[width=.92\linewidth]{figures/rectangles-25.pdf}\par\smallskip\raggedright\small
@@ -224,7 +223,7 @@ Thus it suffices to use the completion classes to fill the gaps of this expressi
 
 The horizontal coordinate records binary words, and the vertical coordinate records ternary words. The two upper layers apply in every base-five branch, and the lower panels give the individual completions for $5_0,\ldots,5_4$. The dashed outlines mark the $32$ cells covered only once by the upper layers. The corresponding completion covers each such cell.
 
-The moduli of all four examples can be checked at the leaves. The factor $3$ distinguishes the two layers. Every patch contains $5$. Each patch has depth one on the base-five axis, so the binary and ternary depth pairs must be distinct across all base-five branches. In the first three constructions the only classes at each of the three witnesses are $2_0,5_0$, $3_0,5_0$ and $2_0,3_0$, respectively. In the last construction the unit exit of the ternary layer is $3_2$ and the two affected incidences use $3_2$.
+The moduli of all four examples can be checked at the leaves. The factor $3$ distinguishes the two layers. Every patch contains $5$. Each patch has depth one on the base-five axis, so the binary and ternary depth pairs must be distinct across all base-five branches. The three witnesses meet exactly $2_0,5_0$, $3_0,5_0$, and $2_0,3_0$, respectively.
 
 \[
 \begin{array}{c|rrr}
@@ -232,7 +231,7 @@ The moduli of all four examples can be checked at the leaves. The factor $3$ dis
 38&80&15&6\\
 42&80&255&18\\
 30&40&255&6\\
-25&0&5&2
+25&80&15&6
 \end{array}
 \]
 
@@ -528,17 +527,16 @@ q_j\left(
 \includegraphics[width=1\linewidth]{figures/tree-30.pdf}\par\smallskip\raggedright\small
 \textbf{图 3.} 三十类构造的四棵树。\end{minipage}\par\medskip
 
-\textbf{再缩短三叉骨架。} 把三叉外层缩到两层，重排二叉、三叉分支，使两处内尾在 $2_{100}$ 上，二叉层的尾为 $2_{1010}$。它们互不相交，又都在 $2_{10}$ 内，因此可在合适的五进分支上由同一个祖先补上。
+\textbf{再缩短三叉骨架。} 把三叉外层缩到两层，把两处内尾移到 $2_{110}$。二叉层的尾是 $2_{1111}$。它们互不相交，又都在 $2_{11}$ 内，因此可在合适的五进分支上由同一个祖先补上。
 
 \[
 \begin{aligned}
-&2\bigl(1,2(2(1,2(0,1)),1)\bigr)\\
-+\ &3\bigl(3(2_{1010},2(1,2(2(0,1),1)),1),2(1,2(2(0,1),1)),1\bigr)\\
-+\ &5\bigl(1,3(1,2_{10},2_{1010}),2_{10}2(1,2_0)+3_{00},2_{10}+3_{00}2(1,2_1),2_1+3_0 2_0\bigr).
+&2^{\uparrow[4]}+3\bigl(1,2(1,2(1,2(0,1))),3(1,2(1,2(1,2(0,1))),2_{1111})\bigr)\\
++\ &5\bigl(1,3(2_{1111},2_{11},1),2_{11}2(1,2_1)+3_{22},2_{11}+3_{22}2(1,2_0),2_1+3_2 2_0\bigr).
 \end{aligned}
 \]
 
-三棵树分别有 $4,9,12$ 类，共 \textbf{$25$ 类}。余式表与直接证明见附录 A。
+三棵树分别有 $4,9,12$ 类，共 \textbf{$25$ 类}。附录 A 对二叉、三叉分支重排后的版本给出独立的同余式证明。
 
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \includegraphics[width=1\linewidth]{figures/tree-25.pdf}\par\smallskip\raggedright\small
@@ -547,10 +545,10 @@ q_j\left(
 把前两棵树记为 $A,B$。它们叠加后处处至少盖一次，减去一重可写成
 
 \[
-A+B-1=3\bigl(3(0,2(1,2(2_{11},1)),A),2(1,2(2_{11},1)),A\bigr).
+A+B-1=3\bigl(2^{\uparrow[4]},2(1,2(1,2_{10})),3(2^{\uparrow[4]},2(1,2(1,2_{10})),0)\bigr).
 \]
 
-因此只要让收尾类对这个式子收尾即可。值为 $1$ 的位置已有两重，值为 $0$ 的位置还缺一重。可先用一个较大的前缀盖掉几处空支，再用 $+$ 补余下的部分。例如在 $5_3$ 上先用 $2_{10}$，同时收掉二叉尾和两个内尾。此后只需在 $3_{00}$ 内补 $2_0$ 和 $2_{11}$，即 $3_{00}2(1,2_1)$。
+因此只要让收尾类对这个式子收尾即可。值为 $1$ 的位置已有两重，值为 $0$ 的位置还缺一重。可先用一个较大的前缀盖掉几处空支，再用 $+$ 补余下的部分。例如在 $5_3$ 上先用 $2_{11}$，同时收掉二叉尾和两个内尾。此后只需在 $3_{22}$ 内补 $2_0$ 和 $2_{10}$，即 $3_{22}2(1,2_0)$。
 
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \includegraphics[width=.92\linewidth]{figures/rectangles-25.pdf}\par\smallskip\raggedright\small
@@ -558,7 +556,7 @@ A+B-1=3\bigl(3(0,2(1,2(2_{11},1)),A),2(1,2(2_{11},1)),A\bigr).
 
 矩形图横向按二进词排列，纵向按三进词排列。上方两层在每个五进分支上都生效，下方分别画 $5_0,\ldots,5_4$ 的收尾。虚线圈出上面两层只盖一次的 $32$ 格，每处都被对应分支的收尾盖住。
 
-四个例子的模数可逐叶按深度核对。两层的模由是否含因子 $3$ 区分，补类都含 $5$。所有补类的五进深度均为一，故须在全部五进分支之间核对二进、三进深度对，每个深度对都只用一次。前三例的三个见证依次只命中 $2_0,5_0$，$3_0,5_0$，$2_0,3_0$。末例的三叉单位支为 $3_2$，对应的两次命中也改为 $3_2$。
+四个例子的模数可逐叶按深度核对。两层的模由是否含因子 $3$ 区分，补类都含 $5$。所有补类的五进深度均为一，故须在全部五进分支之间核对二进、三进深度对，每个深度对都只用一次。三个见证仍按上文的顺序，$n_1$ 恰命中 $2_0,5_0$，$n_2$ 恰命中 $3_0,5_0$，$n_3$ 恰命中 $2_0,3_0$。
 
 \[
 \begin{array}{c|rrr}
@@ -566,7 +564,7 @@ A+B-1=3\bigl(3(0,2(1,2(2_{11},1)),A),2(1,2(2_{11},1)),A\bigr).
 38&80&15&6\\
 42&80&255&18\\
 30&40&255&6\\
-25&0&5&2
+25&80&15&6
 \end{array}
 \]
 
