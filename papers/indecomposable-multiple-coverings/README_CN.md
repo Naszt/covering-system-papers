@@ -2,9 +2,19 @@
 
 [English](README.md) | 简体中文
 
-利用少数收尾类同时处理多层递归覆盖，构造有限、模互异的二重与三重整数覆盖。两例都无法划分成两个覆盖整数全体的子族。二重例的模数倒数和可任意接近 $2$。附录保留封存稿的 38 类例子，整数 $0,2,5$ 导出的三角形给出不可分解性的见证。
+Chunyin Zhao · Jiachen Bi · [DOI 10.5281/zenodo.24976501](https://doi.org/10.5281/zenodo.24976501)
 
-[原 38 类例子与证明](example-38.md) · [周期核验程序](verify.py)
+利用少数收尾类同时处理多层递归覆盖，构造有限、模互异的二重与三重整数覆盖。两例都无法划分成两个覆盖整数全体的子族。二重例的模数倒数和可任意接近 $2$。 正文比较 38、42、30、25 类的有限构造，附录 A 给出 25 类例子的余式表和证明。
+
+英文在前，中文自第 10 页开始。
+
+[中英合订 PDF](indecomposable-multiple-coverings.pdf) · [XeLaTeX 源码](indecomposable-multiple-coverings.tex) · [矢量图](figures/)
+
+在本目录运行两次以下命令编译。
+
+~~~sh
+xelatex indecomposable-multiple-coverings.tex
+~~~
 
 ## 与 2026 年 9 月 6 日封存原稿的对应
 

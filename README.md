@@ -41,7 +41,7 @@ After the timestamp, several coordinated replacements in the six-exit constructi
 **[Indecomposable Multiple Covering Systems with Distinct Moduli](papers/indecomposable-multiple-coverings/README.md)**
 
 A small set of completion classes serves several recursive layers at once. This gives finite double and triple covers of the integers with distinct moduli, each of which cannot be partitioned into two covers.  
-The double cover can have a reciprocal-modulus sum arbitrarily close to $2$. The appendix retains the archived $38$-class example, where the three integers $0,2,5$ give a triangle witnessing indecomposability.
+The double cover can have a reciprocal-modulus sum arbitrarily close to $2$. The paper compares several explicit constructions. The appendix gives the $25$-class example, where $0,2,5$ give a triangle witnessing indecomposability.
 
 ## Results over integral domains
 

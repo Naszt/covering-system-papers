@@ -1,0 +1,693 @@
+% Compile twice from this directory with XeLaTeX. Figures are local vector PDFs.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={Indecomposable Multiple Covering Systems with Distinct Moduli},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Indecomposable double and triple covers, DOI 10.5281/zenodo.24976501},pdfkeywords={covering systems, distinct moduli, multiple coverings, indecomposability, finite completion},bookmarksnumbered=true}
+\newtheorem*{doubleEN}{Theorem 1}
+\newtheorem*{tripleEN}{Theorem 2}
+\newtheorem*{doubleZH}{定理 1}
+\newtheorem*{tripleZH}{定理 2}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.24976501}{doi:10.5281/zenodo.24976501}}
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+
+\pdfbookmark[0]{English text}{editionEN}
+
+\title{Indecomposable Multiple Covering Systems with Distinct Moduli}\maketitle
+
+\begin{abstract}
+
+We construct finite double and triple covers of the integers with pairwise distinct moduli. Neither family can be partitioned into two subfamilies each covering all the integers. After truncating the arrows, several layers share completion classes. The incidence constraints at a few integers then rule out a two-colouring. The reciprocal-modulus sum of the double cover can be made arbitrarily close to $2$.
+
+Materials are available at \url{https://github.com/Naszt/covering-system-papers}. Appendix~A gives the residue classes and proof for the 25-class construction.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, distinct moduli, multiple coverings, indecomposability, finite completion.
+
+\section{Introduction}
+
+Let a finite family consist of residue classes $a_i+m_i\mathbb Z$ with pairwise distinct moduli $m_i>1$. It is an $m$-fold cover if each integer belongs to at least $m$ classes. Call it completely indecomposable if it cannot be partitioned into two families that each cover all the integers at least once.
+
+\begin{doubleEN}
+For every $\varepsilon>0$, there is a finite completely indecomposable double cover of the integers with distinct moduli and reciprocal-modulus sum less than $2+\varepsilon$.
+\end{doubleEN}
+
+\begin{tripleEN}
+There is a finite completely indecomposable triple cover of the integers with distinct moduli.
+\end{tripleEN}
+
+When moduli are allowed to repeat, Porubský [2, p. 159] records Choi's indecomposable exact double cover. Pan and Zhao [3, Theorem 1.3] construct, for every $m\ge2$, an exact $m$-fold cover that cannot be split into two single covers. In their proof, a monochromatic clique gives an integer missed by the other colour. With distinct moduli, we keep such witnesses by sharing completion classes between layers. Section 2 constructs a double cover and compares four finite completions. Section 3 constructs a triple cover. Appendix A verifies the 25-class construction directly.
+
+\textbf{Notation.} We use the product trees, prefixes and arrows of [1, §§2–4]. A prime $p$ specifies a $p$-ary tree. The notation $p_w$ denotes the cylinder of the word $w$. An arrow recurses on branch $p-1$. The symbol $p_j^\uparrow$ uses only the nonrecursive exit $j$. We also use the abbreviations $2^\uparrow=2^\uparrow(1)$ and $3^\uparrow=3^\uparrow(1,2^\uparrow)$ of [1, §4.3]. Powers in subscripts denote repeated digits. For finite completion we use the ancestor pairing of [1, Lemma 1].
+
+\section{Double covers}
+
+\subsection{One completion class shared by two layers}
+
+Each of $2^\uparrow$ and $3^\uparrow$ covers almost everywhere. Completing the layers separately with different new primes would give a double cover and a partition into two covers. We arrange the two tails to be disjoint. Each point then lacks at most one layer, so the same class can fill parts of both tails.
+
+Choose a new prime $q$ and take $N\ge q$. Truncate both outer arrows after $N$ levels. Swap the first two binary branches of the inner arrow in $3^\uparrow(1,2^\uparrow)$ and add $2_{1^N}$ on the outer ternary tail:
+
+\[
+\begin{aligned}
+&2^{\uparrow[N]}\\
++\ &3^{\uparrow[N]}\bigl(1,2(2^{\uparrow[N-2]},1)\bigr)+3_{2^N}2_{1^N}.
+\end{aligned}
+\]
+
+The inner tails of the ternary layer lie in $2_0$, away from the tail $2_{1^N}$ of the first layer. On the outer tail $3_{2^N}$ we have filled the intersection of the two tails. Thus the remaining tails are disjoint. The inner binary depth is at most $N-1$, leaving modulus $2^N3^N$ available for the last class. Divisibility by $3$ distinguishes the moduli of the two layers.
+
+Add $q_0$ on branch $0$ of $q$. It fills both tails on that branch. On the other branches, pair tails with ancestors as in [1, Lemma 1]. The pairs are given in Section 2.3. Patches of the outer binary and ternary tails retain first digits $1$ and $2$, respectively. Patches of the inner tails retain the ternary prefix $3_{2^k1}$ at entry. Hence no completion class meets $q_1 2_0 3_0$.
+
+\subsection{Incidence at three integers}
+
+The two layers each rely on $q_0$ to fill part of their tails. Both tails use $q_0$ on branch zero of the new axis.
+
+Since $2$ and $3$ are coprime, $2_0$ meets part of the outer ternary tail $3_{2^N}$. In $2_0$ the added $2_{1^N}$ of the ternary layer cannot cover this part. Since $q$ is coprime to $2,3$, choose $n_1\in 2_0 3_{2^N}q_0$ in this part of the tail. Likewise $3_0$ meets part of the binary tail, and we can choose $n_2\in 2_{1^N}3_0q_0$. Finally take $n_3\in 2_0 3_0 q_1$, where both layers contribute and every completion class is avoided.
+
+\[
+\begin{array}{c|ccc}
+\text{Integer} & n_1 & n_2 & n_3\\ \hline
+2_0 & \checkmark & & \checkmark\\
+3_0 & & \checkmark & \checkmark\\
+q_0 & \checkmark & \checkmark &
+\end{array}
+\]
+
+The table gives all classes containing the three integers. In any partition into two covers, $n_3$ forces $2_0$ and $3_0$ to go to different parts. The part containing $3_0$ needs $q_0$ to cover $n_1$. The part containing $2_0$ also needs $q_0$ to cover $n_2$. One class cannot belong to both parts, which proves complete indecomposability.
+
+\subsection{The reciprocal-modulus sum}
+
+For each branch with $1\le j<q$, take the following patches.
+
+\[
+q_j\left(
+2_{1^{N-j+1}}+3_{2^{N-j+1}}
++3_1^{\uparrow[N]}2_{01^{N-j-1}}
+\right).
+\]
+
+The three terms fill the outer binary tail, the outer ternary tail and the inner tails of the ternary layer. The binary word of an inner tail is $01^{N-2}$, and the formula uses its ancestor. The three terms have different supports on the old axes. Within each term, $j$ distinguishes the truncated depths, and ternary depth distinguishes the inner tails. The patches contain the new prime $q$, and $q_0$ alone has modulus $q$. The full family thus has distinct moduli and covers each point at least twice.
+
+Within each layer the classes are pairwise disjoint, so the two layers together have reciprocal-modulus sum at most $2$. The shared class contributes $1/q$. The remaining patches contribute at most
+
+\[
+\frac1q\sum_{j=1}^{q-1}
+\left(2^{-(N-j)}+3^{-(N-j+1)}\right),
+\]
+
+Here the inner tails use $\sum_{k\ge0}3^{-(k+1)}=1/2$. Choose $q$ with $1/q<\varepsilon/2$, then increase $N$ until the displayed sum is less than $\varepsilon/2$. The total is less than $2+\varepsilon$. This proves Theorem 1. $\square$
+
+\subsection{Reducing the number of classes}
+
+Take $q=5$ and retain the shared completion class $5_0$. We compare the sizes of four finite coverings. Blue, magenta and green indicate binary, ternary and five-way forks, respectively. A filled dot denotes $1$ and an empty tip denotes $0$.
+
+\textbf{Completing one branch at a time.} Truncate the binary layer after four levels. On each of the four successive exits $1$ of the ternary layer, truncate the inner binary arrow after $4,3,2,1$ levels. Insert $2_{11}$ on the outer ternary tail. The full construction is
+
+\[
+\begin{aligned}
+&2^{\uparrow[4]}\\
++\ &3\bigl(1,2(2(2(2(0,1),1),1),1),\\
+&\quad 3\bigl(1,2(2(2(0,1),1),1),\\
+&\qquad 3(1,2(2(0,1),1),\quad 3(1,2_1,2_{11}))\bigr)\bigr)\\
++\ &5(1,2_1,2_{11},2_{111},2_{1111})\\
++\ &5\bigl(0,3(0,2_0,1),\quad 3(0,2_{00},3(0,2_0,1)),\\
+&\qquad 3(0,2_{000},3(0,2_{00},3(0,2_0,1))),\\
+&\qquad 3(0,2_{0000},3(0,2_{000},3(0,2_{00},3(0,2_0,1))))\bigr).
+\end{aligned}
+\]
+
+On $5_j$, the class $3_{2^j}$ fills the outer ternary tail and the inner tails after layer $j$. Fill the earlier inner tails separately with binary ancestors. The four trees contain $4,15,5,14$ classes, for a total of \textbf{$38$ classes}. This version rearranges the ternary branches of the original construction, in which $0,2,5$ are the three witnesses.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-38.pdf}\par\smallskip\raggedright\small
+\textbf{Figure 1.} The four trees of the 38-class construction.\end{minipage}\par\medskip
+
+\textbf{Completing the two tails of a concatenation separately.} For example, consider an inner binary arrow recursing on branch $1$. We can write $3_1^{\uparrow[N]}2^{\uparrow[N]}$ as a concatenation of two truncated terms.
+
+\[
+\bigl(3_1^\uparrow-3_{2^N}3_1^\uparrow\bigr)
+\bigl(2^\uparrow-2_{1^N}2^\uparrow\bigr).
+\]
+
+A discarded leaf goes beyond the cutoff on at least one axis. The entire tail is therefore contained in
+
+\[
+3_1^\uparrow 2_{1^N}2^\uparrow+3_{2^N}3_1^\uparrow 2^\uparrow
+\ \subseteq\ 2_{1^N}+3_{2^N},
+\]
+
+Here containment concerns the union of the classes. We can pair the tails on the two axes with ancestors separately. In the next construction the inner binary arrow recurses on branch $0$, so its corresponding tail is $2_{0^4}$.
+
+\[
+\begin{aligned}
+&2^{\uparrow[8]}\\
++\ &3^{\uparrow[4]}\bigl(1,2(2(2(2(0,1),1),1),1)\bigr)
+   +3_{2222}2_{11111}\\
++\ &5(1,2_{11111},2_{111111},2_{1111111},2_{11111111})\\
++\ &5(0,2_0,2_{00},2_{000},2_{0000})
+ +5(0,3_2,3_{22},3_{222},3_{2222}).
+\end{aligned}
+\]
+
+On each $5_j$, the ternary tail and the inner tails are completed collectively by $3_{2^j}$ and $2_{0^j}$, respectively. The two batches of pure binary patches have depths $1,\ldots,4$ and $5,\ldots,8$. The counts for the two directions add. However, exit $1$ at each of the first four ternary levels has four binary leaves, giving $4\cdot4$ classes in that part alone. The five trees contribute $8,21,5,4,4$ classes, for a total of \textbf{$42$ classes}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-42.pdf}\par\smallskip\raggedright\small
+\textbf{Figure 2.} The five trees of the 42-class construction.\end{minipage}\par\medskip
+
+\textbf{Combining the two completions.} Patch the inner tails of the ternary layer one branch at a time only on $5_1,5_2$. On $5_3,5_4$ use $2_{00},2_0$ to fill three inner tails together. The outer ternary arrow can then stop after three levels, and each inner binary arrow needs only two.
+
+\[
+\begin{aligned}
+&2^{\uparrow[6]}\\
++\ &3\bigl(1,2(2(0,1),1),3(1,2(2(0,1),1),3(1,2(2(0,1),1),2_{111}))\bigr)\\
++\ &5(1,2_{111},2_{1111},2_{11111},2_{111111})\\
++\ &5\bigl(0,3(0,2_0,1),3(0,2_{00},3(0,2_0,1)),3_{222}+2_{00},3_{222}2_1+2_0\bigr).
+\end{aligned}
+\]
+
+On $5_4$, the class $2_0$ also fills branch $0$ of the binary coordinate on the outer ternary tail. The remaining part is covered by $3_{222}2_1$. The four lines contribute $6,10,5,9$ classes, for a total of \textbf{$30$ classes}.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-30.pdf}\par\smallskip\raggedright\small
+\textbf{Figure 3.} The four trees of the 30-class construction.\end{minipage}\par\medskip
+
+\textbf{Shortening the ternary layer further.} Truncate the outer ternary arrow after two levels and rearrange the binary and ternary branches. The two inner tails then lie on $2_{100}$, and the tail of the binary layer is $2_{1010}$. These tails are disjoint, and all lie in $2_{10}$. On an appropriate base-five branch, a single ancestor can fill all three.
+
+\[
+\begin{aligned}
+&2\bigl(1,2(2(1,2(0,1)),1)\bigr)\\
++\ &3\bigl(3(2_{1010},2(1,2(2(0,1),1)),1),2(1,2(2(0,1),1)),1\bigr)\\
++\ &5\bigl(1,3(1,2_{10},2_{1010}),2_{10}2(1,2_0)+3_{00},2_{10}+3_{00}2(1,2_1),2_1+3_0 2_0\bigr).
+\end{aligned}
+\]
+
+The three trees contribute $4,9,12$ classes, for a total of \textbf{$25$ classes}. Appendix A gives a residue table and a direct proof.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-25.pdf}\par\smallskip\raggedright\small
+\textbf{Figure 4.} The three trees of the 25-class construction.\end{minipage}\par\medskip
+
+Denote the first two trees by $A,B$. Their superposition covers each point at least once. Subtracting one layer gives
+
+\[
+A+B-1=3\bigl(3(0,2(1,2(2_{11},1)),A),2(1,2(2_{11},1)),A\bigr).
+\]
+
+Thus it suffices to use the completion classes to fill the gaps of this expression. Value $1$ indicates that two layers are already present. Value $0$ indicates a missing layer. One can first fill several gaps by a larger prefix and then use $+$ to fill the remaining pieces. For example, on $5_3$ use $2_{10}$ to fill the binary tail and both inner tails simultaneously. The remaining gaps inside $3_{00}$ are $2_0$ and $2_{11}$, so we use $3_{00}2(1,2_1)$.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.92\linewidth]{figures/rectangles-25.pdf}\par\smallskip\raggedright\small
+\textbf{Figure 5.} The binary and ternary layers and the completion rectangles on the five base-five branches.\end{minipage}\par\medskip
+
+The horizontal coordinate records binary words, and the vertical coordinate records ternary words. The two upper layers apply in every base-five branch, and the lower panels give the individual completions for $5_0,\ldots,5_4$. The dashed outlines mark the $32$ cells covered only once by the upper layers. The corresponding completion covers each such cell.
+
+The moduli of all four examples can be checked at the leaves. The factor $3$ distinguishes the two layers. Every patch contains $5$. Each patch has depth one on the base-five axis, so the binary and ternary depth pairs must be distinct across all base-five branches. In the first three constructions the only classes at each of the three witnesses are $2_0,5_0$, $3_0,5_0$ and $2_0,3_0$, respectively. In the last construction the unit exit of the ternary layer is $3_2$ and the two affected incidences use $3_2$.
+
+\[
+\begin{array}{c|rrr}
+\text{Classes} & n_1 & n_2 & n_3\\ \hline
+38&80&15&6\\
+42&80&255&18\\
+30&40&255&6\\
+25&0&5&2
+\end{array}
+\]
+
+\section{Triple covers}
+
+The double-cover construction uses one completion class shared by two layers. For the triple cover we start with three almost-everywhere single covers and share two classes $q_0,r_0$. We choose one old class from each layer, giving five classes in total. We arrange that each triple is precisely the full set of classes containing some integer. Any two-colouring of the five classes gives a monochromatic triple, and its integer is missed by the other colour.
+
+\subsection{Construction and completion}
+
+Take $2^\uparrow$, $3^\uparrow$ and the construction on five- and seven-way trees in [1, §5.1] as the three layers.
+
+\[
+\begin{aligned}
+&2^\uparrow+3^\uparrow\\
++\ &5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
++\ &7^\uparrow\bigl(1,2^\uparrow,3^\uparrow,
+       5_3^\uparrow,5_3^\uparrow 2^\uparrow,5_3^\uparrow 3^\uparrow\bigr).
+\end{aligned}
+\]
+
+The seven-way tree fills exit $3$ of the five-way arrow. Both five-way arrows recurse on branch $4$. By the partition of depths in [1, §5.1], the leaves of the third layer have distinct moduli divisible by $5$ or $7$, which separates them from the first two layers. Change the inner binary and ternary arrows to recurse on branch $0$. Put $1$ at binary exit $1$. At ternary exits $1,2$ put $1$ and the rearranged binary arrow, respectively. Each layer still covers almost everywhere, and inner and outer tails on the same axis have different first digits.
+
+Take two unused primes $q,r$ and add $q_0,r_0$. Truncate the four outer arrows and $5_3^\uparrow$ after $N>qr$ levels. Complete the inner arrows in batches by [1, Lemma 1]. On its axis each batch reserves $qr$ depths beyond $N$, the entry depth and the depths reserved for earlier batches. Pair each $q_i r_j$ with one ancestor retaining the entry prefix. Then the possible deficits in the three layers lie respectively in
+
+\[
+2_{1^N},\qquad 3_{2^N},\qquad 5_{4^N}+7_{6^N}.
+\]
+
+The two outer tails in the third layer count as one layer. In $q_i r_j$, if $a$ shared classes are present, pair the intersection of any $a+1$ outer tails from different layers with an ancestor. For the third layer do this separately for its two terms. Thus zero, one or two shared classes call for a patch of each single tail, each pairwise intersection or each triple intersection, respectively. If a point lies in outer tails of $b$ layers, it is already covered at least $3-b+a$ times. When $b>a$, at least $\binom{b}{a+1}\ge b-a$ additional classes also contain it.
+
+For the ancestor pairing, take depth $N-ir-j$ on the smallest participating old axis and retain depth $N$ on the others. These ancestors retain the first digit of each tail. Within a cell, the set of old axes distinguishes the moduli. Across cells, the shortened depths distinguish them. Inner-tail patches have an old axis of depth greater than $N$ and thus differ from the outer-tail patches. Old leaves use neither new prime, shared classes use one, and tail patches use both. Therefore the finite cover has distinct moduli.
+
+\subsection{Triples among five classes}
+
+Treat the three old layers and the two shared classes as five groups. The fourth and fifth groups contain only $q_0$ and $r_0$, respectively. For each group choose two regions, one meeting exactly one specified class of that group and the other missed by the group. Take the product of these choices.
+
+\[
+\begin{aligned}
+&(2_0+2_{1^N})\times(3_0+3_{2^N})\\
+&\quad\times(5_3 7_0+5_{4^N}7_{6^N})
+       \times(q_0+q_1)\times(r_0+r_1).
+\end{aligned}
+\]
+
+The first terms of the parentheses correspond in order to $2_0,3_0,7_0,q_0,r_0$. Inside $5_3 7_0$ the five-way tree takes an empty branch, and the third layer contributes only $7_0$. The five parentheses use mutually independent prime coordinates. Within each parenthesis its two terms are disjoint. The Chinese remainder theorem therefore gives $32$ disjoint residue classes after expansion.
+
+Taking $q_1$ excludes only the shared class $q_0$. Some other patches still lie on $q_1 r_j$ and must be ruled out. For example, in $2_0 3_0 5_{4^N}7_{6^N}q_1r_0$ the first two layers take unit exits and the third takes an outer tail, so no inner-tail patch meets this region. Here the shared class $r_0$ is already present. Any outer-tail patch must require two layers to enter their outer tails, and thus must require binary first digit $1$ or ternary first digit $2$. This region satisfies neither condition. Its points therefore belong precisely to $2_0,3_0,r_0$.
+
+In general, $\binom53=10$ terms choose the first term of exactly three parentheses. Take an integer from each as a witness. At these points the three old layers take only unit exits, empty exits or outer tails, so every batch of inner-tail patches misses them. The number of shared classes present equals the number of old layers entering outer tails. An outer-tail patch requires at least one further layer in a tail. Its ancestors retain the necessary first digits, so it also misses these points. Each witness is covered exactly by the three specified classes.
+
+If a subfamily takes at most two of the five classes, choose three omitted ones. The corresponding witness is missed by the subfamily. Thus every subfamily covering the integers has to take at least three of the five classes, which two disjoint subfamilies cannot do. This proves Theorem 2. $\square$
+
+\renewcommand{\thesection}{A}\renewcommand{\theHsection}{EN.appendix.A}
+
+\section{Direct verification of the 25-class construction}
+
+In this appendix, $m_a$ denotes the integer residue class $a+m\mathbb Z$, with $a$ written as a decimal residue. Take the following three families, with $25$ classes in total and pairwise distinct moduli.
+
+\[
+\begin{aligned}
+A=\{& 2_0,4_3,8_1,16_{13}\},\\
+B=\{& 3_2,6_4,12_7,24_{13},9_6,\\
+     & 18_{12},36_3,72_{21},144_{117}\},\\
+C=\{& 5_0,\\
+     & 240_{101},60_1,15_6,\\
+     & 40_{17},80_{37},45_{27},\\
+     & 20_{13},90_{18},180_{63},\\
+     & 10_9,30_{24}\}.
+\end{aligned}
+\]
+
+\subsection{Indecomposability}
+
+Consider $0,2,5$. Only the following three classes meet them.
+
+\[
+\begin{aligned}
+\{0,2,5\}\cap2_0&=\{0,2\},\\
+\{0,2,5\}\cap3_2&=\{2,5\},\\
+\{0,2,5\}\cap5_0&=\{0,5\}.
+\end{aligned}
+\]
+
+Every covering subfamily must include at least two of these three classes, which rules out a partition into two covers.
+
+\subsection{Double coverage}
+
+The first two families give the following disjoint unions.
+
+\[
+\begin{aligned}
+\mathbb Z&=\bigcup A\ \dot\cup\ 16_5,\\
+\mathbb Z&=\bigcup B\ \dot\cup\ 24_1\ \dot\cup\ 72_{57}\
+                 \dot\cup\ \bigl(9_0\setminus144_{117}\bigr).
+\end{aligned}
+\]
+
+Their gaps are disjoint and have union $D=16_5\cup24_1\cup72_{57}\cup9_0$. The following containments can be checked row by row.
+
+\[
+\begin{aligned}
+D\cap5_0&\subseteq 5_0,\\
+D\cap5_1&\subseteq 5_1\cap\bigl(48_5\cup12_1\cup3_0\bigr),\\
+D\cap5_2&\subseteq 5_2\cap\bigl(8_1\cup16_5\cup9_0\bigr),\\
+D\cap5_3&\subseteq 5_3\cap\bigl(4_1\cup18_0\cup36_{27}\bigr),\\
+D\cap5_4&\subseteq 5_4\cap\bigl(2_1\cup6_0\bigr).
+\end{aligned}
+\]
+
+The right-hand sides have union $\bigcup C$. Every integer is therefore covered at least twice. $\square$
+
+\section*{References}
+
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{Companion page}.
+
+\item Š. Porubský. On $m$ times covering systems of congruences. \emph{Acta Arithmetica} \textbf{29} (1976), 159–169. \biblink{https://doi.org/10.4064/aa-29-2-159-169}{Journal article}.
+
+\item H. Pan and L.-L. Zhao. Clique numbers of graphs and irreducible exact $m$-covers of the integers. \emph{Advances in Applied Mathematics} \textbf{43} (2009), 24–30. \biblink{https://arxiv.org/abs/0804.0901}{Preprint}.
+\end{enumerate}
+
+\clearpage
+
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+
+\setcounter{section}{0}\renewcommand{\thesection}{\arabic{section}}
+
+\renewcommand{\abstractname}{摘要}
+
+\pdfbookmark[0]{中文全文}{editionZH}
+
+\begin{center}{\LARGE 多重模互异覆盖系统的不可分解性\par}\medskip{\small 中文全文\par}\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}\smallskip{\small\paperdoi\par}\end{center}
+
+\begin{abstract}
+
+我们构造有限、模互异的二重和三重整数覆盖。两族都无法划分为两个各自覆盖整数全体的子族。构造在箭头截断时让几层共用收尾类，使少数整数的命中关系不能两染色。二重例的模数倒数和可任意接近 $2$。
+
+相关材料见配套 GitHub 仓库 \href{https://github.com/Naszt/covering-system-papers}{\nolinkurl{Naszt/covering-system-papers}}。二十五类构造的余式表与证明见附录 A。
+
+\end{abstract}
+
+\noindent\textbf{关键词：} 覆盖系统，模互异，多重覆盖，完全不可分，收尾。
+
+\section{引言}
+
+设有限族由整数剩余类 $a_i+m_i\mathbb Z$ 组成，其中模数 $m_i>1$ 两两不同。若每个整数至少属于 $m$ 个类，称它为 $m$ 重覆盖。若无法将类族划分为两个各自至少覆盖一次整数全体的子族，称它为完全不可分。
+
+\begin{doubleZH}
+对任意 $\varepsilon>0$，存在模数倒数和小于 $2+\varepsilon$ 的有限、模互异、完全不可分的二重整数覆盖。
+\end{doubleZH}
+
+\begin{tripleZH}
+存在有限、模互异、完全不可分的三重整数覆盖。
+\end{tripleZH}
+
+允许模数重复时，Porubský [2, 第 159 页] 记录了 Choi 的恰二重不可分例子。Pan 与 Zhao [3, 定理 1.3] 对每个 $m\ge2$ 构造了不能分成两个一重覆盖的恰 $m$ 重覆盖。他们用同色团找出缺少另一色的整数。本文在模数互异的条件下，用共享收尾类保留这些见证。§2 构造二重覆盖并比较四种有限收尾，§3 构造三重覆盖，附录 A 直接核对二十五类构造。
+
+\textbf{约定与记号。} 全文采用 [1, §§2–4] 的乘积树、前缀和箭头记号。素数 $p$ 对应一棵 $p$ 叉树，$p_w$ 是词 $w$ 所定的柱集。箭头沿第 $p-1$ 支递归，$p_j^\uparrow$ 只取第 $j$ 个非递归分支。沿用 [1, §4.3] 的简记 $2^\uparrow=2^\uparrow(1)$、$3^\uparrow=3^\uparrow(1,2^\uparrow)$。下标的幂表示数码重复。有限收尾使用 [1, 引理 1] 的祖先配对。
+
+\section{二重覆盖}
+
+\subsection{让两层共用一个收尾类}
+
+$2^\uparrow$ 和 $3^\uparrow$ 是两个几乎处处覆盖的一重覆盖。用不同的新素数分别收尾，便得到一个二重覆盖，也给出了它的拆法。我们改让两层的尾互不相交。这样每点至多缺一重，同一个类就可以同时补两层各自的一部分尾。
+
+取新素数 $q$ 和 $N\ge q$。两个外层箭头都截到 $N$ 层。只交换 $3^\uparrow(1,2^\uparrow)$ 中内层二叉的首层两支，并在最后的三叉尾中补上 $2_{1^N}$：
+
+\[
+\begin{aligned}
+&2^{\uparrow[N]}\\
++\ &3^{\uparrow[N]}\bigl(1,2(2^{\uparrow[N-2]},1)\bigr)+3_{2^N}2_{1^N}.
+\end{aligned}
+\]
+
+三叉层的内尾都在 $2_0$ 内，避开第一层的尾 $2_{1^N}$。它在外尾 $3_{2^N}$ 中也已经补上两尾的交，故两层的尾互不相交。内层二叉的总深度至多 $N-1$，给最后补入的模 $2^N3^N$ 留出位置。两层的模以是否含因子 $3$ 区分。
+
+在 $q$ 的第 $0$ 支直接加入 $q_0$。两层的尾在这一支内都靠它补上。其余各支按 [1, 引理 1] 取祖先补类，配对见下文「倒数和」。二叉外尾的补类保留二进首位 $1$，三叉外尾的补类保留三进首位 $2$，各内尾的补类保留进入它的三进前缀 $3_{2^k1}$。所以在 $q_1 2_0 3_0$ 上没有任何收尾类。
+
+\subsection{三个整数的命中关系}
+
+直观上，这个二重覆盖之所以不可分，是因为两层一重覆盖都需要同一个 $q_0$ 来收尾。两层各有一部分尾由 $q_0$ 补上。
+
+因为 $2$ 与 $3$ 互质，$2_0$ 覆盖了三叉层外尾 $3_{2^N}$ 的一部分。在 $2_0$ 内，三叉层补入的 $2_{1^N}$ 到不了这里。又因 $q$ 与 $2,3$ 互质，可在这一部分尾内取 $n_1\in 2_0 3_{2^N}q_0$。同理，$3_0$ 也覆盖了二叉层的一部分尾，可取 $n_2\in 2_{1^N}3_0q_0$。最后取 $n_3\in 2_0 3_0 q_1$，让两层都命中，而且避开所有收尾类。
+
+\[
+\begin{array}{c|ccc}
+\text{Integer} & n_1 & n_2 & n_3\\ \hline
+2_0 & \checkmark & & \checkmark\\
+3_0 & & \checkmark & \checkmark\\
+q_0 & \checkmark & \checkmark &
+\end{array}
+\]
+
+表中列出了三个整数的全部命中类。若要拆成两个覆盖，$n_3$ 要求 $2_0$ 和 $3_0$ 分到两边。含 $3_0$ 的一边要靠 $q_0$ 才能盖到 $n_1$，含 $2_0$ 的一边也要靠 $q_0$ 才能盖到 $n_2$。同一个类无法分给两边，故此族完全不可分。
+
+\subsection{倒数和}
+
+在 $1\le j<q$ 的各支，取补类
+
+\[
+q_j\left(
+2_{1^{N-j+1}}+3_{2^{N-j+1}}
++3_1^{\uparrow[N]}2_{01^{N-j-1}}
+\right).
+\]
+
+三项分别盖住二叉外尾、三叉外尾和三叉层的内尾。内尾的二叉词为 $01^{N-2}$，式中取的是它的祖先。三项的旧轴支撑各异，同一项内以 $j$ 区分截短深度，内尾之间再以三叉深度区分。补类都带新素因子 $q$，其中只有 $q_0$ 的模恰为 $q$。所以全族模互异，且每点至少盖两次。
+
+两层各自的类互不相交，倒数和合计至多为 $2$。共享类贡献 $1/q$。其余补类的倒数和至多为
+
+\[
+\frac1q\sum_{j=1}^{q-1}
+\left(2^{-(N-j)}+3^{-(N-j+1)}\right),
+\]
+
+其中内尾部分用了 $\sum_{k\ge0}3^{-(k+1)}=1/2$。先取 $q$ 使 $1/q<\varepsilon/2$，再加深 $N$ 使上式小于 $\varepsilon/2$，总和便小于 $2+\varepsilon$。定理 1 得证。$\square$
+
+\subsection{具体构造的模数优化}
+
+以下取 $q=5$，保留由 $5_0$ 共用收尾的办法，比较全族所需的剩余类数。树图逐支展开，蓝、紫红、绿分别表示二叉、三叉、五叉。实心点表示 $1$，空端表示 $0$。
+
+\textbf{逐支收尾。} 把二叉层截到四层。三叉层在依次出现的四个第 $1$ 支上，把内层二叉截到 $4,3,2,1$ 层，再在三叉外尾上放入 $2_{11}$。完整构造为
+
+\[
+\begin{aligned}
+&2^{\uparrow[4]}\\
++\ &3\bigl(1,2(2(2(2(0,1),1),1),1),\\
+&\quad 3\bigl(1,2(2(2(0,1),1),1),\\
+&\qquad 3(1,2(2(0,1),1),\quad 3(1,2_1,2_{11}))\bigr)\bigr)\\
++\ &5(1,2_1,2_{11},2_{111},2_{1111})\\
++\ &5\bigl(0,3(0,2_0,1),\quad 3(0,2_{00},3(0,2_0,1)),\\
+&\qquad 3(0,2_{000},3(0,2_{00},3(0,2_0,1))),\\
+&\qquad 3(0,2_{0000},3(0,2_{000},3(0,2_{00},3(0,2_0,1))))\bigr).
+\end{aligned}
+\]
+
+在 $5_j$ 上，$3_{2^j}$ 盖住三叉外尾，也盖住第 $j$ 层以后的内尾。此前的内尾逐个用二叉祖先补上。四棵树分别有 $4,15,5,14$ 类，共 \textbf{$38$ 类}。这里重排了原构造的三叉分支。原构造以 $0,2,5$ 为三个见证点。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-38.pdf}\par\smallskip\raggedright\small
+\textbf{图 1.} 三十八类构造的四棵树。\end{minipage}\par\medskip
+
+\textbf{把拼接的两条尾分开收。} 以沿第 $1$ 支递归的内层二叉为例，$3_1^{\uparrow[N]}2^{\uparrow[N]}$ 可写成两项截断的拼接
+
+\[
+\bigl(3_1^\uparrow-3_{2^N}3_1^\uparrow\bigr)
+\bigl(2^\uparrow-2_{1^N}2^\uparrow\bigr).
+\]
+
+截去的叶至少有一轴走过了截断深度。因此整个尾包含于
+
+\[
+3_1^\uparrow 2_{1^N}2^\uparrow+3_{2^N}3_1^\uparrow 2^\uparrow
+\ \subseteq\ 2_{1^N}+3_{2^N},
+\]
+
+其中包含关系按覆盖区域理解。可分别给两轴的尾配祖先。在下例的内层二叉上沿第 $0$ 支递归，于是相应的二叉尾为 $2_{0^4}$。
+
+\[
+\begin{aligned}
+&2^{\uparrow[8]}\\
++\ &3^{\uparrow[4]}\bigl(1,2(2(2(2(0,1),1),1),1)\bigr)
+   +3_{2222}2_{11111}\\
++\ &5(1,2_{11111},2_{111111},2_{1111111},2_{11111111})\\
++\ &5(0,2_0,2_{00},2_{000},2_{0000})
+ +5(0,3_2,3_{22},3_{222},3_{2222}).
+\end{aligned}
+\]
+
+每个 $5_j$ 上的三叉尾和各处内尾分别用 $3_{2^j}$ 和 $2_{0^j}$ 统一收尾。两批纯二叉补类以深度 $1,\ldots,4$ 和 $5,\ldots,8$ 区分。收尾类数按两个方向相加。三叉前四层的第 $1$ 支却各有四个二叉叶，这一部分就有 $4\cdot4$ 类。五棵树分别有 $8,21,5,4,4$ 类，共 \textbf{$42$ 类}。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-42.pdf}\par\smallskip\raggedright\small
+\textbf{图 2.} 四十二类构造的五棵树。\end{minipage}\par\medskip
+
+\textbf{混合两种收尾。} 只在 $5_1,5_2$ 上逐支补三叉层的内尾。在 $5_3,5_4$ 上分别用 $2_{00},2_0$ 共补三处内尾。这样三叉外层可截到三层，每处内层二叉只需两层。
+
+\[
+\begin{aligned}
+&2^{\uparrow[6]}\\
++\ &3\bigl(1,2(2(0,1),1),3(1,2(2(0,1),1),3(1,2(2(0,1),1),2_{111}))\bigr)\\
++\ &5(1,2_{111},2_{1111},2_{11111},2_{111111})\\
++\ &5\bigl(0,3(0,2_0,1),3(0,2_{00},3(0,2_0,1)),3_{222}+2_{00},3_{222}2_1+2_0\bigr).
+\end{aligned}
+\]
+
+在 $5_4$ 上，$2_0$ 也补了三叉外尾的二进第 $0$ 支，余下部分由 $3_{222}2_1$ 盖住。四行分别有 $6,10,5,9$ 类，共 \textbf{$30$ 类}。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-30.pdf}\par\smallskip\raggedright\small
+\textbf{图 3.} 三十类构造的四棵树。\end{minipage}\par\medskip
+
+\textbf{再缩短三叉骨架。} 把三叉外层缩到两层，重排二叉、三叉分支，使两处内尾在 $2_{100}$ 上，二叉层的尾为 $2_{1010}$。它们互不相交，又都在 $2_{10}$ 内，因此可在合适的五进分支上由同一个祖先补上。
+
+\[
+\begin{aligned}
+&2\bigl(1,2(2(1,2(0,1)),1)\bigr)\\
++\ &3\bigl(3(2_{1010},2(1,2(2(0,1),1)),1),2(1,2(2(0,1),1)),1\bigr)\\
++\ &5\bigl(1,3(1,2_{10},2_{1010}),2_{10}2(1,2_0)+3_{00},2_{10}+3_{00}2(1,2_1),2_1+3_0 2_0\bigr).
+\end{aligned}
+\]
+
+三棵树分别有 $4,9,12$ 类，共 \textbf{$25$ 类}。余式表与直接证明见附录 A。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=1\linewidth]{figures/tree-25.pdf}\par\smallskip\raggedright\small
+\textbf{图 4.} 二十五类构造的三棵树。\end{minipage}\par\medskip
+
+把前两棵树记为 $A,B$。它们叠加后处处至少盖一次，减去一重可写成
+
+\[
+A+B-1=3\bigl(3(0,2(1,2(2_{11},1)),A),2(1,2(2_{11},1)),A\bigr).
+\]
+
+因此只要让收尾类对这个式子收尾即可。值为 $1$ 的位置已有两重，值为 $0$ 的位置还缺一重。可先用一个较大的前缀盖掉几处空支，再用 $+$ 补余下的部分。例如在 $5_3$ 上先用 $2_{10}$，同时收掉二叉尾和两个内尾。此后只需在 $3_{00}$ 内补 $2_0$ 和 $2_{11}$，即 $3_{00}2(1,2_1)$。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.92\linewidth]{figures/rectangles-25.pdf}\par\smallskip\raggedright\small
+\textbf{图 5.} 二叉层、三叉层与五个五进分支上的收尾矩形。\end{minipage}\par\medskip
+
+矩形图横向按二进词排列，纵向按三进词排列。上方两层在每个五进分支上都生效，下方分别画 $5_0,\ldots,5_4$ 的收尾。虚线圈出上面两层只盖一次的 $32$ 格，每处都被对应分支的收尾盖住。
+
+四个例子的模数可逐叶按深度核对。两层的模由是否含因子 $3$ 区分，补类都含 $5$。所有补类的五进深度均为一，故须在全部五进分支之间核对二进、三进深度对，每个深度对都只用一次。前三例的三个见证依次只命中 $2_0,5_0$，$3_0,5_0$，$2_0,3_0$。末例的三叉单位支为 $3_2$，对应的两次命中也改为 $3_2$。
+
+\[
+\begin{array}{c|rrr}
+\text{Classes} & n_1 & n_2 & n_3\\ \hline
+38&80&15&6\\
+42&80&255&18\\
+30&40&255&6\\
+25&0&5&2
+\end{array}
+\]
+
+\section{三重覆盖}
+
+二重构造让两层共用一个收尾类。三重构造从三层几乎处处的一重覆盖出发，改用两个共享类 $q_0,r_0$。从每层再选一个旧类，就有五个类。我们要让其中任意三个类都恰好是某个整数的全部覆盖类。因为五类两染色时总有三个同色，对应的整数便缺少另一色。
+
+\subsection{构造与收尾}
+
+三层取 $2^\uparrow$、$3^\uparrow$ 和 [1, §5.1] 的五叉、七叉构造。
+
+\[
+\begin{aligned}
+&2^\uparrow+3^\uparrow\\
++\ &5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
++\ &7^\uparrow\bigl(1,2^\uparrow,3^\uparrow,
+       5_3^\uparrow,5_3^\uparrow 2^\uparrow,5_3^\uparrow 3^\uparrow\bigr).
+\end{aligned}
+\]
+
+五叉的第 $3$ 支由七叉补齐，两处五叉都沿第 $4$ 支递归。按 [1, §5.1] 的深度划分，第三层的叶模互异且都含 $5$ 或 $7$，与前两层的模分开。把内层二叉、三叉统一改沿第 $0$ 支递归，二叉第 $1$ 支放 $1$，三叉第 $1,2$ 支依次放 $1$ 和改排后的二叉。各层仍几乎处处至少盖一次，同轴的内尾和外尾首位不同。
+
+取两个未用的素数 $q,r$，加入 $q_0,r_0$。四个外层箭头及 $5_3^\uparrow$ 都截到 $N>qr$ 层。内层箭头按 [1, 引理 1] 逐批收尾。每批在本轴上留出 $qr$ 个深度，均高于 $N$、进入深度及此前各批，每个 $q_i r_j$ 各配一个保留进入前缀的祖先。于是三层可能各少一重的位置分别落在
+
+\[
+2_{1^N},\qquad 3_{2^N},\qquad 5_{4^N}+7_{6^N}.
+\]
+
+第三层的两条外尾计作一层。在 $q_i r_j$ 内，若已有 $a$ 个共享类，就给每组由 $a+1$ 个不同层组成的外尾之交配一个祖先。若涉及第三层，就对它的两项各配一次。因而没有共享类时逐层收尾，有一个时补两尾之交，有两个时补三尾之交。若一点落在 $b$ 层的外尾中，已有至少 $3-b+a$ 重。当 $b>a$ 时，还有至少 $\binom{b}{a+1}\ge b-a$ 个补类命中。
+
+配祖先时，把所用旧轴中最小的一轴取到深度 $N-ir-j$，其余轴保留深度 $N$。各祖先仍保留尾的首位。同一格内以旧轴的集合区分模数，跨格以截短深度区分。内尾补类有一个旧轴深于 $N$，故与外尾补类不同。旧叶不含新素因子，共享类只含一个，内外尾补类都含两个。故所得有限覆盖模互异。
+
+\subsection{五个类的三元组}
+
+先看三层旧覆盖和两个共享类，分作五组。第四组只有 $q_0$，第五组只有 $r_0$。每组各选两处位置，一处恰好命中一个指定类，另一处在该组得不到覆盖。取这五组位置的交集积。
+
+\[
+\begin{aligned}
+&(2_0+2_{1^N})\times(3_0+3_{2^N})\\
+&\quad\times(5_3 7_0+5_{4^N}7_{6^N})
+       \times(q_0+q_1)\times(r_0+r_1).
+\end{aligned}
+\]
+
+各括号的第一项依次对应 $2_0,3_0,7_0,q_0,r_0$。在 $5_3 7_0$ 内，五叉走到空支，第三层只贡献 $7_0$。五个括号使用彼此独立的素数坐标，各自的两项也互不相交。由中国剩余定理，展开后得到 $32$ 个互不相交的剩余类。
+
+取 $q_1$ 只排除了共享类 $q_0$。其余补类中仍有一些位于 $q_1 r_j$ 上，必须另行排除。例如，在 $2_0 3_0 5_{4^N}7_{6^N}q_1r_0$ 内，第一、二层走单位支，第三层走外尾，因而没有内尾补类命中。这里已有共享类 $r_0$，外尾补类须同时要求两层进入外尾，所以至少还要求二进首位为 $1$ 或三进首位为 $2$。这个格内两者都不满足，故其中的点恰好由 $2_0,3_0,r_0$ 覆盖。
+
+一般地，有 $\binom53=10$ 项恰取三个括号的第一项。各取一个整数作见证。三个旧层在这些位置只走过单位支、空支或外尾，因此各批内尾补类均避开这些点。选中几个共享类，就恰有几层旧覆盖进入外尾。外尾补类至少多要求一层进入外尾，且所取祖先保留相应的首位，所以也避开这些点。每个见证点恰好只被对应的三个指定类覆盖。
+
+若一个子族在这五类中至多取了两类，就能从其余类中选出三个。对应的见证点便未被这个子族盖住。所以每个能覆盖全体整数的子族都须取五类中的至少三类，两份这样的子族无法互不相交。定理 2 得证。$\square$
+
+\renewcommand{\thesection}{A}\renewcommand{\theHsection}{ZH.appendix.A}
+
+\section{二十五类构造的防御性证明}
+
+本附录用 $m_a$ 表示整数剩余类 $a+m\mathbb Z$，下标 $a$ 为十进制余式。取下列三族，共 $25$ 类，模数两两不同。
+
+\[
+\begin{aligned}
+A=\{& 2_0,4_3,8_1,16_{13}\},\\
+B=\{& 3_2,6_4,12_7,24_{13},9_6,\\
+     & 18_{12},36_3,72_{21},144_{117}\},\\
+C=\{& 5_0,\\
+     & 240_{101},60_1,15_6,\\
+     & 40_{17},80_{37},45_{27},\\
+     & 20_{13},90_{18},180_{63},\\
+     & 10_9,30_{24}\}.
+\end{aligned}
+\]
+
+\subsection{不可分解性}
+
+考察 $0,2,5$。它们只命中以下三类。
+
+\[
+\begin{aligned}
+\{0,2,5\}\cap2_0&=\{0,2\},\\
+\{0,2,5\}\cap3_2&=\{2,5\},\\
+\{0,2,5\}\cap5_0&=\{0,5\}.
+\end{aligned}
+\]
+
+每个覆盖子族必取其中至少两类，故无法拆成两个覆盖。
+
+\subsection{二重覆盖性}
+
+前两族分别给出不交并
+
+\[
+\begin{aligned}
+\mathbb Z&=\bigcup A\ \dot\cup\ 16_5,\\
+\mathbb Z&=\bigcup B\ \dot\cup\ 24_1\ \dot\cup\ 72_{57}\
+                 \dot\cup\ \bigl(9_0\setminus144_{117}\bigr).
+\end{aligned}
+\]
+
+两族的尾互不相交，其并为 $D=16_5\cup24_1\cup72_{57}\cup9_0$。逐行核对
+
+\[
+\begin{aligned}
+D\cap5_0&\subseteq 5_0,\\
+D\cap5_1&\subseteq 5_1\cap\bigl(48_5\cup12_1\cup3_0\bigr),\\
+D\cap5_2&\subseteq 5_2\cap\bigl(8_1\cup16_5\cup9_0\bigr),\\
+D\cap5_3&\subseteq 5_3\cap\bigl(4_1\cup18_0\cup36_{27}\bigr),\\
+D\cap5_4&\subseteq 5_4\cap\bigl(2_1\cup6_0\bigr).
+\end{aligned}
+\]
+
+右端的并为 $\bigcup C$，故每个整数至少盖两次。$\square$
+
+\section*{参考文献}
+
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\par\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}. \biblink{https://github.com/Naszt/covering-system-papers/blob/HEAD/papers/abstract-covering-system-framework/README.md}{配套页面}.
+
+\item Š. Porubský. On $m$ times covering systems of congruences. \emph{Acta Arithmetica} \textbf{29} (1976), 159–169. \biblink{https://doi.org/10.4064/aa-29-2-159-169}{期刊论文}.
+
+\item H. Pan and L.-L. Zhao. Clique numbers of graphs and irreducible exact $m$-covers of the integers. \emph{Advances in Applied Mathematics} \textbf{43} (2009), 24–30. \biblink{https://arxiv.org/abs/0804.0901}{作者预印本}.
+\end{enumerate}
+\end{document}
