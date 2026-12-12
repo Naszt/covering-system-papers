@@ -24,14 +24,24 @@ In Windows PowerShell use `.\covering.exe` in place of `./covering`.
 
 ## Polynomial rings
 
-Run from the repository root. The first command checks the bundled exit tables and basic finite covers over the three-, four- and five-element fields. The next three check the degree-seven and degree-eight binary-field covers and the degree-three ternary-field cover. The last replays the rigorous bound for $q=11$. [Fixed interval certificate](examples/q11_certificate.json)
+Run from the repository root. The first command checks the bundled exit tables and basic finite covers over the three-, four- and five-element fields. The next three check the degree-seven and degree-eight binary-field covers and the degree-three ternary-field cover. The last three verify the bounds for $q\ge13$, $q=11$ and $q=9$, respectively. The full $q=9$ check requires GNU C++17 with signed 128-bit integers. [Fixed interval certificate](examples/q11_certificate.json)
 
 ~~~sh
 python -B verifier/checks/verify_exit_constructions.py
 python -B verifier/checks/verify_f2_degree_seven.py
 python -B verifier/checks/verify_f2_degree_eight.py
 python -B verifier/checks/verify_f3_degree_three.py
+python -B verifier/checks/verify_polynomial_large.py
 python -B verifier/checks/verify_q11_linear_degree_split.py
+python -B verifier/checks/f9_root_overlap.py --full
+~~~
+
+For *Covering Systems with Large Minimum Degrees over Finite Fields*, the next checks reproduce the $103$ degree-eight moduli (§5.4), the five cubic moduli (§7.3) and all five upper bound calculations (§8), respectively. Keep Python assertions enabled. [Binary Lean proof](leanF2/README.md)
+
+~~~sh
+python -B verifier/checks/verify_four_degree_constructions.py
+python -B verifier/checks/f3_five_joint.py
+python -B verifier/checks/verify_degree_credits.py
 ~~~
 
 ## Cyclotomic integer rings
@@ -50,6 +60,29 @@ python -B verifier/checks/cyclotomic/verify_small_real.py
 
 From the repository root, run `python -B verifier/checks/verify_exit_constructions.py`. The output `Squarefree side 20 21 uncovered: 4` checks that the explicit arrangement attains four uncovered cells.
 
+## Density sum for minimum modulus 6
+
+Run from the repository root with Python 3.10 or later and assertions enabled. The [combined checker](checks/minimum_modulus_6/verify_all.py) uses only the standard library and checks branch tables, exponent restrictions and replacement costs with exact arithmetic. Lemma 1 proves pointwise coverage without enumerating all completed classes.
+
+~~~sh
+python -B verifier/checks/minimum_modulus_6/verify_all.py
+~~~
+
+Check the last two alternatives of Appendix A.5 separately.
+
+~~~sh
+python -B verifier/checks/minimum_modulus_6/verify_density_six_partial.py
+python -B verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py
+~~~
+
 ## Minimum-modulus construction tables
 
-From the repository root, run `python -B verifier/checks/read_construction_tables.py` with a C++23-capable G++. The script compares each ordered tree transcribed from the Markdown tables with the corresponding bundled input. This checks transcription equivalence.
+This check reads Appendix A in both languages from `papers/minimum-modulus-48/minimum-modulus-48.tex`. From the repository root, run `python -B verifier/checks/read_construction_tables.py` with a C++23-capable G++. The script compares each ordered tree transcribed from the TeX tables with the corresponding bundled input. This checks transcription equivalence.
+
+## Lean proof for minimum modulus 48
+
+Run this command from the repository root. See [An Integer Covering System with Minimum Modulus 48](../papers/minimum-modulus-48/README.md) for the inputs, toolchain and theorem.
+
+~~~text
+python -B verifier/lean48/verify.py
+~~~

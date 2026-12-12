@@ -11,7 +11,7 @@ The papers in this series use the coordinates, depths and arrow notation of the 
 At least ten of the main results in this repository date from before September 2026. Between completing the research and preparing it for release, we saw new work on some of the same problems. Some conclusions overlap with our earlier results, while others go further.  
 Fortunately, we had collected our main constructions, theorems and proofs in a 49-page Chinese manuscript and stored an OpenTimestamps (OTS) receipt for it on September 6, 2026. The timestamp makes the existence of the file at that time independently verifiable. We have felt compelled to make the manuscript public to document that we had obtained these results earlier. [Original Chinese manuscript](<2026-09-06/覆盖系统-26-9-6.pdf>)
 
-Each paper page points to the relevant pages of the original and identifies proofs, improvements and computational checks added after the timestamp. [Archive and timestamp verification](2026-09-06/README.md) · [Comparison with later public work](2026-09-06/README.md#comparison-with-later-public-work)
+The paper pages identify the relevant manuscript pages where applicable and distinguish later results, proofs, improvements and computational checks. [Archive and timestamp verification](2026-09-06/README.md) · [Comparison with later public work](2026-09-06/README.md#comparison-with-later-public-work)
 
 The repository also includes a C++ verifier and scripts for reproducing selected finite covers, recursive constructions and numerical certificates. The documentation lists the inputs and scope of each check. [Verifier documentation](verifier/README.md)
 
@@ -27,16 +27,22 @@ The accompanying C++ verifier includes source code and can check coverage by tak
 
 ## Results over the integers
 
-**[An Integer Covering System with Minimum Modulus 44](papers/minimum-modulus-44/README.md)**
+**[An Integer Covering System with Minimum Modulus 48](papers/minimum-modulus-48/README.md)**
 
-Jiachen Bi modifies Tyler Owens’s construction of minimum modulus $42$.  
-The construction frees a family of moduli in the seven-way tree to fill the gap left by the class of modulus $42$, then uses a $41$-way arrow to repair the gap left by the class of modulus $43$.  
-The constructions for $40$ and the fixed-branch variant for $42$ passed global coverage and modulus-distinctness checks and can be rigorously completed to finite covers. For $44$, the relative replacement, minimum modulus and modulus distinctness passed verification.
+We construct a finite covering of the integers by classes with pairwise distinct moduli. The smallest modulus is $48$, attained by $22+48\mathbb Z$.
+
+As early as 2025, building on the work of Nielsen and Owens, we constructed an integer covering system with minimum modulus $44$. Our manuscript archived on September 6, 2026 records this construction.
+We subsequently raised the minimum to $48$ by rearranging branches at small primes and filling the remaining gaps with seventy tables at larger primes.
+
+**[The Minimum Gap Between Moduli in Integer Covering Systems](papers/minimum-modulus-gap/README.md)**
+
+Every finite covering of the integers with distinct moduli greater than one contains two moduli differing by at most $36$. A finite covering with minimum gap exactly $6$ exists.  
+We studied this gap problem and obtained both bounds after the September 6, 2026 archive.
 
 **[An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6](papers/minimum-modulus-6-density/README.md)**
 
-The sum of reciprocal moduli $\rho=\sum_j 1/m_j$ gives the average covering multiplicity over a common period. For minimum modulus $6$, the archived manuscript records the value $4979/4800$.  
-After the timestamp, several coordinated replacements in the six-exit construction improved the bound. The calculation includes the full power tails and allows an arbitrarily small cost for finite completion, giving $\sigma(6)<1.0335$.
+The sum of reciprocal moduli $\rho(\mathcal C)=\sum_i 1/m_i$ is the average covering multiplicity over one period. We construct a finite distinct covering system of the integers with minimum modulus exactly $6$ and $\rho(\mathcal C)<1.030933078776$.
+The archived manuscript records the value $4979/4800$. After the archive we refined Jiachen Bi’s six-exit construction by redistributing overlap and reusing auxiliary primes at different depths.
 
 **[Indecomposable Multiple Covering Systems with Distinct Moduli](papers/indecomposable-multiple-coverings/README.md)**
 
@@ -47,16 +53,16 @@ The double cover can have a reciprocal-modulus sum arbitrarily close to $2$. The
 
 **Polynomial rings**
 
-**[Explicit Covering Systems for Univariate Polynomial Rings over Finite Fields](papers/polynomial-ring-constructions/README.md)**
+**[Covering Systems with Large Minimum Degrees over Finite Fields](papers/polynomial-ring-constructions/README.md)**
 
-We construct finite covers of $\mathbb F_q[x]$ for $q=2,3,4,5$ with pairwise distinct nonconstant monic moduli.  
-The archived manuscript includes a construction over $\mathbb F_2[x]$ with minimum modulus degree at least $7$. Later work rearranges the outer inputs and the final binary block to reach minimum degree $8$. Over $\mathbb F_3[x]$, irreducible factors of degree at most three suffice to attain minimum modulus degree $3$. The covers over the four- and five-element fields use one and three linear moduli, respectively.
+We construct finite covering systems of $\mathbb F_q[x]$ with pairwise distinct nonconstant monic moduli. For $q=2,3,4,5$, the minimum degrees of the moduli are $8,3,1,1$, respectively. The numbers of moduli attaining these degrees are $103,5,1,3$, respectively.
+Allowing arbitrary irreducible factors and their powers, we prove that the minimum modulus degrees of any finite distinct covers over these four fields are at most $19,8,5,3$, respectively.
 
-**[Nonexistence of Covering Systems for Univariate Polynomial Rings over Finite Fields](papers/polynomial-ring-nonexistence/README.md)**
+**[No Distinct Covering Systems over $\mathbb F_q[x]$ for $q\ge9$](papers/polynomial-ring-nonexistence/README.md)**
 
-For prime powers $q\ge11$, there is no finite cover of $\mathbb F_q[x]$ with distinct nonconstant monic moduli.  
+For prime powers $q\ge9$, there is no finite cover of $\mathbb F_q[x]$ with distinct nonconstant monic moduli.  
 The archived manuscript excludes $q\ge13$ using pure-power preprocessing, a local lemma and distortion estimates. The September 7–8 proof for $q=11$ splits the contribution according to total degree in linear factors and bounds the total cost strictly below $0.972$.  
-Together with the constructions, this leaves $q=7,8,9$ open in this series.
+The December 12 proof for $q=9$ uses first-digit overlaps and gives $J\le0.999683492425$ with all powers allowed. Together with the constructions, this leaves $q=7,8$ open in this series.
 
 **Cyclotomic rings**
 
@@ -72,6 +78,8 @@ The archived manuscript contains the full classification for cyclotomic integer 
 
 For the labelled branching spectrum $P=(3,5,6,6,21,22)$, splitting the old ternary recursive branch and assigning the two parts to the $21$- and $22$-way coordinates gives a finite cover with all powers allowed.  
 On the shifted spectrum, obtained by reducing each branching degree by one and restricting depths to $0$ or $1$, every arrangement leaves at least four cells uncovered, and this bound is attained. This disproves the conjectured implication from squarefree nonexistence on the shifted spectrum to nonexistence on the original one.
+
+Five coordinates suffice. The spectra $(3,4,6,12,12)$ and $(3,4,6,11,14)$ admit finite covers with distinct moduli, while the shifted squarefree boxes miss at least one and two cells respectively, with equality attainable. For $p_j=2^{j-1}+2$ every finite shifted prefix has minimum uncovered count one, yet the first six original coordinates already admit a finite cover.
 
 **[Modulus-Use and Covering Multiplicity in Abstract Covering Systems](papers/modulus-multiplicity-duality/README.md)**
 

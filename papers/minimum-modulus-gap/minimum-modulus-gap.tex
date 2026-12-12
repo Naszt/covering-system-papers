@@ -1,0 +1,810 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={The Minimum Gap Between Moduli in Integer Covering Systems / 整数覆盖系统中模数的最小间隔},pdfauthor={Chunyin Zhao},pdfsubject={Gaps between distinct moduli, DOI: 10.5281/zenodo.25118010},bookmarksnumbered=true}
+\newtheorem*{mainEN}{Theorem 1}
+\newtheorem*{mainZH}{定理 1}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25118010}{doi:10.5281/zenodo.25118010}}
+\author{Chunyin Zhao}
+\date{\small\paperdoi}
+\title{The Minimum Gap Between Moduli\\in Integer Covering Systems}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+
+\begin{abstract}
+In every finite covering of the integers by residue classes with distinct moduli greater than one, two moduli differ by at most $36$. We give two finite coverings with minimum gap $6$. In the second, only $2$ and $8$ are six apart. For the upper bound we group moduli by largest prime factor. Pairing complementary divisors gives a deduction for each unused modulus, so that a single recurrence can enforce the gap condition across different groups. An estimate for the overlap with the first class meeting the even integers completes the proof.
+
+See Appendix A for the calculations. The verifier is available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, gaps between moduli, distortion method, smooth numbers, complementary divisors.
+
+\section{Introduction}
+
+Let $\mathcal C=\{a_i+n_i\mathbb Z:1\le i\le k\}$ be a finite cover of $\mathbb Z$ with $1<n_1<\cdots<n_k$. How far apart can we keep all the moduli? Write
+\[
+\Delta(\mathcal C)=\min_{1\le i<k}(n_{i+1}-n_i),\qquad
+G_{\mathbb Z}=\sup_{\mathcal C}\Delta(\mathcal C).
+\]
+
+\begin{mainEN}
+With arbitrary prime powers allowed in the moduli, we have
+\[
+6\le G_{\mathbb Z}\le36.
+\]
+\end{mainEN}
+
+The supremum is attained since the gaps are integers. We give two constructions for the lower bound. In the second only $2$ and $8$ differ by six, and every other pair differs by at least eight. For the upper bound we suppose that all moduli are at least $37$ apart and distinguish whether modulus $2$ occurs.
+
+\textbf{Notation.} We use the products of trees, prefixes and arrows of [1, §§2–4]. Each prime has its own tree. Prefix length records the exponent of the prime in the modulus. We use the distortion method of Balister et al. [2] in the form described in [1, Appendix A].
+
+Section 2 gives the constructions. Section 3 separates moduli with only small prime factors from the rest. Section 4 rules out covers without modulus $2$. When $2$ occurs, separate estimates leave an upper bound above one. In §5 we bring the unused moduli from the large-prime layers into the same recurrence as the small-prime moduli and then account for the overlap with the first effective class.
+
+\section{Two constructions with minimum gap six}
+
+\subsection{Splitting into three classes}
+
+Start with the three layers other than the unit in a fourfold cover. Place one in each branch of a ternary split and add an outer binary split. This gives
+\[
+\begin{aligned}
+2\Bigl(1,\,3\Bigl(&2^\uparrow,\,3^\uparrow,\\
+&5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
+&{}+7^\uparrow(1,2^\uparrow,3^\uparrow,5_3^\uparrow,
+5_3^\uparrow2^\uparrow,5_3^\uparrow3^\uparrow)
+\Bigr)\Bigr).
+\end{aligned}
+\]
+
+Here $2^\uparrow=2^\uparrow(1)$ and $3^\uparrow=3^\uparrow(1,2^\uparrow)$. In a split $p(A_0,\ldots,A_{p-1})$ we read the next base-$p$ digit, least significant first. An arrow repeats on digit $p-1$ and uses $A_j$ on the first other digit $j$. The symbol $5_3^\uparrow$ restricts the exit to digit $3$. The unit covers the current cell, zero leaves it empty, and a sum takes the union. The outer branch zero covers the even integers. For $x=2y+1$ use the three covers according to $y\bmod3$.
+
+The first two branches use $2^\uparrow$ and $3^\uparrow$. In the third, apart from a null set, the arrow at $5$ leaves only $5_3^\uparrow$. On this set the first three exits at $7$ use $1,2^\uparrow,3^\uparrow$, while the last three use the same expressions inside $5_3^\uparrow$. Thus the third branch also covers almost everywhere. Indeed, a prescribed run of $k$ continuing digits has probability $p^{-k}$ under the uniform product measure.
+
+Consider the moduli inside the ternary branches. The first uses $2^a$, $a\ge1$. The second uses $2^a3^b$, $a\ge0$, $b\ge1$. In the third the arrows at $5$ and $7$ respectively use
+\[
+\begin{aligned}
+&2^a3^b5^c, &&a,b\ge0,\ c\ge1,\\
+&2^a3^b5^c7^d, &&a,b,c\ge0,\ d\ge1.
+\end{aligned}
+\]
+
+In fact $1,2^\uparrow,3^\uparrow$ give $(a,b)=(0,0)$, $a\ge1,b=0$ and $a\ge0,b\ge1$, respectively. At $7$ the first three exits have $c=0$ and the last three have $c\ge1$. Each exponent vector occurs exactly once.
+
+Introduce a fresh prime $11,13,17$ in the respective branches. Apply finite completion [1, Theorem 2] separately in each branch, with this prime as an unused modulus. The expressions have finite nesting depth, and we allow all multiples on the enlarged set of axes. Each added modulus contains its own new prime and neither of the others. Distinctness therefore persists across branches. Retain the class of modulus $2$ in the first branch and that of modulus $3$ in the second.
+
+Let $m$ range over all inner moduli of the three finite covers. In branch $j=0,1,2$ send $a+m\mathbb Z$ to $(3a+j)+3m\mathbb Z$. At this stage the minimum is $6$ and the gap is $3$, witnessed by $6,9$. The outer binary split gives the classes
+\[
+2\mathbb Z,\qquad (6a+2j+1)+6m\mathbb Z .
+\]
+
+Apart from $2$, all moduli are distinct multiples of six at least $12$, and $12,18$ differ by six.
+
+\subsection{Two successive binary splits}
+
+Inside the odd branch use the unit and the same three covers on the four branches of two successive binary splits. The expression becomes
+\[
+\begin{aligned}
+2\Bigl(1,\,2\Bigl(&2(1,2^\uparrow),\\
+&2\Bigl(3^\uparrow,\,5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
+&\qquad{}+7^\uparrow(1,2^\uparrow,3^\uparrow,5_3^\uparrow,
+5_3^\uparrow2^\uparrow,5_3^\uparrow3^\uparrow)
+\Bigr)\Bigr)\Bigr).
+\end{aligned}
+\]
+
+Again write $x=2y+1$. Reading the two lowest digits of $y$ in order gives branches $y\equiv0,2,1,3\pmod4$. Cover $1+8\mathbb Z$ directly and insert the three finite covers of §2.1 in the classes $5,3,7$ modulo eight, respectively.
+
+The moduli are therefore
+\[
+2,\qquad 8,\qquad 8m\quad(m\ge2).
+\]
+
+Only $2,8$ differ by six. Every other pair differs by at least eight. This suggests changing just the first few moduli to reach seven. Removing the class of modulus $8$ leaves all of $1+8\mathbb Z$. If $2$ is retained, every replacement modulus must be at least $9$ and at distance at least seven from every retained multiple of eight. We do not know a finite repair meeting these requirements.
+
+\section{The gap recurrence and distortion estimates}
+
+\subsection{Small prime coordinates}
+
+Suppose henceforth that $\Delta(\mathcal C)\ge37$. On the quotient by the least common multiple of the moduli, expose the prime coordinates in increasing order. A positive integer is $P$-smooth if all its prime factors are at most $P$.
+
+If modulus $2$ is absent put $h=1$ and choose the coordinates for primes $q\le P$ independently and uniformly. Otherwise translate the class of modulus $2$ to the odd integers, put $h=2$ and work on the even integers by writing $x=2y$. Choose the small prime coordinates of $y$ independently and uniformly. Keep only the classes meeting the even integers, called effective classes. An effective class of original modulus $n$ has period $n/\gcd(n,2)$ in $y$. Distinct original moduli can have the same projected period. For instance, $39$ and $78$ both give period $39$.
+
+After removing the class of modulus $2$ if present, the mass of a class with smooth modulus $n$ is bounded by
+\[
+u_h(n)=\frac{1+(h-1)\mathbf1_{2\mid n}}n.
+\]
+
+We impose the gap on the original moduli throughout. Give candidate integers in $[L,R]$ nonnegative weights $w_n$, and all other integers weight zero. Set $F(n)=0$ for $n<L$. According as $n$ is omitted or selected, take
+\[
+F(n)=\max\{F(n-1),F(n-37)+w_n\}.
+\]
+
+Thus $F(R)$ is the maximum admissible weight on the interval. Treating blocks independently relaxes the gap across their boundaries. Appendix A.1 bounds the sum of reciprocals of smooth moduli beyond the cutoff.
+
+\subsection{Large prime layers}
+
+For $p>P$ take the union of classes with largest prime factor $p$. On a fibre with earlier coordinates fixed let $\alpha$ be the uniform fraction in the union. Choose $\delta_p\in[0,1/2]$ and put $c_p=1/(1-\delta_p)$. Give the union conditional mass $c_p(\alpha-\delta_p)_+$ and the remainder to its complement, uniformly on each part. Use the uniform law for an empty or full union. The density relative to uniform measure is at most $c_p$ on both parts. Write $c_2=h$ and $c_q=1$ for other primes $q\le P$.
+
+Take independent nonnegative integer variables $T_q$ with $\Pr(T_q\ge e)=c_q/q^e$ for $e\ge1$, and set $V_p=\prod_{q<p}(1+T_q)$. The mass of layer $p$ is at most
+\[
+C_p=c_p\,\mathbb E\left(\frac{V_p}{p-1}-\delta_p\right)_+ . \tag{1}
+\]
+
+A class of modulus $mp^a$ contributes at most $p^{-a}$ times the indicator of its old condition modulo $m$ to the fibre fraction. Sum these contributions and apply the increasing convex positive-part function. By the scalar comparison of Dai, Li, Li and Yi [3, Lemma 2.5 and Theorem 2.6], replace indicators on each old coordinate, in reverse order, by nested indicators $\mathbf1_{T_q\ge e}$. Indeed the conditional probability of a depth-$e$ condition is at most $c_q/q^e$, also at $2$ after projection. 
+
+With earlier coordinates and already independent replacements fixed, order the nonnegative terms by decreasing probability bound. The increment from each term is largest when all preceding terms occur. Taking expectations gives precisely the nested upper bound. Reverse order preserves the conditional estimates on all remaining axes. Finally insert every missing modulus. Each $(m,a)$ occurs at most once, so the sum becomes $\sum_{a\ge1}p^{-a}\prod_{q<p}(1+T_q)=V_p/(p-1)$. This allows all powers without assuming independence of the actual classes.
+
+\subsection{Parameters}
+
+The table gives $t_p=1000\delta_p$ starting at the first prime after $P$. Each band includes its right endpoint.
+\[
+\begin{array}{c|rrrrr}
+p\le & 2400&11500&23000&45000&85000\\ \hline
+t_p &380&395&385&370&355
+\end{array}
+\]
+
+Without $2$ take $P=1201$, followed after $85000$ by bands ending at $150000,230000$ with values $320,290$. With $2$ take $P=509$ and continue to $150000,300000,600000,1000000$ with values $355,345,325,300$. In each case use the third moment bound of Appendix A.2 thereafter. Subsequent choices preserve the joint law of earlier coordinates, so we may sum the bounds for the smooth classes and all later layers. Inserting unused primes can only enlarge the bound.
+
+\section{Covers without modulus two}
+
+Put $M_0=50000000000$. The smooth tail beyond $M_0$, layers $1201<p\le230000$ and remaining third moment tail have respective upper bounds
+\[
+0.043589387090,\qquad0.054837310335,\qquad0.002460980748 .
+\]
+
+Write
+\[
+H(a)=\sum_{0\le j\le (M_0-a)/37}\frac1{a+37j}.
+\]
+
+In increasing order the $(j+1)$st selected modulus in $[a,M_0]$ is at least $a+37j$. Thus $H(a)$ bounds the sum of masses of smooth classes there.
+
+\textbf{Modulus three absent.} Starting at $4$, add $H(4)$ to the three bounds above to obtain at most $0.930425819434$.
+
+\textbf{Modulus three present.} Count its mass $1/3$ first. All remaining moduli are at least $40$. For $3\nmid n$ independence leaves mass $2/(3n)$ outside the class of modulus three for a smooth modulus $n$. For $3\mid n$ keep $1/n$. Put $S=10^{18}$. Apply the recurrence of §3.1 to all integers $40\le n\le10^7$ with these weights multiplied by $S$ and rounded up. This gives
+\[
+F(10^7)=331073626041069980,\qquad
+H(10^7+1)\le0.230295949418 .
+\]
+
+Adding $1/3+F(10^7)/S+H(10^7+1)$ to the three initial bounds before rounding for display gives at most $0.995590586965$. Neither case permits a cover.
+
+\section{Covers containing modulus two}
+
+\subsection{Pairing complementary divisors}
+
+Now $h=2$ and the other effective moduli are at least $39$. Section 3.2 inserted all missing moduli after the convex comparison. To exploit their spacing relative to smooth moduli, fix the comparison variables and write
+\[
+\begin{gathered}
+K=\prod_{q<p}q^{T_q},\qquad V=V_p=\sum_{m\mid K}1,\qquad
+\\
+X=\frac V{p-1},\qquad
+Y=\sum_{\substack{m\mid K,\ a\ge1\\mp^a\in\mathcal M}}p^{-a},
+\end{gathered}
+\]
+
+Here $\mathcal M$ is the set of effective original moduli. Since all prime factors of $m$ are smaller than $p$, the condition $m\mid K$ means exactly that all its old indicators equal one after comparison. Put $\rho=(1-\delta_p/X)_+$. Inserting the missing moduli increases the bound by
+\[
+c_p\big((X-\delta_p)_+-(Y-\delta_p)_+\big)
+=c_p\min\{X-Y,(X-\delta_p)_+\}.
+\]
+
+Assign $0\le f_m\le1$ to $m\mid K$ with $\sum_{m\mid K}f_m\le V\rho$. For each unused $pm$ we may deduct $c_pf_m/p$. Indeed, each contributes $1/p$ to $X-Y$, and $V\rho/p\le(X-\delta_p)_+$. Thus the two bounds in the minimum hold simultaneously for the entire deduction.
+
+Define a completely additive function $b$ by its values on primes
+\[
+\begin{array}{c|cccc}
+q & q\le7 & 7<q\le97 & 97<q\le509 & q>509\\ \hline
+b(q)&0&1&2&3
+\end{array}
+\]
+
+Comparing $m$ with its complementary divisor $K/m$, set
+\[
+f_m=\begin{cases}
+\min(1,2\rho),& b(m)<b(K/m),\\
+\rho,& b(m)=b(K/m),\\
+(2\rho-1)_+,& b(m)>b(K/m).
+\end{cases}
+\]
+
+Each pair sums to $2\rho$, with a self-paired divisor contributing $\rho$. Hence the total is exactly $V\rho$. For fixed $m$, $f_m$ is nondecreasing in each of $V$ and $b(K/m)$.
+
+\subsection{One recurrence on the original moduli}
+
+Put $B=30100000000$ and $M=100100000000$. Compute deductions only for $509<p\le23000$, $n=pm\le B$ with every prime factor of $m$ smaller than $p$. By §5.1 we may choose any $\ell_n$ satisfying
+\[
+0\le\ell_n\le\frac{c_p}{p}\Pr(m\mid K)\,\mathbb E(f_m\mid m\mid K).
+\]
+
+Put $\ell_n=0$ for other nonsmooth moduli. Subtract all deductions from the sum of the layer bounds and add back only those for selected moduli. Smooth moduli now carry weight $u_2(n)$ and nonsmooth moduli carry $\ell_n$. A single recurrence handles both. Set the deductions on smooth moduli to zero as well. Let $R_M$ bound the smooth tail above $M$. On the even integers, after removing the class of modulus two, we have
+\[
+\Pr(\text{covered})\le
+\sum_{p>P} C_p-\sum_{n\le B}\ell_n
++\sum_{\substack{n\in\mathcal M,\ n\le M\\ n\ \mathrm{smooth}}}u_2(n)
++\sum_{\substack{n\in\mathcal M\\ n\le B}}\ell_n
++R_M .
+\]
+The first two terms and the last are independent of the selection. The two middle sums use the same original moduli. Selecting a smooth modulus therefore excludes every nonsmooth candidate at distance less than $37$.
+
+Again take $S=10^{18}$. Round scaled smooth weights up and deductions down, using the same integer for subtraction and restoration. Use blocks of $10^7$ integers through $B$ and of $10^6$ on $(B,M]$. Appendix A.3 describes the deductions. We obtain
+\[
+\begin{array}{l|r}
+\text{Quantity}&\text{Scaled value}\\ \hline
+\text{Maximum weight through } B &855114366274427718\\
+\text{Total deduction}&139559888537804259\\
+\text{Smooth weight on }(B,M]&8503847606968573
+\end{array}
+\]
+
+Subtract the second entry from the first, add the third and divide by $S$. The remaining terms are the smooth tail beyond $M$, the large-prime layers through one million and the third moment tail. They are bounded respectively by
+\[
+0.015347311889,\qquad0.265870024858,\qquad0.001826698538 .
+\]
+
+Combining the values before rounding for display gives $1.007102360628$. We still need to save slightly more than $0.0071$.
+
+\subsection{The first effective class}
+
+Let $r$ be the least effective original modulus other than $2$. If $39\le r\le60$ it is smooth. Put $m=r/\gcd(r,2)$, charge $\lceil S/m\rceil$ and resume the recurrence at $r+37$. 
+
+For a later smooth modulus $n$ put $z=n/\gcd(n,2)$. If $\gcd(m,z)=1$, the two classes are independent on the even integers, leaving mass $(1-1/m)/z$ outside the first. Thus $w=\lceil S/z\rceil$ can be replaced by $w-\lfloor w/m\rfloor$. Leave nonsmooth weights unchanged. If there is no effective modulus through $60$, start at $61$.
+
+Recompute only the first block of ten million integers. Its former maximum was $646905606645930015$. The second column gives the minimum decrease in each case. The last column bounds the total covered mass.
+\[
+\begin{array}{c|r|r}
+\text{Case}&\text{Decrease}&\text{Upper bound}\\ \hline
+r=40&8596882341966116&0.998505478286\\
+r\ne40&16452910523775930&0.990649450104
+\end{array}
+\]
+
+The minimum decrease in the second row occurs at $r=42$. In every case the covered set has mass strictly below one under the chosen probability measure, contradicting coverage. Together with §2 this proves Theorem 1. $\square$
+
+\section*{Appendix A. Reproducing the bounds}
+\addcontentsline{toc}{section}{Appendix A. Reproducing the bounds}
+
+From the root of \url{https://github.com/Naszt/covering-system-papers} run
+
+\begin{verbatim}
+python -B verifier/checks/verify_gap37.py
+python -B verifier/checks/verify_gap37.py --recompute
+\end{verbatim}
+
+The program uses Python, NumPy and Numba. The first command uses stored block totals and layer bounds. It recomputes the overlap at three, the sums over arithmetic progressions, the smooth tail with modulus two and the final totals. The second also regenerates every block, the paired deductions and the large-prime layers. The two summary lines give ceilings in units of $10^{-12}$. The first lists $H(10^7+1)$ and the bounds without two, first with three and then without three. The second lists the bound with two before splitting and the bounds for $r=40$ and $r\ne40$.
+
+\subsection*{A.1 Smooth numbers and sums of reciprocals}
+\addcontentsline{toc}{subsection}{A.1 Smooth numbers and sums of reciprocals}
+
+For $H(a)$ start at $j=0$, grouping $\max(1,\lfloor j/1000\rfloor)$ terms at a time and shortening the last group. Multiply the first term by the group size and round up at scale $S$.
+
+Sieve the first ten million integers directly. In each subsequent block $[L,R)$ add $\lfloor8\log_2 q\rfloor$ for every prime power $q^e\mid n$ with $q\le P$. A smooth $n\le X$ scores at least $\lfloor8\log_2 L\rfloor-\lfloor\log_2 X\rfloor$, since each factor loses less than one. A nonsmooth integer scores at most $\lfloor8\log_2(R-1)\rfloor-\lfloor8\log_2(P+1)\rfloor$. For $X=B,M$ respectively the program checks strict separation on each block. Bit lengths of integer powers give the logarithmic floors exactly.
+
+In the following $M$ may also denote $M_0$ when two is absent. Set $D=2048$, $b_q=\lfloor D\log_2 q\rfloor+1$ and $L=\lfloor D\log_2 M\rfloor$, again using bit lengths. Write
+\[
+E=\prod_{q\le P}\frac q{q-1},\qquad
+S_a=\sum_{j=0}^{a}[z^j]\prod_{q\le P}(1-z^{b_q}/q)^{-1},
+\]
+
+Both products run over primes. Terms through degree $L$ come only from $n\le M$. Writing even integers as $2m$ separately, we bound the smooth mass beyond $M$ by
+\[
+E-S_L+\frac{h-1}2(E-S_{L-b_2}).
+\]
+
+Start with constant coefficient $10^{16}$. For each prime, in increasing order of degree, update $a_i\gets a_i+\lfloor a_{i-b_q}/q\rfloor$. Dividing the respective cumulative sums by $10^{16}$ gives lower bounds for $S_L,S_{L-b_2}$. The coefficient sum is at most $10^{16}E$. Rational arithmetic verifies $2\cdot10^{16}E<2^{63}$.
+
+\subsection*{A.2 Integer evaluation of the layers and the third moment tail}
+\addcontentsline{toc}{subsection}{A.2 Integer evaluation of the layers and the third moment tail}
+
+Starting at one, update the first and third moments prime by prime with respective multipliers
+\[
+1+\frac{c_q}{q-1},\qquad
+1+c_q\frac{7q^2-2q+1}{(q-1)^3}.
+\]
+
+Both follow by summing the tails of $T_q$. Round each update up at scale $10^{29}$. Put $A=t_p(p-1)$ and rewrite (1) as
+\[
+C_p=\frac{1000\,\mathbb E V_p-A+\mathbb E(A-1000V_p)_+}{(1000-t_p)(p-1)}. \tag{2}
+\]
+
+Thus a stochastically smaller version of $V_p$ suffices to bound the last term.
+
+Represent the distribution by $10^{18}$ units of mass, with absorbing state $H=1+\max_p\lfloor t_p(p-1)/1000\rfloor$ over the finite bands. Initially all mass is at one. For old state $v$ with mass $a$, set $t_q=1000(1-1/c_q)$ and put
+\[
+f_1=\left\lfloor\frac{1000\lfloor a/(1000-t_q)\rfloor}{q}\right\rfloor,\qquad
+f_{e+1}=\lfloor f_e/q\rfloor .
+\]
+
+Leave $a-f_1$ at $v$ and send $f_e-f_{e+1}$ to $\min(H,(e+1)v)$. Process states in decreasing order, preserving total mass. Each $f_e$ is bounded above by the corresponding true tail mass. The exact multiplicative transition preserves stochastic order. Induction therefore gives a stochastically smaller distribution, and the correction in (2) is decreasing in $v$.
+
+Split each mass into high and low parts in base $10^8$. The sum of high parts times differences is at most $3\cdot10^{18}$. For the low parts divide each product by $1000$ and round up before summing. The sum is at most $10^8\cdot300000\cdot300001/2+300000<2^{63}$. Restore the scale and combine totals with arbitrary-precision integers.
+
+Since $(x-\delta)_+\le4x^3/(27\delta^2)$ for $x\ge0$ and $\delta>0$, we can bound the remaining layers by a multiple of the current third moment. Given the next coefficient $b'$, take
+\[
+b=\frac{4c_p}{27\delta_p^2(p-1)^3}
+ +\left(1+c_p\frac{7p^2-2p+1}{(p-1)^3}\right)b'.
+\]
+
+Work backwards from the $N$th prime, $N=100000$, through the primes above the respective final cutoffs in §3.3. At each step use binary search comparing adjacent candidates to select $\delta_p\in\{5,6,\ldots,50\}/100$ and round up. Every candidate is valid, so optimality of the search is immaterial.
+
+Beyond the $N$th prime set $\delta_p=1/2$. Each moment multiplier is at most $1+15/(p-1)$. By the prime bound [3, (25)], $p_{i+1}-1>i\log i$. For $i\ge N$ the product of the preceding multipliers starting after $p_N$ is bounded by
+\[
+\exp\!\left(\frac{15}{N\log N}\right)
+  \left(\frac{\log i}{\log N}\right)^{15}.
+\]
+
+Bound $\sum_{i\ge N}(\log i)^{12}/i^3$ by its first term plus the integral. Twelve integrations by parts, $\log N>11$ and $\exp(x)\le1/(1-x)$ for $0\le x<1$ give the starting coefficient
+\[
+b_N=\frac{32/27}{1-15/(11N)}
+\left(\frac1{N^3 11^3}+
+\sum_{k=0}^{12}\frac{12!/(12-k)!}{N^2 2^{k+1}11^{3+k}}\right).
+\]
+
+\subsection*{A.3 Integer lower bounds for paired deductions}
+\addcontentsline{toc}{subsection}{A.3 Integer lower bounds for paired deductions}
+
+Fix $n=pm$ among the candidates of §5.2. Independence gives
+\[
+\Pr(m\mid K)=\prod_{q\mid m}\frac{c_q}{q^{v_q(m)}} .
+\]
+
+Conditional on $m\mid K$, for $q^e\parallel m$, $e\ge1$, write $T_q=e+Z_q$ with $\Pr(Z_q\ge j)=q^{-j}$. At two the starting depth is at least one even for odd $m$. We bound both $V$ and $b(K/m)$ from below. Monotonicity in §5.1 then gives a lower bound for the deduction.
+
+\textbf{Dropping random factors.} For a prescribed axis $q>7$ we may keep only the deterministic factor $1+e$ and drop the excess contribution to $b(K/m)$. For a fixed number of prescribed axes within one group we may drop the random factors with largest tails. Couple the depths by one uniform variable for each comparison. The larger tail gives the larger depth pointwise and the values of $b(q)$ agree within the group.
+
+In the groups $11$ through $19$ and $23$ through $97$, remove the smallest primes in each group up to the number of prescribed axes or three, whichever is smaller. If there are more than three, keep deterministic factors only for the largest three prescribed axes. The others may retain their original random factors since excess and unconditional depths have the same law there. Scanning primes downwards, the implementation may discard further deterministic factors once either count exceeds three.
+
+Remove $101,103,107$ from the group through $509$, and $521,523$ when present from $509<q<p$. The groups have at most three and two prescribed axes respectively since $101^4,521^3>B/509$. Even beyond $2400$ the tails $c_q/q^e$ are smaller than $c_{523}/523^e$. For zero, one or two distinct prime factors above $509$, bound the product of their density factors from below by $1,1.61,2.59$, respectively.
+
+\textbf{A two-dimensional distribution.} The first two groups have four possible deletion counts each. In each of the sixteen cases track the product $W$ of the remaining random factors and their weighted sum $r$, starting at $(1,0)$. Depth $j$ sends the state to
+\[
+\bigl(\min(18000,(1+j)W),\,\min(8,r+jb(q))\bigr).
+\]
+
+Round tail masses down as in A.2. Freeze both coordinates once the product reaches its cap. Give columns with $b(m)\ge8$ zero deduction. Group consecutive primes of equal $t_p$ into maximal successive blocks with last prime at most $1.01$ times the first. Using random axes only before the first prime and the threshold $A=t_p(p_{\rm end}-1)$ of the last can only lower the deduction.
+
+\textbf{Conditional expectation.} Let $v$ be the multiplier supplied by the deterministic factors and four small axes. For fixed weighted sum $r$ divide the integer mass at $W=j$ by $10^7$ and round down to $a_j$. Write $B_I=\sum_{j\in I}a_j$ and $R_I=\sum_{j\in I}\lceil a_j/j\rceil$ for an interval $I$. Put
+\[
+i=\lfloor A/(1000v)\rfloor+1,\quad k=\lfloor2A/(1000v)\rfloor+1,\quad
+I=[i,k),\quad J=[k,\infty).
+\]
+
+Expand the three cases of §5.1 in terms of $vW$. In units of $10^{11}$ the respective numerators for lower bounds on the expectation of $c_p f_m$ are
+\[
+\begin{array}{c|l}
+b(m)<r & 2000B_I+1000B_J-\lfloor2AR_I/v\rfloor-1\\
+b(m)=r & 1000B_{I\cup J}-\lfloor AR_{I\cup J}/v\rfloor-1\\
+b(m)>r & 1000B_J-\lfloor2AR_J/v\rfloor-1
+\end{array}
+\]
+
+Divide each expression by $1000-t_p$, round down, take the maximum with zero and sum over $r$. The subtraction of one compensates for flooring the subtracted quotient. Here $2A<18000000$ and $2AR_{I\cup J}<1.82\cdot10^{18}$.
+
+Average the geometric excess depths successively at $7,5,3,2$. Cap the first three starting exponents at $2,3,5$, and the binary exponent at $9$ with minimum one. Drop contributions more than fourteen levels above each cap. Work backwards with $\lfloor((q-1)y_j+z)/q\rfloor$, where $y_j$ is the current value and $z$ the average from the next depth. Cap the multiplier initially at $2000$ and after each average at $1300,540,180,32$, respectively. Each truncation gives a lower bound by monotonicity.
+
+Divide the table value by $100$ and round down to scale $10^9$. Multiply by the density factors of the conditioning event, divide by $n$ and round down at scale $S$ to obtain the integer deduction in §5.2. Promote to signed 64-bit integers before multiplication. The largest intermediate value is at most $10^{18}(1000/605)\cdot2\cdot2.59<2^{63}$.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe and M. Tiba. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}. \emph{Invent. Math.} \textbf{228} (2022), 377–414.
+\item X. Dai, H. Li, J. Li and S. Yi. \biblink{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}. arXiv:2611.15110v1, 2026.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 整数覆盖系统中模数的最小间隔\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+我们证明，任意有限模互异整数覆盖中，必有两个模数相差至多 $36$。另一方面，我们给出两种最小间隔恰为 $6$ 的有限覆盖。第二种构造中只有模数 $2,8$ 相差六。上界证明按最大素因子分层，将同一层内的互补约数配对，给每个未用模数分配扣量，再对所有候选模数同时施加间隔限制。最后扣除与首个有效类的交叠。
+
+核验程序见配套仓库，复算方法见附录 A。\par\noindent\url{https://github.com/Naszt/covering-system-papers}。
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，模数间隔，扭曲方法，光滑数，互补约数。
+
+\section{引言}
+
+设 $\mathcal C=\{a_i+n_i\mathbb Z:1\le i\le k\}$ 是整数的有限覆盖，$1<n_1<\cdots<n_k$。这些模数彼此之间能隔多远？记
+\[
+\Delta(\mathcal C)=\min_{1\le i<k}(n_{i+1}-n_i),\qquad
+G_{\mathbb Z}=\sup_{\mathcal C}\Delta(\mathcal C).
+\]
+
+\begin{mainZH}
+允许模数含任意高次素数幂，则
+\[
+6\le G_{\mathbb Z}\le36.
+\]
+\end{mainZH}
+
+由于间隔为整数，上确界可以取到。下界有两种构造。第二种只有模 $2$ 与模 $8$ 相差六，其余任意两个模数至少相差八。上界的证明反设所有模数两两至少相差 $37$，分别讨论有无模 $2$ 的情形。
+
+\textbf{约定与记号。} 本文采用 [1, §§2–4] 的乘积树、前缀与箭头记号。每个素数对应一棵树，前缀深度为模数中该素数的指数。扭曲方法采用 Balister 等 [2] 的形式，见 [1, 附录 A]。
+
+§2 给出构造。§3 将小素数组成的模数与其余模数分开估计。§4 排除不含模 $2$ 的覆盖。含模 $2$ 时，分开估计所得的上界仍大于一。§5 把大素数层中未使用的模数也纳入间隔递推，再扣除与首个有效类的交叠。
+
+\section{最小间隔为六的两个构造}
+
+\subsection{先按模三分支}
+
+从四重覆盖中取出除 $1$ 以外的三重，分别放在三叉树的三个分支上，再在外面套一层二叉，得到
+\[
+\begin{aligned}
+2\Bigl(1,\,3\Bigl(&2^\uparrow,\,3^\uparrow,\\
+&5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
+&{}+7^\uparrow(1,2^\uparrow,3^\uparrow,5_3^\uparrow,
+5_3^\uparrow2^\uparrow,5_3^\uparrow3^\uparrow)
+\Bigr)\Bigr).
+\end{aligned}
+\]
+
+普通分叉 $p(A_0,\ldots,A_{p-1})$ 按从低到高的顺序读下一位 $p$ 进数码。箭头在数码 $p-1$ 处递归，第一次读到其他数码 $j$ 时进入 $A_j$。记 $2^\uparrow=2^\uparrow(1)$，$5_3^\uparrow$ 只取数码 $3$ 的出口。单位盖住当前格，零表示留空，加法表示取并。这里 $3^\uparrow=3^\uparrow(1,2^\uparrow)$。外层的第 $0$ 支盖住偶数。将奇数写成 $2y+1$，再按 $y$ 模三的余数依次使用三个覆盖。
+
+前两支分别用 $2^\uparrow$ 和 $3^\uparrow$。第三支中，五叉箭头除零测集外只留下 $5_3^\uparrow$。在这个集合上，七叉箭头的前三支分别用 $1,2^\uparrow,3^\uparrow$，后三支在 $5_3^\uparrow$ 内再用同样三个式子，故也几乎处处覆盖。事实上，在均匀乘积测度下，连续 $k$ 次走递归支的概率为 $p^{-k}$。
+
+先看三叉树各分支内部的模数。第一支只用 $2^a$，$a\ge1$。第二支用 $2^a3^b$，$a\ge0,\ b\ge1$。第三支的五叉箭头与七叉箭头分别用
+\[
+\begin{aligned}
+&2^a3^b5^c, &&a,b\ge0,\ c\ge1,\\
+&2^a3^b5^c7^d, &&a,b,c\ge0,\ d\ge1.
+\end{aligned}
+\]
+
+事实上，$1,2^\uparrow,3^\uparrow$ 分别对应 $(a,b)=(0,0)$、$a\ge1,b=0$ 和 $a\ge0,b\ge1$。七叉箭头的前三支取 $c=0$，后三支取 $c\ge1$。每组指数恰出现一次。
+
+分别在三个分支内部引入 $11,13,17$，以相应素数为未用模数，按 [1, 定理 2] 自收尾。这里箭头的嵌套深度有限，扩充坐标后允许所用模数的一切倍数。每支新增的模数都含本支引入的素数，且不含另两支引入的素数，故三支合起来模数仍互异。保留第一支的模 $2$ 类和第二支的模 $3$ 类。
+
+设 $m$ 遍历这三个有限覆盖的内部模数。在第 $j$ 支，$j=0,1,2$，类 $a+m\mathbb Z$ 先变为 $(3a+j)+3m\mathbb Z$。这时最小模数为 $6$，模 $6,9$ 同时出现，最小间隔为 $3$。再套上外层二叉，得到
+\[
+2\mathbb Z,\qquad (6a+2j+1)+6m\mathbb Z .
+\]
+
+除 $2$ 外，所有模数都是至少为 $12$ 的互异六倍数，其中 $12,18$ 恰好相差六。
+
+\subsection{改用两层二叉分支}
+
+在奇数这一支内，把 $1$ 和刚才的三个覆盖分别放入两层二叉的四个分支，得到
+\[
+\begin{aligned}
+2\Bigl(1,\,2\Bigl(&2(1,2^\uparrow),\\
+&2\Bigl(3^\uparrow,\,5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
+&\qquad{}+7^\uparrow(1,2^\uparrow,3^\uparrow,5_3^\uparrow,
+5_3^\uparrow2^\uparrow,5_3^\uparrow3^\uparrow)
+\Bigr)\Bigr)\Bigr).
+\end{aligned}
+\]
+
+仍写 $x=2y+1$。先读 $y$ 的最低位，再读次低位，四个分支依次对应 $y\equiv0,2,1,3\pmod4$。第一支直接盖住 $1+8\mathbb Z$，其余三支依次在 $5,3,7$ 模八的类中放入 §2.1 的三个有限覆盖。
+
+因此全部模数为
+\[
+2,\qquad 8,\qquad 8m\quad(m\ge2).
+\]
+
+只有最前面的 $2,8$ 相差六，其余任意两个模数至少相差八。这提示我们从调整前几项入手，尝试把最小间隔提高到七。直接去掉模 $8$ 类会留下整个 $1+8\mathbb Z$，而保留模 $2$ 时，补入的模数至少为 $9$，还须与其余保留的八倍数各相差至少七。我们尚未找到满足这些条件的有限补法。
+
+\section{间隔递推与扭曲估计}
+
+\subsection{小素数坐标}
+
+以下反设 $\Delta(\mathcal C)\ge37$。在模数最小公倍数的商环上按素数递增选择坐标。称所有素因子均不超过 $P$ 的正整数为 $P$ 光滑数。
+
+若没有模 $2$，取 $h=1$，所有 $q\le P$ 的素数坐标独立均匀。若有模 $2$，平移使该类盖住奇数，取 $h=2$，在偶数上令 $x=2y$，小素数坐标按 $y$ 独立均匀选择。此时只需保留与偶数相交的类，称其为有效类。原模数为 $n$ 的有效类在 $y$ 上的周期为 $n/\gcd(n,2)$。投影后两个不同原模数可能给出同一周期，例如 $39$ 和 $78$ 都给出周期 $39$。
+
+去掉已处理的模 $2$ 类，每个光滑模数 $n$ 对应的类的质量至多为
+\[
+u_h(n)=\frac{1+(h-1)\mathbf1_{2\mid n}}n.
+\]
+
+间隔限制始终作用于原模数。给区间 $[L,R]$ 中的候选模数赋非负权 $w_n$，其他整数取权零。取 $F(n)=0$ 于 $n<L$，按是否取 $n$ 得
+\[
+F(n)=\max\{F(n-1),F(n-37)+w_n\}.
+\]
+
+于是 $F(R)$ 是该段的最大权重。分段独立计算，相当于放宽跨段的间隔限制。超过截点的光滑模数由附录 A.1 的倒数和估计。
+
+\subsection{大素数层}
+
+对 $p>P$，将最大素因子为 $p$ 的同余类合并。在旧坐标固定的纤维里，设其并集占均匀测度的 $\alpha$。选 $\delta_p\in[0,1/2]$，记 $c_p=1/(1-\delta_p)$。新条件测度分给并集的总概率为 $c_p(\alpha-\delta_p)_+$，其余给补集，两部分内各自均匀。空集或全集时直接均匀。这样相对均匀测度的密度至多为 $c_p$。记 $c_2=h$，其余 $q\le P$ 取 $c_q=1$。
+
+引入独立的非负整数 $T_q$，满足 $\Pr(T_q\ge e)=c_q/q^e$（$e\ge1$），令 $V_p=\prod_{q<p}(1+T_q)$。则第 $p$ 层的总质量至多为
+\[
+C_p=c_p\,\mathbb E\left(\frac{V_p}{p-1}-\delta_p\right)_+ . \tag{1}
+\]
+
+事实上，模 $mp^a$ 在纤维里的份额至多为 $p^{-a}$ 乘旧坐标满足相应模 $m$ 条件的指示量。把这些项相加，再施以单调凸的正部函数。由 Dai、Li、Li 与 Yi [3, 引理 2.5、定理 2.6] 的标量比较，可按旧坐标逆序把每轴的指示量换成同轴嵌套的 $\mathbf1_{T_q\ge e}$。这里每个深度 $e$ 的条件概率至多为 $c_q/q^e$，系数均非负。
+
+具体地，固定较早各轴和已替换的独立变量后把系数按概率上界从大到小排，凸函数每一项的增量最大时，前面的项已全取到。再取期望即得嵌套上界。逆序替换保证先前替换的轴已经独立，旧轴仍满足原条件密度上界。最后补入所有缺失的模数，每个 $(m,a)$ 只用一次，得到 $\sum_{a\ge1}p^{-a}\prod_{q<p}(1+T_q)=V_p/(p-1)$。这一步允许所有素数幂，无需假定真实剩余类独立。
+
+\subsection{参数}
+
+下表给出 $t_p=1000\delta_p$。从 $P$ 之后的第一个素数开始，每段包含右端点。
+\[
+\begin{array}{c|rrrrr}
+p\le & 2400&11500&23000&45000&85000\\ \hline
+t_p &380&395&385&370&355
+\end{array}
+\]
+
+无模 $2$ 时取 $P=1201$，接下来的两段至 $150000,230000$，分别取 $320,290$。含模 $2$ 时取 $P=509$，接下来的四段至 $150000,300000,600000,1000000$，分别取 $355,345,325,300$。此后均接附录 A.2 的三阶矩尾界。后续各步保持先前坐标的联合分布，因而光滑类与各大素数层的质量可以相加。各项均非负，补入未使用的素数只会放大上界。
+
+\section{不含模二的情形}
+
+取 $M_0=50000000000$。超过 $M_0$ 的光滑类、$1201<p\le230000$ 的各层及其后的三阶矩尾，质量依次至多为
+\[
+0.043589387090,\qquad0.054837310335,\qquad0.002460980748 .
+\]
+
+记
+\[
+H(a)=\sum_{0\le j\le (M_0-a)/37}\frac1{a+37j}.
+\]
+
+把 $[a,M_0]$ 内选出的模数递增排列，第 $j+1$ 个至少为 $a+37j$，故其中光滑类的质量之和至多为 $H(a)$。
+
+\textbf{不含模 $3$。} 从 $4$ 开始，用 $H(4)$ 加上上述三项，得到总质量至多为 $0.930425819434$。
+
+\textbf{含模 $3$。} 先计模 $3$ 类的质量 $1/3$，其余模数至少为 $40$。若 $3\nmid n$，由独立性，光滑类在模 $3$ 类之外只占 $2/(3n)$。若 $3\mid n$，仍用 $1/n$。取 $S=10^{18}$，对 $40\le n\le10^7$ 的所有整数按这两种权乘 $S$ 向上取整，用 §3.1 的递推得
+\[
+F(10^7)=331073626041069980,\qquad
+H(10^7+1)\le0.230295949418 .
+\]
+
+将 $1/3+F(10^7)/S+H(10^7+1)$ 加上本节开头三项，用未作显示舍入的数值合计，至多为 $0.995590586965$。两种情形均不能覆盖。
+
+\section{含模二的情形}
+
+\subsection{互补约数配对}
+
+现在 $h=2$，其余有效模数至少为 $39$。§3.2 在作凸比较后补入了全部缺失的模数。为利用这些模数与光滑模数之间的间隔限制，先固定比较变量，记
+\[
+\begin{gathered}
+K=\prod_{q<p}q^{T_q},\qquad V=V_p=\sum_{m\mid K}1,\qquad
+\\
+X=\frac V{p-1},\qquad
+Y=\sum_{\substack{m\mid K,\ a\ge1\\mp^a\in\mathcal M}}p^{-a},
+\end{gathered}
+\]
+
+其中 $\mathcal M$ 为有效原模数集。这里 $m$ 只含小于 $p$ 的素因子，故 $m\mid K$ 恰好表示比较后它在所有旧坐标上的指标均为一。令 $\rho=(1-\delta_p/X)_+$。补入缺失模数后，上界的增量为
+\[
+c_p\big((X-\delta_p)_+-(Y-\delta_p)_+\big)
+=c_p\min\{X-Y,(X-\delta_p)_+\}.
+\]
+
+对每个约数 $m\mid K$ 取 $0\le f_m\le1$，使 $\sum_{m\mid K} f_m\le V\rho$。则每个未使用的 $pm$ 可扣去 $c_pf_m/p$。事实上，每个这样的模数使 $X-Y$ 至少增加 $1/p$，且 $V\rho/p\le(X-\delta_p)_+$。
+
+取完全可加函数 $b$，在素数 $q$ 上的值如下。
+\[
+\begin{array}{c|cccc}
+q & q\le7 & 7<q\le97 & 97<q\le509 & q>509\\ \hline
+b(q)&0&1&2&3
+\end{array}
+\]
+
+比较 $m$ 和互补约数 $K/m$，取
+\[
+f_m=\begin{cases}
+\min(1,2\rho),& b(m)<b(K/m),\\
+\rho,& b(m)=b(K/m),\\
+(2\rho-1)_+,& b(m)>b(K/m).
+\end{cases}
+\]
+
+每对互补约数的两项之和为 $2\rho$，自配项为 $\rho$。故总和恰为 $V\rho$。固定 $m$ 后，$f_m$ 对 $V$ 和 $b(K/m)$ 分别单调不减。
+
+\subsection{对原模数同时递推}
+
+取 $B=30100000000$、$M=100100000000$。只对 $509<p\le23000$、$n=pm\le B$ 且 $m$ 的所有素因子小于 $p$ 的模数计算扣量。由 §5.1，可取任意满足下式的 $\ell_n$。
+\[
+0\le\ell_n\le\frac{c_p}{p}\Pr(m\mid K)\,\mathbb E(f_m\mid m\mid K).
+\]
+
+其他非光滑模数取 $\ell_n=0$。先从各大素数层的上界中减去全部 $\ell_n$，再对实际使用的模数加回相应的 $\ell_n$。于是光滑模数的权为 $u_2(n)$，非光滑模数的权为 $\ell_n$，两者可在同一递推中处理。令光滑模数的扣量也为零，以 $R_M$ 表示超过 $M$ 的光滑尾上界。在偶数上，去掉模 $2$ 类后，所得估计为
+\[
+\Pr(\text{covered})\le
+\sum_{p>P} C_p-\sum_{n\le B}\ell_n
++\sum_{\substack{n\in\mathcal M,\ n\le M\\ n\ \mathrm{smooth}}}u_2(n)
++\sum_{\substack{n\in\mathcal M\\ n\le B}}\ell_n
++R_M .
+\]
+右端前两项及末项与选取无关。中间两项按同一组原模数取值，故一个光滑模数还会排除与它相距不足 $37$ 的非光滑模数。
+
+仍取 $S=10^{18}$，光滑权乘 $S$ 向上取整，扣量乘 $S$ 向下取整，减去和加回时用同一个整数。至 $B$ 每 $10^7$ 个整数一段，$(B,M]$ 每 $10^6$ 个整数一段。附录 A.3 给出扣量的计算。所得整数为
+\[
+\begin{array}{l|r}
+\text{Quantity}&\text{Scaled value}\\ \hline
+\text{Maximum weight through } B &855114366274427718\\
+\text{Total deduction}&139559888537804259\\
+\text{Smooth weight on }(B,M]&8503847606968573
+\end{array}
+\]
+
+第一项减第二项再加第三项，除以 $S$。再加上超过 $M$ 的光滑尾、至百万的大素数层及三阶矩尾，后三项分别至多为
+\[
+0.015347311889,\qquad0.265870024858,\qquad0.001826698538 .
+\]
+
+按未作显示舍入的数值合计，上界为 $1.007102360628$。因此还须再扣去略多于 $0.0071$ 的质量。
+
+\subsection{首个有效类}
+
+设 $r$ 是模 $2$ 以外最小的有效原模数。若 $39\le r\le60$，它必为光滑数。记 $m=r/\gcd(r,2)$，先计入 $\lceil S/m\rceil$，从 $r+37$ 继续递推。
+
+对后续光滑模数 $n$，令 $z=n/\gcd(n,2)$。若 $\gcd(m,z)=1$，在偶数上这两个类独立，后者在前者之外的质量为 $(1-1/m)/z$。故可将 $w=\lceil S/z\rceil$ 改为 $w-\lfloor w/m\rfloor$。非光滑模数的权照旧。若至 $60$ 没有有效类，直接从 $61$ 开始。
+
+只重算第一个千万段。原最大权重为 $646905606645930015$，重算后至少减少下表第二列所列的整数。最后一列为相应的总质量上界。
+\[
+\begin{array}{c|r|r}
+\text{Case}&\text{Decrease}&\text{Upper bound}\\ \hline
+r=40&8596882341966116&0.998505478286\\
+r\ne40&16452910523775930&0.990649450104
+\end{array}
+\]
+
+第二行的最小减少量在 $r=42$ 取得。各情形下所选概率测度都给出严格小于一的覆盖质量，与覆盖全部整数矛盾。结合 §2 得定理 1。$\square$
+
+\section*{附录 A　复算}
+\addcontentsline{toc}{section}{附录 A　复算}
+
+从 \url{https://github.com/Naszt/covering-system-papers} 根目录运行
+
+\begin{verbatim}
+python -B verifier/checks/verify_gap37.py
+python -B verifier/checks/verify_gap37.py --recompute
+\end{verbatim}
+
+程序使用 Python、NumPy 和 Numba。第一条使用程序内保存的分段整数和大素数层上界，重算模三交叠、等差数列的倒数和、含模二的光滑尾及最终合计。第二条还重算全部分段、配对扣量及大素数层。两行合计结果以 $10^{-12}$ 为单位向上取整。第一行依次为 $H(10^7+1)$、无模二有模三、无模二无模三的上界。第二行依次为含模二时分支前、$r=40$、$r\ne40$ 的上界。
+
+\subsection*{A.1 光滑数与倒数和}
+\addcontentsline{toc}{subsection}{A.1 光滑数与倒数和}
+
+对 $H(a)$ 从 $j=0$ 开始，每组取 $\max(1,\lfloor j/1000\rfloor)$ 项，末组截短，以组首项乘项数，按 $S$ 向上取整。
+
+光滑性在首个千万段直接筛。其余段 $[L,R)$ 中，对每个 $q\le P$ 的素数幂 $q^e\mid n$ 加上 $\lfloor8\log_2 q\rfloor$。若 $n$ 光滑且 $n\le X$，所得分数至少为 $\lfloor8\log_2 L\rfloor-\lfloor\log_2 X\rfloor$。否则至多为 $\lfloor8\log_2(R-1)\rfloor-\lfloor8\log_2(P+1)\rfloor$。分别取 $X=B,M$，程序逐段检查前者严格大于后者。对数下整由整数幂的二进制位数确定。
+
+下文 $M$ 也可取无模二时的 $M_0$。设 $D=2048,\ b_q=\lfloor D\log_2 q\rfloor+1,\ L=\lfloor D\log_2 M\rfloor$，由整数乘幂的位数求得。记
+\[
+E=\prod_{q\le P}\frac q{q-1},\qquad
+S_a=\sum_{j=0}^{a}[z^j]\prod_{q\le P}(1-z^{b_q}/q)^{-1},
+\]
+
+乘积只取素数。次数不超过 $L$ 的项只含 $n\le M$。偶数项另写成 $2m$，于是 $n>M$ 的光滑类的质量之和至多为
+\[
+E-S_L+\frac{h-1}2(E-S_{L-b_2}).
+\]
+
+从常数项 $10^{16}$ 出发，逐素数按次数递增执行 $a_i\gets a_i+\lfloor a_{i-b_q}/q\rfloor$，将对应的系数和除以 $10^{16}$，即得 $S_L,S_{L-b_2}$ 的下界。全部系数之和不超过 $10^{16}E$，用有理数检查 $2\cdot10^{16}E<2^{63}$。
+
+\subsection*{A.2 大素数层的整数计算与三阶矩尾}
+\addcontentsline{toc}{subsection}{A.2 大素数层的整数计算与三阶矩尾}
+
+从 $1$ 出发逐素数更新一阶、三阶矩，分别乘以
+\[
+1+\frac{c_q}{q-1},\qquad
+1+c_q\frac{7q^2-2q+1}{(q-1)^3}.
+\]
+
+两个式子直接对 $T_q$ 的尾概率求和可得。每次按 $10^{29}$ 定点向上舍入。令 $A=t_p(p-1)$，把式 (1) 写为
+\[
+C_p=\frac{1000\,\mathbb E V_p-A+\mathbb E(A-1000V_p)_+}{(1000-t_p)(p-1)}. \tag{2}
+\]
+
+因此只需一个随机意义下偏小的 $V_p$ 来估计最后一项。
+
+用 $10^{18}$ 个质量单位表示分布，以 $H=1+\max_p\lfloor t_p(p-1)/1000\rfloor$ 为吸收态（这里只取有限段）。初始质量全在 $1$。旧状态 $v$ 质量为 $a$ 时，取 $t_q=1000(1-1/c_q)$，
+\[
+f_1=\left\lfloor\frac{1000\lfloor a/(1000-t_q)\rfloor}{q}\right\rfloor,\qquad
+f_{e+1}=\lfloor f_e/q\rfloor .
+\]
+
+留 $a-f_1$ 在原地，送 $f_e-f_{e+1}$ 到 $\min(H,(e+1)v)$。按 $v$ 递减更新，总质量不变。每个 $f_e$ 均不超过真实转移的相应尾质量，真实乘法转移又保持随机序，故所得分布始终随机偏小。式 (2) 的补偿项随 $v$ 递减，方向正确。
+
+以 $10^8$ 为基数将质量分成高低两部分。高位乘差之和至多 $3\cdot10^{18}$，低位乘差后除以 $1000$ 向上取整再求和，至多 $10^8\cdot300000\cdot300001/2+300000<2^{63}$。恢复比例和合计时用任意精度整数。
+
+由 $(x-\delta)_+\le 4x^3/(27\delta^2)$，余项可按当前三阶矩的倍数估计。设后继系数为 $b'$，本层起的系数可取
+\[
+b=\frac{4c_p}{27\delta_p^2(p-1)^3}
+ +\left(1+c_p\frac{7p^2-2p+1}{(p-1)^3}\right)b'.
+\]
+
+从 §3.3 各自的最后一个端点之后到第 $N=100000$ 个素数为止倒推，每步以相邻候选值的比较作二分搜索，选 $\delta_p\in\{5,6,\ldots,50\}/100$ 并向上舍入。任一候选都合法，无需证明数值选择全局最优。
+
+更远处固定 $\delta_p=1/2$。矩乘子至多为 $1+15/(p-1)$。由素数下界 [3, 式 (25)]，$p_{i+1}-1>i\log i$。对 $i\ge N$，先前乘子的积至多为
+\[
+\exp\!\left(\frac{15}{N\log N}\right)
+  \left(\frac{\log i}{\log N}\right)^{15}.
+\]
+
+将 $\sum_{i\ge N}(\log i)^{12}/i^3$ 用首项加积分控制，分部积分十二次，用 $\log N>11$ 及 $\exp(x)\le1/(1-x)$（$0\le x<1$），得倒推初值
+\[
+b_N=\frac{32/27}{1-15/(11N)}
+\left(\frac1{N^3 11^3}+
+\sum_{k=0}^{12}\frac{12!/(12-k)!}{N^2 2^{k+1}11^{3+k}}\right).
+\]
+
+\subsection*{A.3 互补约数配对的整数下界}
+\addcontentsline{toc}{subsection}{A.3 互补约数配对的整数下界}
+
+固定 $n=pm$，只考虑 §5.2 中的候选。由独立性，
+\[
+\Pr(m\mid K)=\prod_{q\mid m}\frac{c_q}{q^{v_q(m)}} .
+\]
+
+给定 $m\mid K$，若 $q^e\parallel m$，则 $T_q=e+Z_q$，其中 $\Pr(Z_q\ge j)=q^{-j}$。二进轴即使 $m$ 为奇数也从深度一开始。以下同时从下方估计 $V$ 和 $b(K/m)$，因 §5.1 的单调性，这给出扣量的下界。
+
+\textbf{删去部分随机因子。} 对 $q>7$ 的指定轴，可只保留确定因子 $1+e$，余深对 $b(K/m)$ 的贡献取零。对于同一组内相同数目的指定轴，删去尾概率最大的随机因子给出下界。事实上用同一个均匀变量产生两种深度，较大的尾概率给出逐点较大的深度，且同组的 $b(q)$ 相同。
+
+对 $11$ 至 $19$、$23$ 至 $97$ 两组素数，分别按指定轴数与三的较小值删去组内最小的若干素数。若有超过三根指定轴，只保留其中最大的三根的确定因子，其余轴可保留原随机因子，因为这些轴的余深与无条件深度同分布。实现中按素数递减扫描，任一组超过三根后，还可放弃后续确定因子。
+
+在 $101$ 至 $509$ 中删去 $101,103,107$，在 $509<q<p$ 中删去出现的 $521,523$。这是因为 $101^4,521^3>B/509$，两组分别至多有三根、两根指定轴。即使越过 $2400$，其后的 $c_q/q^e$ 仍小于 $c_{523}/523^e$。概率乘积中，大于 $509$ 的不同素因子有零、一个、两个时，其密度因子乘积分别按 $1,1.61,2.59$ 下估。
+
+\textbf{二维分布。} 前两组的删除数各有四种。对所得十六种情形，记录未删随机因子的乘积 $W$ 和加权和 $r$，初值 $(1,0)$。深度 $j$ 将状态送至
+\[
+\bigl(\min(18000,(1+j)W),\,\min(8,r+jb(q))\bigr).
+\]
+
+按 A.2 的尾质量向下取整。乘积达到上限后冻结两坐标。对 $b(m)\ge8$ 的列直接取扣量零。将相同 $t_p$ 的连续素数分组，从组首起尽量延长，使组末不超过组首的 $1.01$ 倍。使用组首以前的随机轴和组末的阈值 $A=t_p(p_{\rm end}-1)$，只会降低扣量。
+
+\textbf{条件期望。} 设 $v$ 为确定因子与四根小轴给出的倍率。固定加权和 $r$，将 $W=j$ 的整数质量除以 $10^7$ 下取整为 $a_j$。对区间 $I$ 记 $B_I=\sum_{j\in I}a_j$、$R_I=\sum_{j\in I}\lceil a_j/j\rceil$，并令
+\[
+i=\lfloor A/(1000v)\rfloor+1,\quad k=\lfloor2A/(1000v)\rfloor+1,\quad
+I=[i,k),\quad J=[k,\infty).
+\]
+
+将 §5.1 的三种取值按 $vW$ 展开。以 $10^{11}$ 为单位，对 $c_p f_m$ 的期望取下界时，分子依次为
+\[
+\begin{array}{c|l}
+b(m)<r & 2000B_I+1000B_J-\lfloor2AR_I/v\rfloor-1\\
+b(m)=r & 1000B_{I\cup J}-\lfloor AR_{I\cup J}/v\rfloor-1\\
+b(m)>r & 1000B_J-\lfloor2AR_J/v\rfloor-1
+\end{array}
+\]
+
+各式除以 $1000-t_p$ 向下取整，与零取大，再对 $r$ 求和。分子中另减一，是为了补偿对减项取下整的误差。这里 $2A<18000000$，$2AR_{I\cup J}<1.82\cdot10^{18}$。
+
+依次对 $7,5,3,2$ 的几何余深取平均。前三轴起始指数分别截到 $2,3,5$，二轴起始指数截到 $9$ 且至少为一。超过各上限十四层的部分取零，从后往前用 $((q-1)y_j+z)/q$ 下取整，其中 $y_j$ 是当前深度的表值，$z$ 是下一深度的平均值。倍率初始截至 $2000$，四次平均后依次截至 $1300,540,180,32$。所有截断均沿单调方向取下界。
+
+将表值除以 $100$ 下取整，改用 $10^9$ 为单位。乘以条件事件的密度因子，再除以 $n$，换算至 $S$ 单位向下取整，得到 §5.2 所用的整数扣量。乘法前先提升至有符号 $64$ 位，最大中间量不超过 $10^{18}(1000/605)\cdot2\cdot2.59<2^{63}$。
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe and M. Tiba. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}. \emph{Invent. Math.} \textbf{228} (2022), 377–414.
+\item X. Dai, H. Li, J. Li and S. Yi. \biblink{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}. arXiv:2611.15110v1, 2026.
+\end{enumerate}
+
+\end{document}

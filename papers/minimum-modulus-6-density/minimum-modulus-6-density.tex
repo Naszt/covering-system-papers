@@ -1,0 +1,1771 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+
+\hypersetup{pdftitle={An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6 / 一个最小模数为 6 的覆盖系统密度上界},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Sum of reciprocal moduli, DOI: 10.5281/zenodo.25119897},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25119897}{doi:10.5281/zenodo.25119897}}
+\newsavebox{\formulaBox}
+\newcommand{\fitmath}[1]{\sbox{\formulaBox}{$\displaystyle #1$}%
+  \ifdim\wd\formulaBox>\linewidth
+  \resizebox{\linewidth}{!}{\usebox{\formulaBox}}%
+  \else\usebox{\formulaBox}\fi}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\title{An Upper Bound on the Density Sum of\\Covering Systems with Minimum Modulus 6}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+\begin{abstract}
+We construct a finite covering system of the integers with pairwise distinct moduli, minimum modulus exactly $6$ and sum of reciprocal moduli less than $1.030933078776$. We start from a recursive cover with sum $17/16$. All its overlap comes from one branch of the tree at $5$. We separate the first level of that branch and rearrange the six exits at $7$ according to ternary depth. This concentrates the same overlap on larger residue classes. Using only primes up to $11$ we reduce the sum for the recursive part to $20819/20160$. Reusing auxiliary primes on different branches gives the stated bound.
+
+Branch tables and verification code are available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, sum of reciprocal moduli, minimum modulus, products of trees.
+
+\section{Introduction}
+
+Let $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ cover the integers, with $1<m_1<\cdots<m_n$. Let $w(x)$ count the classes containing $x$ and put $L=\operatorname{lcm}(m_1,\ldots,m_n)$. Counting over one period gives
+\[
+\fitmath{
+\rho(\mathcal C)=\sum_{i=1}^n\frac1{m_i}
+=\frac1L\sum_{x=0}^{L-1}w(x),\qquad
+\rho(\mathcal C)-1=\frac1L\sum_{x=0}^{L-1}(w(x)-1).
+}
+\]
+
+Thus the excess of the reciprocal sum over one is exactly the average number of extra hits per integer. For fixed minimum modulus put
+\[
+\fitmath{
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+}
+\]
+
+Thus $\rho(k)\ge1$. For $k=2,3,4$ we can push all overlap arbitrarily far down recursive branches, so $\rho(2)=\rho(3)=\rho(4)=1$. For $m_1\ge5$, Filaseta and Kalogirou [3, Theorem 1] proved that the sum of the reciprocals is uniformly bounded away from $1$, confirming a conjecture of Erdős and Selfridge. Taking the infimum over all such systems with $m_1=6$ gives
+\[
+\rho(6)\ge 1+\exp\!\left(-3.363054\times10^{21}\right).
+\]
+
+We give two upper bounds for $\rho(6)$ by explicit construction.
+
+\smallskip\noindent \textbf{Theorem 1.} For every $\varepsilon>0$ there is a finite distinct covering system $\mathcal C$ with minimum modulus $6$ such that
+\[
+\fitmath{
+\rho(\mathcal C)<\frac{20819}{20160}+\varepsilon .
+}
+\]
+
+\smallskip\noindent \textbf{Theorem 2.} There is a finite distinct covering system $\mathcal C$ with minimum modulus $6$ such that
+\[
+\fitmath{
+\boxed{\rho(\mathcal C)<1.030933078776.}
+}
+\]
+
+Both constructions start by covering the odd integers and the integers $4k+2$. The remaining multiples of four have density $1/4$. At three of the four exits of the tree at $5$, a family of distinct moduli covers exactly this quarter. At the fourth exit we cover all even integers. We can therefore begin by changing just that branch.
+
+Section 2 explains reciprocal sums and finite completion. Section 3 reduces the overlap from $1/16$ to $3/80$. Section 4 proves Theorem 1 with an arrangement of period two in the depth. Sections 5–7 prove Theorem 2. Appendix A gives the input tables, counting rules and instructions for reproducing the calculations.
+
+\section{Arrows and reciprocal sums}
+
+\subsection{The cost of a branch}
+
+We use the notation of [1, §§2–5]. Read the digits at prime $p$ least significant first, so that $p_{u_0\cdots u_{a-1}}$ denotes
+\[
+\fitmath{
+\sum_{i=0}^{a-1}u_ip^i+p^a\mathbb Z .
+}
+\]
+
+Juxtaposition means intersection on different coordinates and concatenation on the same coordinate. Powers in a subscript repeat digits. Separate multi-digit labels by commas. By the Chinese remainder theorem a leaf has modulus $\prod_p p^{a_p}$, where $a_p$ is its depth at $p$. Two leaves have different moduli exactly when some depth differs.
+
+Addition lists families. The unit denotes the whole space and zero the empty family. Repeating on the last branch gives
+\[
+\fitmath{
+p_j^\uparrow=\sum_{n\ge0}p_{(p-1)^nj},\qquad
+p^\uparrow(E_0,\ldots,E_{p-2})
+=\sum_{j=0}^{p-2}p_j^\uparrow E_j .
+}
+\]
+
+Write $2^\uparrow=2^\uparrow(1)$. An ordinary split $p(E_0,\ldots,E_{p-1})$ denotes $\sum_{j=0}^{p-1}p_jE_j$. Before completion we understand coverage almost everywhere for uniform product measure. Write $\mu$ for uniform product measure and $c(E)$ for the sum of reciprocal moduli over the leaves of $E$. The cost of a prefix equals its measure. Costs multiply for families on disjoint coordinates. In particular,
+\[
+\fitmath{
+c(p_j^\uparrow)=\frac1{p-1},\qquad
+c\bigl(p^\uparrow(E_0,\ldots,E_{p-2})\bigr)
+=\frac{c(E_0)+\cdots+c(E_{p-2})}{p-1}.
+}
+\]
+
+If every $E_j$ covers the same target $T$, we call them $p-1$ inputs for $T$. Each may contain several classes. If they omit $p$ and their moduli are jointly distinct, the arrow preserves distinctness. Conversely, different branches at the same level have the same exponent of $p$. Changing the digit alone cannot distinguish their moduli. Call $c(E)/\mu(T)$ the relative cost of covering $T$.
+
+\subsection{Completion at arbitrarily small cost}
+
+\smallskip\noindent \textbf{Lemma 1.} Suppose a recursive expression covers almost everywhere, uses finitely many primes and has distinct moduli with minimum $k$. Suppose there are finitely many fixed continuing rays such that, for any choice of a tail cylinder on each ray, we can retain finitely many leaves with all omitted leaves contained in the union of these cylinders. For every $\varepsilon>0$ there is a finite distinct cover of the same minimum with reciprocal sum less than the original sum plus $\varepsilon$.
+
+\textbf{Proof.} Assign a different fresh prime $\ell>k$ to each ray. On a ray at $p$ choose a cutoff depth $d\ge\ell$ with prefix $w$. Write $w|_a$ for its first $a$ digits. Add the ordinary split
+\[
+\fitmath{
+\ell\bigl(p_w,p_{w|_{d-1}},\ldots,p_{w|_{d-\ell+1}}\bigr).
+}
+\]
+
+These $\ell$ classes cover the entire cylinder, including points that never exit. The moduli $\ell p^{d-j}$, $0\le j<\ell$, are distinct and disjoint from all old moduli. Their cost is bounded by
+\[
+\fitmath{
+\frac1\ell\sum_{j=0}^{\ell-1}p^{-(d-j)}
+\le p^{-(d-\ell+1)}.
+}
+\]
+
+Choose the cutoffs sufficiently deep to retain a leaf of modulus $k$ and make the sum of these bounds less than $\varepsilon$. A nonempty complement of a finite union of cylinders contains a cylinder of positive measure. Thus the resulting finite family covers pointwise. $\square$
+
+For example the three expressions below start at moduli $2,3,4$, respectively, and each has cost one.
+\[
+\fitmath{
+\begin{aligned}
+&2^\uparrow,\\
+&3^\uparrow=3^\uparrow(1,2^\uparrow),\\
+&2_1 2^\uparrow+3^\uparrow(2_0,2_0 2^\uparrow).
+\end{aligned}
+}
+\]
+
+The three parts of the last expression use $2^a$, $2\cdot3^b$ and $2^a3^b$, respectively, with $a\ge2,b\ge1$. The first part covers the odd integers. The other two cover the even integers on the respective ternary exits. Lemma 1 gives the three equalities in the introduction. See also Nielsen [2, Example 3].
+
+\section{Separating the first level at five from its tail}
+
+\subsection{A cover with a single source of overlap}
+
+Start with the full expression
+\[
+\fitmath{
+\begin{aligned}
+&3^\uparrow(2_1,2_1 2^\uparrow)+2_{01}2^\uparrow\\
+&\quad+5^\uparrow\bigl(2_0,2_{00},2_{00}2^\uparrow,
+                    3^\uparrow(2_{00},2_{00}2^\uparrow)\bigr).
+\end{aligned}
+}\tag{1}
+\]
+
+The first line covers $2_1$ and $2_{01}$, namely the odd integers and $4k+2$. The leaf $3_0 2_1$ has modulus $6$, and the pure powers of two start at $2^3$. The four inputs on the second line use the following pairs of exponents at two and three
+\[
+\fitmath{
+(1,0),\quad(2,0),\quad(\ge3,0),\quad(\ge2,\ge1).
+}
+\]
+
+Each also has positive exponent at five, with smallest modulus $2\cdot5$. Inequalities in exponent vectors denote entire integer ranges. All four inputs cover $2_{00}$, and only the first also covers $2_{01}$. Thus (1) has cost
+\[
+\fitmath{
+1+\frac14\left(\frac12-\frac14\right)=\frac{17}{16}.
+}
+\]
+
+\subsection{Six inputs at seven}
+
+Observe that $5_0^\uparrow=5_0+5_4 5_0^\uparrow$. The first term accounts for four fifths of the branch. Replace only $5_0 2_0$, leaving $5_4 5_0^\uparrow 2_0$ unchanged.
+
+We repeatedly use two representations of the same quarter. Write
+\[
+\fitmath{
+B=2_{00},\qquad B'=2_{00}2^\uparrow,\qquad Y=5_0,\qquad
+H=5_0 5^\uparrow(1,2_0,B,B').
+}
+\]
+
+Replace $5_0 2_0$ in (1) by
+\[
+\fitmath{
+7^\uparrow\bigl(
+ Y2_0,\ YB,\ YB',\ Y3^\uparrow(B,B'),\
+ H,\ 3^\uparrow(Y2_0,H)
+\bigr).
+}\tag{2}
+\]
+
+Each input covers $YB$. The first four have exponent one at five, and the fifth has exponent at least two. The last has positive exponent at three. When its exponent at five is one, its binary depth is one, unlike the fourth input whose binary depth is at least two. At greater depths at five the positive ternary depth separates it from the fifth input. Thus the moduli in (2) are distinct and all contain seven.
+
+In units of $\mu(YB)=1/20$ the six costs are $2,1,1,1,2,2$. For instance the four costs in $H$ are $4,2,1,1$, with mean two. The reciprocal sum becomes
+\[
+\fitmath{
+1+\left(\frac14-\frac15\right)\frac14
++\frac1{20}\left(\frac96-1\right)
+=1+\frac1{80}+\frac1{40}=\frac{83}{80}.
+}\tag{3}
+\]
+
+\subsection{Extracting one more term from a branch}
+
+The first branch of $H$ in the fifth input of (2) has no binary restriction. Put $G=7_4^\uparrow$ and $T=5_0 5_0^\uparrow$. The term $GT$ costs $1/120$. On deleting it we need only restore $BGT$, since the first line of (1) covers everything outside $B$. Take
+\[
+\fitmath{
+\begin{aligned}
+11^\uparrow\bigl(&BTG,B'TG,2_0TG,TG,BYG,B'YG,\\
+&3^\uparrow(BTG,B'TG),3^\uparrow(2_0TG,TG),\\
+&3^\uparrow(BYG,B'YG),3^\uparrow(BT,B'T)\bigr).
+\end{aligned}
+}
+\]
+
+The first six inputs have ternary depth zero. The eight arguments of the last four are distinguished by depths at two, five and seven. In order, the input costs multiplied by $480$ are
+\[
+\fitmath{
+1,\ 1,\ 2,\ 4,\ 4,\ 4,\qquad 1,\ 3,\ 4,\ 6 .
+}
+\]
+
+The addition costs $30/4800=1/160$. Lemma 1 gives
+\[
+\fitmath{
+\rho(6)\le\frac{83}{80}-\frac1{120}+\frac1{160}
+=\frac{497}{480}<\frac{4979}{4800}.
+}
+\]
+
+We changed a single term of (2). We next rearrange all six inputs to place the overlap where it is easier to replace.
+
+\section{Concentrating overlap on whole tables}
+
+\subsection{A two-level cycle at seven}
+
+Fix an exponent $d\ge1$ at seven. For each node $7_{6^{d-1}i}$, $0\le i\le5$, draw a four-column table numbered $i$. The whole table represents $Y$, and column $x$ represents $Y5_x^\uparrow$. The exponent at five is one on a whole table and at least two on a column. In these positions we place
+\[
+\fitmath{
+B,\qquad B',\qquad 2_0,\qquad 1 .
+}\tag{4}
+\]
+
+These four terms use binary depths $2,\ge3,1,0$ and cost $1,1,2,4$ in units of $\mu(B)$. At each fixed ternary depth we can use (4) once for whole tables and once for single columns. Placing its last term on a whole table lets us remove an entire region of relative cost four at once.
+
+Begin with ternary depths zero and one. Here $(i,w)$ denotes a table and ternary prefix. A column also specifies its index $x$. Within each entry use the first three or all four terms of (4) in order from left to right. The empty word is $\epsilon$.
+\[
+\fitmath{
+\begin{array}{c|l|l}
+v_3&(i,w)&(i,w,x)\\\hline
+0&(0,\epsilon),(1,\epsilon),(2,\epsilon)&
+ (3,\epsilon,0),(3,\epsilon,1),(3,\epsilon,2)\\
+1&(4,0),(4,2),(5,0),(4,1)&
+ (3,0,3),(3,1,3),(3,2,3)
+\end{array}
+}
+\]
+
+The first row leaves the last column of table three and all of tables four and five, a total of nine cells. Splitting at three gives $27$ cells. The next row fills $4\cdot4+3=19$. The eight remaining cells are the two copies of table five under $3_1,3_2$.
+
+Only table five remains. For $m\ge1$ prepend $2m-2$ copies of digit two to each ternary word below. We omit the table number.
+\[
+\fitmath{
+\begin{array}{c|l|l}
+v_3&w&(w,x)\\\hline
+2m&10,11,12&(20,0),(20,1),(20,2)\\
+2m+1&210,211,212,220&(200,3),(201,3),(202,3)
+\end{array}
+}
+\]
+
+After the even level only the last column under $20$ and the whole tables under $21,22$ remain. The odd level leaves whole tables under $221,222$, precisely the original two words prefixed by $22$. The pattern repeats every two levels and the remaining measure tends to zero. Different values of $d$ or of the ternary depth separate moduli. At a fixed level use the distinction between tables and columns and then the binary depths in (4).
+
+In units of $\mu(BY)7^{-d}$ the even and odd levels cost respectively, before ternary weights,
+\[
+\fitmath{
+4+\frac44=5,\qquad 8+\frac44=9.
+}
+\]
+
+Thus the six tables still cost $(5+9/3)/(1-1/9)=9$, exactly as in (2). All occurrences of cost four now occupy whole tables. Removing one of them leaves precisely the target
+\[
+\fitmath{
+\begin{aligned}
+T_{d,0}&=BY7_{6^{d-1}4}3_1,\\
+T_{d,m}&=BY7_{6^{d-1}5}3_{2^{2m}0}\qquad(m\ge1),\\
+\mu(T_{d,m})&=\frac1{20\cdot7^d3^{2m+1}} .
+\end{aligned}
+}\tag{5}
+\]
+
+As elsewhere, powers inside words mean digit repetition. In particular $T_{1,0}=BY7_4 3_1$ has measure $1/420$.
+
+\subsection{Restoring a whole table at eleven}
+
+\textbf{Proof of Theorem 1.} Change only $T_{1,0}$. On $B3_1$ use the seven inputs
+\[
+\fitmath{
+\begin{aligned}
+(E_0,\ldots,E_6)=\bigl(&3_1B,3_1B',3_1 2_0,B,B',\\
+&3_1 3^\uparrow(B,B'),3_1 3^\uparrow(2_0,1)\bigr).
+\end{aligned}
+}
+\]
+
+The first three have ternary depth one, the next two depth zero and the last two depth at least two. Their total relative cost is $4+6+1+3=14$. Set
+\[
+\fitmath{
+\begin{aligned}
+F_i&=7_4E_i\qquad(0\le i\le6),\\
+F_7&=7_4 7^\uparrow(E_0,E_1,E_2,E_4,E_5,E_6).
+\end{aligned}
+}
+\]
+
+The eighth input omits $E_3$ of cost three. Thus the eight inputs on $B3_1 7_4$ cost $14+11/6=95/6$. Finally use
+\[
+\fitmath{
+\begin{aligned}
+11^\uparrow\bigl(&YF_0,YF_1,YF_2,YF_3,YF_4,YF_5,YF_6,YF_7,\\
+&Y5^\uparrow(F_0,F_1,F_2,F_3),\
+ Y5^\uparrow(F_4,F_5,F_6,F_7)\bigr).
+\end{aligned}
+}\tag{6}
+\]
+
+Each reuse replaces a fixed first digit by an arrow below that digit, changing the exponent from one to at least two. Thus the moduli in (6) are distinct, and the factor eleven separates them from all retained moduli. The ten inputs cost $(95/6)(1+1/4)=475/24$. After attaching the arrow at eleven the relative cost is $95/48$. By (3) and (5) the new sum is
+\[
+\fitmath{
+\frac{83}{80}-\frac{4-95/48}{420}
+=\frac{20819}{20160}.
+}
+\]
+
+The same cycle fills the six tables at every depth at seven. We need only truncate the continuing tails at seven and three and the binary and quinary arrows inside the tables. In the cycle the unresolved ternary prefixes lie below successively longer strings of twos. All of them approach the same continuing ray. The arrows inside the tables have only finitely many starting words. Apply Lemma 1. $\square$
+
+\section{Reusing a prime at different depths}
+
+\subsection{Allocating inputs by exponent}
+
+In (6) each of $F_0,\ldots,F_7$ occurs twice. In general, for a target with prefix $w$ of depth $d$ at $p$, we may use the prefix, each of its ancestors and an arrow below it separately. Taking the ancestor of depth $d-i$ multiplies the cost by $p^i$. An arrow combines each $p-1$ inputs into one at their mean cost.
+
+For a fixed target let $F(S,k)$ denote the least total relative cost of $k$ inputs on coordinates $S$ among arrangements generated by this rule. Set $F(\varnothing,0)=0$, $F(\varnothing,1)=1$ and declare other requests on the empty set infeasible. For $p\in S$ write $f(n)=F(S\setminus\{p\},n)$. Take $d=0$ for a free axis. Then
+\[
+\fitmath{
+F(S,k)=\min_{\substack{p\in S\\ n_0+\cdots+n_d+j=k}}
+\left\{\sum_{i=0}^d p^i f(n_i)+\frac{f((p-1)j)}{p-1}\right\}.
+}\tag{7}
+\]
+
+The groups use exponents $d,d-1,\ldots,0,\ge d+1$ at $p$. Each can choose its next axis independently, so induction on $|S|$ shows attainability in (7). A minimizing allocation gives the leaf prefixes by assigning each group to the corresponding branches in order. When computing only a specified range of input counts we may omit requests outside that range to obtain a feasible construction.
+
+\subsection{Assigning first-level nodes to other trees}
+
+Suppose $q$ is free on the target. Assign $t$ first-level exits in order to primes $p_1,\ldots,p_t$. The construction at node $i$ must use $p_i$ and avoid $p_1,\ldots,p_{i-1}$. Prepending the node digit to every word at $q$ permits further use of $q$ below this node. This multiplies moduli by $q$ and divides both cost and target mass by $q$.
+
+Write $R_i$ for the relative costs at these nodes and $f(k)$ for the cost of $k$ inputs avoiding $q,p_1,\ldots,p_t$. Fill the other $q-1-t$ exits directly and use a full arrow under the last branch. The total relative cost is
+\[
+\fitmath{
+\frac1q\left(f(q-1-t)+R_1+\cdots+R_t+\frac{f(q-1)}{q-1}\right).
+}\tag{8}
+\]
+
+The direct inputs and those under the last branch have exponents one and at least two at $q$, respectively. The earliest $p_i$ present distinguishes the other groups. This guarantees distinctness between nodes.
+
+\subsection{Changing four tables together}
+
+Use $q=11,13,17,19$ in order on $(d,m)=(1,0),(2,0),(1,1),(3,0)$ of (5). Retain columns up to the cutoff $Q$. Each column uses base axes $2,3,5,7$ and the primes to its right as auxiliaries. Assign one first-level branch to each auxiliary in decreasing order, using full arrows in the subproblems. The smallest prime factor $q\ge11$ distinguishes different columns.
+
+Equations (7) and (8) give the relative costs $t_q$ below. A blank retains the original arrangement.
+\[
+\fitmath{
+\begin{array}{c|cccc}
+Q&t_{11}&t_{13}&t_{17}&t_{19}\\\hline
+11&95/48&&&\\
+13&5939/3168&335/144&&\\
+17&93229/50688&66691/29952&587/192&\\
+19&1656823/912384&1159129/539136&170209/58752&755/216
+\end{array}
+}
+\]
+
+Each change reduces the cost from four to $t_q$, so subtract $(4-t_q)\mu(T_{d,m})$ per column from $83/80$. For instance the last row gives
+\[
+\fitmath{
+\rho(6)\le\frac{12839391139543}{12449059983360}<1.031355 .
+}
+\]
+
+The prime cutoff applies only to the recursive part. Lemma 1 uses additional fresh primes.
+
+\section{Separate arrangements for the first level and tail at seven}
+
+\subsection{Five inputs at the first level}
+
+Section 4 used six inputs at every depth at seven. Now put just the following five on $7_0,\ldots,7_4$ in order
+\[
+\fitmath{
+YB,\quad YB',\quad Y2_0,\quad Y3^\uparrow(B,B'),\quad
+Y5^\uparrow\bigl(B,B',2_0,3^\uparrow(B,B')\bigr).
+}
+\]
+
+Their total relative cost is $1+1+2+1+5/4=25/4$. With only $2,3,5$ this cannot be improved. A class contained in $BY$ must have modulus $2^a3^b5^c$ with $a\ge2,b\ge0,c\ge1$. Summing all such reciprocals and dividing by $\mu(BY)$ gives
+\[
+\fitmath{
+20\cdot\frac12\cdot\frac32\cdot\frac14=\frac{15}4.
+}
+\]
+
+Every other class has at most half its mass in $BY$. Covering $BY$ five times therefore costs at least $2\cdot5-15/4=25/4$.
+
+Put $U=BY7_5$. If the relative cost of covering $U$ is $r$, the saving compared with (3) is
+\[
+\fitmath{
+(9-25/4-r)\mu(U)=\frac{11/4-r}{140}.
+}
+\]
+
+This uses moduli of exponent one at seven. For exponents at least two we may still use §4.1 independently.
+
+\subsection{Seven tables at eleven}
+
+Use the tree at eleven on $U$. Give each of $11_0,\ldots,11_6$ a table. Keep the four columns $Y5_x^\uparrow$ and introduce six rows $7_5 7_y^\uparrow$. The four shapes are a whole table, a column, a row and a cell, respectively.
+\[
+\fitmath{
+\begin{array}{c|cccc}
+ &\mathrm{all}&\mathrm{column}&\mathrm{row}&\mathrm{cell}\\\hline
+(v_5,v_7)&(1,1)&(\ge2,1)&(1,\ge2)&(\ge2,\ge2)\\
+\mu/\mu(U)&1&1/4&1/6&1/24
+\end{array}
+}
+\]
+
+The relative masses in the second line exclude the weights at eleven and three. For each ternary depth use (4) in order for each shape. Number rows and columns from zero.
+
+\textbf{Ternary depth zero.} Take whole tables $0,1,2$, columns $0,1,2$ of table three, rows $0,1,2$ of table four and cells $(0,3),(1,3),(2,3)$ of table four, with column first. This leaves $63$ cells.
+
+\textbf{Ternary depth one.} Use whole tables $(i,w)=(5,0),(5,2),(6,0),(5,1)$ in order. Fill the last column of table three, row four of table four and cell $(3,3)$ of table four under each of $3_0,3_1,3_2$. Use the last term of (4) on row five of table four under $3_0$. Only table six and row five of table four under $3_1,3_2$ remain, a total of $56$ cells.
+
+\textbf{Ternary depth $b\ge2$.} Suppress the common $b-2$ initial twos. Under $10,11,12$ use the first three terms on table six and on row five of table four. Under $20$ divide the former into four columns and the latter into four cells, using all four terms on each. The same shapes remain under $21,22$.
+
+Thus the seven inputs together cost
+\[
+\fitmath{
+4\left(1+\frac14+\frac16+\frac1{24}\right)
++\frac{21/2}{3}+7\sum_{b\ge2}3^{-b}
+=\frac{21}2 .
+}
+\]
+
+The whole table on $11_5 3_1$ uses the last term of (4). Remove it and use the tree at $23$ on $U11_5 3_1$. Assign $U11_7,U11_8,U11_9$ to $19,17,13$, respectively.
+
+\subsection{Ten inputs for the recursive tail at eleven}
+
+Use the six inputs $YB,Y2_0,Y,YB',H,B'$ on $BY$ at relative costs $1,2,4,1,2,5$. Attach $7_5$ to the first five separately and put all six into $7_5 7^\uparrow$. The resulting six inputs on $U$ cost $10+15/6=25/2$.
+
+Retain these six, put them in pairs into $3^\uparrow$ and add $7_5 3^\uparrow(B,B')$. The three pairs have positive ternary depth. Within them leaves with zero exponent at five occur only at depth at least two at seven. The last input omits five and has depth one at seven. Thus all ten inputs have distinct moduli and cost in total
+\[
+\fitmath{
+\left(1+\frac12\right)\frac{25}2+5=\frac{95}4 .
+}
+\]
+
+Place the full arrow on these ten inputs below the continuing branch $11_{(10)}$. Write $r_q$ for the relative costs assigned to primes $q$ in §6.2. Then
+\[
+\fitmath{
+r=\frac1{11}\left(
+\frac{21}2+\frac{r_{23}-4}3+r_{19}+r_{17}+r_{13}+\frac{95}{40}
+\right).
+}\tag{9}
+\]
+
+In particular $95/40$ accounts for all levels at eleven starting with the second.
+
+\subsection{Combining the first level and the tail}
+
+For (9) process the rows in order $19,17,23,13$. The auxiliary primes of a row are those later in this order and all primes from $29$ to $67$. Every modulus in row $q$ contains $q$ and omits the leading primes of earlier rows. See Appendix A.1 for the assignments.
+
+In the tail at seven replace the tables of cost four on $T_{2,0},T_{3,0},T_{2,1}$ by constructions at $13,17,19$ of relative costs $a,b,c$, respectively. The second and third targets have masses $1/20580$ and $1/26460$. The combined sum is
+\[
+\fitmath{
+\frac{83}{80}-\frac{11/4-r}{140}
+-\frac{4-a}{2940}-\frac{4-b}{20580}-\frac{4-c}{26460}.
+}\tag{10}
+\]
+
+Using an ancestor at the first level may remove the factor eleven. We must then check for collisions with the tail. In the first allocation of Appendix A.1 the only common set of prime factors at least eleven is $\{13,17,23\}$. The corresponding first-level moduli have exponent one at seven. On $T_{2,0}$ begin with a free axis at seven and then prefix $64$ throughout. This gives depth at least two and separates the two parts.
+
+\subsection{Four further terms of relative cost five}
+
+Expand the twelve inputs at thirteen. First take
+\[
+\fitmath{
+\begin{aligned}
+(W_0,\ldots,W_5)&=\bigl(YB,YB',Y2_0,Y,Y5^\uparrow(B,B',2_0,1),B\bigr),\\
+V_i&=7_5W_i\quad(0\le i\le5),\\
+V_6&=7_5 7^\uparrow(W_0,\ldots,W_5),\qquad V_7=7_5B'.
+\end{aligned}
+}
+\]
+
+Attach $11_9$ to each of $V_0,\ldots,V_6$ and to the following four inputs
+\[
+\fitmath{
+3^\uparrow(V_0,V_1),\quad 3^\uparrow(V_2,V_3),\quad
+3^\uparrow(V_5,V_7),\quad 3^\uparrow(V_4,V_6).
+}
+\]
+
+For the last input place the ten inputs of §6.3 in an arrow at eleven below $11_9$. The first two groups differ in whether the ternary depth is zero. The last has depth at least two at eleven. Thus
+\[
+\fitmath{
+r_{13}=\frac1{12}\left(15+\frac{15}6+
+\frac12\left(15+\frac{15}6+5\right)+\frac{95}{40}\right)=\frac{83}{32}.
+}
+\]
+
+Numbering from zero, input nine has no condition at five. Take the terms at $13_9$ where the two ternary exits occur immediately. We need only restore $U11_9 13_9 3_i$ for $i=0,1$. Both terms cost five. Keep $13_9$ on both and assign them to $31,29$ respectively. This leaves another use of $29$ where thirteen is absent.
+
+Specifically, in §6.3 put $7_5 3^\uparrow(B,B')$ on branch eight and take the term below $11_{(10,8)}3_0$. At seventeen we can similarly form fourteen direct inputs from the twelve above, one of cost five and an arrow at thirteen on the twelve. The total is
+\[
+\fitmath{
+\frac{249}8+5+\frac{249}{8\cdot12}=\frac{1239}{32}.
+}
+\]
+
+This gives a fourth term of cost five on $U11_8 17_9 3_0$. The four targets and their outer primes are
+\[
+\fitmath{
+\begin{array}{c|rr}
+T&1/\mu(T)&q\\\hline
+U11_9 13_9 3_0&60060&31\\
+U11_9 13_9 3_1&60060&29\\
+U11_{(10,8)}3_0&50820&29\\
+U11_8 17_9 3_0&78540&31
+\end{array}
+}
+\]
+
+At seventeen and nineteen omitting $7_5$ gives cost seven. Concentrate four such inputs on fixed ternary digits and assign them to $37,37,41,43$ in order. The two uses of $37$ differ in the presence of $19$. At each replacement adjust branches sharing a prime with the changed term. The recursive part now uses primes only through $67$ and has sum
+\[
+\fitmath{
+M_0=\frac{6630877607281746453594723020947095128215005988649}
+{6431604644368332571248349343074870245929779200000}
+<1.030983398 .
+}
+\]
+
+\section{Grouping by the branches still to be filled}
+
+\subsection{Combining inputs from different sources}
+
+At each step (7) chooses an axis first. When the same branches remain unfilled we can combine inputs of different origins into one arrow. For instance, if only the two ternary exits remain, we can fill one with an input just formed at five and the other with a direct input.
+
+Consider $T_{2,0}=2_{00}5_0 7_{64}3_1$. Record outstanding positions in the order $3,5,7$. State $101$ means one position each at three and seven, with five complete. We split the first ternary digit from the recursive tail, so the first entry may also be two. The group sizes are
+\[
+\fitmath{
+\begin{array}{c|rr}
+p&w_p(1)&w_p(2)\\\hline
+3&3&2\\
+5&4&\\
+7&6&
+\end{array}
+}
+\]
+
+For instance at $201$ combine two inputs in an arrow below the next digit after the target ternary prefix, producing one input at $101$. When combining three inputs at $101$ put them on digits $0,1,2$ immediately after the prefix. Thus first entries $0,1,2$ mean ternary depths at most the target depth, exactly one greater and at least two greater, respectively.
+
+In general $s_p$ counts the positions still required at $p$ in state $s$. A basic input uses one term of (4) at two, the target prefix or an ancestor on completed axes and the requisite open positions after the target prefix elsewhere. Its relative cost is the binary cost times all ancestor multipliers divided by
+\[
+\fitmath{
+\prod_p\prod_{j=1}^{s_p}w_p(j).
+}
+\]
+
+Within a state take inputs in increasing order of cost. Let $g(s,p)$ count the groups formed along $p$ at $s$. Each consumes $w_p(s_p)$ inputs and sends one to $s-e_p$, where $e_p$ is the unit vector at $p$. To obtain $k$ inputs at state zero we need exactly the following number of basic inputs at $s$
+\[
+\fitmath{
+b(s)=k\,\mathbf1_{s=0}+
+\sum_{p:s_p>0}w_p(s_p)g(s,p)-\sum_p g(s+e_p,p).
+}\tag{11}
+\]
+
+Terms outside the state space are zero. If each $b(s)$ lies between zero and the available count, process states by decreasing $\sum_p s_p$ to obtain the requested inputs. Grouping fixes only branch digits. Initial states have disjoint exponent ranges. Within each state the ancestor depths and binary exponent distinguish inputs. All moduli are therefore distinct.
+
+\subsection{Minimum cost of ten inputs}
+
+Again take $T_{2,0}$ with only $2,3,5,7$. A class lying entirely inside the target costs one per unit of mass hit there. Such moduli can supply at most
+\[
+\fitmath{
+C=2\cdot\frac32\cdot\frac54\cdot\frac76=\frac{35}8
+}
+\]
+
+units. Write $x_+=\max(x,0)$. Let $a_p$ be the target depth and $b_p$ the depth of an intersecting class. Its mass inside the target, divided by the target mass, is $\prod_p p^{-(b_p-a_p)_+}$, while the ratio of its full mass to the intersection mass is $\prod_p p^{(a_p-b_p)_+}$. Summing the first product for $b_p\ge a_p$ gives $C$. Fixing $b_p=a_p-1$ instead removes the factor $p/(p-1)$ on that axis. Retreating one level at two or three gives costs two or three with respective capacities $C/2,2C/3$. Every other contributing class costs at least four per unit. Thus ten inputs cost at least
+\[
+\fitmath{
+40-3C-2\frac C2-\frac{2C}3=\frac{235}{12}.
+}
+\]
+
+The next table attains equality. Each state starts with the four choices in (4). If the first entry is zero we can also retreat to the ternary root and pair it with $B,B'$ at cost three each. Take the cheapest $b$ choices per row. The pair $(p,j)$ means forming $j$ groups along $p$.
+\[
+\fitmath{
+\begin{array}{c|rc@{\qquad}c|rc}
+s&b&(p,j)&s&b&(p,j)\\\hline
+211&4&(5,1)&101&3&(7,1)\\
+210&4&(5,1)&100&3&(3,2)\\
+201&3&(3,2)&011&6&(7,1)\\
+200&3&(3,2)&010&6&(5,2)\\
+111&4&(5,1)&001&6&(7,1)\\
+110&3&(3,1)&000&5&-
+\end{array}
+}
+\]
+
+For example $101$ receives two inputs from $201$ and one from $111$. With its own three these fill the six exits at seven. Finally $000$ has $5+2+2+1=10$ inputs. Summing the costs gives
+\[
+\fitmath{
+10+14\left(\frac14+\frac16+\frac1{24}\right)
++\frac{4+4/6+4/4+8/24}{3}
++\frac{4+4/6+8/4+8/24}{6}
+=\frac{235}{12}.
+}
+\]
+
+Assign these ten inputs to the ten direct first-level branches at thirteen. The saving is $(475/24-235/12)/(2940\cdot13)$. This minimum applies only to the stated target and four axes.
+
+\subsection{\texorpdfstring{From $M_0$ to the final sum}{From M0 to the final sum}}
+
+\textbf{Proof of Theorem 2.} Start with $M_0$ of §6.5. On every path assigned by (8) stop at the first outer prime above $31$. This gives $44$ nodes, none an ancestor of another. Keep the outer prime of each and extend the available auxiliaries through $109$. If the path has fixed one digit at each of $q_1,\ldots,q_s$, multiply the reduction in relative cost by $1/(q_1\cdots q_s)$ and the original target mass. Reordering as in Appendix A.2 gives successively
+\[
+\fitmath{
+\begin{array}{l|r}
+\mathrm{step}&\text{upper bound}\\\hline
+44\ \mathrm{nodes}&1.030979243\\
+9\ \mathrm{replacements}&1.030973864\\
+7\text{-adic ancestors}&1.030968357
+\end{array}
+}
+\]
+
+Next apply (11) to three lists. For sixteen inputs on $U11_i$ separate the first digit at five. For nineteen on $U11_5 3_1$ separate it at three. For twenty-two separate it at both three and five. The three tables use $253,257,430$ basic inputs and have respective total relative costs
+\[
+\fitmath{
+\frac{24731}{480},\qquad\frac{16637}{288},\qquad\frac{70103}{900}.
+}
+\]
+
+We can also check the first value by §7.2. On the six axes $2,3,5,7,11,13$ put $C=\prod_p p/(p-1)=1001/192$. The four unit costs below seven are $1,2,4,5$, with capacities $C,C/2,C/2,4C/5$. Hence sixteen inputs cost at least
+\[
+\fitmath{
+16\cdot7-6C-5C/2-3C/2-2\cdot4C/5=24731/480.
+}
+\]
+
+Combining these groups with two replacements below $23$ gives a sum below $1.030955659$. In the tail at seven, the ten inputs of §7.2 together with eight other groups save $\frac{2114475731}{357910474521600}$. Appendix A.3 specifies the remaining positions. Subtracting each saving from the preceding exact fraction gives
+\[
+\fitmath{
+\begin{array}{l|r}
+\mathrm{step}&\text{upper bound}\\\hline
+7\text{-adic tail}&1.030949751\\
+23\text{ below }17,19&1.030946145\\
+29\text{ below }17&1.030944766\\
+29,31\text{ below }23&1.030942574376\\
+4\ \mathrm{replacements}&1.030934494227
+\end{array}
+}
+\]
+
+Finally rearrange the tree at $29$ under $U11_7 19_{(16)}$. Whenever the condition at eleven is omitted, retain the first digit at seven and require ternary depth zero. The tail at seven can then reuse $29$ with depth one at seven and positive ternary depth. Distinguish the neighbouring tree at $31$ by the exponent at $19$ and presence of $23$. The ten grouping tables together save a further
+\[
+\fitmath{
+\frac{35536287034509281}{25105978601512833024000}.
+}
+\]
+
+Thus the recursive part has reciprocal sum below $1.0309330787751$. All changes preserve modulus $6$ of (1). The cycles in §4 and §6.2 continue only along fixed rays, and (7), (8) and (11) introduce finitely many arrow starting points. Truncate on all axes. Applying Lemma 1 with additional cost below $8\cdot10^{-13}$ gives
+\[
+\fitmath{
+\rho(\mathcal C)<1.0309330787751+8\cdot10^{-13}
+<1.030933078776 .
+\qquad\square
+}
+\]
+
+\Needspace{12\baselineskip}
+\section*{Appendix A. Branch tables and rational arithmetic}
+\addcontentsline{toc}{section}{Appendix A. Branch tables and rational arithmetic}
+
+\subsection*{A.1 Four positions at the first level of eleven}
+\addcontentsline{toc}{subsection}{A.1 Four positions at the first level of eleven}
+
+Each row starts with a target and its outer prime $q$. The third column lists the primes taking over branches in (8) from left to right. Parentheses indicate further assignments by that prime. Unless digits are specified, put direct inputs on the earliest exits and assign the remaining branches in table order. If a later replacement specifies a position, order the inputs on that level accordingly.
+\[
+\fitmath{
+\begin{array}{c|r|l}
+T&q&\mathrm{order}\\\hline
+U11_7&19&31(47,43,41,37),29(43,41,37),23(41,37)\\
+U11_8&17&29(43,41,37,31),23(41,37,31)\\
+U11_5 3_1&23&37(59,53,47,43,41),31(53,47,43,41),29(47,43,41)\\
+U11_9&13&-
+\end{array}
+}
+\]
+
+Let $C$ be the base axes and $H$ the auxiliary primes. Here $C=\{2,3,5,7,11\}$ and $H$ is chosen as in §6.4. To price $k$ inputs put $S=C\cup\{p\in H:p\le31\}$. Define $J(H,k)$ as the minimum of $F(S,k)$ and the following candidates
+\[
+\fitmath{
+J(H\setminus\{p\},k-j)+\frac{J(H\setminus\{p\},(p-1)j)}{p-1},
+\qquad p\in H,\quad 1\le j\le k.
+}
+\]
+
+The two terms use zero and positive exponents respectively. Cap requests initially at $66$ per row. In (8) remove all primes taking over branches in the row from $H$ for the direct group and the last branch. When processing the $i$th such prime recursively, remove the first $i$ from $H$, add $q$ as a free axis and finally prepend the specified digit at $q$.
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_mixed.py}{four input rows} give
+\[
+\fitmath{
+\begin{aligned}
+r_{19}&=\frac{104196444150957296447729706661}{33348243045513283114106880000},\\
+r_{17}&=\frac{161012062141981369388329913}{53472942065056198164480000},\\
+r_{23}&=\frac{148881107693438279997753761}{45098135697514308304896000},\qquad
+r_{13}=\frac{83}{32}.
+\end{aligned}
+}
+\]
+
+For the tail at seven take $C=\{2,3,5,7\}$. The initial assignment follows. In the first row use seven as a free axis and then prefix $7_{64}$ throughout.
+\[
+\fitmath{
+\begin{array}{c|r|l|l|r}
+T&q&H&\mathrm{order}&c/\mu\\\hline
+T_{2,0}&13&17,19,23&19(23),17(23)&8188370251/3831100416\\
+T_{3,0}&17&19,23&23,19&914299/323136\\
+T_{2,1}&19&23&23&301801/90288
+\end{array}
+}
+\]
+
+Substitution in (9) and (10) gives
+\[
+\fitmath{
+\frac{33305132700587218287720669964407371}{32303109108466896821310770380800000}
+<1.031020.
+}
+\]
+
+Section 6.5 uses in order \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_thirteen.py}{two terms at thirteen}, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_eleven_tail.py}{the recursive tail at eleven}, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_seventeen.py}{one term at seventeen} and \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_seven_cost.py}{four terms of cost seven}. The last four share the prefix $BY3_1$. The table gives the rest of each target prefix and the reciprocal of its measure in the third column.
+\[
+\fitmath{
+\begin{array}{l|rr}
+\mathrm{prefix}&q&1/\mu\\\hline
+11_8 17_{(16,13)}7_5&37&4620\cdot17^2\\
+11_7 19_{(14)}17_{(13)}7_5&37&4620\cdot19\cdot17\\
+11_7 19_{(18,13)}7_5&41&4620\cdot19^2\\
+11_7 19_{(18,17)}17_{(13)}7_5&43&4620\cdot19^2\cdot17
+\end{array}
+}
+\]
+
+\subsection*{A.2 Further assignments and exponent checks}
+\addcontentsline{toc}{subsection}{A.2 Further assignments and exponent checks}
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_descendants.py}{next table} takes nodes in order from the four rows of A.1, the four terms of cost five in §6.5 and the four of cost seven. The original row at thirteen needs no further assignment. For the other eleven groups we give the node counts and savings multiplied by $10^{12}$ and rounded down. Read the left half first.
+\[
+\fitmath{
+\begin{array}{c|rr|c|rr}
+q&n&\lfloor10^{12}\Delta\rfloor&q&n&\lfloor10^{12}\Delta\rfloor\\\hline
+19&9&1124965&31&4&155749\\
+17&5&767999&37&1&49212\\
+23&8&979826&37&1&41977\\
+31&5&433578&41&1&49040\\
+29&4&225992&43&1&4820\\
+29&5&322173&&&
+\end{array}
+}
+\]
+
+Raise the request limit to $108$. In (7), when free axes above $31$ remain, try only the two smallest of them or the sole remaining one. For outer prime $q$ take the smallest $j$ available primes greater than $q$ and assign branches in decreasing order. Compare two levels ahead. With $h=2,1$ levels left try $0\le j\le5+h$ up to the available count. At $h=0$ use a full arrow. After fixing the first level repeat the choice for its children, reselecting through two levels. Each candidate is a feasible arrangement. Total savings exceed $4155331/10^{12}$.
+
+For the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_second_level.py}{nine replacements at five children}, each pair $(i,p)$ assigns the specified term in input $i$ of that row to $p$. If the original recursive tail also uses $p$, first subtract the extra cost of restricting its inputs.
+\[
+\fitmath{
+\begin{array}{cc|l|r}
+q&r&(i,p)&\lfloor10^{12}\Delta\rfloor\\\hline
+17&29&(15,47),(10,53)&1523003\\
+17&23&(15,43)&300809\\
+19&31&(15,53),(10,59)&1055275\\
+19&29&(15,47),(10,53)&1907373\\
+19&23&(15,43),(16,47)&592151
+\end{array}
+}
+\]
+
+Next \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_seven_ancestors.py}{reselect the ancestors at seven}. First-level moduli containing eleven or a prime above $31$ are separate from the tail. For the rest compare the prime factors at least thirteen, then whether the ternary depth is zero and whether the depth at seven is zero, one or at least two. The three rows leave $2,0,4$ pairs respectively. In each pair the largest prime factor has exponent at least two at the first level and exactly one in the tail. This saves $2827763686856221/513531380485489766400$.
+
+\subsection*{A.3 Reading the grouping tables}
+\addcontentsline{toc}{subsection}{A.3 Reading the grouping tables}
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_carries.py}{first three tables} order the axes as $3,5,7,11,13$. The first five digits of each record give $s$, the sixth the zero-based axis index and the last the group count. For instance \texttt{0000141} forms one group along $13$ from $00001$. Other tables list nonzero states lexicographically in their specified axis order. Each successive digit pair gives an axis index and group count, possibly several pairs per entry. Recover the basic counts by (11) and add the relative costs.
+
+Each step below replaces part of the preceding arrangement.
+
+\begin{enumerate}
+\item The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_tail_carries.py}{nine groups in the tail at seven} use §7.2. For rows with the same set of large prime factors check also whether the exponent of $23$ equals one.
+\item Under $U11_8 17_{(15)}$ and $U11_7 19_{(17)}$, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_child_carries.py}{both trees at twenty-three} split the first digit at five from the following arrow. With only the ternary axis open, each has eight inputs costing $1,1,2,4,5,5,7,7$. Putting the two inputs of cost seven in different ternary groups preserves the three earlier replacements. The net saving is $14259281/3953892096000$.
+\item Under $U11_8 17_{(14)}$ the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_child_29.py}{tree at twenty-nine} may omit eleven. Then the depth at seven must be one and either the ternary depth is zero or thirteen is absent. Even after undoing an earlier replacement at five the net saving exceeds $0.000001379007$.
+\item Under $U11_5 3_1$ rearrange $31$ and $29$ on \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_23_descendant_carries.py}{branches twenty and twenty-one at twenty-three}, respectively. Each new modulus contains $23$ and at least one of $29,31$, but neither $17$ nor $19$. At this stage tail moduli with $29$ or $31$ contain $17$ or $19$. Four groups save $4641906911/2118423162240000$.
+\item Of the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_four_cuts.py}{four terms of cost five} in §6.5 the first two assign different numbers of branches elsewhere but both retain $24$ direct inputs. Prefix $13_9$ and separate the first digits at three, five and seven. Both positions can then use the same table. Including the recursive tail and the other two terms saves $81052657963007/10031083673554944000$.
+\item The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_coupled_29.py}{last ten tables} treat the first level and the tail together. First restrict depths at three, seven and eleven as in §7.3. Recheck the tree at $31$ by the exponent at $19$ and the presence of $23$. Where restrictions apply, price the basic inputs using the selections in the tables.
+\end{enumerate}
+
+\subsection*{A.4 Reproducing the calculation}
+\addcontentsline{toc}{subsection}{A.4 Reproducing the calculation}
+
+Run from the repository root
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/minimum_modulus_6/verify_all.py
+\end{verbatim}
+\endgroup
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_all.py}{combined checker} uses the standard library of Python 3.10 or later with assertions enabled. It checks the $3840$ exit combinations and exponent ranges for (1), (2) and §3.3, then the groups, relative costs and two-level cycle. From the replacement at thirteen in §6.5 onwards it compares each final fraction with the starting fraction of the next construction. All comparisons use integers or rationals. Decimals are for display only. The final fraction rounded upwards to fifteen decimal places is $1.030933078775084$.
+
+The program checks the reciprocal sum of the recursive part from the input tables and exponent restrictions at each step. Infinite tails enter as geometric series. The finite system is not enumerated. Lemma 1 proves pointwise coverage after completion.
+
+\subsection*{A.5 Other allocations}
+\addcontentsline{toc}{subsection}{A.5 Other allocations}
+
+These alternatives can be used separately. They illustrate the roles of fixed prefixes, level-by-level allocation and the two-level cycle. The sums are for the recursive part, with finite completion by Lemma 1.
+
+First take immediate exits at seven and five in (2). Two targets of masses $1/560,1/1400$ both have cost four. Using \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_weighted_arrows.py}{two fixed prefixes} reduces these costs to $13/5,161837/69120$, respectively, giving
+\[
+\fitmath{
+\frac{83}{80}-\frac{4-13/5}{560}
+-\frac{4-161837/69120}{1400}
+=\frac{100040237}{96768000}.
+}
+\]
+
+Taking three more deep prefixes or choosing the order of other axes separately at each depth gives the first two rows below. From the third row use the five inputs of §6.1. Take seven direct inputs at the first level of eleven, nine at the second and a full arrow from the third onwards. Assign the four remaining nodes to $19,17,23,13$.
+\[
+\fitmath{
+\begin{array}{c|r}
+&c\\\hline
+1&419166210319324903/405580234752000000\\
+2&1956074383641663377/1892707762176000000\\
+3&517488407348212033/501657685917696000\\
+4&28496389152624447463648093433/27626495885046265070223360000
+\end{array}
+}
+\]
+
+Inputs for the four rows are given by \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_five_patches.py}{five replacements}, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_branch_cost.py}{allocation by exponent}, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_levels.py}{separation of the first level} and \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_nested.py}{reuse below fixed nodes}, respectively.
+
+In the last row assign $11_5 7_5 3_1 5_{00}$ to $23$. Restore only its intersection with $B$. To distinguish this use of $23$ from that at the second level of eleven, require second-level moduli without a prime above $31$ to have depth at least two at eleven. With this restriction the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_partial.py}{combined sum} is below $1.031483$.
+
+Alternatively use the five inputs of §6.1 on $7_{60},\ldots,7_{64}$ and $Y3^\uparrow(2_0,1)$ on $7_{65}$. The six cost $25/4+3=37/4$, an extra quarter. All cost-four terms are now concentrated on $Y7_{65}3_1^\uparrow$. Intersect the ternary words $1,21,221$ with $B$ and assign them to $13,17,19$. The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py}{resulting sum} is below $1.031328$. The cycle in §4.1 avoids the extra quarter and still leaves a whole table available for replacement.
+
+Check these two alternatives separately with
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/minimum_modulus_6/verify_density_six_partial.py
+python verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py
+\end{verbatim}
+\endgroup
+
+\Needspace{9\baselineskip}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Pace P. Nielsen. \biblink{https://doi.org/10.1016/j.jnt.2008.09.016}{A covering system whose smallest modulus is 40}. \emph{Journal of Number Theory} \textbf{129} (2009), 640–666. \biblink{https://mathdept.byu.edu/~pace/MinimumModulus40_web.pdf}{Example 3}.
+\item Michael Filaseta and Alexandros Kalogirou. \biblink{https://arxiv.org/abs/2407.15280v1}{Covering systems with the sum of the reciprocals of the moduli close to 1}. arXiv:2407.15280v1 (2024), Theorem 1.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 一个最小模数为 6 的覆盖系统密度上界\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+我们构造了最小模数恰为 $6$、模数两两不同且模数倒数和小于 $1.030933078776$ 的有限整数覆盖系统。构造从一个倒数和为 $17/16$ 的递归覆盖出发。它的重叠全部来自五叉树上的一个分支。我们把这个分支的第一层单独取出，再按三叉树的深度重排七叉树上的六个分支，使同样多的重叠集中在较大的剩余类上。只用到素数 $11$ 就能把递归部分的倒数和降至 $20819/20160$。进一步在不同分支上复用辅助素数，得到上述上界。
+
+分支表与核验程序见\par\noindent\url{https://github.com/Naszt/covering-system-papers}。
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，模数倒数和，最小模数，乘积树。
+
+\section{引言}
+
+设 $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ 是整数的有限覆盖，$1<m_1<\cdots<m_n$。记 $w(x)$ 为覆盖 $x$ 的剩余类个数，$L=\operatorname{lcm}(m_1,\ldots,m_n)$。在一个公周期内计数得
+\[
+\fitmath{
+\rho(\mathcal C)=\sum_{i=1}^n\frac1{m_i}
+=\frac1L\sum_{x=0}^{L-1}w(x),\qquad
+\rho(\mathcal C)-1=\frac1L\sum_{x=0}^{L-1}(w(x)-1).
+}
+\]
+
+因而倒数和超过 $1$ 的部分，恰为每个整数平均多被覆盖的次数。固定最小模数，记
+\[
+\fitmath{
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+}
+\]
+
+显然 $\rho(k)\ge1$。在 $k=2,3,4$ 时，可以把重叠全部推到任意深的递归分支上，故 $\rho(2)=\rho(3)=\rho(4)=1$。当 $m_1\ge5$ 时，Filaseta 与 Kalogirou [3，定理 1] 证明了倒数和与 $1$ 之间存在一致的正间隔，从而肯定了 Erdős 与 Selfridge 的猜想。特别地，取 $m_1=6$ 并对所有这样的覆盖取下确界，得
+\[
+\rho(6)\ge 1+\exp\!\left(-3.363054\times10^{21}\right).
+\]
+
+本文从构造出发，给出 $\rho(6)$ 的两个上界。
+
+\smallskip\noindent \textbf{定理 1。} 对任意 $\varepsilon>0$，存在最小模数为 $6$ 的有限模互异覆盖 $\mathcal C$，满足
+\[
+\fitmath{
+\rho(\mathcal C)<\frac{20819}{20160}+\varepsilon .
+}
+\]
+
+\smallskip\noindent \textbf{定理 2。} 存在最小模数为 $6$ 的有限模互异覆盖 $\mathcal C$，满足
+\[
+\fitmath{
+\boxed{\rho(\mathcal C)<1.030933078776.}
+}
+\]
+
+两个构造的起点相同。先盖住所有奇数和所有 $4k+2$，余下的 $4k$ 只占整数的 $1/4$。在五叉树的四个非递归分支中，有三个可以各用一族模互异的剩余类恰好盖住这一部分，第四个分支却盖住了全部偶数。因而第一步只须改动这一个分支。
+
+第 2 节说明倒数和的计算与收尾。第 3 节把上述重叠从 $1/16$ 减到 $3/80$。第 4 节用每两层重复的排法证明定理 1。第 5 至 7 节证明定理 2。附录 A 给出各次替换的输入表、计数规则与复算入口。
+
+\section{箭头与倒数和}
+
+\subsection{一个分支的倒数和}
+
+沿用《抽象覆盖系统框架》[1, §§2–5] 的记号。素数 $p$ 的坐标按低位在先排列，$p_{u_0\cdots u_{a-1}}$ 表示
+\[
+\fitmath{
+\sum_{i=0}^{a-1}u_ip^i+p^a\mathbb Z .
+}
+\]
+
+不同坐标并置表示交，同一坐标并置表示拼接。下标中的幂表示数字重复，多位数码用逗号隔开。由中国剩余定理，一个叶子的模为 $\prod_p p^{a_p}$，其中 $a_p$ 是该叶在 $p$ 轴的深度。两个叶子的模互异当且仅当至少一轴的深度不同。
+
+加号列出各族，$1$ 表示整个空间，$0$ 表示空族。令末支递归，则
+\[
+\fitmath{
+p_j^\uparrow=\sum_{n\ge0}p_{(p-1)^nj},\qquad
+p^\uparrow(E_0,\ldots,E_{p-2})
+=\sum_{j=0}^{p-2}p_j^\uparrow E_j .
+}
+\]
+
+简记 $2^\uparrow=2^\uparrow(1)$。普通分叉 $p(E_0,\ldots,E_{p-1})$ 表示 $\sum_{j=0}^{p-1}p_jE_j$。以下未收尾的递归式均在乘积均匀测度下几乎处处讨论。记 $\mu$ 为乘积均匀测度，$c(E)$ 为逐叶相加的模数倒数和。一个前缀的倒数和等于其测度。不同坐标上拼接的两族，其倒数和相乘。特别地，
+\[
+\fitmath{
+c(p_j^\uparrow)=\frac1{p-1},\qquad
+c\bigl(p^\uparrow(E_0,\ldots,E_{p-2})\bigr)
+=\frac{c(E_0)+\cdots+c(E_{p-2})}{p-1}.
+}
+\]
+
+若各 $E_j$ 均盖住同一个目标 $T$，便称它们为覆盖 $T$ 的 $p-1$ 份输入。每份可以含有多个剩余类。各份都不含 $p$ 时，只要合起来的模互异，接入箭头后的模仍互异。反之，同一层不同分支上的 $p$ 指数相同，不能靠改变分支数字来区分模。以后用 $c(E)/\mu(T)$ 表示盖住 $T$ 的相对费用。
+
+\subsection{以任意小的代价收尾}
+
+\smallskip\noindent \textbf{引理 1。} 设一个几乎处处覆盖的递归式只用有限个素数，展开后的模两两不同，最小模数为 $k$。若有有限条固定递归射线，使得任取各射线的尾柱后都能保留有限个叶子，而舍去的叶子全落在这些尾柱的并内，则对任意 $\varepsilon>0$，可得到最小模数仍为 $k$ 的有限模互异覆盖，倒数和小于原式的倒数和加 $\varepsilon$。
+
+\textbf{证明。} 每条射线预先分配一个不同的新素数 $\ell>k$。设某条射线在 $p$ 轴上截于深度 $d\ge\ell$，该尾柱的词为 $w$。记 $w|_a$ 为其前 $a$ 位。补入
+\[
+\fitmath{
+\ell\bigl(p_w,p_{w|_{d-1}},\ldots,p_{w|_{d-\ell+1}}\bigr).
+}
+\]
+
+这 $\ell$ 个类盖住整个尾柱，包括始终不离开递归分支的点。各模为 $\ell p^{d-j}$，$0\le j<\ell$，故两两不同，也不会与旧模相同。新增倒数和至多为
+\[
+\fitmath{
+\frac1\ell\sum_{j=0}^{\ell-1}p^{-(d-j)}
+\le p^{-(d-\ell+1)}.
+}
+\]
+
+将各截点取得充分深，保留一个模为 $k$ 的叶子，并使上式对全部射线之和小于 $\varepsilon$。有限族的补集是有限个柱的并，若非空便有正测度。故所得覆盖逐点成立。$\square$
+
+例如，以下三个式子分别从模数 $2,3,4$ 开始，均有倒数和 $1$。
+\[
+\fitmath{
+\begin{aligned}
+&2^\uparrow,\\
+&3^\uparrow=3^\uparrow(1,2^\uparrow),\\
+&2_1 2^\uparrow+3^\uparrow(2_0,2_0 2^\uparrow).
+\end{aligned}
+}
+\]
+
+最后一式的三部分分别使用 $2^a$、$2\cdot3^b$ 和 $2^a3^b$，其中 $a\ge2,b\ge1$。第一部分盖住奇数，后两部分分别在三叉的两个非递归分支上盖住偶数。由引理 1 即得引言中的三个等式，亦见 Nielsen [2, Example 3]。
+
+\section{分开五叉的首层和递归尾}
+
+\subsection{只有一处重叠的构造}
+
+先写出完整的箭头式
+\[
+\fitmath{
+\begin{aligned}
+&3^\uparrow(2_1,2_1 2^\uparrow)+2_{01}2^\uparrow\\
+&\quad+5^\uparrow\bigl(2_0,2_{00},2_{00}2^\uparrow,
+                    3^\uparrow(2_{00},2_{00}2^\uparrow)\bigr).
+\end{aligned}
+}\tag{1}
+\]
+
+第一行分别盖住 $2_1$ 和 $2_{01}$，即奇数和 $4k+2$。其中 $3_0 2_1$ 的模是 $6$，纯二幂从 $2^3$ 开始。第二行的四份输入分别使用二、三指数
+\[
+\fitmath{
+(1,0),\quad(2,0),\quad(\ge3,0),\quad(\ge2,\ge1).
+}
+\]
+
+它们都带正五指数，最小模为 $2\cdot5$。从此处起，指数中的不等号表示整个整数范围。四份输入都盖住 $2_{00}$，只有第一个输入多盖住 $2_{01}$。故 (1) 的倒数和为
+\[
+\fitmath{
+1+\frac14\left(\frac12-\frac14\right)=\frac{17}{16}.
+}
+\]
+
+\subsection{七叉的六份输入}
+
+注意到 $5_0^\uparrow=5_0+5_4 5_0^\uparrow$。其中首项占整个分支的 $4/5$。只替换 $5_0 2_0$，余下的 $5_4 5_0^\uparrow 2_0$ 保持不动。
+
+下面反复使用同一个四分之一块的两种表示，简记
+\[
+\fitmath{
+B=2_{00},\qquad B'=2_{00}2^\uparrow,\qquad Y=5_0,\qquad
+H=5_0 5^\uparrow(1,2_0,B,B').
+}
+\]
+
+将 (1) 中的 $5_0 2_0$ 换成
+\[
+\fitmath{
+7^\uparrow\bigl(
+ Y2_0,\ YB,\ YB',\ Y3^\uparrow(B,B'),\
+ H,\ 3^\uparrow(Y2_0,H)
+\bigr).
+}\tag{2}
+\]
+
+每份都盖住 $YB$。前四份的五指数为 $1$，第五份的五指数至少为 $2$。最后一份有正三指数，五指数为 $1$ 时二指数恰为 $1$，与第四份的二指数至少为 $2$ 区分。五指数至少为 $2$ 时，则以正三指数与第五份区分。因此 (2) 中各模互异，又都含 $7$。
+
+以 $\mu(YB)=1/20$ 为单位，六份相对费用依次为 $2,1,1,1,2,2$。其中 $H$ 的四个分支费用依次为 $4,2,1,1$，平均为 $2$。故倒数和变成
+\[
+\fitmath{
+1+\left(\frac14-\frac15\right)\frac14
++\frac1{20}\left(\frac96-1\right)
+=1+\frac1{80}+\frac1{40}=\frac{83}{80}.
+}\tag{3}
+\]
+
+\subsection{从一个分支再取出一项}
+
+在 (2) 的第五份中，$H$ 的第一个分支没有二进限制。令 $G=7_4^\uparrow$，$T=5_0 5_0^\uparrow$。这一项为 $GT$，倒数和为 $1/120$。删去后只须补回 $BGT$，因为 $B$ 以外的部分已由 (1) 第一行覆盖。取
+\[
+\fitmath{
+\begin{aligned}
+11^\uparrow\bigl(&BTG,B'TG,2_0TG,TG,BYG,B'YG,\\
+&3^\uparrow(BTG,B'TG),3^\uparrow(2_0TG,TG),\\
+&3^\uparrow(BYG,B'YG),3^\uparrow(BT,B'T)\bigr).
+\end{aligned}
+}
+\]
+
+前六份的三指数为零，后四份的八个输入由二、五、七指数区分。按所列次序，各份倒数和乘以 $480$ 后为
+\[
+\fitmath{
+1,\ 1,\ 2,\ 4,\ 4,\ 4,\qquad 1,\ 3,\ 4,\ 6 .
+}
+\]
+
+于是新添部分的倒数和为 $30/4800=1/160$。由引理 1 得
+\[
+\fitmath{
+\rho(6)\le\frac{83}{80}-\frac1{120}+\frac1{160}
+=\frac{497}{480}<\frac{4979}{4800}.
+}
+\]
+
+这一步只替换了 (2) 中的一项。下一节重新排列全部六份输入，使重叠集中在更便于替换的位置。
+
+\section{把重叠集中在整张表上}
+
+\subsection{七叉的两层循环}
+
+固定七指数 $d\ge1$。对六个节点 $7_{6^{d-1}i}$，$0\le i\le5$，各画一张四列的表，表号为 $i$。整表表示 $Y$，第 $x$ 列表示 $Y5_x^\uparrow$。整表的五指数为 $1$，单列的五指数至少为 $2$。我们在这些位置放入
+\[
+\fitmath{
+B,\qquad B',\qquad 2_0,\qquad 1 .
+}\tag{4}
+\]
+
+四项分别使用二指数 $2,\ge3,1,0$，以 $\mu(B)$ 为单位的费用依次为 $1,1,2,4$。在每个固定的三指数上，整表和单列各可使用 (4) 一次。若将最后一项放在整表上，就能一次取出一整块四倍费用的区域。
+
+先按下表填三指数为 $0,1$ 的部分。$(i,w)$ 表示表号和三叉前缀，单列多写一个列号 $x$。每行的两栏分别从左至右依次取 (4) 的前三项或全部四项。$\epsilon$ 为空词。
+\[
+\fitmath{
+\begin{array}{c|l|l}
+v_3&(i,w)&(i,w,x)\\\hline
+0&(0,\epsilon),(1,\epsilon),(2,\epsilon)&
+ (3,\epsilon,0),(3,\epsilon,1),(3,\epsilon,2)\\
+1&(4,0),(4,2),(5,0),(4,1)&
+ (3,0,3),(3,1,3),(3,2,3)
+\end{array}
+}
+\]
+
+第一行留下第 $3$ 表的末列和第 $4,5$ 表，共 $9$ 格。沿三叉分成 $27$ 格，第二行填去 $4\cdot4+3=19$ 格。所余 $8$ 格恰为第 $5$ 表在 $3_1,3_2$ 下的两张整表。
+
+此后只须填写第 $5$ 表。对 $m\ge1$，下表的每个三叉词前统一添上 $2m-2$ 个数字 $2$，并省略表号。
+\[
+\fitmath{
+\begin{array}{c|l|l}
+v_3&w&(w,x)\\\hline
+2m&10,11,12&(20,0),(20,1),(20,2)\\
+2m+1&210,211,212,220&(200,3),(201,3),(202,3)
+\end{array}
+}
+\]
+
+偶数层填完只余 $20$ 下的末列与 $21,22$ 两张整表。奇数层填完只余 $221,222$ 两张整表，正好在原来两个词前各添 $22$。因此每两层重复一次，未填部分趋于零。不同的 $d$ 和不同的三指数都已将模分开，同层再由整表、单列及 (4) 的二指数区分。
+
+以 $\mu(BY)7^{-d}$ 为单位，每个偶数层和奇数层在乘入三叉权重前分别付
+\[
+\fitmath{
+4+\frac44=5,\qquad 8+\frac44=9.
+}
+\]
+
+所以六张表合计仍付 $(5+9/3)/(1-1/9)=9$，与 (2) 完全相同。现在所有四倍费用都落在整表上。删去其中一项后，须补回的部分恰为
+\[
+\fitmath{
+\begin{aligned}
+T_{d,0}&=BY7_{6^{d-1}4}3_1,\\
+T_{d,m}&=BY7_{6^{d-1}5}3_{2^{2m}0}\qquad(m\ge1),\\
+\mu(T_{d,m})&=\frac1{20\cdot7^d3^{2m+1}} .
+\end{aligned}
+}\tag{5}
+\]
+
+这里及下文，词中的幂只表示数字重复。特别地，$T_{1,0}=BY7_4 3_1$ 的测度为 $1/420$。
+
+\subsection{用十一叉补回一张整表}
+
+\textbf{定理 1 的证明。} 只改 $T_{1,0}$。先在 $B3_1$ 上列出七份输入
+\[
+\fitmath{
+\begin{aligned}
+(E_0,\ldots,E_6)=\bigl(&3_1B,3_1B',3_1 2_0,B,B',\\
+&3_1 3^\uparrow(B,B'),3_1 3^\uparrow(2_0,1)\bigr).
+\end{aligned}
+}
+\]
+
+前三份的三指数为 $1$，中间两份为 $0$，最后两份至少为 $2$。相对费用合计为 $4+6+1+3=14$。取
+\[
+\fitmath{
+\begin{aligned}
+F_i&=7_4E_i\qquad(0\le i\le6),\\
+F_7&=7_4 7^\uparrow(E_0,E_1,E_2,E_4,E_5,E_6).
+\end{aligned}
+}
+\]
+
+第八份省去相对费用为 $3$ 的 $E_3$。故八份在 $B3_1 7_4$ 上合计付 $14+11/6=95/6$。最后放入
+\[
+\fitmath{
+\begin{aligned}
+11^\uparrow\bigl(&YF_0,YF_1,YF_2,YF_3,YF_4,YF_5,YF_6,YF_7,\\
+&Y5^\uparrow(F_0,F_1,F_2,F_3),\
+ Y5^\uparrow(F_4,F_5,F_6,F_7)\bigr).
+\end{aligned}
+}\tag{6}
+\]
+
+每次重用输入，都是把固定的首位改为该首位下的箭头，相应指数从 $1$ 变为至少 $2$。因此 (6) 的模互异，并由因子 $11$ 与所有保留的模区分。十份输入共付 $(95/6)(1+1/4)=475/24$，接入十一叉后的相对费用为 $95/48$。由 (3) 和 (5)，新的倒数和为
+\[
+\fitmath{
+\frac{83}{80}-\frac{4-95/48}{420}
+=\frac{20819}{20160}.
+}
+\]
+
+七叉各层的六张表采用相同的循环，故只须截断七叉、三叉各自的递归尾及表内的二叉、五叉箭头。循环中未填的三叉前缀都落在越来越长的全 $2$ 前缀下，趋向同一条递归射线。表内箭头的起点也只有有限种。应用引理 1 即得结论。$\square$
+
+\section{同一素数在不同深度的复用}
+
+\subsection{按指数分配输入}
+
+在 (6) 中，$F_0,\ldots,F_7$ 各用了两次。一般地，若目标在 $p$ 轴上指定前缀 $w$，深度为 $d$，则可以把该前缀、各级祖先和它下面的箭头分别使用。取深度 $d-i$ 的祖先时，倒数和放大为原来的 $p^i$ 倍。取箭头时，每 $p-1$ 份合成一份，费用取平均值。
+
+固定一个目标。记 $F(S,k)$ 为按这一规则在坐标集 $S$ 上给出 $k$ 份输入的最小相对总费用。只在这一递推生成的排法中取最小值。规定 $F(\varnothing,0)=0$，$F(\varnothing,1)=1$，其余空集请求不可行。对 $p\in S$，令 $f(n)=F(S\setminus\{p\},n)$。目标在 $p$ 轴自由时取 $d=0$。于是
+\[
+\fitmath{
+F(S,k)=\min_{\substack{p\in S\\ n_0+\cdots+n_d+j=k}}
+\left\{\sum_{i=0}^d p^i f(n_i)+\frac{f((p-1)j)}{p-1}\right\}.
+}\tag{7}
+\]
+
+各组占用的 $p$ 指数为 $d,d-1,\ldots,0,\ge d+1$。每组内可独立选择下一根轴，故对 $|S|$ 归纳即知 (7) 给出的费用可达。按取到最小值的分配，依次将每组输入放到相应的分支，即可写出各叶的前缀。若只需要指定数量的输入，可以略去超出计算范围的请求。此时只用所得排法给出可达的费用上界。
+
+\subsection{把首层节点交给另一棵树}
+
+设目标在 $q$ 轴自由。将首层的 $t$ 个非递归节点依次交给素数 $p_1,\ldots,p_t$。第 $i$ 个节点上的构造必须含 $p_i$，不得含 $p_1,\ldots,p_{i-1}$。在这份构造的每个 $q$ 叉词前添上该节点的数字，就可以在节点下继续使用 $q$。这一步使模乘以 $q$，倒数和与目标质量同除以 $q$。
+
+记各节点的相对费用为 $R_i$，用 $f(k)$ 表示避开 $q,p_1,\ldots,p_t$ 所得的 $k$ 份费用。首层剩余的 $q-1-t$ 个分支直接放入输入，末支下放一个完整箭头。总费用为
+\[
+\fitmath{
+\frac1q\left(f(q-1-t)+R_1+\cdots+R_t+\frac{f(q-1)}{q-1}\right).
+}\tag{8}
+\]
+
+首层的直接输入和末支下的输入的 $q$ 指数分别为 $1$ 和至少 $2$。其余各组由首个出现的 $p_i$ 区分。这个规则保证了不同节点间的模互异。
+
+\subsection{同时改动四张表}
+
+依次取 $q=11,13,17,19$，对应 (5) 中的 $(d,m)=(1,0),(2,0),(1,1),(3,0)$。只保留不超过上限 $Q$ 的列。对每一列，基本轴为 $2,3,5,7$，辅助素数为其右侧各列的素数。按从大到小的次序将首层各一个分支交给这些辅助素数，子问题直接用完整箭头。不同列的模由所含的最小辅助素因子 $q\ge11$ 区分。
+
+用 (7)、(8) 得到以下相对费用 $t_q$。空位表示保留原排法。
+\[
+\fitmath{
+\begin{array}{c|cccc}
+Q&t_{11}&t_{13}&t_{17}&t_{19}\\\hline
+11&95/48&&&\\
+13&5939/3168&335/144&&\\
+17&93229/50688&66691/29952&587/192&\\
+19&1656823/912384&1159129/539136&170209/58752&755/216
+\end{array}
+}
+\]
+
+每处从 $4$ 降至 $t_q$，故只须从 $83/80$ 减去各列的 $(4-t_q)\mu(T_{d,m})$。例如最后一行给出
+\[
+\fitmath{
+\rho(6)\le\frac{12839391139543}{12449059983360}<1.031355 .
+}
+\]
+
+这里的素数上限只约束递归主体。引理 1 的收尾另用新素数。
+
+\section{七叉首层和尾部分别安排}
+
+\subsection{首层只取五份}
+
+第 4 节在每个七指数上放六份输入。现在只在 $7_0,\ldots,7_4$ 上依次放
+\[
+\fitmath{
+YB,\quad YB',\quad Y2_0,\quad Y3^\uparrow(B,B'),\quad
+Y5^\uparrow\bigl(B,B',2_0,3^\uparrow(B,B')\bigr).
+}
+\]
+
+这五份的相对费用合计为 $1+1+2+1+5/4=25/4$。这个数在只用 $2,3,5$ 时已不能降低。事实上，能完全落在 $BY$ 内的模须为 $2^a3^b5^c$，$a\ge2,b\ge0,c\ge1$。把全部这样的倒数相加，再除以 $\mu(BY)$，得到
+\[
+\fitmath{
+20\cdot\frac12\cdot\frac32\cdot\frac14=\frac{15}4.
+}
+\]
+
+其余各类与 $BY$ 相交的部分至多占该类的一半。要在 $BY$ 上覆盖五次，至少须付 $2\cdot5-15/4=25/4$。
+
+记 $U=BY7_5$。若盖住 $U$ 的相对费用为 $r$，与 (3) 相比，倒数和就减少
+\[
+\fitmath{
+(9-25/4-r)\mu(U)=\frac{11/4-r}{140}.
+}
+\]
+
+这里已经使用了七指数为 $1$ 的模。七指数至少为 $2$ 的各层仍可独立采用 §4.1 的排法。
+
+\subsection{十一叉的七张表}
+
+在 $U$ 上使用十一叉。首层的 $11_0,\ldots,11_6$ 各配一张表。仍以 $Y5_x^\uparrow$ 为四列，再以 $7_5 7_y^\uparrow$ 为六行。整表、单列、单行和单格分别使用
+\[
+\fitmath{
+\begin{array}{c|cccc}
+ &\mathrm{all}&\mathrm{column}&\mathrm{row}&\mathrm{cell}\\\hline
+(v_5,v_7)&(1,1)&(\ge2,1)&(1,\ge2)&(\ge2,\ge2)\\
+\mu/\mu(U)&1&1/4&1/6&1/24
+\end{array}
+}
+\]
+
+第二行的相对质量尚未乘入十一叉和三叉的权重。每个三指数上，四种形状分别依次取 (4)，下文的行列从 $0$ 编号。
+
+\textbf{三指数为 $0$。} 整表取第 $0,1,2$ 表。单列取第 $3$ 表的列 $0,1,2$。单行取第 $4$ 表的行 $0,1,2$。单格取第 $4$ 表的 $(0,3),(1,3),(2,3)$，坐标按列、行排列。余下 $63$ 格。
+
+\textbf{三指数为 $1$。} 整表依次取 $(i,w)=(5,0),(5,2),(6,0),(5,1)$。第 $3$ 表的末列、第 $4$ 表的行 $4$ 和第 $4$ 表的格 $(3,3)$ 分别在 $3_0,3_1,3_2$ 下填满。再以 (4) 的末项填第 $4$ 表的行 $5$ 在 $3_0$ 下的部分。现在只余第 $6$ 表和第 $4$ 表的行 $5$ 各自在 $3_1,3_2$ 下的部分，共 $56$ 格。
+
+\textbf{三指数 $b\ge2$。} 省去共同的 $b-2$ 个数字 $2$。在 $10,11,12$ 下，分别用前三项填第 $6$ 表和第 $4$ 表的行 $5$。在 $20$ 下，将前者分成四列，后者分成四格，各用四项填完。所余前缀为 $21,22$，形状不变。
+
+于是七份共付
+\[
+\fitmath{
+4\left(1+\frac14+\frac16+\frac1{24}\right)
++\frac{21/2}{3}+7\sum_{b\ge2}3^{-b}
+=\frac{21}2 .
+}
+\]
+
+其中 $11_5 3_1$ 上的一张整表用了 (4) 的末项。删去它，在 $U11_5 3_1$ 上接入二十三叉。另将 $U11_7,U11_8,U11_9$ 分给十九叉、十七叉、十三叉。
+
+\subsection{十一叉递归尾的十份}
+
+在 $BY$ 上取六份 $YB,Y2_0,Y,YB',H,B'$，相对费用依次为 $1,2,4,1,2,5$。前五份各接 $7_5$，再将全部六份送入 $7_5 7^\uparrow$。所得六份在 $U$ 上合计付 $10+15/6=25/2$。
+
+保留这六份，再把它们两两配入 $3^\uparrow$，最后添一份 $7_5 3^\uparrow(B,B')$。这三对都带正三指数，且五指数为零的叶子只能出现在七指数至少为 $2$ 的部分。最后一份的五指数为零且七指数为 $1$。故十份模互异，合计付
+\[
+\fitmath{
+\left(1+\frac12\right)\frac{25}2+5=\frac{95}4 .
+}
+\]
+
+在十一叉的递归分支 $11_{(10)}$ 下接入这十份的完整十一叉箭头。以 $r_q$ 表示 §6.2 中分给 $q$ 叉的相对费用，就有
+\[
+\fitmath{
+r=\frac1{11}\left(
+\frac{21}2+\frac{r_{23}-4}3+r_{19}+r_{17}+r_{13}+\frac{95}{40}
+\right).
+}\tag{9}
+\]
+
+特别地，$95/40$ 计入了十一叉从第二层开始的全部项。
+
+\subsection{把首层和尾部合在一起}
+
+计算 (9) 时按 $19,17,23,13$ 的次序处理各行。第 $q$ 行的辅助素数取排在它之后的各项和 $29$ 至 $67$ 的所有素数。每行都含 $q$ 且不含先前各行的首个素数。具体分配见附录 A.1。
+
+同时在七叉尾部取 $T_{2,0},T_{3,0},T_{2,1}$ 三处，将四倍费用的整表分别改交给 $13,17,19$，相对费用记为 $a,b,c$。第二处的质量为 $1/20580$，第三处为 $1/26460$。合起来，倒数和为
+\[
+\fitmath{
+\frac{83}{80}-\frac{11/4-r}{140}
+-\frac{4-a}{2940}-\frac{4-b}{20580}-\frac{4-c}{26460}.
+}\tag{10}
+\]
+
+首层若退回某个祖先，模中可能不再含有 $11$。此时须检查它与尾部是否用了同一模。在附录 A.1 的第一次分配中，两部分共同出现的大素因子集合只有 $\{13,17,23\}$，这里只列不小于 $11$ 的素因子。首层相应模的七指数恰为 $1$。在 $T_{2,0}$ 上先将七轴视作自由轴，最后统一左接 $64$，使七指数至少为 $2$。这就把两部分分开了。
+
+\subsection{再分出四处五倍费用}
+
+将十三叉的十二份输入写开。先取
+\[
+\fitmath{
+\begin{aligned}
+(W_0,\ldots,W_5)&=\bigl(YB,YB',Y2_0,Y,Y5^\uparrow(B,B',2_0,1),B\bigr),\\
+V_i&=7_5W_i\quad(0\le i\le5),\\
+V_6&=7_5 7^\uparrow(W_0,\ldots,W_5),\qquad V_7=7_5B'.
+\end{aligned}
+}
+\]
+
+给 $V_0,\ldots,V_6$ 以及以下四份各接 $11_9$，
+\[
+\fitmath{
+3^\uparrow(V_0,V_1),\quad 3^\uparrow(V_2,V_3),\quad
+3^\uparrow(V_5,V_7),\quad 3^\uparrow(V_4,V_6).
+}
+\]
+
+最后一份在 $11_9$ 下把 §6.3 的十份接成十一叉箭头。三组分别由三指数为零、三指数为正及十一指数至少为 $2$ 区分。于是
+\[
+\fitmath{
+r_{13}=\frac1{12}\left(15+\frac{15}6+
+\frac12\left(15+\frac{15}6+5\right)+\frac{95}{40}\right)=\frac{83}{32}.
+}
+\]
+
+按上述次序从 $0$ 编号，第 $9$ 份不含五叉条件。取 $13_9$ 以及两个三叉分支首次离开递归时的项，实际只须补回 $U11_9 13_9 3_i$，$i=0,1$。两项的相对费用都是 $5$。令二者都保留 $13_9$，分别交给 $31,29$。这样还可以在不含 $13$ 的地方再用一次 $29$。
+
+具体地，在 §6.3 把 $7_5 3^\uparrow(B,B')$ 放到编号 $8$ 的分支，取 $11_{(10,8)}3_0$ 下的一项。十七叉同样可将十四份直接输入排成上述十二份、一份五倍费用的输入及十二份合成的十三叉箭头，合计
+\[
+\fitmath{
+\frac{249}8+5+\frac{249}{8\cdot12}=\frac{1239}{32}.
+}
+\]
+
+这样又在 $U11_8 17_9 3_0$ 上得到一处五倍费用。四处替换的位置及外层素数为
+\[
+\fitmath{
+\begin{array}{c|rr}
+T&1/\mu(T)&q\\\hline
+U11_9 13_9 3_0&60060&31\\
+U11_9 13_9 3_1&60060&29\\
+U11_{(10,8)}3_0&50820&29\\
+U11_8 17_9 3_0&78540&31
+\end{array}
+}
+\]
+
+在十七叉和十九叉中，若省去 $7_5$ 的条件，则相对费用为 $7$。再将四处这样的输入集中在固定三叉数字上，依次交给 $37,37,41,43$。两处 $37$ 由是否含 $19$ 区分。以上各步在改动一项时同步调整与它共用素数的分支，所得递归主体只用到 $67$，倒数和为
+\[
+\fitmath{
+M_0=\frac{6630877607281746453594723020947095128215005988649}
+{6431604644368332571248349343074870245929779200000}
+<1.030983398 .
+}
+\]
+
+\section{按尚未填入的分支分组}
+
+\subsection{将不同来源的输入合并}
+
+(7) 在每一步先选定一根轴。若待填的分支相同，不同来源的输入也可合成一个箭头。例如，只要三叉上还缺两个非递归分支，便可以取一份刚由五叉合成的输入，再取一份直接输入，分别填入这两个分支。
+
+以 $T_{2,0}=2_{00}5_0 7_{64}3_1$ 为例。按 $3,5,7$ 的次序记录尚待填入的分支。状态 $101$ 表示三叉和七叉各留一个位置，五叉已经填好。在三叉上把首位和递归尾分开，故第一个数还可以取 $2$。各位所需的分组大小为
+\[
+\fitmath{
+\begin{array}{c|rr}
+p&w_p(1)&w_p(2)\\\hline
+3&3&2\\
+5&4&\\
+7&6&
+\end{array}
+}
+\]
+
+例如在状态 $201$，先把两份在目标三叉前缀的下一位之下合成一个箭头，得到状态 $101$ 的一份。合并三份状态 $101$ 的输入时，再分别填入三叉首位 $0,1,2$。因此状态首位为 $0,1,2$ 时，三指数分别不超过目标深度、恰好多一位、至少多两位。
+
+一般地，状态 $s$ 表示在轴 $p$ 上还须填入 $s_p$ 个位置。这个状态的基本输入在二叉上取 (4) 之一，已经填好的轴取目标前缀或祖先，其余轴在目标前缀后留出所需位置。相对费用为二叉费用乘以各祖先的放大倍数，再除以
+\[
+\fitmath{
+\prod_p\prod_{j=1}^{s_p}w_p(j).
+}
+\]
+
+同一状态按费用递增取用。令 $g(s,p)$ 表示从状态 $s$ 沿 $p$ 轴合出的组数。每组消耗 $w_p(s_p)$ 份，送一份到状态 $s-e_p$，其中 $e_p$ 为第 $p$ 轴的单位向量。若要在零状态得到 $k$ 份，状态 $s$ 所需的基本输入数恰为
+\[
+\fitmath{
+b(s)=k\,\mathbf1_{s=0}+
+\sum_{p:s_p>0}w_p(s_p)g(s,p)-\sum_p g(s+e_p,p).
+}\tag{11}
+\]
+
+越界项取零。只要每个 $b(s)$ 在零与可用数之间，按 $\sum_p s_p$ 递减的次序合并，就能得到所需的 $k$ 份。每次合并只确定分支数字。不同初始状态的指数范围不交，同一状态中又由各轴的祖先深度及二指数区分。因此全部输入的模互异。
+
+\subsection{十份输入的最小费用}
+
+仍取 $T_{2,0}$，只用 $2,3,5,7$。在目标上每命中一单位质量，若该类完全落在目标内，费用为 $1$。全体这种模至多提供
+\[
+\fitmath{
+C=2\cdot\frac32\cdot\frac54\cdot\frac76=\frac{35}8
+}
+\]
+
+份。记 $x_+=\max(x,0)$。设目标在 $p$ 轴的深度为 $a_p$，与它相交的类的深度为 $b_p$。交集质量除以目标质量为 $\prod_p p^{-(b_p-a_p)_+}$，该类总质量除以交集质量为 $\prod_p p^{(a_p-b_p)_+}$。对所有 $b_p\ge a_p$ 求第一个乘积的和即得 $C$。若固定某轴 $b_p=a_p-1$，就去掉该轴的因子 $p/(p-1)$。二叉或三叉各退一位时，费用分别为 $2,3$，相应容量为 $C/2,2C/3$。其余各类的单位费用至少为 $4$。故十份至少付
+\[
+\fitmath{
+40-3C-2\frac C2-\frac{2C}3=\frac{235}{12}.
+}
+\]
+
+下表取到等号。每个状态先有 (4) 的四种选择。首位为零时还可把三叉退回根，给 $B,B'$ 各配一份费用为 $3$ 的输入。每行取最便宜的 $b$ 份。$(p,j)$ 表示沿 $p$ 轴合出 $j$ 组。
+\[
+\fitmath{
+\begin{array}{c|rc@{\qquad}c|rc}
+s&b&(p,j)&s&b&(p,j)\\\hline
+211&4&(5,1)&101&3&(7,1)\\
+210&4&(5,1)&100&3&(3,2)\\
+201&3&(3,2)&011&6&(7,1)\\
+200&3&(3,2)&010&6&(5,2)\\
+111&4&(5,1)&001&6&(7,1)\\
+110&3&(3,1)&000&5&-
+\end{array}
+}
+\]
+
+例如 $101$ 收到 $201$ 的两份和 $111$ 的一份，连同自己的三份，恰好填满七叉的六个非递归分支。最后 $000$ 共有 $5+2+2+1=10$ 份。逐项相加得
+\[
+\fitmath{
+10+14\left(\frac14+\frac16+\frac1{24}\right)
++\frac{4+4/6+4/4+8/24}{3}
++\frac{4+4/6+8/4+8/24}{6}
+=\frac{235}{12}.
+}
+\]
+
+把十份接到十三叉首层的十个直接分支，这一处便省下 $(475/24-235/12)/(2940\cdot13)$。上述最小值仅针对给定目标和四根轴。
+
+\subsection{\texorpdfstring{从 $M_0$ 到最后的倒数和}{从 M0 到最后的倒数和}}
+
+\textbf{定理 2 的证明。} 从 §6.5 的 $M_0$ 出发，在按 (8) 分配的每条路径上，遇到第一个大于 $31$ 的外层素数就停止。共得到 $44$ 个互不包含的节点。保留每个节点的外层素数，将可用辅助素数增加到 $109$。若沿途固定了 $q_1,\ldots,q_s$ 的各一位数字，则相对费用的减少量还要乘以 $1/(q_1\cdots q_s)$ 和原目标质量。按附录 A.2 的次序重排，先后得到
+\[
+\fitmath{
+\begin{array}{l|r}
+\mathrm{step}&\text{upper bound}\\\hline
+44\ \mathrm{nodes}&1.030979243\\
+9\ \mathrm{replacements}&1.030973864\\
+7\text{-adic ancestors}&1.030968357
+\end{array}
+}
+\]
+
+随后用 (11) 重排三组输入。$U11_i$ 上的十六份按 $5$ 轴分开首位，$U11_5 3_1$ 上的十九份按 $3$ 轴分开首位，二十二份同时分开 $3,5$ 的首位。三张表分别使用 $253,257,430$ 个基本输入，相对总费用依次为
+\[
+\fitmath{
+\frac{24731}{480},\qquad\frac{16637}{288},\qquad\frac{70103}{900}.
+}
+\]
+
+第一项还可以用 §7.2 的方法核对。在 $2,3,5,7,11,13$ 六轴上，令 $C=\prod_p p/(p-1)=1001/192$。单位费用低于 $7$ 的四种情形分别为 $1,2,4,5$，容量为 $C,C/2,C/2,4C/5$。于是十六份至少付
+\[
+\fitmath{
+16\cdot7-6C-5C/2-3C/2-2\cdot4C/5=24731/480.
+}
+\]
+
+这三组与二十三叉下两处替换合用，倒数和小于 $1.030955659$。再用 §7.2 的十份输入以及七叉尾部其余八组，共省 $2114475731/357910474521600$。其余各步的分支位置见附录 A.3。每步均从上一步的精确分数减去实际节省量，得到
+\[
+\fitmath{
+\begin{array}{l|r}
+\mathrm{step}&\text{upper bound}\\\hline
+7\text{-adic tail}&1.030949751\\
+23\text{ below }17,19&1.030946145\\
+29\text{ below }17&1.030944766\\
+29,31\text{ below }23&1.030942574376\\
+4\ \mathrm{replacements}&1.030934494227
+\end{array}
+}
+\]
+
+最后在 $U11_7 19_{(16)}$ 下重排二十九叉。凡省去十一叉条件，就保留七叉首位并令三指数为零。这样七叉尾部可以在七指数为一且三指数为正时再次使用 $29$。相邻的三十一叉则按 $19$ 的指数和是否含有 $23$ 区分。十张分组表合计再省
+\[
+\fitmath{
+\frac{35536287034509281}{25105978601512833024000}.
+}
+\]
+
+于是递归主体的倒数和小于 $1.0309330787751$。以上替换都保留 (1) 中的模 $6$。第 4 节和 §6.2 的循环只沿固定的递归射线继续，(7)、(8)、(11) 各只引入有限个箭头起点。在所有轴上截断，用引理 1 取新增倒数和小于 $8\cdot10^{-13}$，即得
+\[
+\fitmath{
+\rho(\mathcal C)<1.0309330787751+8\cdot10^{-13}
+<1.030933078776 .
+\qquad\square
+}
+\]
+
+\Needspace{12\baselineskip}
+\section*{附录 A　分支表与有理数核验}
+\addcontentsline{toc}{section}{附录 A　分支表与有理数核验}
+
+\subsection*{A.1 十一叉首层的四个位置}
+\addcontentsline{toc}{subsection}{A.1 十一叉首层的四个位置}
+
+每行先写要覆盖的目标和外层素数 $q$。第三栏自左至右列出 (8) 中依次接手的素数，括号内列出该素数再交出的分支。未指定数字时，可将直接输入依次放在前面的非递归分支，再按表序分配其余各支。后续若指定了替换位置，则按该位置排列同层输入。
+\[
+\fitmath{
+\begin{array}{c|r|l}
+T&q&\mathrm{order}\\\hline
+U11_7&19&31(47,43,41,37),29(43,41,37),23(41,37)\\
+U11_8&17&29(43,41,37,31),23(41,37,31)\\
+U11_5 3_1&23&37(59,53,47,43,41),31(53,47,43,41),29(47,43,41)\\
+U11_9&13&-
+\end{array}
+}
+\]
+
+记基本轴集为 $C$，辅助素数集为 $H$。上表取 $C=\{2,3,5,7,11\}$，$H$ 按 §6.4 选取。计算 $k$ 份输入的总费用时，先令 $S=C\cup\{p\in H:p\le31\}$。在 $F(S,k)$ 和下列各项中取最小值，记为 $J(H,k)$。
+\[
+\fitmath{
+J(H\setminus\{p\},k-j)+\frac{J(H\setminus\{p\},(p-1)j)}{p-1},
+\qquad p\in H,\quad 1\le j\le k.
+}
+\]
+
+右边两项分别使用零指数和正指数。初始各行的请求上限为 $66$。在 (8) 中，直接组与末支均先从 $H$ 删去本行所有接手的素数。递归处理第 $i$ 个接手的素数时，从 $H$ 删去前 $i$ 个，再加入 $q$ 作自由轴，最后左接已指定的 $q$ 叉数字。
+
+由\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_mixed.py}{四行输入表}得到
+\[
+\fitmath{
+\begin{aligned}
+r_{19}&=\frac{104196444150957296447729706661}{33348243045513283114106880000},\\
+r_{17}&=\frac{161012062141981369388329913}{53472942065056198164480000},\\
+r_{23}&=\frac{148881107693438279997753761}{45098135697514308304896000},\qquad
+r_{13}=\frac{83}{32}.
+\end{aligned}
+}
+\]
+
+对七叉尾部取 $C=\{2,3,5,7\}$。首次分配如下，第一行先将七轴作为自由轴，再统一接入 $7_{64}$。
+\[
+\fitmath{
+\begin{array}{c|r|l|l|r}
+T&q&H&\mathrm{order}&c/\mu\\\hline
+T_{2,0}&13&17,19,23&19(23),17(23)&8188370251/3831100416\\
+T_{3,0}&17&19,23&23,19&914299/323136\\
+T_{2,1}&19&23&23&301801/90288
+\end{array}
+}
+\]
+
+代入 (9)、(10) 得
+\[
+\fitmath{
+\frac{33305132700587218287720669964407371}{32303109108466896821310770380800000}
+<1.031020.
+}
+\]
+
+§6.5 的替换依次使用\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_thirteen.py}{十三叉的两项}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_eleven_tail.py}{十一叉递归尾}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_seventeen.py}{十七叉的一项}和\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_seven_cost.py}{四处七倍费用}。最后四处的共同前缀为 $BY3_1$，下表列出须补回的其余前缀。第三栏为相应目标测度的倒数。
+\[
+\fitmath{
+\begin{array}{l|rr}
+\mathrm{prefix}&q&1/\mu\\\hline
+11_8 17_{(16,13)}7_5&37&4620\cdot17^2\\
+11_7 19_{(14)}17_{(13)}7_5&37&4620\cdot19\cdot17\\
+11_7 19_{(18,13)}7_5&41&4620\cdot19^2\\
+11_7 19_{(18,17)}17_{(13)}7_5&43&4620\cdot19^2\cdot17
+\end{array}
+}
+\]
+
+\subsection*{A.2 继续分配与指数检查}
+\addcontentsline{toc}{subsection}{A.2 继续分配与指数检查}
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_descendants.py}{继续分配的输入表} 按 A.1 的四行、§6.5 的四处五倍费用及四处七倍费用依次取节点。十三叉原行不再分配。其余十一组的节点数及各组节省量乘以 $10^{12}$ 后的下取整如下，先读左半表，再读右半表。
+\[
+\fitmath{
+\begin{array}{c|rr|c|rr}
+q&n&\lfloor10^{12}\Delta\rfloor&q&n&\lfloor10^{12}\Delta\rfloor\\\hline
+19&9&1124965&31&4&155749\\
+17&5&767999&37&1&49212\\
+23&8&979826&37&1&41977\\
+31&5&433578&41&1&49040\\
+29&4&225992&43&1&4820\\
+29&5&322173&&&
+\end{array}
+}
+\]
+
+把请求上限改为 $108$。在 (7) 中若仍有大于 $31$ 的自由轴，只试其中最小的两根，剩余一根时只试这一根。对一个外层 $q$，从可用且大于 $q$ 的素数中取最小的 $j$ 个，按递减次序接手。先向下比较两层，余下 $h=2,1$ 层时分别试 $0\le j\le5+h$，且 $j$ 不超过可用个数。$h=0$ 时使用完整箭头。固定首层选择后，对各子节点用同一办法重新选择，重选至两层。每个备选项都给出实际排法。合计节省量大于 $4155331/10^{12}$。
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_second_level.py}{五个子节点的九处替换} 中，每对 $(i,p)$ 表示把该行编号 $i$ 的输入中指定的一项交给 $p$。若原来的递归尾也用到 $p$，先扣除限制尾部输入所增加的费用。
+\[
+\fitmath{
+\begin{array}{cc|l|r}
+q&r&(i,p)&\lfloor10^{12}\Delta\rfloor\\\hline
+17&29&(15,47),(10,53)&1523003\\
+17&23&(15,43)&300809\\
+19&31&(15,53),(10,59)&1055275\\
+19&29&(15,47),(10,53)&1907373\\
+19&23&(15,43),(16,47)&592151
+\end{array}
+}
+\]
+
+接着\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_seven_ancestors.py}{重选七叉祖先}。首层中含 $11$ 或含大于 $31$ 的素因子的模，均可直接与尾部分开。其余各模先比较不小于 $13$ 的素因子集合，再比较三指数是否为零及七指数是 $0,1$ 还是至少 $2$。三行中尚须比较的组合分别有 $2,0,4$ 对。每对的最大素因子在首层的指数至少为 $2$，在尾部恰为 $1$。这一步共省 $2827763686856221/513531380485489766400$。
+
+\subsection*{A.3 分组表的读法}
+\addcontentsline{toc}{subsection}{A.3 分组表的读法}
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_carries.py}{前三张表} 按 $3,5,7,11,13$ 写出状态。每条记录的前五位为 $s$，第六位为从 $0$ 开始的轴号，最后一位为合出的组数。例如 \texttt{0000141} 表示从 $00001$ 沿 $13$ 轴合出一组。其余表在各自指定的轴序上按字典序列出非零状态，每两个数字分别为轴号与组数，一项内可以有多对。由 (11) 恢复基本输入数，再将各输入的相对费用相加。
+
+以下各行依次替换上一行中的指定部分。
+
+\begin{enumerate}
+\item \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_tail_carries.py}{七叉尾部的九组} 采用 §7.2 的方法。若两行的大素因子集合相同，另查 $23$ 的指数是否为 $1$。
+\item 在 $U11_8 17_{(15)}$ 及 $U11_7 19_{(17)}$ 下，\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_child_carries.py}{两处二十三叉} 都将五叉分成首位和后续箭头。只余三叉待填时，各有八份费用为 $1,1,2,4,5,5,7,7$ 的输入。把两份七倍输入分在不同的三叉组，便可保留原先三处替换。净省 $14259281/3953892096000$。
+\item 在 $U11_8 17_{(14)}$ 下，\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_child_29.py}{二十九叉} 中允许省去 $11$。此时七指数必须为 $1$，并且三指数为零或不含 $13$。撤掉原先的一处五叉替换后，净省仍大于 $0.000001379007$。
+\item 在 $U11_5 3_1$ 下，\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_23_descendant_carries.py}{二十三叉的第 20、21 支} 分别重排三十一叉和二十九叉。各新模含 $23$ 以及 $29,31$ 中至少一个，不含 $17,19$。此时尾部含 $29$ 或 $31$ 的模均含 $17$ 或 $19$。四组共省 $4641906911/2118423162240000$。
+\item 对 §6.5 的\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_four_cuts.py}{四处五倍费用}，前两处虽交出不同数目的分支，余下的直接输入却都是二十四份。统一左接 $13_9$，三、五、七叉各分出首位，于是两处可共用同一张表。连同递归尾和后两处，共省 $81052657963007/10031083673554944000$。
+\item \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_coupled_29.py}{最后十张表} 同时处理首层和尾部。先按 §7.3 限制三、七、十一指数，再按 $19$ 的指数及是否含 $23$ 复核三十一叉。基本输入遇到限制时，按表内指定的取舍计算费用。
+\end{enumerate}
+
+\subsection*{A.4 复算}
+\addcontentsline{toc}{subsection}{A.4 复算}
+
+在论文仓库根目录运行
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/minimum_modulus_6/verify_all.py
+\end{verbatim}
+\endgroup
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_all.py}{总核验程序} 仅用 Python 标准库，需 Python 3.10 或更高版本并启用断言。它先检查 (1)、(2) 和 §3.3 的 $3840$ 种分支组合及模指数范围，再核对各层的分组、相对费用和两层循环。自 §6.5 的十三叉替换起，程序逐次比较上一构造的最终分数与下一构造的初始分数。输出中的小数只供阅读，比较使用整数或有理数。最终分数向上取整到小数点后 $15$ 位为 $1.030933078775084$。
+
+程序按各步的输入表和指数限制核对递归主体的倒数和，不枚举收尾后的全部整数剩余类。无穷部分按几何级数计入。有限逐点覆盖由引理 1 给出。
+
+\subsection*{A.5 其余几种分配}
+\addcontentsline{toc}{subsection}{A.5 其余几种分配}
+
+以下分配可以单独使用。它们说明了固定前缀、逐层分配及两层循环各自的作用。表中各行均为递归主体的倒数和，有限化另用引理 1。
+
+先在 (2) 的七叉和五叉中分别取首次离开递归的项。在两处质量为 $1/560,1/1400$ 的目标上，原相对费用均为 $4$。用\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_weighted_arrows.py}{两组固定前缀} 分别替换为 $13/5,161837/69120$，得到
+\[
+\fitmath{
+\frac{83}{80}-\frac{4-13/5}{560}
+-\frac{4-161837/69120}{1400}
+=\frac{100040237}{96768000}.
+}
+\]
+
+再取三处较深的前缀，或让同一轴的不同深度分别选取其余坐标的次序，得到下面前两行。第三行开始改用 §6.1 的五份输入。十一叉首层直接取七份，第二层直接取九份，第三层起用完整箭头，所余四个节点分别交给 $19,17,23,13$。
+\[
+\fitmath{
+\begin{array}{c|r}
+&c\\\hline
+1&419166210319324903/405580234752000000\\
+2&1956074383641663377/1892707762176000000\\
+3&517488407348212033/501657685917696000\\
+4&28496389152624447463648093433/27626495885046265070223360000
+\end{array}
+}
+\]
+
+四行的输入依次见\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_five_patches.py}{五处替换}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_branch_cost.py}{逐指数分配}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_levels.py}{首层分开}和\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_nested.py}{固定节点下复用}。
+
+在第四行上，把 $11_5 7_5 3_1 5_{00}$ 交给二十三叉。只须补回它与 $B$ 的交。为与十一叉第二层的二十三叉分开，第二层的模若不含大于 $31$ 的素因子，就要求十一指数至少为 $2$。计入这项限制后，\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_partial.py}{两处合用} 的倒数和小于 $1.031483$。
+
+另可在 $7_{60},\ldots,7_{64}$ 上取 §6.1 的五份，在 $7_{65}$ 上取 $Y3^\uparrow(2_0,1)$。这样六份合计要付 $25/4+3=37/4$，比原先多付 $1/4$。好处是四倍费用全部集中到了 $Y7_{65}3_1^\uparrow$。取三叉词 $1,21,221$ 处与 $B$ 的交，分别交给 $13,17,19$。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py}{这一分配} 的倒数和小于 $1.031328$。§4.1 的循环免去了多付的 $1/4$，并保留了一整张可以替换的表。
+
+这两种分配另行运行
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/minimum_modulus_6/verify_density_six_partial.py
+python verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py
+\end{verbatim}
+\endgroup
+
+\Needspace{9\baselineskip}
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Pace P. Nielsen. \biblink{https://doi.org/10.1016/j.jnt.2008.09.016}{A covering system whose smallest modulus is 40}. \emph{Journal of Number Theory} \textbf{129} (2009), 640–666. \biblink{https://mathdept.byu.edu/~pace/MinimumModulus40_web.pdf}{Example 3}.
+\item Michael Filaseta and Alexandros Kalogirou. \biblink{https://arxiv.org/abs/2407.15280v1}{Covering systems with the sum of the reciprocals of the moduli close to 1}. arXiv:2407.15280v1 (2024), Theorem 1.
+\end{enumerate}
+
+\end{document}

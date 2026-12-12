@@ -1,0 +1,968 @@
+% Compile twice from this directory with XeLaTeX. Figures are local vector PDFs.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={Symmetry Breaking in Covering Systems / 覆盖系统中的对称性破缺},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Ordered recursion and squarefree covering systems, DOI: 10.5281/zenodo.25114118},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25114118}{doi:10.5281/zenodo.25114118}}
+\newtheorem{thmEN}{Theorem}
+\newtheorem{lemEN}{Lemma}
+\newtheorem{thmZH}{定理}
+\newtheorem{lemZH}{引理}
+\newcommand{\diagram}[4]{%
+  \begin{figure}[!htbp]\centering
+  \includegraphics[width=#1\linewidth]{figures/#2.pdf}\par\smallskip
+  \raggedright\small\textbf{#3.} #4
+  \end{figure}}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.65}
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\title{Symmetry Breaking in Covering Systems}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+\begin{abstract}
+Record only the branch taken on first leaving the recursive path in a $p$-ary tree. There are $p-1$ possible values. We show that squarefree covers on the shifted spectrum $P-1$ correspond exactly to almost-everywhere covers on $P$ by ordered recursion. Can every finite cover be replaced by such a cover? Examples over the integers and the Eisenstein integers show how splitting a branch after departure frees a modulus for completion. We construct a finite cover on six coordinates for which every squarefree arrangement on the shifted spectrum misses at least four cells. We then reduce the number of coordinates to five and obtain the same separation for the sequence $p_j=2^{j-1}+2$. These examples overturn our initial expectation that ordered recursion would suffice whenever a cover exists. Splitting the exits breaks this symmetry.
+
+The figures and verification program are available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, products of trees, squarefree moduli, ordered recursion, completion.
+
+\section{Introduction and ordered recursion}
+
+\textbf{Notation.} We use the product of trees and prefix notation of [1, §§2–4]. A spectrum $P=(p_1,\ldots,p_n)$ gives a product of infinite digit sequences with independent uniform digits. Trees of equal branching degree retain their labels, as in $7,{}^*7$. A class prescribes a finite prefix on each tree. Its modulus is the vector of prefix lengths, written multiplicatively using the tree labels. We require distinct nonzero vectors. The support consists of the positive coordinates. All powers are allowed unless we impose the squarefree restriction, which permits only depths zero and one. If $p_i=2$, the shifted coordinate has just one value but its label still counts towards the support.
+
+Write $0$ for the empty family and $1$ for the current cylinder. The expression $p(A_0,\ldots,A_{p-1})$ puts $A_c$ in branch $c$, numbered from zero. Write $p_w$ for a fixed word. Juxtaposition concatenates prefixes on each tree and $+$ collects the terms. In $p^\uparrow(A_0,\ldots,A_{p-2})$ repeat the same inputs at each recursive node and continue along the last branch. The single-exit arrow $p_c^\uparrow$ places $1$ only at exit $c$. In a list $Etk$ repeats the template $E$ in $k\ge1$ consecutive positions. Thus $0t4$ leaves four branches empty.
+
+An expression covers almost everywhere if the set missed by its expanded cylinders has product measure zero. We call a construction \textbf{ordered recursive} if it is a finite sum of terms of the form
+\[
+p_c^\uparrow q_d^\uparrow\cdots .
+\]
+
+Each term uses one complete single-exit arrow starting at the root of each tree in its support. At every visit to the recursive node, $p_c^\uparrow$ puts the same subexpression at exit $c$, independently of the number of recursive steps.
+
+The question arose from existence problems such as covering by odd moduli. If squarefree nonexistence on the shifted spectrum implied nonexistence with arbitrary powers, a finite box would suffice for any fixed set of coordinates. The next theorem identifies what this box tests.
+
+\begin{thmEN}
+Let $P=(p_1,\ldots,p_n)$ be a finite labelled spectrum with $p_i\ge2$ and put $Q=P-1$. A squarefree cover of $Q$ with distinct moduli exists if and only if $P$ admits an ordered recursive cover almost everywhere with distinct moduli. The minimum uncovered measure under ordered recursion on $P$ equals the minimum number of uncovered cells on $Q$ divided by the size of the box.
+
+\end{thmEN}
+
+\begin{proof}
+Replace each prescribed value by the corresponding single-exit arrow on the original tree. Removing the arrows recovers the squarefree term. A support can occur at most once on either side, since an arrow product uses every positive depth combination on its support. Apart from the null recursive ray, the exits partition each tree into $p-1$ sets of measure $\sum_{h\ge1}p^{-h}=1/(p-1)$. Independence gives equal uncovered proportions.
+\end{proof}
+
+If a squarefree cover omits a nonempty support, all moduli on that support remain free after lifting. We can then complete the cover on the original coordinates. In §2 we start with two expressions using every proper modulus and free one by splitting branches. The next results give examples where ordered recursion itself falls short.
+
+\begin{thmEN}
+Each spectrum below admits a finite cover with distinct moduli when arbitrary powers are allowed. The table gives the exact minimum number of uncovered cells in the squarefree box $Q=P-1$.
+\[
+\begin{array}{c|r}
+P & \text{Uncovered cells}\\ \hline
+(3,5,6,6,21,22)&4\\
+(3,4,6,12,12)&1\\
+(3,4,6,11,14)&2
+\end{array}
+\]
+\end{thmEN}
+
+This disproves the conjecture denoted by $\operatorname{order}P=P$, where equality means equivalence of the existence of an ordered recursive almost-everywhere cover and a finite cover.
+
+\begin{thmEN}
+Let $p_j=2^{j-1}+2$. For every finite prefix the shifted squarefree box has minimum uncovered count one. The first six original coordinates $(3,4,6,10,18,34)$ already admit a finite cover with distinct moduli and arbitrary powers.
+
+\end{thmEN}
+
+Section 3 proves the six-coordinate example, §4 gives two five-coordinate constructions and §5 treats the critical doubling sequence.
+
+\section{Branch splitting and completion}
+
+\textbf{Completion on the original coordinates.} We recall the case of [1, Theorem 2] used below. A finite expression with finitely nested arrows and distinct proper moduli, covering almost everywhere and leaving one proper modulus unused, yields a finite cover on the same trees. The multiplicity lower bound can be preserved. Here is a direct argument for the expressions below, which have an entire unused ray of depth vectors $m_0\pi_r^n$ ($n\ge0$). Here $\pi_r$ increases depth on tree $r$ by one.
+
+Fix the exit at each arrow along a leaf path. This gives finitely many families with words $u_i(p_i-1)^{k_i}v_i$ on their varying coordinates, where the exponent denotes repetition of a digit. Within one family the cylinders are disjoint, since different repetition counts separate at the earlier exit. Write $m_0=Q\pi_r^b$ with $Q$ independent of $r$. For each family varying on $r$, assign a fresh depth $a\ge b$ to each of the finitely many cells of modulus $Q$. For sufficiently large $k_r$ the words share a prefix longer than every assigned depth. Pair each cell with that prefix cut to its assigned depth. These classes use free moduli and cover the entire tail. Expand the remaining finitely many $k_r$ separately.
+
+Now all $r$-depths are bounded. For a family still varying on $t$, choose a fresh $r$-depth above this bound. Subdivide its fixed $r$-prefix to that depth. Pair the descendants with distinct positive depths on $t$ within a sufficiently long common prefix of the $t$-tail, leaving all other coordinates unrestricted. The new depth on $r$ distinguishes this batch from every earlier one. The finitely many remaining $k_t$ give families with one fewer parameter, so the procedure terminates. Each batch replaces disjoint cylinders and preserves multiplicity. A finite family has constant multiplicity on every cell of a common refinement, so the almost-everywhere bound holds everywhere.
+
+\subsection{A triple cover on four primes}
+
+Over the integers take the coordinates $2,3,5,7$. In this example the bare arrows abbreviate $2^\uparrow=2^\uparrow(1)$ and $3^\uparrow=3^\uparrow(1,2^\uparrow)$. The starting expression in [1, §6.2] is
+\[
+\begin{aligned}
+&2^\uparrow+3^\uparrow+5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
++\ &7^\uparrow\bigl(1,2^\uparrow,3^\uparrow,\,
+5_3^\uparrow,5_3^\uparrow2^\uparrow,5_3^\uparrow3^\uparrow\bigr).
+\end{aligned}
+\]
+
+The first two terms cover twice almost everywhere and use every proper modulus supported on $2,3$. The quinary and septenary terms give the third layer and use all remaining proper moduli exactly once.
+
+\diagram{.87}{third-layer-original}{Figure 1}{The third layer before splitting. Solid dots denote $1$, empty ends denote $0$ and short arrows mark recursive branches. The last three exits of the right tree pass through $5_3^\uparrow$ and continue with $1,2^\uparrow,3^\uparrow$, respectively.}
+
+Retain the first two layers. Replace the binary input at exit 1 of the quinary tree by $2_0$, put $2_0 2^\uparrow$ at the empty exit and rearrange the septenary inputs.
+\[
+\begin{aligned}
+&2^\uparrow+3^\uparrow+5^\uparrow(1,2_0,3^\uparrow,2_0 2^\uparrow)\\
++\ &7^\uparrow\bigl(
+1,2_1,2_1 2^\uparrow,3^\uparrow,\,
+5^\uparrow(0,1,0,2_1),\\
+&\hspace{8em}5^\uparrow(0,2_1 2^\uparrow,0,3^\uparrow(2_1,2_1 2^\uparrow))
+\bigr).
+\end{aligned}
+\]
+
+\diagram{1}{third-layer-split}{Figure 2}{The third layer after splitting. The left tree distributes the binary inputs over exits 1 and 3. Each of the last two exits on the right carries a quinary subtree.}
+
+On $2_0$ all four quinary exits are covered. On $2_1$ exits 1 and 3 still need covering. The first four septenary exits each cover $2_1$. At each of the last two exits the quinary subtree covers both missing exits on $2_1$. This preserves the third layer almost everywhere.
+
+Fix the depths at 5 and 7. If exactly one is positive, the pairs of binary and ternary depths are $(0,0)$, $(1,0)$, $(a,0)$ for $a\ge2$, and $(a,b)$ for $a\ge0,\ b\ge1$, each once. If both are positive, the four nonempty inputs in the last two septenary exits give
+\[
+(0,0),\qquad(1,0),\qquad(a,0)\ (a\ge2),\qquad(a,b)\ (a,b\ge1).
+\]
+
+Thus the moduli are distinct and exactly the moduli $3^b5^c7^d$ with $b,c,d\ge1$ are free. Completion with $3\cdot5\cdot7$ preserves the three layers by the multiplicity corollary of [1, §6].
+
+\subsection{The first four prime ideals of the Eisenstein integers}
+
+In $\mathbb Z[\omega]$ with $\omega^2+\omega+1=0$, the labels $3,4,7,{}^*7$ correspond to $(1-\omega),(2),(3+\omega),(3+\omega^2)$, respectively [1, §2.2]. Start with
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0t2)\\
++\ &{}^*7^\uparrow\bigl(
+1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,\,
+7^\uparrow(0t4,1,3_1^\uparrow),\,
+7^\uparrow(0t4,4_2^\uparrow,3_1^\uparrow4_2^\uparrow)
+\bigr).
+\end{aligned}
+\]
+
+The first two terms leave only $3_1^\uparrow4_2^\uparrow$. On this remainder each tree of degree seven covers its first four exits. The last two inputs then fill the four remaining intersections. Removing the arrows gives a cover of $(2,3,6,6)$ using all fifteen nonempty supports. Its lift uses every proper modulus once.
+
+\diagram{.69}{eisenstein-ordered}{Figure 3}{Ordered recursion on the four Eisenstein coordinates. The two trees of degree seven have different colours. Reading the inputs along the paths recovers the expression above.}
+
+In [2, §2] we split the branches using just these four prime ideals. In the row and column order of the next figure the expression becomes
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow\bigl(1,4_2^\uparrow,3_1,3_14_2^\uparrow,\,
+    3_13_0^\uparrow+3_13_1^\uparrow4_2^\uparrow,0\bigr)\\
++\ &{}^*7^\uparrow\bigl(1,4_2^\uparrow,3_2,3_24_2^\uparrow,3_23_1^\uparrow,3_23_1^\uparrow4_2^\uparrow\bigr)\\
++\ &7_5^\uparrow{}^*7^\uparrow(0t2,3_1,3_14_2^\uparrow,1,4_2^\uparrow).
+\end{aligned}
+\]
+
+Keep the first two terms and regroup the remaining three lines by ternary prefix. At each ternary node the two trees of degree seven give a rectangle of rows and columns.
+\[
+\begin{aligned}
+&7_0^\uparrow+7_1^\uparrow4_2^\uparrow
+    +{}^*7_0^\uparrow+{}^*7_1^\uparrow4_2^\uparrow
+    +7_5^\uparrow({}^*7_4^\uparrow+{}^*7_5^\uparrow4_2^\uparrow)\\
++\ &3\Bigl(0,7_2^\uparrow+7_3^\uparrow4_2^\uparrow
+    +7_5^\uparrow({}^*7_2^\uparrow+{}^*7_3^\uparrow4_2^\uparrow)
+    +3^\uparrow\bigl(7_4^\uparrow,7_4^\uparrow4_2^\uparrow\bigr),\\
+&\qquad {}^*7_2^\uparrow+{}^*7_3^\uparrow4_2^\uparrow
+    +3^\uparrow\bigl(0,{}^*7_4^\uparrow+{}^*7_5^\uparrow4_2^\uparrow\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.82}{eisenstein-split-rectangles}{Figure 4}{Each rectangle is attached to its ternary node. The root rectangle acts on all three branches. Hatching denotes the additional factor $4_2^\uparrow$. Dashed outlines mark the cells still uncovered on the remainder.}
+
+On $3_1 4_2^\uparrow$ the first five rows and the first two columns are covered. In the last row, branch 1 supplies columns 2 and 3, and the root supplies columns 4 and 5. On $3_2 3_1^\uparrow4_2^\uparrow$ the second tree of degree seven covers all six columns.
+
+With just one tree of degree seven present, each fixed depth on that tree and each quaternary depth use every ternary depth exactly once, in the ranges $0,1,\ge2$. When both trees occur, the ternary depth is zero or one and the quaternary depth is zero or positive. Thus the unused moduli are exactly
+\[
+3^{\ge2}4^{\ge0}7^{\ge1}{}^*7^{\ge1}.
+\]
+
+Completing with $3^2 7\,{}^*7$ gives a finite cover using only the four prime ideals.
+
+\textbf{Ordered recursion uses every proper modulus.} Remove the arrows and count in $(2,3,6,6)$. The three nonempty supports on the first two coordinates cover at most
+\[
+3+2-1+1=5<6
+\]
+
+cells. Fix a missed cell. If $r$ rows, $c$ columns and $s$ points cover its $6\times6$ fibre, then
+\[
+r,c,s\le4,\qquad (6-r)(6-c)\le s
+\quad\Longrightarrow\quad r=c=s=4.
+\]
+
+Each of the three new supports therefore needs all four old subsets. In particular the row that restricts both old coordinates determines the only possible old gap, since it must meet every missing fibre. Leaving just one old gap also requires all three old supports. Restoring the arrows uses every positive depth combination on all fifteen supports.
+
+\section{A six-coordinate counterexample}
+
+\subsection{Exactly one gap on the first four coordinates}
+
+In $Q_0=(2,4,5,5)$ insert any missing singleton classes and remove their slices. This leaves a $1\times3\times4\times4$ box. Each of the three pairs containing the first coordinate can cover at most one slice perpendicular to its other coordinate. Remove that slice or an arbitrary slice in the same direction if the class misses the box. It suffices to find a gap in the remaining $2\times3\times3$ box.
+
+The first coordinate is fixed. There are at most two lines in each direction and two points. The six lines have total length $2\cdot3+2\cdot3+2\cdot2=16$. To cover 16 cells they must be disjoint. The two families of length-three lines would then have to occupy different binary slices, each using two values of the ternary coordinate it restricts. Only one pair of ternary values remains for the two lines of length two. Thus the lines cover at most 15 cells, and two further points cannot fill the box of size 18.
+
+The following arrangement on $2,4,5,{}^*5$ attains the bound.
+\[
+\begin{aligned}
+&2(1,0)+4(1,2_1,0,0)+5(1,2_1,4_2,4_22_1,0)\\
++\ &{}^*5\bigl(1,2_1,4(0,0,5_4,1),2_14(0,0,5_4,1),5(0,0,2_1,0,1)\bigr).
+\end{aligned}
+\]
+
+The four trees contribute $1,2,4,8$ classes of distinct supports. On $2_14_2$ the first three leave $5_4$, and on $2_14_3$ they leave $5_2,5_3,5_4$. The last tree reduces the gap to $ {}^*5_45_34_32_1$.
+
+\diagram{1}{squarefree-four-axes}{Figure 5}{The squarefree starting arrangement. The two trees of degree five have different colours.}
+
+\subsection{Four unavoidable gaps in the shifted box}
+
+Suppose every distinct squarefree arrangement on a $k$-coordinate box misses a cell and some arrangement misses just one. Adjoin coordinates of sizes $s,t$. Write $L=2^k$ and $x_+=\max(x,0)$.
+
+\begin{lemEN}
+The minimum number of uncovered cells in the enlarged box is
+\[
+\bigl[(s-L)_+(t-L)_+-L\bigr]_+.
+\]
+\end{lemEN}
+
+\begin{proof}
+Fix a gap of the old arrangement. In its fibre each new class cuts out a row, a column or a point, if it meets the fibre at all. Each new support can be paired with $L$ old subsets, giving at most $L$ rows, $L$ columns and $L$ points. Removing the rows and columns leaves at least $(s-L)_+(t-L)_+$ cells, of which the points cover at most $L$.
+
+Conversely start with just one old gap. Pair distinct old subsets with $\min(s,L)$ rows, then do the same for $\min(t,L)$ columns and finally for up to $L$ points of the remaining rectangle. On each old subset prescribe the values of the gap. The three batches have different new supports and the other fibres were already covered.
+\end{proof}
+
+In $Q=(2,4,5,5,20,21)$ we have $L=16$. The minimum is $(20-16)(21-16)-16=4$ cells, of measure $1/21000$ in total. Take rows and columns numbered $0,\ldots,15$ and fill the first sixteen remaining cells in row order. The gaps are $(19,17),(19,18),(19,19),(19,20)$. If both last coordinates had size 20 the remaining $4\times4$ rectangle would be filled exactly.
+
+\subsection{Layers on a fixed prefix and on an arrow tail}
+
+Replace $2,4,5,{}^*5$ in §3.1 by $3,5,6,{}^*6$ and lift the branch lists and individual values to arrows.
+\[
+\begin{aligned}
+&3_0^\uparrow+5^\uparrow(1,3_1^\uparrow,0t2)
+  +6^\uparrow(1,3_1^\uparrow,5_2^\uparrow,5_2^\uparrow3_1^\uparrow,0)\\
++\ &{}^*6^\uparrow\bigl(
+1,3_1^\uparrow,\,
+5^\uparrow(0t2,6_4^\uparrow,1),\,
+3_1^\uparrow 5^\uparrow(0t2,6_4^\uparrow,1),\,
+6^\uparrow(0t2,3_1^\uparrow,0,1)
+\bigr).
+\end{aligned}
+\]
+
+This leaves only
+\[
+3_1^\uparrow5_3^\uparrow6_3^\uparrow{}^*6_4^\uparrow
+\]
+
+and null rays. To cover a piece of this remainder on every exit of a new tree, we need a different set of old depth vectors for each exit.
+
+Let $B$ be a product of one single-exit arrow on each of the other $k$ coordinates and put $M=2^k$. Write $\kappa$ for the maximum number of layers on a target. Each layer covers the target almost everywhere by old cylinders and no old depth vector may occur twice across all layers. The zero vector is allowed as a coefficient, becoming a proper modulus when multiplied by a positive depth on a new tree.
+
+\begin{lemEN}
+For a word $w$ of length $a$ on a $p$-ary tree and a nonrecursive digit $c$,
+\[
+\begin{aligned}
+\kappa(p_w B)&=(a+1)M+\left\lfloor\frac{M}{p-1}\right\rfloor,\\
+\kappa(p_w p_c^\uparrow B)&=(a+2)M.
+\end{aligned}
+\]
+\end{lemEN}
+
+\begin{proof}
+For each subset of the coordinates of $B$ take just the arrows on that subset. The resulting $M$ coefficients cover $B$ individually and have different supports. Pair each with the $a+1$ ancestors of $w$, including $w$ itself, to obtain $(a+1)M$ layers. For each extra layer on $p_wB$ use $p-1$ distinct coefficients multiplied respectively by $p_w p_j^\uparrow$ for $0\le j<p-1$. For $p_w p_c^\uparrow B$ multiply each of the $M$ coefficients directly by $p_w p_c^\uparrow$. All new depths on the distinguished tree exceed $a$.
+
+For the upper bound condition the product law on the target. Each layer has mass at least one when its classes are counted with multiplicity. Sum the maximum conditional cylinder mass for each depth vector. This sum factors over coordinates. On a single-exit arrow the maximum is one at depth zero and $(p-1)p^{-e}$ at depth $e\ge1$, since a depth-$e$ cylinder can lie entirely inside the exit. These sum to two. On $p_w$ the first $a+1$ depths contribute one each and the deeper terms sum to $1/(p-1)$. On $p_w p_c^\uparrow$ the same shallow terms occur and the deeper terms sum to one. Multiply by $M$ and take integer parts.
+\end{proof}
+
+\subsection{Splitting the first ternary level}
+
+The whole remainder with factor $3_1^\uparrow$ admits just 16 layers, fewer than the number of exits in either new tree. Split at the first level by writing
+\[
+3_1^\uparrow=3_1+3_2 3_1^\uparrow .
+\]
+
+The initial piece and the continuation now admit, respectively,
+\[
+(1+1)\cdot8+\left\lfloor\frac{8}{2}\right\rfloor=20,\qquad
+(1+2)\cdot8=24
+\]
+
+layers. We again use $Etm$ to repeat a template. On the target, every subproduct of the remaining old arrows has value one. Thus we may write $1t8$ for eight such inputs. Each term receives its own old coefficient, including each summand of a repeated sum.
+
+Here the coefficients are the eight subproducts of $5_3^\uparrow,6_3^\uparrow,{}^*6_4^\uparrow$. Order the subsets by binary masks with these coordinates as bits from low to high. The empty product comes first and the full product last. In written order assign each term the first coefficient whose moduli avoid those already used. Within a fixed range of ternary depths and a fixed new support this simply takes successive unused subproducts. Each contains the target on the remaining old coordinates.
+
+Add the following terms to the old arrangement.
+\[
+\begin{aligned}
+&21^\uparrow\bigl(1t8,\;3_1t8,\;3_1(3_0^\uparrow+3_1^\uparrow)t4\bigr)\\
++\ &22^\uparrow\bigl(1t8,\;3_2t8,\;3_23_1^\uparrow t5\bigr).
+\end{aligned}
+\]
+
+For example, $1t8$ uses the eight subproducts in order. The term $3_1t8$ uses them again at a different ternary depth. Each copy in $3_1(3_0^\uparrow+3_1^\uparrow)t4$ uses two coefficients, exhausting all eight. All 20 exits of the first tree cover the initial piece and all 21 of the second cover the continuation. The modulus $21\cdot22$ is unused, so [1, Theorem 2] gives a finite cover on these six coordinates.
+
+Move the ternary tree outside, keeping the coefficients already assigned. The same construction now displays the rectangular allocation on the remainder.
+\[
+\begin{aligned}
+&21^\uparrow(1t8,0t12)+22^\uparrow(1t8,0t13)\\
++\ &3\Bigl(0,\,
+   21^\uparrow(0t8,1t8,0t4)
+      +3^\uparrow\bigl(21^\uparrow(0t16,1t4)t2\bigr),\\
+&\qquad 22^\uparrow(0t8,1t8,0t5)
+      +3^\uparrow\bigl(0,22^\uparrow(0t16,1t5)\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.72}{six-axis-split-rectangles}{Figure 6}{Rows represent $21^\uparrow$ and columns represent $22^\uparrow$. At the root take the first eight rows and columns. Here and below each child shows only the region outlined by dashes above it. Branch 1 fills the remaining rows. Branch 2 continues along a ternary arrow to fill the remaining columns.}
+
+The same construction works for $u-1\le20$ and $v-1\le24$ by keeping only the required exits. With $u\le v$ and $(u-17)(v-17)>16$ in the range $u,v>17$, Lemma 1 gives the following seven counterexamples and exact squarefree gap counts in this range.
+\[
+\begin{array}{c|rrrrrrr}
+(u,v)&(20,23)&(20,24)&(20,25)&(21,22)&(21,23)&(21,24)&(21,25)\\ \hline
+\text{Gaps}&2&5&8&4&8&12&16
+\end{array}
+\]
+
+\section{Five-coordinate counterexamples}
+
+\subsection{The starting arrangement and joint allocation}
+
+On $(2,3,5)$ take
+\[
+2(1,0)+3(1,2_1,0)+5(1,2_1,3_2,2_13_2,0).
+\]
+
+The only gap is $2_13_25_4$. Every arrangement misses at least one cell. Removing three singleton slices leaves $1\times2\times4$. Remove one slice for each pair containing the first coordinate as in §3.1. In the remaining $1\times1\times3$ box the last pair and the triple cover at most one point each. Lemma 1 gives minima $(11-8)^2-8=1$ on $(2,3,5,11,11)$ and $(10-8)(13-8)-8=2$ on $(2,3,5,10,13)$.
+
+Lift the seven classes to obtain
+\[
+3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)
++6^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0).
+\]
+
+The remainder is $3_1^\uparrow4_2^\uparrow6_4^\uparrow$. Lemma 2 gives 10 layers on the first ternary piece and 12 on the continuation. A tree of degree twelve needs 11 layers, one too many for the first piece. With degrees eleven and fourteen the continuation is one layer short. Split the first piece again into $3_13_0^\uparrow$ and $3_13_1^\uparrow$ up to a null set, and allow terms involving both new trees. Intersections can now fill gaps left by entire rows and columns.
+
+Use the four subproducts of $4_2^\uparrow,6_4^\uparrow$ as coefficients in the greedy rule. Group by ternary depth $0,1,\ge2$ and by new support. In each depth range we can use four terms of each type, namely rows, columns and intersections.
+
+\subsection{Two trees of degree twelve}
+
+Add the following expression to the starting arrangement.
+\[
+\begin{aligned}
+&12^\uparrow\bigl(1t4,\;3_1t4,\;3_1(3_0^\uparrow+3_1^\uparrow)t2,\;0\bigr)\\
++\ &{}^*12^\uparrow\bigl(1t4,\;3_1+3_2,\;3_2t2,\;3_23_1^\uparrow t4\bigr)\\
++\ &12_{(10)}^\uparrow\,{}^*12^\uparrow\bigl(0t5,\;1t4,\;3_1t2\bigr).
+\end{aligned}
+\]
+
+The subscript $(10)$ denotes the single digit numbered 10. Retain each coefficient and move the ternary tree outside.
+\[
+\begin{aligned}
+&12^\uparrow(1t4,0t7)+{}^*12^\uparrow(1t4,0t7)
+  +12_{(10)}^\uparrow{}^*12^\uparrow(0t5,1t4,0t2)\\
++\ &3\Bigl(0,\,
+   12^\uparrow(0t4,1t4,0t3)+{}^*12_4^\uparrow
+   +12_{(10)}^\uparrow{}^*12^\uparrow(0t9,1t2)\\
+&\qquad +3^\uparrow\bigl(12^\uparrow(0t8,1t2,0)t2\bigr),\\
+&\qquad {}^*12^\uparrow(0t4,1t3,0t4)
+   +3^\uparrow\bigl(0,{}^*12^\uparrow(0t7,1t4)\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.72}{five-axis-split-rectangles}{Figure 7}{The two trees of degree twelve give the rows and columns. Green cells use both trees.}
+
+On $3_1$ the first ten rows are filled. Whole columns cover the first five cells of the last row and intersections supply the other six. On $3_23_1^\uparrow$ all eleven columns are filled. Each group uses at most four coefficients. Intersections have ternary depth at most one, leaving $3^2\cdot4\cdot6\cdot12\cdot{}^*12$ unused. Apply [1, Theorem 2] on these five coordinates.
+
+\subsection{Trees of degrees eleven and fourteen}
+
+Keep the starting arrangement and four coefficients of §4.1 and add
+\[
+\begin{aligned}
+&11^\uparrow\bigl(1t4,\;3_1t4,\;3_1(3_0^\uparrow+3_1^\uparrow)t2\bigr)\\
++\ &14^\uparrow\bigl(1t4,\;3_2t4,\;3_23_1^\uparrow t4,\;0\bigr)\\
++\ &14_{(12)}^\uparrow\,11^\uparrow\bigl(0t4,\;1t2,\;3_2t2,\;3_23_1^\uparrow t2\bigr).
+\end{aligned}
+\]
+
+Retain the coefficients and move the ternary tree outside.
+\[
+\begin{aligned}
+&11^\uparrow(1t4,0t6)+14^\uparrow(1t4,0t9)
+   +14_{(12)}^\uparrow11^\uparrow(0t4,1t2,0t4)\\
++\ &3\Bigl(0,\,
+   11^\uparrow(0t4,1t4,0t2)
+   +3^\uparrow\bigl(11^\uparrow(0t8,1t2)t2\bigr),\\
+&\qquad 14^\uparrow(0t4,1t4,0t5)
+   +14_{(12)}^\uparrow11^\uparrow(0t6,1t2,0t2)\\
+&\qquad +3^\uparrow\bigl(0,14^\uparrow(0t8,1t4,0)
+   +14_{(12)}^\uparrow11^\uparrow(0t8,1t2)\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.72}{eleven-fourteen-split-rectangles}{Figure 8}{Rows represent $11^\uparrow$ and columns represent $14^\uparrow$. Green cells are the intersection terms in the last column.}
+
+On $3_1$ all ten rows are covered. On $3_23_1^\uparrow$ the first twelve columns are filled. Whole rows cover the first four cells of the last column and intersections fill the other six. Each group uses at most four coefficients. Intersections at ternary depths $\ge2$ use only the first two subproducts. Complete with $3^2\cdot4\cdot6\cdot11\cdot14$. This proves Theorem 2. $\square$
+
+\section{The critical doubling sequence}
+
+Let $p_j=2^{j-1}+2$. In the squarefree box choose the coordinates in order. At step $j$ avoid the rows whose last support coordinate is $j$ and whose earlier conditions hold. There are only $2^{j-1}$ old subsets, so at most $2^{j-1}$ forbidden values. The coordinate has $2^{j-1}+1$ values. We can always continue to an uncovered point.
+
+To attain a single gap, start with the unique uncovered cell in zero dimensions. At step $j$ pair the old subsets with positions $0,\ldots,2^{j-1}-1$ in the fibre of the old gap. On each subset prescribe the values of that gap and take its assigned new position. The old subsets are distinct and every new modulus uses the new coordinate. The previously covered fibres stay covered. The unique gap has new coordinate $2^{j-1}$.
+
+Lifting the first $n$ coordinates leaves a product of single-exit arrows. By Lemma 2 the whole remainder admits $2^n$ layers, while the next tree has $2^n+1$ exits. The first four coordinates give
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)
+  +6^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0)\\
++\ &10^\uparrow\bigl(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,\,
+    6_4^\uparrow,3_1^\uparrow6_4^\uparrow,4_2^\uparrow6_4^\uparrow,
+    3_1^\uparrow4_2^\uparrow6_4^\uparrow,0\bigr).
+\end{aligned}
+\]
+
+The only remainder apart from null rays is
+\[
+3_1^\uparrow4_2^\uparrow6_4^\uparrow10_8^\uparrow
+\]
+
+Use the eight subproducts of $4_2^\uparrow,6_4^\uparrow,10_8^\uparrow$ as coefficients. In the $17\times33$ rectangle take eight rows, eight columns and eight intersections. Split the ternary arrow as
+\[
+3_1^\uparrow=3_1+3_{21}+3_{22}3_1^\uparrow .
+\]
+
+Inside $3_1$ add eight rows and then fill the last row along a ternary arrow. On $3_{21}$ fill the remaining cells of the last row. On $3_{22}3_1^\uparrow$ fill the remaining cells of the last column. With the ternary tree outside, the added terms are
+\[
+\begin{aligned}
+&18^\uparrow(1t8,0t9)+34^\uparrow(1t8,0t25)\\
++\ &18_{(16)}^\uparrow34^\uparrow(0t16,1t4,0t13)
+  +34_{(32)}^\uparrow18^\uparrow(0t8,1t3,0t5,1)\\
++\ &3\Bigl(0,\\
+&\quad 18^\uparrow(0t8,1t8,0)
+     +3^\uparrow(18_{(16)}^\uparrow t2),\\
+&\quad 34^\uparrow(0t8,1t8,0t17)
+       +18_{(16)}^\uparrow34^\uparrow(0t20,1t7,0t6)\\
+&\qquad +3\Bigl(0,\\
+&\qquad\quad 18^\uparrow(0t8,1t5,0t4)
+       +18_{(16)}^\uparrow34^\uparrow(0t27,1t5,0)
+       +3^\uparrow\bigl(18^\uparrow(0t13,1t3,0)t2\bigr),\\
+&\qquad\quad 18_{(15)}^\uparrow+34^\uparrow(0t16,1t8,0t9)
+       +34_{(32)}^\uparrow18^\uparrow(0t11,1t2,0t4)\\
+&\qquad\qquad +3^\uparrow\bigl(0,34^\uparrow(0t24,1t8,0)
+       +34_{(32)}^\uparrow18^\uparrow(0t13,1t2,0t2)\bigr)\Bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.86}{doubling-split-rectangles}{Figure 9}{Rows represent $18^\uparrow$ and columns represent $34^\uparrow$. Green cells are intersections. Omit completed rows and columns in each child, keeping the remaining cells in order. Each lower-left strip supplies twenty cells in the last row. The third branch recurses.}
+
+On $3_1$ the last row is completed by $3_1 3^\uparrow(1,1)$. On $3_{21}$ the first sixteen rows and columns are full and intersections complete the last row. On $3_{22}3_1^\uparrow$ the first thirty-two columns are full and the last is covered by rows and intersections.
+
+The two terms inside $3_1 3^\uparrow(1,1)$ use two row coefficients at every ternary depth at least two. At depth two, five rows on $3_{21}$ and one on $3_{22}$ use the other six. At each greater depth the three remaining rows on $3_{21}$ each take two exits, again using six coefficients.
+
+Apply the greedy rule of §3.4, grouping by ternary depth $0,1,2,\ge3$ and new support. Rows alone and columns alone each use eight coefficients in every range. Intersections use $8,7,7,2$, respectively. At depth one they omit the full subproduct, leaving $3\cdot4\cdot6\cdot10\cdot18\cdot34$ unused. Complete on the six original coordinates by [1, Theorem 2]. Counting the fifteen initial terms gives $15+30+32+24=101$ arrow products before finite completion. This proves Theorem 3. $\square$
+
+Five coordinates suffice for the separation. Can the same phenomenon occur on four coordinates?
+
+\section*{Appendix A. Checking the six-coordinate example}
+\addcontentsline{toc}{section}{Appendix A. Checking the six-coordinate example}
+
+From the root of the accompanying repository run
+
+\begin{verbatim}
+python -B verifier/checks/verify_exit_constructions.py
+\end{verbatim}
+
+The squarefree part of the output checks the two-coordinate fibre of the explicit starting arrangement. It gives zero gaps for $20\times20$ and four for $20\times21$. Lemma 1 proves the lower bound over all arrangements. Completion on the original coordinates gives finiteness in the unrestricted model.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\newline
+\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}.
+\item Chunyin Zhao and Jiachen Bi. \emph{Classification of Covering Systems in Cyclotomic and Maximal Real Cyclotomic Integer Rings}. \biblink{https://doi.org/10.5281/zenodo.24839657}{doi:10.5281/zenodo.24839657}.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{证明}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}{\LARGE 覆盖系统中的对称性破缺\par}\medskip{\small 中文全文\par}\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}\smallskip{\small\paperdoi\par}\end{center}
+
+\begin{abstract}
+在乘积树模型中，一棵 $p$ 叉树若只记录首次离开递归主干时所走的分支，就有 $p-1$ 个取值。把叉数逐项减一，得到记重的叉数谱 $P-1$。这个谱上存在平方自由覆盖，当且仅当原谱 $P$ 上存在有序递归的几乎处处覆盖。由此自然会问，原谱上有限覆盖的存在性，是否等价于这种有序递归覆盖的存在性？我们先用整数和爱森斯坦整数环上的两个例子说明，离开主干后继续拆分，可以腾出自收尾所需的模数。随后给出一个六坐标反例，其中原谱有有限覆盖，减一谱却无平方自由覆盖。我们进一步把反例减至五个坐标，并在无穷叉数谱 $p_j=2^{j-1}+2$ 上给出同样的反例。这些反例打破了我们原先一直相信的一个朴素想法，即只要存在覆盖，就能用有序递归来实现。因此展现了覆盖系统中对称性的破缺！
+
+图件与核验程序见配套仓库\par\noindent\url{https://github.com/Naszt/covering-system-papers}。
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，乘积树，平方自由，有序递归，自收尾。
+
+\section{引言与有序递归}
+
+\textbf{约定与记号。} 沿用 [1, §§2–4] 的乘积树与前缀记号。叉数谱 $P=(p_1,\ldots,p_n)$ 对应各轴无穷数码序列的乘积，各位数码独立均匀选取。树有标号，如 $7,{}^*7$ 是两棵不同的七叉树。一个类在每棵树上指定一个有限前缀。模数由完整深度向量确定，用树标签的乘积表示。各模互异，排除全零向量。正深度坐标的集合称为支撑。全幂模型允许任意深度，平方自由模型只取深度 $0,1$，分别表示不限制和指定一个取值。若 $p_i=2$，减一谱的对应坐标只有一个取值，仍按标号计入支撑。
+
+$0$ 表示空，$1$ 表示当前柱集。$p(A_0,\ldots,A_{p-1})$ 在第 $c$ 支放入 $A_c$，分支从零编号。$p_w$ 指定前缀 $w$。因子相接表示逐轴拼接前缀，$+$ 并列各项。$p^\uparrow(A_0,\ldots,A_{p-2})$ 在每次到达递归节点时把 $A_c$ 放入第 $c$ 支，并沿最后一支继续。$p_c^\uparrow$ 只在第 $c$ 支放 $1$。输入列里的 $Etk$ 表示连续 $k$ 支都填同一个输入模板 $E$，其中 $k\ge1$。例如 $0t4$ 留空四支。
+
+若展开后各柱集的并只漏掉一个零测集，就称它几乎处处覆盖。称一个构造是\textbf{有序递归}的，若它能写成有限个如下单项之和。
+\[
+p_c^\uparrow q_d^\uparrow\cdots .
+\]
+
+每一项在所用的每根轴上恰取一个从根开始的完整单分支箭头。以 $p_c^\uparrow$ 为例，每次回到递归节点，都在第 $c$ 支放入同一个子式。递归走过多少层，分支的用法都一样。
+
+提出减一猜想的动机是奇模覆盖等存在性问题。如果平方自由侧的排除能推回全幂侧，对于每组固定坐标，便只需考察一个有限盒。下面的等价关系说明这个有限盒对应的是有序递归。
+
+\begin{thmZH}
+设 $P=(p_1,\ldots,p_n)$ 为有标号的有限叉数谱，$p_i\ge2$，$Q=P-1$。$Q$ 有模互异的平方自由覆盖，当且仅当 $P$ 有模互异的有序递归几乎处处覆盖。更一般地，$P$ 上有序递归的最小未覆盖测度，等于 $Q$ 上最少漏格数除以 $Q$ 的总格数。
+
+\end{thmZH}
+
+\begin{proof}
+给 $Q$ 上每个单项的分支加上箭头，并把树标签换回 $P$，就得到有序递归式。去掉箭头并换回 $Q$，便得到原来的平方自由式。一个支撑在两边都至多出现一次，因为一个箭头乘积用遍该支撑上的正深度组合。除去零测的递归射线，原树每轴的 $p-1$ 个单分支箭头各占 $1/(p-1)$，恰对应减一谱的等测度格点。因此加上或去掉箭头都保留未覆盖比例。
+\end{proof}
+
+若平方自由覆盖省去一个非空支撑，提升后该支撑上的模都未用，可直接自收尾。第 2 节的两个例子从用满真模的表达式出发，靠拆分腾出未用模。下面两个定理则给出有序递归确实盖不到的情形。
+
+\begin{thmZH}
+在以下叉数谱上存在有限模互异全幂覆盖。相应 $Q=P-1$ 的平方自由模型最少恰漏下表所列格数。
+\[
+\begin{array}{c|r}
+P & \text{Uncovered cells}\\ \hline
+(3,5,6,6,21,22)&4\\
+(3,4,6,12,12)&1\\
+(3,4,6,11,14)&2
+\end{array}
+\]
+\end{thmZH}
+
+这就给出了 $\operatorname{order}P=P$ 猜想的反例，其中等号指有序递归覆盖与有限覆盖的存在性等价。
+
+\begin{thmZH}
+令 $p_j=2^{j-1}+2$。对每个有限前缀，$P-1$ 的平方自由模型最少恰漏一格。原谱的前六项 $(3,4,6,10,18,34)$ 已有有限模互异全幂覆盖。
+
+\end{thmZH}
+
+第 3 节证明原六坐标反例，第 4 节给出两组五坐标构造，第 5 节处理临界倍增谱。
+
+\section{拆分分支与自收尾}
+
+\textbf{在原坐标上自收尾。} 下面用到 [1, 定理 2] 的如下情形。有限嵌套箭头式的展开若模互异、几乎处处覆盖，且有一个真模未用，就能在原坐标上得到有限覆盖，并保持覆盖重数下界。本文各例都有一整列空模 $m_0\pi_r^n$（$n\ge0$），其中乘 $\pi_r$ 表示在第 $r$ 轴加深一层。这个情形可直接证明。
+
+固定每条叶路径上各箭头的非递归出口，得到有限个路径族。可变轴上的词形如 $u_i(p_i-1)^{k_i}v_i$，幂表示数码重复。族内不同重复次数在较早离开递归支处就已分开，故各柱集不交。写 $m_0=Q\pi_r^b$，其中 $Q$ 不含第 $r$ 轴。对每个在第 $r$ 轴可变的族，给模 $Q$ 的每个格分配一个全新的深度 $a\ge b$。当 $k_r$ 充分大时，公共前缀长于全部所配深度。把每格与公共前缀在所配深度的祖先配对，便用空模盖住整段尾。余下有限个 $k_r$ 分别列出。
+
+此时第 $r$ 轴的深度已有界。某族若仍在第 $t$ 轴可变，就选一个超过已有上界的全新 $r$ 深度，把该族固定的 $r$ 前缀细分到这一层。取充分长的 $t$ 轴尾段公共前缀，给每个后代配一个正深度互异的祖先，其余轴不加限制。新选的 $r$ 深度把这一批与此前各批区分开。余下有限个 $k_t$ 各给出少一个参数的族，故过程终止。每批只替换同族中互不相交的柱集，保持重数下界。有限族的重数在共同细分的每一格上为常数，故几乎处处的下界处处成立。
+
+\subsection{四个素数上的三重覆盖}
+
+在整数上取 $2,3,5,7$ 四根轴。本例简记 $2^\uparrow=2^\uparrow(1)$、$3^\uparrow=3^\uparrow(1,2^\uparrow)$。[1, §6.2] 中的原式为
+\[
+\begin{aligned}
+&2^\uparrow+3^\uparrow+5^\uparrow(1,2^\uparrow,3^\uparrow,0)\\
++\ &7^\uparrow\bigl(1,2^\uparrow,3^\uparrow,\,
+5_3^\uparrow,5_3^\uparrow2^\uparrow,5_3^\uparrow3^\uparrow\bigr).
+\end{aligned}
+\]
+
+$2^\uparrow+3^\uparrow$ 已经给出两重，并占用全部只含 $2,3$ 的真模。五叉和七叉部分给出第三重，也恰好用尽其余真模。
+
+\diagram{.87}{third-layer-original}{图 1}{拆分前的第三重。实心点表示 $1$，空端表示 $0$，短箭头标出递归支。右树后三个非递归分支各经过 $5_3^\uparrow$，再分别接 $1,2^\uparrow,3^\uparrow$。}
+
+保留前两层。把五叉第 $1$ 支的二叉输入拆为 $2_0$ 和 $2_0 2^\uparrow$，把后一项放进原先的空支，并相应改排七叉输入。
+\[
+\begin{aligned}
+&2^\uparrow+3^\uparrow+5^\uparrow(1,2_0,3^\uparrow,2_0 2^\uparrow)\\
++\ &7^\uparrow\bigl(
+1,2_1,2_1 2^\uparrow,3^\uparrow,\,
+5^\uparrow(0,1,0,2_1),\\
+&\hspace{8em}5^\uparrow(0,2_1 2^\uparrow,0,3^\uparrow(2_1,2_1 2^\uparrow))
+\bigr).
+\end{aligned}
+\]
+
+\diagram{1}{third-layer-split}{图 2}{拆分后的第三重。左树将二叉输入拆到第 $1,3$ 支，右树最后两支分别接一个五叉子树。}
+
+在 $2_0$ 上，五叉四支盖满。在 $2_1$ 上，五叉还缺第 $1,3$ 支。七叉的前四支在 $2_1$ 上盖满，后两支的五叉输入各自补上第 $1,3$ 支，故第三重仍成立。
+
+固定五、七进深度。只含这两根轴之一时，所用二、三进深度分别为 $(0,0)$、$(1,0)$、$(a,0)$（$a\ge2$）、$(a,b)$（$a\ge0,\ b\ge1$），各用一次。两根轴都出现时，最后两个七叉输入中的四项用到
+\[
+(0,0),\qquad(1,0),\qquad(a,0)\ (a\ge2),\qquad(a,b)\ (a,b\ge1).
+\]
+
+因此模互异，并且空出 $3^b5^c7^d$（$b,c,d\ge1$）。用模 $3\cdot5\cdot7$ 作自收尾，按 [1, §6 的推论] 保持三重。
+
+\subsection{爱森斯坦整数环的前四个素理想}
+
+在 $\mathbb Z[\omega]$ 中，令 $\omega^2+\omega+1=0$。$3,4,7,{}^*7$ 依次是素理想 $(1-\omega),(2),(3+\omega),(3+\omega^2)$ 的树标签，见 [1, §2.2]。先取
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0t2)\\
++\ &{}^*7^\uparrow\bigl(
+1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,\,
+7^\uparrow(0t4,1,3_1^\uparrow),\,
+7^\uparrow(0t4,4_2^\uparrow,3_1^\uparrow4_2^\uparrow)
+\bigr).
+\end{aligned}
+\]
+
+开头两项只留下 $3_1^\uparrow4_2^\uparrow$。在这块尾上，两棵七叉树先各盖前四个分支，再补余下的四个交点。把各箭头还原成平方自由取值，便得到 $(2,3,6,6)$ 上 15 个非空支撑的覆盖。提升后每个真模恰用一次。
+
+\diagram{.69}{eisenstein-ordered}{图 3}{爱森斯坦四轴的有序递归。两棵七叉树用颜色区分。从图上可以更直接地读出逐支的分配，读者可以自行沿各条路径读回上式。}
+
+我们在分圆域论文 [2, §2] 给出了只用原四个素理想的拆分。按下图的行列次序，可写成
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)\\
++\ &7^\uparrow\bigl(1,4_2^\uparrow,3_1,3_14_2^\uparrow,\,
+    3_13_0^\uparrow+3_13_1^\uparrow4_2^\uparrow,0\bigr)\\
++\ &{}^*7^\uparrow\bigl(1,4_2^\uparrow,3_2,3_24_2^\uparrow,3_23_1^\uparrow,3_23_1^\uparrow4_2^\uparrow\bigr)\\
++\ &7_5^\uparrow{}^*7^\uparrow(0t2,3_1,3_14_2^\uparrow,1,4_2^\uparrow).
+\end{aligned}
+\]
+
+保留开头两项，把余下三行按三叉前缀重排。每个三叉节点上的两个七叉分支可直接画成行列矩形。
+\[
+\begin{aligned}
+&7_0^\uparrow+7_1^\uparrow4_2^\uparrow
+    +{}^*7_0^\uparrow+{}^*7_1^\uparrow4_2^\uparrow
+    +7_5^\uparrow({}^*7_4^\uparrow+{}^*7_5^\uparrow4_2^\uparrow)\\
++\ &3\Bigl(0,7_2^\uparrow+7_3^\uparrow4_2^\uparrow
+    +7_5^\uparrow({}^*7_2^\uparrow+{}^*7_3^\uparrow4_2^\uparrow)
+    +3^\uparrow\bigl(7_4^\uparrow,7_4^\uparrow4_2^\uparrow\bigr),\\
+&\qquad {}^*7_2^\uparrow+{}^*7_3^\uparrow4_2^\uparrow
+    +3^\uparrow\bigl(0,{}^*7_4^\uparrow+{}^*7_5^\uparrow4_2^\uparrow\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.82}{eisenstein-split-rectangles}{图 4}{矩形放在所对应的三叉节点上。根上的矩形在三个分支上都生效，斜纹表示该块还乘 $4_2^\uparrow$。虚线框出尾上尚未覆盖的格子。}
+
+在 $3_1 4_2^\uparrow$ 上，前五行和前两列都盖满。末行的第 $2,3$ 列由第 $1$ 支补上，第 $4,5$ 列由根上的矩形补上。在 $3_2 3_1^\uparrow4_2^\uparrow$ 上，第二棵七叉树盖满六列。
+
+只用一棵七叉树时，四叉深度分为零和正两种，每种情形分别使用三叉深度 $0,1,\ge2$，各一次。两棵七叉树同时出现时，只用三叉深度 $0,1$ 与四叉深度零或正的四种搭配。因而恰好空出
+\[
+3^{\ge2}4^{\ge0}7^{\ge1}{}^*7^{\ge1}.
+\]
+
+以 $3^2 7\,{}^*7$ 为未用模作自收尾，即得只用这四个素理想的有限覆盖。
+
+\textbf{有序递归用满真模。} 去掉箭头，在 $(2,3,6,6)$ 上计数。前两轴的三种支撑至多盖
+\[
+3+2-1+1=5<6
+\]
+
+格。固定一个漏格，其 $6\times6$ 纤维若用 $r$ 行、$c$ 列、$s$ 个点盖满，则
+\[
+r,c,s\le4,\qquad (6-r)(6-c)\le s
+\quad\Longrightarrow\quad r=c=s=4.
+\]
+
+因此后两轴的三种支撑各配齐四个旧支撑。固定那一条同时限制前两轴的行，就确定了唯一的旧漏格。前两轴只漏一格也须用足三种支撑。加回箭头，十五种支撑都用遍其正深度组合。
+
+\section{六坐标反例}
+
+\subsection{前四轴恰漏一格}
+
+在 $Q_0=(2,4,5,5)$ 上补齐四个单支撑类。去掉它们后余下 $1\times3\times4\times4$ 盒。含第一轴的三个二支撑类可以各留下一张被覆盖的截面。为取得对任意配置都有效的下界，若某个截面本来没有覆盖剩余盒，从尚未使用的值中再去掉一张截面即可。于是可在 $2\times3\times3$ 子盒中检查其余类。
+
+第一轴在盒内已经固定，故三个方向各至多有两条线，另至多有两个点。六条线的总长度为 $2\cdot3+2\cdot3+2\cdot2=16$。若它们盖了 $16$ 点，须两两不交。两种长三的线因此必须各占一个不同的二叉值，并在各自限制的三叉坐标上用掉两个值。长二的线只剩下一对可用的三叉值，放不进两条。于是各线至多盖 $15$ 点，加上两个点也盖不满 $18$ 点。
+
+下面用 $2,4,5,{}^*5$ 四棵树写出取等的开局。
+\[
+\begin{aligned}
+&2(1,0)+4(1,2_1,0,0)+5(1,2_1,4_2,4_22_1,0)\\
++\ &{}^*5\bigl(1,2_1,4(0,0,5_4,1),2_14(0,0,5_4,1),5(0,0,2_1,0,1)\bigr).
+\end{aligned}
+\]
+
+四棵树依次给出 $1,2,4,8$ 个支撑互异的类。前三棵只在 $2_14_2$ 上留下 $5_4$，在 $2_14_3$ 上留下 $5_2,5_3,5_4$。最后一棵补到恰剩 ${}^*5_45_34_32_1$。
+
+\diagram{1}{squarefree-four-axes}{图 5}{前四轴的平方自由开局。两棵五叉树用颜色区分。}
+
+\subsection{平方自由侧总有四个格无法覆盖}
+
+设一个 $k$ 坐标的平方自由盒，任意模互异配置都漏点，且存在只漏一点的配置。添两轴，边长为 $s,t$。记 $L=2^k$，$x_+=\max(x,0)$。
+
+\begin{lemZH}
+新盒的最少漏格数为
+\[
+\bigl[(s-L)_+(t-L)_+-L\bigr]_+.
+\]
+\end{lemZH}
+
+\begin{proof}
+固定任意一个旧漏点。新类与它的纤维相交，须分别以一根或两根新轴给出行、列或点。每种新支撑各有 $L$ 个旧支撑可配，故各至多有 $L$ 行、$L$ 列、$L$ 点。删去那些行和列后，余格至少为 $(s-L)_+(t-L)_+$，再减至多 $L$ 个点。
+
+取一个旧盒恰漏一点的配置。依次以旧支撑配 $\min(s,L)$ 行、$\min(t,L)$ 列，再配余矩形中至多 $L$ 个点。每个旧条件取该漏点在相应支撑上的坐标值。三批的新支撑不同，其余旧纤维原已盖满。
+\end{proof}
+
+在原反例的 $Q=(2,4,5,5,20,21)$ 中，$L=16$，故最少漏 $(20-16)(21-16)-16=4$ 格，均匀测度为 $1/21000$。取编号 $0,\ldots,15$ 的行与列，再按行填余矩形的前十六点，只留下 $(19,17),(19,18),(19,19),(19,20)$。若最后两轴都是二十叉，则余下的 $4\times4$ 矩形恰好能填满。
+
+\subsection{固定前缀和箭头尾的覆盖层数}
+
+把 §3.1 式中的树 $2,4,5,{}^*5$ 依次换成 $3,5,6,{}^*6$，分叉和单支都改作箭头。
+\[
+\begin{aligned}
+&3_0^\uparrow+5^\uparrow(1,3_1^\uparrow,0t2)
+  +6^\uparrow(1,3_1^\uparrow,5_2^\uparrow,5_2^\uparrow3_1^\uparrow,0)\\
++\ &{}^*6^\uparrow\bigl(
+1,3_1^\uparrow,\,
+5^\uparrow(0t2,6_4^\uparrow,1),\,
+3_1^\uparrow 5^\uparrow(0t2,6_4^\uparrow,1),\,
+6^\uparrow(0t2,3_1^\uparrow,0,1)
+\bigr).
+\end{aligned}
+\]
+
+这样只留下
+\[
+3_1^\uparrow5_3^\uparrow6_3^\uparrow{}^*6_4^\uparrow
+\]
+
+及零测射线。为了让新树的每个非递归分支接住一块尾，需要给这些分支配互不重复的旧深度资源。
+
+设 $B$ 为其余 $k$ 根轴各取一个单分支箭头后的乘积，$M=2^k$。对一个目标，令 $\kappa$ 表示可以安排的最大覆盖层数。每层用旧坐标的柱集几乎处处盖住目标，各层合在一起不能重复旧深度向量。旧零向量可用作一个系数，乘上新轴的正深度后才成为实际模数。
+
+\begin{lemZH}
+设 $w$ 是 $p$ 叉树上长度为 $a$ 的前缀，$c$ 为非递归数码，则
+\[
+\begin{aligned}
+\kappa(p_w B)&=(a+1)M+\left\lfloor\frac{M}{p-1}\right\rfloor,\\
+\kappa(p_w p_c^\uparrow B)&=(a+2)M.
+\end{aligned}
+\]
+\end{lemZH}
+
+\begin{proof}
+对 $B$ 的每个支撑子集，只取该子集上的箭头乘积。这样得到 $M$ 个盖住 $B$ 的系数，各用不同旧支撑。将它们分别乘上 $w$ 的 $a+1$ 个祖先，得到 $(a+1)M$ 层。要补出覆盖 $p_wB$ 的额外层，每次取 $p-1$ 个不同的系数，分别乘 $p_w p_j^\uparrow$（$0\le j<p-1$），合成一层。若目标为 $p_w p_c^\uparrow B$，可直接把 $M$ 个系数各乘一次 $p_w p_c^\uparrow$。两种做法新增的 $p$ 进深度都大于 $a$。
+
+为证上界，在目标上取条件均匀测度。每一层覆盖整个目标，故总层数至多为各深度向量所能取得的最大条件质量之和。条件空间是乘积，这个和可逐轴相乘。对单分支箭头，深度零的最大条件质量为 $1$，深度 $e\ge1$ 时为 $(p-1)p^{-e}$，总和为 $2$。对 $p_w$，深度 $0,\ldots,a$ 各给出 $1$，其后的总和为 $1/(p-1)$。对 $p_w p_c^\uparrow$，相同的浅层各给出 $1$，其后的总和为 $1$。乘上其余各轴给出的 $M$，再取整数部分，得到所需上界。
+\end{proof}
+
+\subsection{拆开三叉首层}
+
+在原尾中，整个 $3_1^\uparrow$ 只能给出 $16$ 层，少于任一新树所需的分支数。按首层拆开：
+\[
+3_1^\uparrow=3_1+3_2 3_1^\uparrow .
+\]
+
+首部与后段分别可以安排
+\[
+(1+1)\cdot8+\left\lfloor\frac{8}{2}\right\rfloor=20,\qquad
+(1+2)\cdot8=24
+\]
+
+层。以下配方仍用 $Etm$ 复制分支模板。在要收的尾上，旧坐标的每个子积都取值为 $1$，所以可以把同样的输入简记为 $1t8$。写成实际剩余类时，每一项各配一个旧系数，模板是和式时按各项分别配给。
+
+本例的系数是 $5_3^\uparrow,6_3^\uparrow,{}^*6_4^\uparrow$ 的八个子积。这三轴从低到高给子积编号，空积 $1$ 排在最前，全积排在最后。按书写顺序，每项取第一个使模数族与已填各项不交的子积。这里同一三叉深度段、同一组新轴上的项，依次取本组尚未使用的子积。每个子积都包含其余旧轴上的尾。
+
+在旧开局后加上
+\[
+\begin{aligned}
+&21^\uparrow\bigl(1t8,\;3_1t8,\;3_1(3_0^\uparrow+3_1^\uparrow)t4\bigr)\\
++\ &22^\uparrow\bigl(1t8,\;3_2t8,\;3_23_1^\uparrow t5\bigr).
+\end{aligned}
+\]
+
+例如 $1t8$ 把八个子积依次放入前八支。$3_1t8$ 在新的三叉深度段重新用这八个子积。$3_1(3_0^\uparrow+3_1^\uparrow)t4$ 每支配两个子积，四支正好用完八个。第一棵树的 $20$ 支都盖住首部，第二棵的 $21$ 支都盖住后段。取未用模 $21\cdot22$，由 [1, 定理 2] 在原六轴内有限化。
+
+把三叉提到外层，旧系数仍按上式配给各项。这样写出的是同一个构造在尾上的矩形分配。
+\[
+\begin{aligned}
+&21^\uparrow(1t8,0t12)+22^\uparrow(1t8,0t13)\\
++\ &3\Bigl(0,\,
+   21^\uparrow(0t8,1t8,0t4)
+      +3^\uparrow\bigl(21^\uparrow(0t16,1t4)t2\bigr),\\
+&\qquad 22^\uparrow(0t8,1t8,0t5)
+      +3^\uparrow\bigl(0,22^\uparrow(0t16,1t5)\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.72}{six-axis-split-rectangles}{图 6}{$21^\uparrow$ 占行，$22^\uparrow$ 占列。根上先铺前八行和前八列。从本图起，下一层只画上一层虚线框内的部分。到第 $1$ 支续铺余行，到第 $2$ 支则沿三叉箭头续铺余列。}
+
+同一配方允许 $u-1\le20$、$v-1\le24$。只保留所需的非递归分支即可。约定 $u\le v$，在这个范围内结合引理 1，得到如下七组反例及各自平方自由侧的精确漏格数。
+\[
+\begin{array}{c|rrrrrrr}
+(u,v)&(20,23)&(20,24)&(20,25)&(21,22)&(21,23)&(21,24)&(21,25)\\ \hline
+\text{Gaps}&2&5&8&4&8&12&16
+\end{array}
+\]
+
+\section{五坐标反例}
+
+\subsection{旧开局与联合分配}
+
+在 $(2,3,5)$ 上取
+\[
+2(1,0)+3(1,2_1,0)+5(1,2_1,3_2,2_13_2,0).
+\]
+
+它恰漏 $2_13_25_4$。任意配置也至少漏一格。去掉三条单支撑后余 $1\times2\times4$，再为两个含第一轴的二支撑各去掉一个可覆盖的截面，留下 $1\times1\times3$。最后的二支撑和三支撑各至多盖一点。由引理 1，$(2,3,5,11,11)$ 最少漏 $(11-8)^2-8=1$ 格，$(2,3,5,10,13)$ 最少漏 $(10-8)(13-8)-8=2$ 格。
+
+提升这七类，得到
+\[
+3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)
++6^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0).
+\]
+
+余项为 $3_1^\uparrow4_2^\uparrow6_4^\uparrow$。由引理 2，三叉首部与后段分别可安排 $10,12$ 层。一棵十二叉树需要 $11$ 层，无法单独接住首部；若取十一叉、十四叉，首部够分，后段又差一层。因此把首部再拆成 $3_13_0^\uparrow$ 和 $3_13_1^\uparrow$，并允许一项同时带两棵新树。这样可以用交点补上铺行、列之后的空缺。
+
+这里用 $4_2^\uparrow,6_4^\uparrow$ 的四个子积作贪心系数。按三叉深度 $0,1,\ge2$ 和所带的新轴分组，行、列和交点在每个深度段各可填四项。
+
+\subsection{两棵十二叉树}
+
+在上面的开局后加入
+\[
+\begin{aligned}
+&12^\uparrow\bigl(1t4,\;3_1t4,\;3_1(3_0^\uparrow+3_1^\uparrow)t2,\;0\bigr)\\
++\ &{}^*12^\uparrow\bigl(1t4,\;3_1+3_2,\;3_2t2,\;3_23_1^\uparrow t4\bigr)\\
++\ &12_{(10)}^\uparrow\,{}^*12^\uparrow\bigl(0t5,\;1t4,\;3_1t2\bigr).
+\end{aligned}
+\]
+
+下标 $(10)$ 表示一个编号为 $10$ 的数码。保留各项的旧系数，把三叉提到外层。
+\[
+\begin{aligned}
+&12^\uparrow(1t4,0t7)+{}^*12^\uparrow(1t4,0t7)
+  +12_{(10)}^\uparrow{}^*12^\uparrow(0t5,1t4,0t2)\\
++\ &3\Bigl(0,\,
+   12^\uparrow(0t4,1t4,0t3)+{}^*12_4^\uparrow
+   +12_{(10)}^\uparrow{}^*12^\uparrow(0t9,1t2)\\
+&\qquad +3^\uparrow\bigl(12^\uparrow(0t8,1t2,0)t2\bigr),\\
+&\qquad {}^*12^\uparrow(0t4,1t3,0t4)
+   +3^\uparrow\bigl(0,{}^*12^\uparrow(0t7,1t4)\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.72}{five-axis-split-rectangles}{图 7}{两棵十二叉树分别占行和列，绿色格是同时使用两棵树的项。}
+
+在 $3_1$ 内补满前十行，末行的前五格已由整列盖住，其余六格由交点补齐。在 $3_23_1^\uparrow$ 内补满十一列。各组至多用四个旧系数。交点项的三叉深度至多为一，故 $3^2\cdot4\cdot6\cdot12\cdot{}^*12$ 未用。由 [1, 定理 2] 可在原五轴有限化。
+
+\subsection{十一叉与十四叉}
+
+沿用 §4.1 的开局和四个旧系数，加入
+\[
+\begin{aligned}
+&11^\uparrow\bigl(1t4,\;3_1t4,\;3_1(3_0^\uparrow+3_1^\uparrow)t2\bigr)\\
++\ &14^\uparrow\bigl(1t4,\;3_2t4,\;3_23_1^\uparrow t4,\;0\bigr)\\
++\ &14_{(12)}^\uparrow\,11^\uparrow\bigl(0t4,\;1t2,\;3_2t2,\;3_23_1^\uparrow t2\bigr).
+\end{aligned}
+\]
+
+保留各项的旧系数，把三叉提到外层。
+\[
+\begin{aligned}
+&11^\uparrow(1t4,0t6)+14^\uparrow(1t4,0t9)
+   +14_{(12)}^\uparrow11^\uparrow(0t4,1t2,0t4)\\
++\ &3\Bigl(0,\,
+   11^\uparrow(0t4,1t4,0t2)
+   +3^\uparrow\bigl(11^\uparrow(0t8,1t2)t2\bigr),\\
+&\qquad 14^\uparrow(0t4,1t4,0t5)
+   +14_{(12)}^\uparrow11^\uparrow(0t6,1t2,0t2)\\
+&\qquad +3^\uparrow\bigl(0,14^\uparrow(0t8,1t4,0)
+   +14_{(12)}^\uparrow11^\uparrow(0t8,1t2)\bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.72}{eleven-fourteen-split-rectangles}{图 8}{$11^\uparrow$ 占行，$14^\uparrow$ 占列，绿色格是末列上的交点项。}
+
+在 $3_1$ 内，十行全部盖满。在 $3_23_1^\uparrow$ 内，前十二列由整列盖满，末列的前四格由整行盖住，余下六格由交点补齐。各组至多用四个旧系数。交点项在三叉深度 $\ge2$ 时只用前两个子积，故可用 $3^2\cdot4\cdot6\cdot11\cdot14$ 自收尾。定理 2 得证。$\square$
+
+\section{临界倍增序列}
+
+令 $p_j=2^{j-1}+2$。在平方自由侧，依次选定坐标。选择第 $j$ 个值时，只需避开那些最大支撑坐标为 $j$、且旧条件已满足的类。此前的支撑只有 $2^{j-1}$ 种，至多禁去 $2^{j-1}$ 个值。由于第 $j$ 轴有 $2^{j-1}+1$ 个值，总能选出一个漏点。
+
+要恰好只漏一点，从零个坐标开始，唯一格点未覆盖。每加入一轴，在旧漏点的纤维上依次把旧轴子集与位置 $0,\ldots,2^{j-1}-1$ 配对。类在该子集上固定为旧漏点的取值，新轴取配到的位置。所得旧支撑两两不同，且新模都含新轴。原来已盖满的纤维保持覆盖，唯一漏点的新坐标为 $2^{j-1}$。
+
+提升前 $n$ 轴的标准开局，余项为各轴单分支箭头的乘积。引理 2 给出的整块覆盖层数是 $2^n$，下一根轴却有 $2^n+1$ 个非递归分支。前四项的开局为
+\[
+\begin{aligned}
+&3_0^\uparrow+4^\uparrow(1,3_1^\uparrow,0)
+  +6^\uparrow(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,0)\\
++\ &10^\uparrow\bigl(1,3_1^\uparrow,4_2^\uparrow,3_1^\uparrow4_2^\uparrow,\,
+    6_4^\uparrow,3_1^\uparrow6_4^\uparrow,4_2^\uparrow6_4^\uparrow,
+    3_1^\uparrow4_2^\uparrow6_4^\uparrow,0\bigr).
+\end{aligned}
+\]
+
+它只留下
+\[
+3_1^\uparrow4_2^\uparrow6_4^\uparrow10_8^\uparrow
+\]
+
+及零测射线。用 $4_2^\uparrow,6_4^\uparrow,10_8^\uparrow$ 的八个子积作旧系数，在 $17\times33$ 矩形上先铺八行、八列和八个交点。再把三叉尾拆为
+\[
+3_1^\uparrow=3_1+3_{21}+3_{22}3_1^\uparrow .
+\]
+
+在 $3_1$ 内续铺八行，再沿三叉补末行；在 $3_{21}$ 内补末行的余格；在 $3_{22}3_1^\uparrow$ 内补末列的余格。把三叉提到外层，收尾式为
+\[
+\begin{aligned}
+&18^\uparrow(1t8,0t9)+34^\uparrow(1t8,0t25)\\
++\ &18_{(16)}^\uparrow34^\uparrow(0t16,1t4,0t13)
+  +34_{(32)}^\uparrow18^\uparrow(0t8,1t3,0t5,1)\\
++\ &3\Bigl(0,\\
+&\quad 18^\uparrow(0t8,1t8,0)
+     +3^\uparrow(18_{(16)}^\uparrow t2),\\
+&\quad 34^\uparrow(0t8,1t8,0t17)
+       +18_{(16)}^\uparrow34^\uparrow(0t20,1t7,0t6)\\
+&\qquad +3\Bigl(0,\\
+&\qquad\quad 18^\uparrow(0t8,1t5,0t4)
+       +18_{(16)}^\uparrow34^\uparrow(0t27,1t5,0)
+       +3^\uparrow\bigl(18^\uparrow(0t13,1t3,0)t2\bigr),\\
+&\qquad\quad 18_{(15)}^\uparrow+34^\uparrow(0t16,1t8,0t9)
+       +34_{(32)}^\uparrow18^\uparrow(0t11,1t2,0t4)\\
+&\qquad\qquad +3^\uparrow\bigl(0,34^\uparrow(0t24,1t8,0)
+       +34_{(32)}^\uparrow18^\uparrow(0t13,1t2,0t2)\bigr)\Bigr)\Bigr).
+\end{aligned}
+\]
+
+\diagram{.86}{doubling-split-rectangles}{图 9}{$18^\uparrow$ 占行，$34^\uparrow$ 占列，绿色格是交点项。各支略去已盖满的行、列，余格按原顺序排列。左下两条横带各补末行的二十格，第三支递归。}
+
+在 $3_1$ 内，末行的余格由 $3_1 3^\uparrow(1,1)$ 补齐。在 $3_{21}$ 内，前十六行和前十六列盖满，末行由交点补齐。在 $3_{22}3_1^\uparrow$ 内，前三十二列盖满，末列由整行和交点盖满。
+
+在三叉深度至少为二的每一层，$3_1 3^\uparrow(1,1)$ 中的两项合用两个行系数。深度为二时，$3_{21}$ 上的五行和 $3_{22}$ 上的一行恰用余下六个。深度大于二时，$3_{21}$ 上余下三行各取两个出口，也恰用六个。
+
+沿用 §3.4 的贪心配法，按三叉深度 $0,1,2,\ge3$ 和所带的新轴分组。只用行或只用列时，每段各配八个旧系数。行列同时出现时，各段分别配 $8,7,7,2$ 个。深度为一的交点只用前七个子积，留下全积对应的模 $3\cdot4\cdot6\cdot10\cdot18\cdot34$。由 [1, 定理 2] 在原六轴自收尾。加上前四轴的十五项，共 $15+30+32+24=101$ 个箭头乘积项。定理 3 得证。$\square$
+
+五坐标反例已经成立。四个坐标能否出现同样的分离，仍是进一步的问题。
+
+\section*{附录 A　原六坐标例的复算}
+\addcontentsline{toc}{section}{附录 A　原六坐标例的复算}
+
+从配套仓库根目录运行
+
+\begin{verbatim}
+python -B verifier/checks/verify_exit_constructions.py
+\end{verbatim}
+
+输出中的平方自由部分核对原开局的两轴纤维，包括 $20\times20$ 的零漏格和 $20\times21$ 的四个漏格。全配置下界见引理 1，各全幂构造的有限性由自收尾给出。
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item Chunyin Zhao and Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\newline
+\biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}.
+\item Chunyin Zhao and Jiachen Bi. \emph{Classification of Covering Systems in Cyclotomic and Maximal Real Cyclotomic Integer Rings}. \biblink{https://doi.org/10.5281/zenodo.24839657}{doi:10.5281/zenodo.24839657}.
+\end{enumerate}
+
+\end{document}

@@ -261,7 +261,7 @@ def check_finite_union(rows, degrees=DEG, cutoff=cap):
     return lcm_degree
 
 
-def remove_contained(stages, degrees=DEG, cutoff=cap):
+def remove_contained(stages, degrees=DEG, cutoff=cap, *, retained=None):
     """Expand the finite list. Discard a class only if a retained ancestor covers it."""
     terms = []
     used_moduli = set()
@@ -297,13 +297,30 @@ def remove_contained(stages, degrees=DEG, cutoff=cap):
         for p, word in enumerate(words):
             owners[p][word] |= 1 << kept
             max_depths[p] = max(max_depths[p], len(word))
+        if retained is not None:
+            retained.append((stage, words))
         kept += 1
         counts[stage] += 1
         degree_range.append(degree)
     return counts, (degree_range[0], degree_range[-1]), sum(e*a for e,a in zip(degrees, max_depths))
 
 
-def main():
+def export_boxes(path, retained):
+    """Use one coordinate per irreducible, in the order of Section 6."""
+    names = "A B C Q1 Q2 Q3 T1 T2 T3 T4 T5 T6 T7 T8".split()
+    axes = " ".join(f"{name}={3**d}" for name, d in zip(names, DEG))
+    with open(path, "x", encoding="ascii") as stream:
+        print("axes:", axes, file=stream)
+        print("cover:", file=stream)
+        # Close tails first, then add the linear, quadratic and cubic layers.
+        ordered = sorted(retained, key=lambda item: ((item[0] + 1) % 4, item[1][::-1]))
+        for i, (_, words) in enumerate(ordered):
+            fields = [f"{name}:[{','.join(map(str, word))}]"
+                      for name, word in zip(names, words) if word]
+            print((" + " if i else "") + "box{" + ", ".join(fields) + "}", file=stream)
+
+
+def main(box_file=None):
     check_partition()
     native, quadratic = pairs_and_triple()
     cubic = cubic_modules()
@@ -316,10 +333,16 @@ def main():
     print("Total:", total, "degree range:", lo, hi)
     print("Prime factors by degree:", dict(sorted(Counter(DEG).items())))
     print(f"All 3^{lcm_degree} CRT residues covered")
-    reduced = remove_contained([native, quadratic, cubic, close])
+    retained = [] if box_file else None
+    reduced = remove_contained([native, quadratic, cubic, close], retained=retained)
     assert reduced == ([136, 642, 6223, 29], (3, 22), 60)
     print("After removing contained classes:", sum(reduced[0]), reduced)
+    if box_file:
+        export_boxes(box_file, retained)
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-box", metavar="FILE", help="write the 7030 retained classes to a new Box file")
+    main(parser.parse_args().export_box)

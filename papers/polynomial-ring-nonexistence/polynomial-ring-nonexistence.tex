@@ -1,0 +1,1623 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\hypersetup{pdftitle={No Distinct Covering Systems over F\_q[x] for q ≥ 9 / 当 q ≥ 9 时，F\_q[x] 上不存在模互异覆盖系统},pdfauthor={Chunyin Zhao},pdfsubject={Distinct polynomial moduli, DOI: 10.5281/zenodo.25112939},bookmarksnumbered=true}
+\newtheorem*{mainEN}{Theorem 1}
+\newtheorem*{mainZH}{定理 1}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25112939}{doi:10.5281/zenodo.25112939}}
+\author{Chunyin Zhao}
+\date{\small\paperdoi}
+\title{No Distinct Covering Systems\\over $\mathbb F_q[x]$ for $q\ge9$}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+
+\begin{abstract}
+We prove that for every prime power $q\ge9$ there is no finite covering of $\mathbb F_q[x]$ by residue classes with distinct nonconstant monic moduli. A second moment estimate suffices for $q\ge13$. For $q=11$ we split each fibre sum according to the total degree of the linear factors. For $q=9$ we compare the contributions of the later coordinates on the set left uncovered by the linear factors. Overlaps between classes prescribing the same first digit give an upper bound of $0.999683492425$ for the total mass.
+
+The verification programs are available at\par\noindent \url{https://github.com/Naszt/covering-system-papers}. See Appendix A.
+
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, polynomial rings, finite fields, distortion method, directional convexity.
+
+\section{Introduction}
+
+A distinct covering system over $\mathbb F_q[x]$ is a finite family of residue classes covering the ring whose moduli are pairwise distinct monic polynomials of positive degree.
+
+\begin{mainEN}
+Let $q\ge9$ be a prime power and let $m_1,\ldots,m_n\in\mathbb F_q[x]$ be pairwise distinct monic nonconstant polynomials. For arbitrary $a_1,\ldots,a_n\in\mathbb F_q[x]$ we have
+\[
+\bigcup_{j=1}^n(a_j+(m_j))\ne\mathbb F_q[x].
+\]
+\end{mainEN}
+
+The moduli may contain arbitrary powers. Distinct moduli of the same degree may occur together. Li, Wang, Wang and Yi proved a bound for the minimum degree [3] and excluded distinct coverings for $q\ge759$ [4]. Wang obtained the range $q>73$ [5]. Together with the \href{https://github.com/Naszt/covering-system-papers/tree/main/papers/polynomial-ring-constructions}{constructions for $q=2,3,4,5$}, the results in this series leave $q=7,8$.
+
+\textbf{Notation.} We use the product of trees and the prefix notation of [1, §§2–3]. By the Chinese remainder theorem we may work modulo the least common multiple of the moduli. Each monic irreducible of degree $d$ gives a tree of branching degree $p=q^d$. A residue class prescribes a prefix in each tree, of depth equal to the corresponding exponent. Its support consists of the coordinates of positive depth. We also call a class a row and the coordinate of a linear polynomial a linear coordinate.
+
+Order the coordinates by increasing degree, breaking ties arbitrarily. Write $p_i$ for the norm of coordinate $i$. Factoring $x^{q^d}-x$ gives the following relations for the number $I_q(d)$ of monic irreducibles of degree $d$.
+\[
+\sum_{k\mid d} kI_q(k)=q^d,\qquad I_q(d)\le q^d/d .
+\]
+
+Group rows by their last positive coordinate. Write $B_i$ for group $i$ and $[B_i]$ for its union. At a fixed point of the preceding coordinates, let $\alpha_i$ be the fraction of the current fibre covered by this group under its base law. We use the distortion method of Balister et al. [2], as in [1, Appendix A]. For $0\le\delta_i<1$, preserve the old marginal and distribute as much mass as possible on the uncovered part subject to the density bound $(1-\delta_i)^{-1}$. Use constant density on each of the two parts. The covered part then has conditional mass
+\[
+g_{\delta_i}(\alpha_i)=\frac{(\alpha_i-\delta_i)_+}{1-\delta_i}.
+\]
+
+Here $y_+=\max(y,0)$. Subsequent steps preserve this mass after averaging over the old points. Thus a sum of stage masses below one rules out a cover. Only finitely many coordinates and depths occur in the distortion. The bounds hold uniformly for every finite family and include the full tails in the exponents and in the degrees of irreducibles.
+
+Section 2 treats $q\ge13$. For $q=11$ we first avoid every row supported on linear factors and then use moments of orders one to three in each remaining group. For $q=9$ we need joint estimates for the mass left uncovered on the linear coordinates and the mass that later groups can cover there.
+
+\section{\texorpdfstring{A second moment estimate for $q\ge13$}{A second moment estimate for q >= 13}}
+
+\subsection{Coordinates of equal degree}
+
+Let $F$, initially one, bound the sum of intersection weights for ordered pairs of old exponent vectors. At a coordinate of norm $p$ there are $2h+1$ pairs of depths with maximum $h$. Compatible prefixes intersect in the longer prefix, and incompatible ones have empty intersection. Expand the square of the sum of the fibre lengths of the active rows. Each exponent vector occurs at most once. Since $g_\delta(a)\le a^2/(4\delta(1-\delta))$, the mass bound and update are
+\[
+\frac{F}{4\delta(1-\delta)(p-1)^2},\qquad
+F\ \longleftarrow\ Fv,\qquad
+v=1+\frac{3p-1}{(1-\delta)(p-1)^2}.
+\]
+
+The two positive exponents at the current coordinate give $(p-1)^{-2}$. The quantity $v-1$ is $\sum_{h\ge1}(2h+1)p^{-h}/(1-\delta)$. For $n$ consecutive coordinates of equal norm with a common parameter, the total bound and final value are
+\[
+F\frac{v^n-1}{4\delta(3p-1)},\qquad Fv^n .
+\]
+
+For $q\ge23$ put $\delta=0.189$ and $C=3/(1-\delta)$. With $y=1/p\le1/23$, expansion gives $(1-y)^2(1+Cy/2)\ge1-y/3$, whence $v\le1+Cy+(Cy)^2/2\le e^{Cy}$. Put $H_j=\sum_{k=1}^j1/k$. Since $I_q(d)\le q^d/d$, the total mass is at most
+\[
+\sum_{d\ge1}\frac{e^{CH_{d-1}}(e^{C/d}-1)}{4\delta(3\cdot23^d-1)}<0.973 .
+\]
+
+From the ninth term onward the ratio of successive terms is less than $e^{C/9}/23<1/14$. For the first nine terms bound each $e^{C/d}$ by its Taylor sum through degree 36 plus $C/(37d-C)$ times the last term.
+
+\subsection{Events on pairs of linear coordinates}
+
+For $q=13,16,17,19$ first treat all linear coordinates together. On each one delete every pure-power class and condition the uniform law on what remains. The deleted fraction is at most $1/(q-1)$ and the coordinates remain independent. Let $L_{ij}$ be the union of the rows supported on exactly the two linear coordinates $i,j$. Each pair of positive exponents occurs at most once, so
+\[
+\mathbb P(L_{ij})\le\frac1{(q-2)^2}\le x(1-x)^{2q-4}.
+\]
+
+The table below specifies $x$. Each event shares a coordinate with at most $2q-4$ others. By the Lovász local lemma we may condition on avoiding all $L_{ij}$. Indeed, given avoidance of any collection of other events, the conditional probability of a single event is at most $x$. Induct on the size of the collection. First avoid the non-neighbours, which leaves the probability unchanged by independence. Avoiding the neighbours one at a time gives a denominator at least $(1-x)^{2q-4}$ by induction.
+
+The same argument increases the probability of a cylinder restricting $s$ linear coordinates by a factor at most $(1-x)^{-m(s)}$, where $m(s)=\binom q2-\binom{q-s}2$. The remaining rows on linear factors alone involve at least three coordinates. Summing over their supports and then over supports of pairs of exponent vectors gives, respectively, the initial mass bound and second moment factor
+\[
+\eta=\sum_{s=3}^q\binom qs\frac{(1-x)^{-m(s)}}{(q-2)^s},\qquad
+F=\sum_{s=0}^q\binom qs(1-x)^{-m(s)}
+\left(\frac{3q-1}{(q-1)(q-2)}\right)^s .
+\]
+
+Apply §2.1 to degrees 2 through 20 with $\delta=0.3$. Take $\delta=1/2$ thereafter. Including the tail from §2.3 gives the strict upper bounds below.
+\[
+\begin{array}{c|cc}
+q & x & \text{Total mass}\\ \hline
+13 & 0.0105 & 0.911\\
+16 & 0.0062 & 0.635\\
+17 & 0.0060 & 0.600\\
+19 & 0.0050 & 0.528
+\end{array}
+\]
+
+\subsection{A common tail bound from degree 21}
+
+Let $q\ge11$ and write $T_2$ for the second moment factor after degree 20. We allow prior deletion of all pure powers. A cylinder of depth $h\ge1$ then has mass at most $\tau_p(h)=(p-1)/(p^h(p-2))$, so
+\[
+\sum_{h\ge1}(2h+1)\tau_p(h)=\frac{3p-1}{(p-1)(p-2)}\le\frac5p,\qquad
+\frac1{(p-2)^2}\le\frac2{p^2}.
+\]
+
+Put $\delta=1/2$. Each degree block multiplies the second moment factor by at most $e^{10/d}$. Since $\sum_{k=21}^{d-1}1/k\le\log((d-1)/20)$, the mass of block $d$ is at most $T_2t_d$, where
+\[
+t_d=\left(\frac{d-1}{20}\right)^{10}\frac{2e^{10/d}}{dq^d},\qquad
+\frac{t_{d+1}}{t_d}<\frac1q\left(\frac{21}{20}\right)^{10}<\frac16 .
+\]
+
+Using $e^{10/21}\le21/11$ gives $\sum_{d\ge21}T_2t_d\le12T_2/(55q^{21})$. This proves the theorem for $q\ge13$.
+
+\section{\texorpdfstring{Truncation by total linear degree for $q=11$}{Truncation by total linear degree for q=11}}
+
+A row with a large total degree in its linear factors has small probability of being active at a given stage. We use the first moment for these rows and the second or third moment for the others. The cutoff determines which estimate to apply. All exponents are included.
+
+\subsection{Conditioning the linear coordinates}
+
+Suppose a cover exists. Minimize first the number of classes and then the sum of all exponents. Its moduli are closed under taking nonconstant divisors, since replacing a class by an ancestor of unused modulus would decrease the sum. Classes with distinct comparable moduli are disjoint, since otherwise the finer class could be deleted. In particular every coordinate used has a class of prime modulus.
+
+Delete the prime-modulus classes. Under the conditional uniform law the mass of an allowed prefix of depth $h\ge1$ is
+\[
+w_p(h)=\frac1{(p-1)p^{h-1}},\qquad w_p(0)=1.
+\]
+
+On nonlinear coordinates also delete the remaining pure-power classes. Their conditional mass is at most $1/(p-1)^2$. Hence the new law satisfies
+\[
+\nu_p([w])\le\tau_p(|w|),\qquad
+\tau_p(h)=\frac{p-1}{p^h(p-2)},\qquad
+x_p:=\sum_{h\ge1}\tau_p(h)=\frac1{p-2}.
+\]
+
+Each conditional space is nonempty and the base law remains a product.
+
+Take the eleven linear coordinates as the initial block. Include unused linear coordinates and remove an arbitrary first digit on each of them. For $\varnothing\ne S\subseteq[11]$ let $E_S$ be the union of the remaining rows with support exactly $S$. Distinctness gives
+\[
+\mathbb P(E_S)\le
+\begin{cases}
+u=1/100,&|S|=1,\\
+x^{|S|},\quad x=11/100,&|S|\ge2.
+\end{cases}
+\]
+
+A singleton row has depth at least two. Events on disjoint supports are independent. We use the Shearer polynomial to bound cylinder probabilities after avoiding all $E_S$.
+
+For the complete family on $n$ coordinates the polynomial depends only on $n$. Separating the supports containing the first coordinate gives
+\[
+Z_0=1,\qquad
+Z_n=(1-u)Z_{n-1}-\sum_{s=2}^n\binom{n-1}{s-1}x^sZ_{n-s}.
+\]
+
+Writing $Z_n=z_n/100^n$ gives
+\[
+z_0=1,\qquad
+z_n=99z_{n-1}-\sum_{s=2}^n\binom{n-1}{s-1}11^sz_{n-s}.
+\]
+
+Integer recursion verifies $z_0,\ldots,z_{11}>0$ and
+\[
+Z_{11}=\frac{2408105180286622429250}{100^{11}}>0.24081051802866.
+\]
+
+Every subfamily also has positive Shearer polynomial. Starting with the full family, deleting an event $S$ increases the polynomial by the probability bound for $E_S$ times a polynomial on the complementary coordinates. The latter is positive by induction on the number of coordinates.
+
+Put $E=\bigcap_SE_S^{\mathsf c}$ and $\mu_L=\mathbb P(\,\cdot\mid E)$. A linear cylinder $C$ with support of size $s$ and positive depths $h_i$ satisfies
+\[
+\boxed{\mu_L(C)\le A_s\prod_{i:h_i>0}w_{11}(h_i),\qquad
+A_s=\frac{Z_{11-s}}{Z_{11}}.}
+\]
+
+To see this, write $p_v$ for the probability bound of event $v$, and let $N[v]$ consist of $v$ and its neighbours. Write $P(\mathcal T)$ for the probability of avoiding a family $\mathcal T$. Let $Q(\mathcal T)$ sum $\prod_v(-p_v)$ over its subfamilies of pairwise disjoint supports, including the empty product. Expanding $Q$ according to the presence of $v$ gives by induction
+\[
+\frac{P(\mathcal T)}{P(\mathcal T\setminus\{v\})}
+\ge\frac{Q(\mathcal T)}{Q(\mathcal T\setminus\{v\})}.
+\]
+
+Indeed, divide $P(\mathcal T)\ge P(\mathcal T-v)-p_vP(\mathcal T-N[v])$ by $P(\mathcal T-v)$ and multiply the ratio inequalities for smaller families along a deletion chain. Taking $\mathcal T$ to be the full family and $\mathcal W$ the events disjoint in support from $C$, we get
+\[
+\mathbb P(C\mid E)\le\mathbb P(C)\frac{P(\mathcal W)}{P(\mathcal T)}
+\le\mathbb P(C)\frac{Q(\mathcal W)}{Q(\mathcal T)}
+=\mathbb P(C)A_s.
+\]
+
+All rows on linear factors alone and all nonlinear pure powers now have measure zero. Distort the nonlinear coordinates starting at $i=12$. Every remaining row has a nonzero old exponent vector at its stage. From now on $B_i$ contains only these rows.
+
+\subsection{Truncated moments}
+
+For an ordered tuple of $\ell$ linear exponent vectors $\mathbf e^{(1)},\ldots,\mathbf e^{(\ell)}$, put
+\[
+h_k=\max_a e_k^{(a)},\qquad s=\#\{k:h_k>0\},\qquad
+W_\ell=A_s\prod_{k:h_k>0}w_{11}(h_k).
+\]
+
+Zero vectors are allowed. The cylinder bound applies to intersections of compatible prefixes. Incompatible prefixes contribute zero. Thus $W_\ell$ bounds the probability in either case.
+
+Define the full moment and the moment truncated by total linear degree by
+\[
+F_\ell=\sum_{\mathbf e^{(1)},\ldots,\mathbf e^{(\ell)}}W_\ell,\qquad
+L_\ell(D)=\sum_{\substack{|\mathbf e^{(a)}|\le D\\1\le a\le\ell}}W_\ell,
+\qquad |\mathbf e|=\sum_{k=1}^{11}e_k.
+\]
+
+The subscript of $F_\ell$ denotes the moment order. Set $F_0=L_0(D)=1$ and $L_\ell(\infty)=F_\ell$. The positive-depth contribution at one linear coordinate is
+\[
+r_\ell^L=\sum_{h\ge1}\big((h+1)^\ell-h^\ell\big)w_{11}(h),\qquad
+(r_1^L,r_2^L,r_3^L)=\left(\frac{11}{100},\frac{352}{1000},\frac{9086}{10000}\right).
+\]
+
+Thus
+\[
+F_\ell=\sum_{s=0}^{11}\binom{11}{s}A_s(r_\ell^L)^s.
+\]
+
+For the truncated moments put
+\[
+K_\ell(z_1,\ldots,z_\ell)
+=\sum_{\mathbf a\ne0}w_{11}(\max a_j)\prod_jz_j^{a_j},
+\]
+
+Coefficient extraction gives
+\[
+L_\ell(D)=\sum_{0\le n_1,\ldots,n_\ell\le D}
+[z_1^{n_1}\cdots z_\ell^{n_\ell}]
+\sum_{s=0}^{11}\binom{11}{s}A_sK_\ell^s.
+\]
+
+Only powers through $D$ in each variable are needed. All weights are nonnegative and the omitted terms are accounted for by the full moments. For example,
+\[
+F_3\approx3807.76756,\qquad L_3(3)\approx605.39572,\qquad
+F_1-L_1(3)\approx0.31610643.
+\]
+
+The cutoff substantially reduces the third moment at the expense of a small first moment contribution.
+
+\subsection{A bound for one stage}
+
+Let $p=p_i$. Write $C_A$ for the projection of row $A$ onto the preceding coordinates and $\mathbf e_L(A)$ for its linear exponent vector. Split the fibre sum into
+\[
+\begin{aligned}
+&\beta_{\le D}(x)=\sum_{\substack{A\in B_i\\|\mathbf e_L(A)|\le D}}
+\tau_p(e_i(A))\mathbf1_{C_A}(x),\\
+&\beta_{>D}(x)=\sum_{\substack{A\in B_i\\|\mathbf e_L(A)|>D}}
+\tau_p(e_i(A))\mathbf1_{C_A}(x).
+\end{aligned}
+\]
+
+Under the base law after pure-power deletion, the covered fraction satisfies $\widetilde\alpha_i\le\beta_{\le D}+\beta_{>D}$. By §1 its distorted mass is $g_\delta(\widetilde\alpha_i)$, where
+\[
+g_\delta(a)=\frac{(a-\delta)_+}{1-\delta}.
+\]
+
+For $a,b\ge0$ and $m\ge2$ we have
+\[
+g_\delta(a+b)\le g_\delta(a)+\frac b{1-\delta},\qquad
+g_\delta(a)\le C_{m,\delta}a^m,\qquad
+C_{m,\delta}=\frac{(m-1)^{m-1}}{m^m\delta^{m-1}(1-\delta)}.
+\]
+
+Maximizing $(a-\delta)/a^m$ gives the latter constant at $a=m\delta/(m-1)$. These bounds hold even for loads above one. Consequently
+\[
+\widetilde{\mathbb P}_i([B_i])\le
+C_{m,\delta}\mathbb E\beta_{\le D}^{\,m}
++\frac{\mathbb E\beta_{>D}}{1-\delta}.
+\]
+
+Summing $((h+1)^\ell-h^\ell)\tau_p(h)$ over $h\ge1$ gives the nonlinear contributions
+\[
+r_1(p)=\frac1{p-2},\qquad
+r_2(p)=\frac{3p-1}{(p-1)(p-2)},\qquad
+r_3(p)=\frac{7p^2-2p+1}{(p-1)^2(p-2)}.
+\]
+
+For the preceding nonlinear coordinates put
+\[
+N_{\ell,i-1}=\prod_{12\le j<i}\left(1+\frac{r_\ell(p_j)}{1-\delta_j}\right),
+\qquad N_{0,i-1}=1.
+\]
+
+Integrate out the later coordinates first. Each restricted coordinate costs at most $\tau_p(h)/(1-\delta)$, and an unrestricted one integrates to one. Apply the $A_s$ bound to the linear block. The total comparison weight for shallow $\ell$-tuples is therefore $L_\ell(D)N_{\ell,i-1}$.
+
+Each row must have a nonzero old vector. Inclusion-exclusion within this nonnegative sum gives
+\[
+H_{m,i}(D)=\sum_{\ell=0}^m(-1)^{m-\ell}\binom m\ell L_\ell(D)N_{\ell,i-1}.
+\]
+
+Setting a row to zero preserves the other rows' degree restrictions and the maxima of the remaining depths. Thus the inclusion-exclusion is an identity between sums of comparison weights. Summing each positive current exponent gives $x_p$. Distinctness now yields
+\[
+\mathbb E\beta_{\le D}^{\,m}\le\frac{H_{m,i}(D)}{(p-2)^m},\qquad
+\mathbb E\beta_{>D}\le\frac{(F_1-L_1(D))N_{1,i-1}}{p-2}.
+\]
+
+The initial values and updates are
+\[
+\eta_{11}=0,\qquad N_{\ell,11}=1\quad(0\le\ell\le3),
+\]
+\[
+\boxed{\begin{aligned}
+\eta_i&=\eta_{i-1}
++\frac{C_{m,\delta_i}}{(p_i-2)^m}H_{m,i}(D)
++\frac{(F_1-L_1(D))N_{1,i-1}}{(p_i-2)(1-\delta_i)},\\
+N_{\ell,i}&=N_{\ell,i-1}\left(1+\frac{r_\ell(p_i)}{1-\delta_i}\right),\qquad 1\le\ell\le3.
+\end{aligned}}
+\]
+
+Here $m\in\{2,3\}$ and $D$ may vary by stage, and $\eta_i$ bounds the accumulated covered mass. Inserting unused irreducibles enlarges the nonnegative sums, so we may enumerate all irreducibles.
+
+For $n$ consecutive coordinates of equal norm and common parameters $(\delta,m,D)$ put
+\[
+a_\ell=1+\frac{r_\ell(p)}{1-\delta},\qquad
+S_0(n)=n,\qquad S_\ell(n)=\sum_{t=0}^{n-1}a_\ell^t.
+\]
+
+In the one-step cost replace each initial $N_\ell$ by $N_\ell S_\ell(n)$ to get the block cost. The final state is $N_\ell a_\ell^n$.
+
+\subsection{Parameters and total mass}
+
+Process the rows of the table in order within each degree. The choice $D=\infty$ uses the full moment.
+\[
+\begin{array}{c|rccc}
+d & \text{Count} & \delta & m & D\\ \hline
+2 & 14 & 0.163 & 3 & 3\\
+2 & 14 & 0.203 & 2 & 4\\
+2 & 14 & 0.259 & 2 & 4\\
+2 & 13 & 0.333 & 2 & 4\\
+3 & 110 & 0.225 & 2 & 7\\
+3 & 110 & 0.266 & 2 & 7\\
+3 & 110 & 0.318 & 2 & 7\\
+3 & 110 & 0.382 & 2 & 6\\
+4 & 908 & 0.304 & 3 & 7\\
+4 & 908 & 0.380 & 3 & 7\\
+4 & 907 & 0.361 & 2 & 10\\
+4 & 907 & 0.421 & 2 & 10\\
+5 & 32208 & 0.416 & 3 & 9\\
+6 & 295020 & 0.445 & 3 & \infty\\
+7 & 2783880 & 0.468 & 3 & \infty\\
+8,9 & I_{11}(d) & 0.5 & 3 & \infty\\
+10\le d\le20 & I_{11}(d) & 0.5 & 2 & \infty
+\end{array}
+\]
+
+The counts follow from $\sum_{k\mid d}kI_{11}(k)=11^d$. Outward rounding gives the following upper bounds for the finite blocks.
+\[
+\begin{array}{c|r}
+d & \text{Cumulative mass}\\ \hline
+2 & 0.689435360124778\\
+3 & 0.919369789519174\\
+4 & 0.966439996639660\\
+5 & 0.971396532154692\\
+7 & 0.971696055861581\\
+20 & 0.971698626390677
+\end{array}
+\]
+
+By §2.3 the tail from degree 21 is at most $12F_2N_2/(5\cdot11^{22})<9.620646933\cdot10^{-16}$, with $N_2$ evaluated after degree 20. Hence
+\[
+\eta<0.971698626390678<1 .
+\]
+
+This contradicts coverage of the conditional space.
+
+\section{\texorpdfstring{Linear coordinates and first-digit overlaps for $q=9$}{Linear coordinates and first-digit overlaps for q=9}}
+
+After deletion of pure powers, each linear coordinate has eight available first digits and exactly eight other linear coordinates as neighbours. Consider the rows whose moduli are products of two distinct linear factors. If all eight rows at a coordinate prescribe different digits, their digit masses sum to one and cannot all attain $8/63$. If a digit is repeated, two rows can cover some of the same points. We estimate both losses together for sets of six, seven and eight old coordinates.
+
+We also need to keep track of the uncovered set on the linear coordinates. In each fibre reserve a set of mass $8/63$ meeting the covered part as little as possible. If the intersection is still large, a later row prescribing a first digit there must lose some of its mass to earlier rows. Section 4.2 bounds the cost of the reservation and §4.3 offsets it against this loss.
+
+\subsection{The uncovered set and the later stages}
+
+Choose $d_0\ge6$ at least as large as every degree of an irreducible factor in the family. Include all missing coordinates through degree $d_0$. Add an arbitrary class for each missing linear modulus. A cover remains a cover. On each coordinate remove the union of the actual pure-power classes and renormalize. The coordinates remain independent. For depth $e\ge1$ we have the cylinder bound and its sum
+\[
+\tau_p(e)=\frac{p-1}{p^e(p-2)},\qquad r_p=\sum_{e\ge1}\tau_p(e)=\frac1{p-2}.
+\]
+
+Indeed, pure powers remove at most $1/(p-1)$ of the original mass. On the nine linear coordinates put
+\[
+u=\tau_9(1)=8/63,\quad v=1/9,\quad r=r_9=1/7 .
+\]
+
+Exactly eight first digits remain, each of mass in $[v,u]$. If a further fraction $d\le1/72$ of the original mass is removed after deleting one digit, any remaining digit has mass at least $(1/9-d)/(8/9-d)\ge1/9$.
+
+Write $[9]=\{1,\ldots,9\}$ and let $\nu_I$ be the product law after deletion on $I\subseteq[9]$. Call a row mixed if its support has at least two elements. Let $R_I$ consist of the points avoiding all mixed rows supported in $I$. Put
+\[
+s_I=\nu_I(R_I),\qquad s_k=\binom9k^{-1}\sum_{|I|=k}s_I .
+\]
+
+Thus $s_0=s_1=1$. We retain the original product mass on $R_{[9]}$ without renormalizing.
+
+Starting with the quadratic coordinates we use the vector comparison and two-branch recursion of Dai, Li, Li and Yi [6, Lemmas 3.1 and 3.2]. These preserve increasing directional convexity of the bound for later stages. Pure-power deletion replaces their uniform prefix bound $p^{-e}$ by $\tau_p(e)$. We give the recursion in this setting.
+
+For a row in the current group let $C_A$ be its projection onto the old coordinates. At an old point $x$ put $a=\sum_{A\in B_i}\tau_p(e_i(A))\mathbf1_{C_A}(x)$, counting only mixed rows. The actual covered fraction satisfies $\alpha\le a$. Take $0\le\delta<1$, $c=(1-\delta)^{-1}$ with $c\tau_p(1)\le1$. On the uncovered part of the fibre take density
+\[
+\kappa(\alpha)=\begin{cases}(1-\alpha)^{-1},&\alpha<\delta,\\c,&\alpha\ge\delta,\end{cases}
+\]
+
+Distribute the remaining mass proportionally on the covered part, giving it mass $c(\alpha-\delta)_+$. On a wholly covered or wholly uncovered fibre retain the base law. The density is everywhere at most $\kappa(a)$ and subsequent steps preserve earlier marginals. In a cover, conditional on any point of $R_{[9]}$, the sum of later covered masses must be at least one.
+
+Work backwards from zero after the last coordinate. Suppose the continuation bound $\Phi$ is nonnegative, increasing and directionally convex. Thus its increment along any nonnegative vector is coordinatewise increasing in the base point. For rows extending to a later coordinate put their old projection indicators into vectors $A_e$ according to their current exponent $e$, with zeros outside the group. Set $S_e=\sum_{j=0}^e A_j$ and
+\[
+B=\sum_{e\ge1}\tau_p(e)(\Phi(S_e)-\Phi(S_{e-1})),\qquad
+K_\rho=\Phi(S_0)+\rho B.
+\]
+
+For $\rho\tau_p(1)\le1$, $K_\rho$ is the expectation obtained by nesting the prefix events with masses $\rho\tau_p(e)$. Marginal upper bounds suffice. For finitely many indicators first increase the marginals to their bounds. Among laws maximizing the expectation, maximize the second moment of the number of active indicators. If two incomparable active sets have positive mass, move equal amounts from them to their intersection and union. Increasing differences preserve or raise the expectation and the second moment strictly increases. Hence a chain suffices.
+
+Taking $\vartheta=1/c$ in [6, (32)–(33)] and using the preceding $K_\rho$ gives the following bound for this and all later stages.
+\[
+c(a-\delta)_++\max\{K_{\kappa(a)},\,K_c-(c-\kappa(a))/c\}.\tag{1}
+\]
+
+The first branch alone dominates the actual cost. For fixed $a$ both branches are increasing and directionally convex. The second minus the first is $(c-\kappa(a))(B-1/c)$, increasing in the vectors. For $A_0$ this follows from increasing differences. For $A_j$, $j>0$, sum by parts using decreasing $\tau_p(e)$. The maximum retains increasing differences. Indeed, write the branches as $f_0,f_1$. If the first wins at $x+h$ and the second at $x+k$, where $h,k\ge0$, then
+\[
+f_1(x+h+k)-f_1(x+k)\ge f_1(x+h)-f_1(x)\ge f_0(x+h)-f_0(x).
+\]
+
+Interchange $h,k$ for the reverse case. When the same branch wins at both points use its increasing differences. For $a<\delta$ the derivative in $a$ is $(1-a)^{-2}\min(B,1/c)$. At $\delta$ the left derivative is at most $c$ and the right derivative is $c$. This also gives monotonicity of the mixed increments. Nonnegative linear substitutions therefore leave an increasing directionally convex functional $F$ of the linear projection indicators.
+
+First use a finite set of coordinates and a common depth bound large enough for the original rows. Complete the array of mixed exponent vectors, retaining all original projections. Each vector occurs at most once. Pair each future exponent vector with every old vector, keeping pure powers as placeholders omitted from the current cost. Adding missing indicators can only increase the bound. Once the old indicators have been nested on each coordinate, suppose $x$ old vectors are active, including zero. For each positive current exponent there are $x-1$ nonzero old vectors in the current group. A group with a later positive exponent keeps all $x$ positions for every current exponent. Thus a common depth $T$ gives $x(1+T)$ active vectors, again including exactly one zero vector. The scalar recursion $H$ is (1) with
+\[
+a=r_p(x-1),\quad K_\rho=\mathbb E_\rho H_{\rm next}(x(1+T)),\qquad
+\Pr_\rho(T\ge e)=\rho\tau_p(e)\quad(e\ge1).
+\tag{2}
+\]
+
+At finite depth $m$ use $\min(T,m)$ and the first $m$ terms of $r_p$. Passing to (2) increases the bound. Indeed, by backward induction from zero both expectations increase with $x$. As $\kappa(a)$ increases, the first expectation increases and the deduction in the second branch decreases. Section 4.5 bounds the infinite degree tail.
+
+Take $t\ge H(1)$, where $H$ starts at the first quadratic coordinate. Let $\xi_i$ be independent with $\Pr(\xi_i=d)=8/9^d$, $d\ge1$, the conditional law of a positive linear depth. Choose
+\[
+q_h\ge \mathbb E\bigg(H\bigg(\prod_{i=1}^h(1+\xi_i)\bigg)-t\bigg)_+,\qquad q_0=0.
+\]
+
+A cover would imply
+\[
+1\le J:=1-s_9+\int_{R_{[9]}}F\,d\nu_{[9]}
+\le 1+(t-1)s_9+\int_{R_{[9]}}(F-t)_+\,d\nu_{[9]} .
+\tag{3}
+\]
+
+The positive part on the right is still increasing and directionally convex, so all columns can be compared on the same uncovered set.
+
+\subsection{Choosing a reserved set on each fibre}
+
+Adjoin an independent uniform random variable to each linear coordinate to split atoms. For $f\ge0$ define
+\[
+T_i f=\inf_{\nu_i(C)=u}\int_{C^c}f\,d\nu_i .
+\]
+
+Fix the other coordinates before taking the infimum. The resulting function is independent of coordinate $i$. For a finite family it suffices to sort the function values. If $0\le f\le g$, then
+\[
+0\le T_i g-T_i f\le\int(g-f)\,d\nu_i .
+\tag{4}
+\]
+
+For the upper bound use a minimizing set for $f$ in both integrals. For an ordered list $K=(i_1,\dots,i_d)$ put $T_K=T_{i_d}\cdots T_{i_1}$ and
+\[
+S_{k,d}=\mathbb E_{I,K}\int T_K\mathbf1_{R_I},\qquad S_{k,0}=s_k ,
+\]
+
+Here $I$ is a uniform $k$-set and $K$ is sampled uniformly in order without replacement from $I$. Integrate over the remaining coordinates with their product law.
+
+Let $K$ list the coordinates already compared with a miss, and let $I$ contain these and the unexamined coordinates. For $j\in I\setminus K$ put
+\[
+f=T_K\mathbf1_{R_I},\qquad f'=T_K\mathbf1_{R_{I\setminus\{j\}}}.
+\]
+
+Then $0\le f\le f'$ and $f'$ is independent of $j$. A miss sets to zero all columns with positive exponent at that coordinate. Thus the functional no longer depends on the values on $K$, which can be integrated out first. For a nonnegative increasing directionally convex functional $\Psi$, let $\Psi_0,\Psi_\xi$ denote its values on a miss and at a common positive depth $\xi$, respectively. Fix the other coordinates and set $m=\int f\,d\nu_j$. Under weight $f$ a depth-$e$ cylinder has mass at most $u9^{1-e}f'=uf'\Pr(\xi\ge e)$. Thus
+\[
+\int f\Psi\,d\nu_j
+\le m\Psi_0+uf'\mathbb E(\Psi_\xi-\Psi_0)
+\le (T_j f)\Psi_0+uf'\mathbb E\Psi_\xi .
+\tag{5}
+\]
+
+The first step increases only the indicator marginals in the increment. If $uf'>m$, pad the space to mass $uf'$ with points having all current positive-depth indicators zero. Apply the nested comparison and subtract the original cost of the added points. The second step uses $m-T_j f\le uf'$.
+
+On a miss append $j$ to $K$. On a hit remove $j$ from $I$ and recompute $T_K$ on the smaller family. Apply this comparison to $\Psi=(F-t)_+$ in a uniformly random order of the nine coordinates. For a fixed final set of $k$ misses their order is uniform. Each term averages the hit depths independently. At a leaf the nested old indicators give the product state in the definition of $q_{9-k}$. Since $q_0=0$, (3) gives
+\[
+J-1\le (t-1)s_9+\sum_{k=0}^8\binom9k u^{9-k}q_{9-k}S_{k,k}.
+\tag{6}
+\]
+
+Write the miss terms as
+\[
+S_{k,d}=S_{k,d-1}-uS_{k-1,d-1}+e_{k,d},\qquad 1\le d\le k\le8 .
+\tag{7}
+\]
+
+To estimate $e_{k,d}$ we now require one fixed reserved set on an entire coordinate. Put
+\[
+B_{I,j}=\inf_{\nu_j(C)=u}\int_{\{x_j\in C\}}
+(\mathbf1_{R_{I\setminus\{j\}}}-\mathbf1_{R_I})\,d\nu_I,\qquad
+B_k=\mathbb E_{I,j} B_{I,j}.
+\]
+
+Choose $I$ uniformly among $k$-sets and $j$ uniformly in $I$. Then
+\[
+0\le e_{k,d}\le B_k\le u(s_{k-1}-s_k)
+\le ur((1+r)^{k-1}-1).
+\tag{8}
+\]
+
+Indeed, after $d-1$ misses the error in (7) is the integral and average of
+\[
+uf'-m+T_j f=\inf_{\nu_j(C)=u}\int_C(f'-f)\,d\nu_j
+\]
+
+Use a fixed $C$ and apply (4) successively to the preceding $d-1$ operations. This bounds the integral by the corresponding integral in $B_{I,j}$. Now take the infimum. Choosing the fraction $u$ with smallest loss gives at most $u$ times the total loss. Finally sum over the nonempty old supports of rows containing the new coordinate.
+
+\subsection{Overlap on adjoining a coordinate}
+
+Choose a uniform $k$-set $N$ of linear coordinates and a uniform $i$ outside it. A new row has support $\{i\}\cup A$ with $A\subseteq N$, $|A|=z\ge1$. For each exponent vector start with the product of its prefix bounds times $s_{N\setminus A}$. Only hits in $R_N$ can add to the covered mass, and the union costs at most the sum. Averaging the initial bound minus the newly covered mass gives
+\[
+D_k=s_{k+1}-s_k+\sum_{z=1}^k\binom kz r^{z+1}s_{k-z},\qquad 1\le k\le8 .
+\tag{9}
+\]
+
+Each row loses a nonnegative amount between its initial bound and its mass on $R_N$. Missing rows have actual mass zero. We add losses for distinct exponent vectors, even when the events causing the losses overlap.
+
+If some $j\in A$ has exponent one, choose one such $j$ uniformly. Enlarge its cylinder to a set $C$ of mass $u$ and put $I=(N\setminus A)\cup\{j\}$. Since $R_N\subseteq R_I$, the mass of hits on $I$ is at most
+\[
+u s_{N\setminus A}-B_{I,j}.
+\]
+
+Use the prefix bounds on the remaining coordinates. Weighted by these bounds, the fraction of exponent choices on $A$ with at least one exponent one is $1-9^{-z}$. Averaging over the chosen $(I,j)$ gives
+\[
+D_k\ge L_k:=\sum_{z=1}^k\binom kz r^{z+1}\frac{1-9^{-z}}u B_{k+1-z}.
+\tag{10}
+\]
+
+Write $L_i$ for the $i$th monic linear factor. For the rows of modulus $L_iL_j$ alone let $P_k$ be the average sum of their initial bounds minus their individual hit masses on $R_N$. Their contribution to (10) is exactly $kuB_k$. Hence
+\[
+D_k\ge L_k-kuB_k+P_k .
+\tag{11}
+\]
+
+We use (11) only for $k=6,7,8$. The other terms in (10) still include $z=1$ with new exponent greater than one.
+
+\subsection{Eight first digits and eight neighbours}
+
+\Needspace{5\baselineskip}\noindent\textbf{Uncovered mass after fixing one digit.}
+
+On independent coordinates suppose the event on each nonempty support $E$ has probability at most $w_E$, taking the union first for equal supports. Define
+\[
+Z(\varnothing)=1,\qquad
+Z(U)=Z(U\setminus\{i\})-\sum_{i\in E\subseteq U}w_E Z(U\setminus E),\quad i\in U .
+\]
+
+This sums $\prod_E(-w_E)$ over disjoint support families in $U$, independently of the choice of $i$. If all subset values are positive, the true avoidance probability $\sigma(U)$ is at least $Z(U)$. Indeed, the loss from $\sigma(U\setminus\{i\})$ is at most $\sum_{i\in E\subseteq U}w_E\sigma(U\setminus E)$ by independence off $E$. Inductively multiply $\sigma(V)/\sigma(V\setminus\{j\})\ge Z(V)/Z(V\setminus\{j\})$ along deletion chains in $U\setminus\{i\}$. Substitution into the loss estimate gives the same ratio inequality for $U$. This is the Shearer bound we need.
+
+On ordinary linear coordinates use
+\[
+Z_0=1,\quad
+Z_n=Z_{n-1}-\sum_{a=2}^n\binom{n-1}{a-1}r^a Z_{n-a}.
+\]
+
+In particular $s_I\ge Z_{|I|}$.
+
+Fix a surviving digit at coordinate $\ell$ and leave $n$ other coordinates free. Call a row of modulus $L_iL_j$ a root pair, counting only pairs with positive mass at both ends. Suppose $m$ free coordinates have a root pair prescribing this digit at $\ell$. Their singleton weights are $r$ and the others have weight $r-u$, since powers greater than one on the free coordinate still count. A free support of size $a\ge2$ has weight $2r^a$ for exponents zero and one at $\ell$ together. Treat the deeper digits of $\ell$ as an auxiliary coordinate. For exponents at least two the conditional prefix bounds sum to at most $(r-u)/v=r$. Thus the auxiliary coordinate with $a\ge1$ free coordinates has weight $r^{a+1}$.
+
+Say a free coordinate has a forbidden digit if a root pair excludes that digit after the conditioning. First give every free coordinate a forbidden digit. Write $X_n,Y_n$ for the polynomials before and after including the auxiliary coordinate. Then
+\[
+\begin{aligned}
+X_0&=1,\\
+X_n&=(1-r)X_{n-1}-2\sum_{a=2}^n\binom{n-1}{a-1}r^a X_{n-a},\\
+Y_n&=X_n-\sum_{a=1}^n\binom na r^{a+1}X_{n-a},\\
+U(n,m)&=\sum_{j=0}^{n-m}\binom{n-m}j u^jY_{n-j}.
+\end{aligned}
+\tag{12}
+\]
+
+The last line reduces $n-m$ singleton weights from $r$ to $r-u$, expanding over the singletons contributing the increment $u$. All $Z_0,\ldots,Z_9$ and all $X_n,Y_n$ for $n\le6$ are positive, with $Y_6>.00756$. For subsets without the auxiliary coordinate replace $Y$ by $X$. Hence all subset tests hold, and $U(n,m)$ bounds the conditional uncovered mass from below. It is nonincreasing in $m$.
+
+\Needspace{5\baselineskip}\noindent\textbf{Overlaps at a common digit.}
+
+Let $p_{j,i}$ be the mass of the digit prescribed at $j$ by the root pair $L_iL_j$. If the row is missing or either end has zero mass, set both masses to zero and put each such end in its own singleton group. At $j$ group the eight neighbours by their common valid digit. Let $g_{j,i}$ be the size of the group containing $i$. Write
+\[
+\Delta_{ij}=u^2-p_{i,j}p_{j,i},\qquad \Delta=\sum_{i<j}\Delta_{ij},\qquad
+\mathcal R=\{(j,i):g_{j,i}\ge2\}.
+\]
+
+Add $i$ to $N$ with $j\in N$. The initial bound for $ij$ is $u^2s_{N\setminus\{j\}}$. Requiring avoidance only on $N\setminus\{j\}$ gives mass $p_{i,j}p_{j,i}s_{N\setminus\{j\}}$. Averaging the difference over the $k$ neighbours contributes at least $kZ_{k-1}\Delta/36$.
+
+For $(j,i)\in\mathcal R$ choose one witness $\ell$ uniformly among the other members of its group. When $j,\ell\in N$, points hitting both $ij$ and $j\ell$ in $R_{N\setminus\{j\}}$ were still counted at the preceding step but lie outside $R_N$. This is a further loss for row $ij$. Choosing just one witness counts it only once.
+
+Fix $i,j,\ell$ and condition on adding $i$ with $j,\ell\in N$. The other $k-2$ coordinates form a uniform sample from the remaining six. After fixing the digit of $j\ell$ at $\ell$, at most $\min(6,g_{\ell,j}-1)$ of the six can have a forbidden digit. Put
+\[
+F_k(g)=\sum_{m=0}^{k-2}
+\frac{\binom{b_g}m\binom{6-b_g}{k-2-m}}{\binom6{k-2}}U(k-2,m),
+\qquad b_g=\min(6,g-1).
+\tag{13}
+\]
+
+The function $F_k$ is nonincreasing in $g$. The conditional mean of the further loss is at least $p_{i,j}p_{j,i}p_{\ell,j}F_k(g_{\ell,j})$. The probability of the specified new coordinate and both specified old coordinates is $\lambda_k=k(k-1)/504$.
+
+Use the inequality
+\[
+u^3-p_{i,j}p_{j,i}p_{\ell,j}\le u(\Delta_{ij}+\Delta_{j\ell})
+\]
+
+to replace the product by $u^3$ with an error. In a group of size $g$ each member occurs once as $i$ and with total weight $(g-1)/(g-1)=1$ as witness $\ell$. Each undirected edge has at most two orientations, so the total error is at most $4u\lambda_k F_k(1)\Delta$. Also
+\[
+\sum_{(j,i)\in\mathcal R}\mathbb E_{\ell} F_k(g_{\ell,j})
+=\sum_{(j,\ell)\in\mathcal R} F_k(g_{\ell,j})
+\ge \sum_{(j,i)\in\mathcal R} F_k(g_{j,i}).
+\]
+
+For the inequality reverse every directed pair. The reversed set has the same size and every new member has group size one. Thus the sum cannot decrease. We obtain
+\[
+P_k\ge \left(\frac{kZ_{k-1}}{36}-4u\lambda_k F_k(1)\right)\Delta
++u^3\lambda_k\sum_{(j,i)\in\mathcal R}F_k(g_{j,i}).
+\tag{14}
+\]
+
+Let $a$ count the coordinates $j$ without a repeated group. At each such coordinate $\sum_i p_{j,i}\le1$. Each valid edge satisfies $\Delta_{ij}\ge v((u-p_{i,j})+(u-p_{j,i}))$. Split $u^2$ equally between the two ends of each invalid edge. Either half alone supplies $u^2/2\ge v(8u-1)$. Thus
+\[
+\Delta\ge a\,v(8u-1).
+\tag{15}
+\]
+
+This allows missing root pairs and arbitrary group sizes.
+
+\subsection{Bounds from the quadratic coordinates onward}
+
+We work backwards in degree to bound $t,q_0,\ldots,q_9$ in (6).
+
+\Needspace{5\baselineskip}\noindent\textbf{The tail from degree seven.}
+
+Take $\delta=.39$ throughout this tail. For $h=2,4$ separately put $p_0=9^7$, $Q=9^{h-1}$ and
+\[
+C=\frac{2^h-1+.0001}{1-\delta},\qquad
+A=\frac{1.000003(h-1)^{h-1}}{h^h\delta^{h-1}(1-\delta)} .
+\]
+
+Since $(a-\delta)_+\le (h-1)^{h-1}a^h/(h^h\delta^{h-1})$ and $(p/(p-2))^h\le1.000003$, the current cost is at most $Ax^h/p^h$. Put $\Delta_e=(e+1)^h-e^h$. Then $\Delta_{e+1}\le2^{h-1}\Delta_e$ for $e\ge1$, giving
+\[
+p\sum_{e\ge1}\tau_p(e)\Delta_e\le
+\frac{p_0-1}{p_0-2}\left(2^h-1+\frac{3^h-2^h}{p_0-2^{h-1}}\right)
+\le(1-\delta)C .
+\]
+
+If the continuation costs at most $Bx^h$, both branches are bounded using $K_c$. Update $B\gets(1+C/p)B+A/p^h$. There are at most $9^d/d$ irreducibles of degree $d$. With $z_d=\exp(C/d)$ the block bound is
+\[
+B_d=z_d B_{d+1}+\frac{A(z_d-1)}{C Q^d}.
+\]
+
+For $d\ge12$ use $z_d\le z_{12}$. This gives $B_{12}\le A(z_{12}-1)/(CQ^{12}(1-z_{12}/Q))$. Iterate back to degree seven. Bound $e^x$ by the Taylor sum through degree 36 plus $x/(37-x)$ times its last term. For the same distortion parameters we obtain
+\[
+H_{\ge7}(x)\le 5.59\cdot10^{-8}x^2,\qquad
+H_{\ge7}(x)\le \frac{2.50\cdot10^{-9}}{262144^2}x^4 .
+\]
+
+Both bounds apply to the same continuation. The directional convexity comparison precedes the use of either bound.
+
+\Needspace{5\baselineskip}\noindent\textbf{Integer recursion for degrees two through six.}
+
+The counts in degrees $2,\ldots,6$ are $36,240,1620,11808,88440$, by $\sum_{j\mid d}jI_9(j)=9^d$. Appendix A lists the parameter knots.
+
+Put $M=262144$. Store the 905 positive integers at most $M$ with prime factors in $\{2,3,5,7\}$. For every $x$ also maintain an envelope $Ax+Bx^2$, initially $A=0$, $B=5.59\cdot10^{-8}$. The first two moments in (2) give
+\[
+A\gets A+c r_p(1+A),\qquad B\gets B\left(1+c\frac{3p-1}{(p-1)(p-2)}\right).
+\]
+
+This envelope is valid since $g_\delta(a)\le c r_p x$ and both branches are bounded by $K_c$. Initialize the grid with the fourth moment bound.
+
+At each backward step let $h$ bound the continuation at node $x$ and $m$ bound its expectation conditional on $T\ge1$. The conditional law is $(p-1)/p^d$ for $d\ge1$. For $1\le d\le9$ use node $x(1+d)$ or the old envelope above $M$. Given $T\ge10$, the first two moments of $1+T$ are at most $12,145$. Start with $12Ax+145Bx^2$ for this tail and update for $d=9,\ldots,1$ by
+\[
+m\gets \frac{(p-1)H_{\rm next}^{\rm up}(x(1+d))+m}p .
+\]
+
+With $z=\tau_p(1)(m-h)_+$ the new bound at the node is
+\[
+h+c(a-\delta)_++\max\{\kappa(a)z,\ cz-(c-\kappa(a))/c\}.
+\]
+
+First consider $h+\rho\tau_p(1)(m-h)$ in each branch. It increases in both inputs since $\rho\tau_p(1)\le1$. We may then enlarge the difference to its positive part. Scale the grid and envelope by $10^{16}$ and $10^{22}$ respectively. Round positive costs up and deductions down at every step. The program enables signed overflow checks and tests $A\le100$, $B\le.01$ and node values at most $10^{10}$. The 64-bit denominators are below $3\cdot10^{17}$. Large products use signed 128-bit integers.
+
+Take $t$ from node 2 and check that it also bounds node 1. Enumerate depths 1 through 7 on each active linear coordinate. The product $\prod(1+\xi_i)$ is a grid node whenever it is at most $M$. Use the envelope above $M$. For omitted depths subtract the enumerated moments from the full moments obtained from $\mathbb E(1+\xi)=17/8$ and $\mathbb E(1+\xi)^2=149/32$, and multiply the differences by $A,B$. In order, the rounded-up values of $10^{13}(t,q_0,\ldots,q_9)$ are
+\[
+\begin{array}{c|r@{\qquad}c|r}
+y & \lceil10^{13}y\rceil & y & \lceil10^{13}y\rceil\\ \hline
+t&17006405552&q_5&320217641395244\\
+q_0&0&q_6&1140232151037355\\
+q_1&10291743507&q_7&3563388100501129\\
+q_2&510951168832&q_8&10418547354461558\\
+q_3&7067104977473&q_9&29029718699932951\\
+q_4&61413035350578&&
+\end{array}
+\]
+
+Rounding $t$ up only decreases the positive part. Make all upper substitutions in (6) while the masses are still nonnegative, before signed elimination.
+
+\subsection{Elimination and conclusion}
+
+Substitute (7) and (9) into the right side of (6) to obtain
+\[
+C_0-\sum_{k=1}^8 a_k D_k+\sum_{1\le d\le k\le8} c_{k,d} e_{k,d}.
+\tag{16}
+\]
+
+To compute the coefficients start with $s_0=s_1=x_0$, solve (9) for $s_2,\ldots,s_9$ in order and then compute $S_{k,d}$ from (7). Set one of $x_0,D_k,e_{k,d}$ at a time to one and all others to zero. This gives $a_1<0$ and $a_2,\ldots,a_8>0$. Using $D_1\le r^2$, (8), (10) and (11), put
+\[
+\beta_j=\sum_{d=1}^j(c_{j,d})_+
+-\sum_{\substack{2\le k\le8,\ 1\le z\le k\\ k+1-z=j}}
+a_k\binom kz r^{z+1}\frac{1-9^{-z}}u
++\mathbf1_{j\ge6} a_j j u .
+\]
+
+We have $B_1=0$. Among the remaining coefficients only $\beta_4,\beta_5$ are positive. Apply (8) to these two terms to obtain
+\[
+J-1\le C_*-\sum_{k=6}^8 a_k P_k,\qquad
+C_*=C_0-a_1r^2+\sum_{j=4}^5\beta_j ur((1+r)^{j-1}-1).
+\tag{17}
+\]
+
+Write
+\[
+\begin{aligned}
+R&=\sum_{k=6}^8 a_k\left(k Z_{k-1}/36-4u\lambda_k F_k(1)\right)>0,\\
+G_1&=9R\,v(8u-1),\\
+G_g&=9u^3g\sum_{k=6}^8 a_k\lambda_k F_k(g),\qquad 2\le g\le8.
+\end{aligned}
+\]
+
+By (15) each coordinate without repetition contributes $G_1/9$. Every other coordinate has a group of size $g\ge2$ contributing $G_g/9$ by (14). Thus $\sum_{k=6}^8a_kP_k\ge\min_g G_g$. The same table of root pairs is used for all three values of $k$.
+
+In units of $10^{-12}$ the upward rounding of $C_*$ is $2263316222$. The downward roundings of the $G_g$ are
+\[
+\begin{array}{c|r|c|r}
+g & \lfloor10^{12}G_g\rfloor & g & \lfloor10^{12}G_g\rfloor\\ \hline
+1 &4768421567&5&3599944999\\
+2 &2579823796&6&3502173444\\
+3 &3207179255&7&3278439800\\
+4 &3522084972&8&3746788343
+\end{array}
+\]
+
+The minimum occurs at $g=2$. By (17),
+\[
+J\le1+0.002263316222-0.002579823796=0.999683492426<1.
+\]
+
+Subtracting the rationals before rounding up gives $J\le0.999683492425$. This contradicts (3) and proves Theorem 1. $\square$
+
+\section*{Appendix A. Reproducing the calculations}
+\addcontentsline{toc}{section}{Appendix A. Reproducing the calculations}
+
+Run these commands from the root of the accompanying repository.
+
+\begingroup\small
+\begin{verbatim}
+python -B verifier/checks/verify_polynomial_large.py
+python -B verifier/checks/verify_q11_linear_degree_split.py
+python -B verifier/checks/f9_root_overlap.py --full
+\end{verbatim}
+\endgroup
+
+\textbf{Case $q\ge13$.} The first command checks the exponential series, the four local lemma parameters and all degree blocks in §2. The geometric sums in §§2–3 use binary splitting with outward rounding to integer multiples of $10^{-70}$ at each step.
+
+\textbf{Case $q=11$.} The second command computes $Z_n,A_s,F_\ell,L_\ell(D)$ rationally. Truncate each variable of the single-coordinate generating function at degree ten and multiply by $10\cdot11^9$. A nonconstant term of maximum depth $h$ then has coefficient $11^{10-h}$. Add \texttt{--json} to compare the blocks with the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/examples/q11_certificate.json}{interval certificate}.
+
+\textbf{Case $q=9$.} The third command checks the analytic tail from degree seven, builds the integer kernel in a temporary directory with GNU C++17 supporting signed 128-bit integers, computes §4.5 coordinate by coordinate and performs §4.6 rationally. Omitting \texttt{--full} uses the stored $t,q_0,\ldots,q_9$ and requires only the Python standard library.
+
+\clearpage
+The table gives the parameters for §4.5. Here $a^{[m]}$ means $m$ copies of $a$. Space the knots evenly from the first to the last coordinate of each degree. Interpolate linearly in coordinate order, round to the nearest integer and divide by $10^6$. Read the values in reverse for the backward recursion.
+\[
+\begin{array}{c|l}
+d & \text{Knots}\\ \hline
+2 & 215190^{[5]},240506,291139^{[22]},392405^{[8]}\\
+3 & 262724^{[3]},295736^{[17]},328748^{[4]},350757^{[146]},394773^{[70]}\\
+4 & 351121^{[20]},360287,390151,395030,457456,468212^{[21]}\\
+5 & 416194^{[16]},468220^{[4]},478959,490000^{[4]}\\
+6 & 490000^{[15]}
+\end{array}
+\]
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item Chunyin Zhao, Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\newline \biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}.
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, M. Tiba. On the Erdős covering problem: the density of the uncovered set. \emph{Invent. Math.} 228 (2022), 377–414. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{doi:10.1007/s00222-021-01087-5}.
+\item H. Li, B. Wang, C. Wang, S. Yi. On covering systems of polynomial rings over finite fields. \emph{Proc. Amer. Math. Soc.} 152 (2024), 3731–3742. \biblink{https://arxiv.org/abs/2308.05378}{arXiv:2308.05378}.
+\item H. Li, B. Wang, C. Wang, S. Yi. On Erdős covering systems in global function fields. \emph{J. Number Theory} 266 (2025), 269–280. \biblink{https://arxiv.org/abs/2402.03810}{arXiv:2402.03810}.
+\item B. Wang. Bounds for Erdős covering systems in global function fields. \emph{Int. J. Number Theory} 22 (2026), 1327–1336. \biblink{https://arxiv.org/abs/2408.10460}{arXiv:2408.10460}.
+\item X. Dai, H. Li, J. Li, S. Yi. On the moduli of distinct covering systems. \biblink{https://arxiv.org/html/2611.15110v1\#S3}{arXiv:2611.15110v1, §3}.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 当 $q\ge9$ 时，$\mathbb F_q[x]$ 上不存在模互异覆盖系统\par}
+\medskip{\small 中文全文\par}\medskip{\large Chunyin Zhao\par}\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+我们证明，对每个素数幂 $q\ge9$，$\mathbb F_q[x]$ 上不存在有限模互异覆盖。对 $q\ge13$，二阶矩估计已经足够。对 $q=11$，按一次因子的总次数分开估计纤维上的覆盖比例。对 $q=9$，在一次坐标的未覆盖集上逐坐标作凸比较，利用二元剩余类在同一首位上的重合，得到总质量上界 $0.999683492425$。
+
+核验程序见配套仓库 \url{https://github.com/Naszt/covering-system-papers}，复算方式见附录 A。
+
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，多项式环，有限域，扭曲方法，方向凸性。
+
+\section{引言}
+
+在 $\mathbb F_q[x]$ 上，若有限个剩余类覆盖整个环，且模数是两两不同的首一非常数多项式，就称它们组成一个模互异覆盖系统。
+
+\begin{mainZH}
+设 $q\ge9$ 为素数幂，$m_1,\ldots,m_n\in\mathbb F_q[x]$ 为两两不同的首一非常数多项式。对任意 $a_1,\ldots,a_n\in\mathbb F_q[x]$，均有
+\[
+\bigcup_{j=1}^n(a_j+(m_j))\ne\mathbb F_q[x].
+\]
+\end{mainZH}
+
+模数允许含任意高次幂。次数相同的不同模数可以同时使用。Li、Wang、Wang 与 Yi 证明了最小模次数的上界 [3]，并排除了 $q\ge759$ 的情形 [4]。Wang 将范围推进到 $q>73$ [5]。结合 $q=2,3,4,5$ 的\href{https://github.com/Naszt/covering-system-papers/tree/main/papers/polynomial-ring-constructions}{显式构造}，本系列尚余 $q=7,8$。
+
+\textbf{约定与记号。} 全文采用 [1, §§2–3] 的乘积树与前缀记号。由中国剩余定理，只需在模数最小公倍式的商环上讨论。每个首一不可约多项式对应一棵树，次数为 $d$ 时叉数为 $p=q^d$。一个剩余类在每棵树上指定一个前缀，其深度就是相应指数。称正指数坐标的集合为支撑。下文也把一个剩余类称为一行，把一次不可约多项式对应的坐标称为一次轴。
+
+按次数递增排列各轴，同次任取固定次序。记第 $i$ 轴的范数为 $p_i$。由 $x^{q^d}-x$ 的分解，次数为 $d$ 的首一不可约多项式个数满足
+\[
+\sum_{k\mid d} kI_q(k)=q^d,\qquad I_q(d)\le q^d/d .
+\]
+
+按最后一个正指数坐标分层，记第 $i$ 层为 $B_i$，该层各行的并为 $[B_i]$。固定旧坐标，记该层所盖的纤维比例为 $\alpha_i$。采用 Balister 等 [2] 的扭曲方法，见 [1, 附录 A]。取 $0\le\delta_i<1$，保持旧边缘，在当前纤维的相对密度至多为 $(1-\delta_i)^{-1}$ 的条件下，尽量把质量分给未覆盖部分。两部分各取常密度，则本层所盖的条件质量为
+\[
+g_{\delta_i}(\alpha_i)=\frac{(\alpha_i-\delta_i)_+}{1-\delta_i}.
+\]
+
+这里 $y_+=\max(y,0)$。对旧点取平均后，该层的质量在后续步骤中保持不变。因此各层质量之和小于一即排除覆盖。扭曲只需在有限个坐标和深度上进行。下文的上界对所有有限族一致，计入全部指数尾和不可约次数尾。
+
+§2 处理 $q\ge13$。§3 对 $q=11$ 先避开所有只含一次因子的行，再对其余各层分别用一至三阶矩。§4 处理 $q=9$。此时要同时估计一次轴上还剩多少点，以及后续各层在这些点上能盖住多少。
+
+\section{\texorpdfstring{$q\ge13$ 的二阶矩估计}{q >= 13 的二阶矩估计}}
+
+\subsection{同一次数的坐标}
+
+记 $F$ 为已处理坐标上有序前缀对的二阶矩因子，初值为一。对范数 $p$ 的新轴，两个深度的最大值为 $h$ 时有 $2h+1$ 种取法。相容前缀的交取较长前缀，不相容时交为空。把所有命中旧点的行在当前轴上的长度求和，再展开平方。由模互异和 $g_\delta(a)\le a^2/(4\delta(1-\delta))$，本层质量至多为
+\[
+\frac{F}{4\delta(1-\delta)(p-1)^2},\qquad
+F\ \longleftarrow\ Fv,\qquad
+v=1+\frac{3p-1}{(1-\delta)(p-1)^2}.
+\]
+
+其中 $(p-1)^{-2}$ 来自当前轴的两个正指数，$v-1$ 来自 $\sum_{h\ge1}(2h+1)p^{-h}/(1-\delta)$。连续 $n$ 根同范数轴取同一参数时，合计上界与末值分别为
+\[
+F\frac{v^n-1}{4\delta(3p-1)},\qquad Fv^n .
+\]
+
+对 $q\ge23$，取 $\delta=0.189$，$C=3/(1-\delta)$。令 $y=1/p\le1/23$，展开得 $(1-y)^2(1+Cy/2)\ge1-y/3$，故 $v\le1+Cy+(Cy)^2/2\le e^{Cy}$。写 $H_j=\sum_{k=1}^j1/k$，总质量至多为
+\[
+\sum_{d\ge1}\frac{e^{CH_{d-1}}(e^{C/d}-1)}{4\delta(3\cdot23^d-1)}<0.973 .
+\]
+
+从第九项起，相邻项之比小于 $e^{C/9}/23<1/14$。前九项中每个 $e^{C/d}$ 用三十六阶 Taylor 和加上末项的 $C/(37d-C)$ 倍作上界。
+
+\subsection{一次轴上的二元事件}
+
+余下的 $q=13,16,17,19$ 先处理全部一次轴。对每根一次轴，删去只用该轴的所有纯幂类，再取条件均匀测度。被删比例至多为 $1/(q-1)$，各轴仍独立。对一对一次轴 $i,j$，支撑恰为这两轴的行之并记为 $L_{ij}$。每对正指数至多出现一次，故
+\[
+\mathbb P(L_{ij})\le\frac1{(q-2)^2}\le x(1-x)^{2q-4}.
+\]
+
+参数 $x$ 见下表。每个事件至多与 $2q-4$ 个事件共轴。由 Lovász 局部引理，可以再条件化到所有 $L_{ij}$ 的补集。具体地，给定任意一批其他事件均未发生，单个事件的条件概率至多为 $x$。按给定事件数归纳，先条件化到不共轴的事件均未发生，概率由独立性保持，再逐个避开共轴事件，分母至少为 $(1-x)^{2q-4}$，即得归纳步。
+
+同理，限制 $s$ 根一次轴的柱集至多再放大 $(1-x)^{-m(s)}$ 倍，其中 $m(s)=\binom q2-\binom{q-s}2$。剩余的纯一次因子行至少涉及三轴。于是一次块的覆盖质量和后续二阶矩因子分别可取
+\[
+\eta=\sum_{s=3}^q\binom qs\frac{(1-x)^{-m(s)}}{(q-2)^s},\qquad
+F=\sum_{s=0}^q\binom qs(1-x)^{-m(s)}
+\left(\frac{3q-1}{(q-1)(q-2)}\right)^s .
+\]
+
+从二次到二十次用 §2.1 的递推，统一取 $\delta=0.3$。二十一次起取 $\delta=1/2$，加上 §2.3 的尾界，得到以下严格上界。
+\[
+\begin{array}{c|cc}
+q & x & \text{Total mass}\\ \hline
+13 & 0.0105 & 0.911\\
+16 & 0.0062 & 0.635\\
+17 & 0.0060 & 0.600\\
+19 & 0.0050 & 0.528
+\end{array}
+\]
+
+\subsection{二十一次起的共同尾界}
+
+设 $q\ge11$，处理至二十次后的二阶矩因子为 $T_2$。以下同时允许预删纯幂。此时深度 $h\ge1$ 的柱集质量至多为 $\tau_p(h)=(p-1)/(p^h(p-2))$，故
+\[
+\sum_{h\ge1}(2h+1)\tau_p(h)=\frac{3p-1}{(p-1)(p-2)}\le\frac5p,\qquad
+\frac1{(p-2)^2}\le\frac2{p^2}.
+\]
+
+取 $\delta=1/2$。每个次数块使二阶矩因子至多乘 $e^{10/d}$。由 $\sum_{k=21}^{d-1}1/k\le\log((d-1)/20)$，第 $d$ 块的质量至多为 $T_2 t_d$，其中
+\[
+t_d=\left(\frac{d-1}{20}\right)^{10}\frac{2e^{10/d}}{dq^d},\qquad
+\frac{t_{d+1}}{t_d}<\frac1q\left(\frac{21}{20}\right)^{10}<\frac16 .
+\]
+
+用 $e^{10/21}\le21/11$，得到 $\sum_{d\ge21}T_2t_d\le12T_2/(55q^{21})$。这就完成了 $q\ge13$ 的证明。
+
+\section{\texorpdfstring{$q=11$ 的一次因子总次数截断}{q=11 的一次因子总次数截断}}
+
+同一层内，一次因子总次数较大的行很少在给定点上命中。对这部分直接用一阶矩，其余部分用二阶或三阶矩。截断只决定各行用哪种估计，所有指数仍取遍。
+
+\subsection{一次坐标的条件测度}
+
+反设存在覆盖系统，先选类数最少者，再选其中指数总和最小者。
+其模数集合关于非常数因子向下封闭：否则把某个类换成尚未使用的祖先类，仍然覆盖，指数总和却下降。
+不同可比较模数的类不交：否则较细类包含于较粗类，可以删去。因此每个使用的坐标都有一个素模类。
+
+删去各素模类后，深度 $h\ge1$ 的允许前缀在条件均匀测度下满足
+\[
+w_p(h)=\frac1{(p-1)p^{h-1}},\qquad w_p(0)=1.
+\]
+
+对非线性坐标再删去全部纯幂尾类，其总质量至多为 $1/(p-1)^2$。于是剩余前缀满足
+\[
+\nu_p([w])\le\tau_p(|w|),\qquad
+\tau_p(h)=\frac{p-1}{p^h(p-2)},\qquad
+x_p:=\sum_{h\ge1}\tau_p(h)=\frac1{p-2}.
+\]
+
+这些条件空间均非空，且不同坐标之间仍保持乘积结构。
+
+将十一个一次不可约坐标作为初始块。未使用的一次轴也补入，并任意删去一个首层分支。
+对非空线性支撑 $S\subseteq[11]$，记 $E_S$ 为剩下的、只使用这些线性坐标且支撑恰为 $S$ 的类之并。由模互异
+\[
+\mathbb P(E_S)\le
+\begin{cases}
+u=1/100,&|S|=1,\\
+x^{|S|},\quad x=11/100,&|S|\ge2.
+\end{cases}
+\]
+
+单支撑类的深度至少为二。支撑不交的事件族联合独立。我们用 Shearer 多项式估计避开全部 $E_S$ 后的柱集质量。
+
+对应的多项式只依赖坐标数
+\[
+Z_0=1,\qquad
+Z_n=(1-u)Z_{n-1}-\sum_{s=2}^n\binom{n-1}{s-1}x^sZ_{n-s}.
+\]
+
+令 $Z_n=z_n/100^n$，则
+\[
+z_0=1,\qquad
+z_n=99z_{n-1}-\sum_{s=2}^n\binom{n-1}{s-1}11^sz_{n-s}.
+\]
+
+整数递推验证 $z_0,\ldots,z_{11}>0$，且
+\[
+Z_{11}=\frac{2408105180286622429250}{100^{11}}>0.24081051802866.
+\]
+
+这也保证所有事件子族的 Shearer 多项式为正：从完整支撑族逐一删除事件 $S$，多项式增加
+$\mathbb P(E_S)$ 的上界乘以一个只使用补坐标的多项式。后者的正性由坐标数归纳得到。
+
+令 $E=\bigcap_SE_S^{\mathsf c}$，在初始块上取条件测度 $\mu_L=\mathbb P(\,\cdot\mid E)$。
+一个支撑大小为 $s$、非零深度为 $h_i$ 的线性柱集 $C$ 满足
+\[
+\boxed{\mu_L(C)\le A_s\prod_{i:h_i>0}w_{11}(h_i),\qquad
+A_s=\frac{Z_{11-s}}{Z_{11}}.}
+\]
+
+为证此式，设 $p_v$ 为事件 $v$ 的上述概率上界，$N[v]$ 由 $v$ 及与它共轴的事件组成。记事件族 $\mathcal T$ 的避开概率为 $P(\mathcal T)$，对其中支撑两两不交的子族求 $\prod_v(-p_v)$ 之和为 $Q(\mathcal T)$，空积取一。按是否选取 $v$ 展开 $Q$，再由独立性归纳可得
+\[
+\frac{P(\mathcal T)}{P(\mathcal T\setminus\{v\})}
+\ge\frac{Q(\mathcal T)}{Q(\mathcal T\setminus\{v\})}.
+\]
+
+具体地，将 $P(\mathcal T)\ge P(\mathcal T-v)-p_vP(\mathcal T-N[v])$ 除以 $P(\mathcal T-v)$，
+再连乘较小事件族的比值不等式即可。取 $\mathcal W$ 为支撑避开 $C$ 的全部事件，便有
+\[
+\mathbb P(C\mid E)\le\mathbb P(C)\frac{P(\mathcal W)}{P(\mathcal T)}
+\le\mathbb P(C)\frac{Q(\mathcal W)}{Q(\mathcal T)}
+=\mathbb P(C)A_s.
+\]
+
+至此，所有只含线性因子的类、所有非线性纯幂类都已成为零测集。
+之后从 $i=12$ 开始扭曲非线性坐标，每个余下的类在旧坐标上的指数向量必非零。下文 $B_i$ 只计这些类。
+
+\subsection{截断矩}
+
+对 $\ell$ 条有序线性指数向量 $\mathbf e^{(1)},\ldots,\mathbf e^{(\ell)}$，令
+\[
+h_k=\max_a e_k^{(a)},\qquad s=\#\{k:h_k>0\},\qquad
+W_\ell=A_s\prod_{k:h_k>0}w_{11}(h_k).
+\]
+
+允许其中有零向量。相容前缀的交由上述柱集界控制，不相容前缀的交为零，故每一项的概率至多为 $W_\ell$。
+
+定义完整矩与线性总次数截断矩
+\[
+F_\ell=\sum_{\mathbf e^{(1)},\ldots,\mathbf e^{(\ell)}}W_\ell,\qquad
+L_\ell(D)=\sum_{\substack{|\mathbf e^{(a)}|\le D\\1\le a\le\ell}}W_\ell,
+\qquad |\mathbf e|=\sum_{k=1}^{11}e_k.
+\]
+
+本节 $F_\ell$ 的下标表示矩阶，而非坐标数。约定 $F_0=L_0(D)=1$、$L_\ell(\infty)=F_\ell$。
+单个一次坐标的非零深度贡献为
+\[
+r_\ell^L=\sum_{h\ge1}\big((h+1)^\ell-h^\ell\big)w_{11}(h),\qquad
+(r_1^L,r_2^L,r_3^L)=\left(\frac{11}{100},\frac{352}{1000},\frac{9086}{10000}\right).
+\]
+
+因此
+\[
+F_\ell=\sum_{s=0}^{11}\binom{11}{s}A_s(r_\ell^L)^s.
+\]
+
+截断矩也有有限的生成函数表达式。令
+\[
+K_\ell(z_1,\ldots,z_\ell)
+=\sum_{\mathbf a\ne0}w_{11}(\max a_j)\prod_jz_j^{a_j},
+\]
+
+则
+\[
+L_\ell(D)=\sum_{0\le n_1,\ldots,n_\ell\le D}
+[z_1^{n_1}\cdots z_\ell^{n_\ell}]
+\sum_{s=0}^{11}\binom{11}{s}A_sK_\ell^s.
+\]
+
+每个变量只需保留次数不超过 $D$ 的项。所有权重非负，舍去的部分仍由完整矩支付，不需要假定纯幂深度有界。
+例如
+\[
+F_3\approx3807.76756,\qquad L_3(3)\approx605.39572,\qquad
+F_1-L_1(3)\approx0.31610643.
+\]
+
+浅部的三阶权重大幅下降，代价是增加一小部分深部的一阶权重。
+
+\subsection{单层上界}
+
+当前坐标的范数为 $p=p_i$。记类 $A$ 在旧坐标上的柱集为 $C_A$，以 $\mathbf e_L(A)$ 记其一次轴指数向量。将纤维负载拆成
+\[
+\begin{aligned}
+&\beta_{\le D}(x)=\sum_{\substack{A\in B_i\\|\mathbf e_L(A)|\le D}}
+\tau_p(e_i(A))\mathbf1_{C_A}(x),\\
+&\beta_{>D}(x)=\sum_{\substack{A\in B_i\\|\mathbf e_L(A)|>D}}
+\tau_p(e_i(A))\mathbf1_{C_A}(x).
+\end{aligned}
+\]
+
+在预删纯幂后的条件测度下，坏纤维质量满足 $\widetilde\alpha_i\le\beta_{\le D}+\beta_{>D}$。
+由 §1，扭曲后本层的条件质量为 $g_\delta(\widetilde\alpha_i)$，其中
+\[
+g_\delta(a)=\frac{(a-\delta)_+}{1-\delta}.
+\]
+
+对 $a,b\ge0$ 和 $m\ge2$，有
+\[
+g_\delta(a+b)\le g_\delta(a)+\frac b{1-\delta},\qquad
+g_\delta(a)\le C_{m,\delta}a^m,\qquad
+C_{m,\delta}=\frac{(m-1)^{m-1}}{m^m\delta^{m-1}(1-\delta)}.
+\]
+
+后一个常数由最大化 $(a-\delta)/a^m$ 得到，最大点为 $a=m\delta/(m-1)$。即使负载超过一，不等式仍成立。因此
+\[
+\widetilde{\mathbb P}_i([B_i])\le
+C_{m,\delta}\mathbb E\beta_{\le D}^{\,m}
++\frac{\mathbb E\beta_{>D}}{1-\delta}.
+\]
+
+非线性坐标的非零深度贡献为
+\[
+r_1(p)=\frac1{p-2},\qquad
+r_2(p)=\frac{3p-1}{(p-1)(p-2)},\qquad
+r_3(p)=\frac{7p^2-2p+1}{(p-1)^2(p-2)}.
+\]
+
+记已处理非线性坐标的放大因子为
+\[
+N_{\ell,i-1}=\prod_{12\le j<i}\left(1+\frac{r_\ell(p_j)}{1-\delta_j}\right),
+\qquad N_{0,i-1}=1.
+\]
+
+逐个积掉较晚坐标，每个被限制的坐标付出 $\tau_p(h)/(1-\delta)$，未限制坐标积分为一，
+最后对线性块使用 $A_s$ 的柱集界。因此浅部 $\ell$ 元组的全部权重为 $L_\ell(D)N_{\ell,i-1}$。
+
+每一行旧指数向量必须非零，对同一个非负权重和容斥，得到
+\[
+H_{m,i}(D)=\sum_{\ell=0}^m(-1)^{m-\ell}\binom m\ell L_\ell(D)N_{\ell,i-1}.
+\]
+
+将某一行置零，不改变余下行的总次数限制和各坐标的最大深度，所以这个容斥是恒等式，
+所有项均在同一权重和中计算。当前坐标每个正指数求和贡献 $x_p$。由模互异，
+\[
+\mathbb E\beta_{\le D}^{\,m}\le\frac{H_{m,i}(D)}{(p-2)^m},\qquad
+\mathbb E\beta_{>D}\le\frac{(F_1-L_1(D))N_{1,i-1}}{p-2}.
+\]
+
+于是由下式递推。
+\[
+\eta_{11}=0,\qquad N_{\ell,11}=1\quad(0\le\ell\le3),
+\]
+\[
+\boxed{\begin{aligned}
+\eta_i&=\eta_{i-1}
++\frac{C_{m,\delta_i}}{(p_i-2)^m}H_{m,i}(D)
++\frac{(F_1-L_1(D))N_{1,i-1}}{(p_i-2)(1-\delta_i)},\\
+N_{\ell,i}&=N_{\ell,i-1}\left(1+\frac{r_\ell(p_i)}{1-\delta_i}\right),\qquad 1\le\ell\le3.
+\end{aligned}}
+\]
+
+这里 $m\in\{2,3\}$ 与 $D$ 可以逐层选择，$\eta_i$ 记累计坏质量的上界。
+未使用的不可约坐标也可以补入枚举，只增加非负项，因此可统一按全部不可约多项式计算。
+
+连续 $n$ 个同范数坐标采用共同的 $(\delta,m,D)$ 时，令
+\[
+a_\ell=1+\frac{r_\ell(p)}{1-\delta},\qquad
+S_0(n)=n,\qquad S_\ell(n)=\sum_{t=0}^{n-1}a_\ell^t.
+\]
+
+在一步代价中将组首的 $N_\ell$ 换成 $N_\ell S_\ell(n)$，就是整组代价。组末状态为 $N_\ell a_\ell^n$。
+
+\subsection{参数与总质量}
+
+取下表参数，同一次数的各行按顺序处理。$D=\infty$ 表示完整矩。
+\[
+\begin{array}{c|rccc}
+d & \text{Count} & \delta & m & D\\ \hline
+2 & 14 & 0.163 & 3 & 3\\
+2 & 14 & 0.203 & 2 & 4\\
+2 & 14 & 0.259 & 2 & 4\\
+2 & 13 & 0.333 & 2 & 4\\
+3 & 110 & 0.225 & 2 & 7\\
+3 & 110 & 0.266 & 2 & 7\\
+3 & 110 & 0.318 & 2 & 7\\
+3 & 110 & 0.382 & 2 & 6\\
+4 & 908 & 0.304 & 3 & 7\\
+4 & 908 & 0.380 & 3 & 7\\
+4 & 907 & 0.361 & 2 & 10\\
+4 & 907 & 0.421 & 2 & 10\\
+5 & 32208 & 0.416 & 3 & 9\\
+6 & 295020 & 0.445 & 3 & \infty\\
+7 & 2783880 & 0.468 & 3 & \infty\\
+8,9 & I_{11}(d) & 0.5 & 3 & \infty\\
+10\le d\le20 & I_{11}(d) & 0.5 & 2 & \infty
+\end{array}
+\]
+
+各次数坐标数由 $\sum_{k\mid d}kI_{11}(k)=11^d$ 精确计算。
+有限块的向外区间核验给出下列上界。
+\[
+\begin{array}{c|r}
+d & \text{Cumulative mass}\\ \hline
+2 & 0.689435360124778\\
+3 & 0.919369789519174\\
+4 & 0.966439996639660\\
+5 & 0.971396532154692\\
+7 & 0.971696055861581\\
+20 & 0.971698626390677
+\end{array}
+\]
+
+由 §2.3，二十一次起的总质量至多为 $12F_2N_{2}/(5\cdot11^{22})<9.620646933\cdot10^{-16}$，其中 $N_2$ 取处理至二十次的值。故
+\[
+\eta<0.971698626390678<1 .
+\]
+
+这与条件空间上的有限覆盖矛盾。
+
+\section{\texorpdfstring{$q=9$ 的一次坐标与首位重合}{q=9 的一次坐标与首位重合}}
+
+删去纯幂类后，每根一次轴剩下八个首位，也恰有八根别的一次轴。考察模为两个不同一次因子之积的行。在同一轴上，若八行所用首位各异，八个首位的质量之和为一，不能同时达到各自的上界 $8/63$。若有重复，两行就可能盖住同一批点。我们在六、七、八根旧轴上同时估计这两种损失。
+
+另一处需要保留的信息是一次轴上的未覆盖集。逐轴比较时，在每条纤维内留出质量 $8/63$ 的一块，使它与已覆盖部分的交尽量小。若这个交仍大，则以后指定该轴首位的行必有一部分已被盖住。§4.2 估计前一项，§4.3 用后一项抵消它。
+
+\subsection{一次轴的未覆盖集与后续各层}
+
+取不小于六且不小于所有原素因子次数的整数 $d_0$，把次数至多 $d_0$ 的缺失素元补作空轴。先把九个一次素模中缺少的模数补齐，每个补入的模数任取一个类。若原表覆盖，补完仍覆盖。在每个坐标删去该轴全部实际纯幂类，再归一化，所得各轴独立。单个深度 $e$ 柱的质量上界为
+\[
+\tau_p(e)=\frac{p-1}{p^e(p-2)},\qquad r_p=\sum_{e\ge1}\tau_p(e)=\frac1{p-2}.
+\]
+
+这是因为纯幂至多删去 $1/(p-1)$。在九条一次轴上记
+\[
+u=\tau_9(1)=8/63,\quad v=1/9,\quad r=r_9=1/7 .
+\]
+
+每条一次轴剩八个首位，各自质量在 $[v,u]$ 内。事实上若删掉首位后另删原质量 $d\le1/72$，任一剩余首位的质量至少 $(1/9-d)/(8/9-d)\ge1/9$。
+
+写 $[9]=\{1,\ldots,9\}$，$\nu_I$ 为 $I\subseteq[9]$ 上预删后的积律。支撑含至少两轴的剩余类称为混合行。令 $R_I$ 为避开所有支撑含于 $I$ 的混合行的点集，记
+\[
+s_I=\nu_I(R_I),\qquad s_k=\binom9k^{-1}\sum_{|I|=k}s_I .
+\]
+
+有 $s_0=s_1=1$。在 $R_{[9]}$ 上不再次归一化。
+
+从二次轴起，用 Dai、Li、Li 与 Yi [6, 引理 3.1、3.2] 的向量比较与两分支递推，使后续质量上界保持递增方向凸性。这里各轴已删去纯幂类，故将均匀测度下的前缀上界 $p^{-e}$ 换成 $\tau_p(e)$。下面写出相应的递推。
+
+对当前层的每一行，以 $C_A$ 表示它在旧坐标上的投影。在旧点 $x$ 处只计混合行，令
+\[
+a=\sum_{A\in B_i}\tau_p(e_i(A))\mathbf1_{C_A}(x).
+\]
+由并集界，实际覆盖比例 $\alpha\le a$。取 $0\le\delta<1$，$c=(1-\delta)^{-1}$，$c\tau_p(1)\le1$。在当前纤维把好点密度取为
+\[
+\kappa(\alpha)=\begin{cases}(1-\alpha)^{-1},&\alpha<\delta,\\c,&\alpha\ge\delta,\end{cases}
+\]
+
+余下质量按原条件测度分给坏点，坏点总质量为 $c(\alpha-\delta)_+$。全坏或全好时保持原律。密度处处至多 $\kappa(a)$，以后各步保持已有边缘。若全表覆盖，则在每个一次漏点上，后段各步坏质量之和至少为一。
+
+从末轴之后的零值开始反推各层质量上界。记 $\Phi$ 为下一步非负、递增、方向凸的费用，即沿非负向量的增量随基点逐坐标递增。对仍有未来轴的行，按当前指数 $e$ 将旧投影指标放入向量 $A_e$，不属于该组的分量取零。令 $S_e=\sum_{j=0}^e A_j$，取
+\[
+B=\sum_{e\ge1}\tau_p(e)(\Phi(S_e)-\Phi(S_{e-1})),\qquad
+K_\rho=\Phi(S_0)+\rho B.
+\]
+
+$K_\rho$ 等于把各柱按容量 $\rho\tau_p(e)$ 嵌套的期望。此比较只需边缘上界。给定有限多个指标，先把边缘补到上界，再在期望最大者中最大化活动指标个数的二次矩。若有不可比的两个活动集合，移去等量质量给它们的交与并，由递增差分期望不降，二次矩严格升高，矛盾。因此可用一条嵌套链。
+
+在 [6, 式 (32)–(33)] 中取 $\vartheta=1/c$，并用上述 $K_\rho$，得到本层与后续各层的合计上界
+\[
+c(a-\delta)_++\max\{K_{\kappa(a)},\,K_c-(c-\kappa(a))/c\}.\tag{1}
+\]
+
+第一支已足以支配实际费用。固定 $a$ 时，两支都递增方向凸，第二支减第一支等于 $(c-\kappa(a))(B-1/c)$，随各向量递增。这里 $B$ 对 $A_0$ 的单调性由递增差分给出，对其余向量则将和式分部求和即可。故取大后仍有递增差分。具体地，依次记两支为 $f_0,f_1$。在 $x+h,x+k$ 处分别取到第一、二支时，$h,k\ge0$，有
+\[
+f_1(x+h+k)-f_1(x+k)\ge f_1(x+h)-f_1(x)\ge f_0(x+h)-f_0(x).
+\]
+
+交换 $h,k$ 即得另一情形，同支时直接用该支的递增差分。对 $a<\delta$，关于 $a$ 的导数为 $(1-a)^{-2}\min(B,1/c)$，在 $\delta$ 的左导至多 $c$，右侧导数为 $c$。这也给出混合增量的单调性。由非负线性代入，反推所得的一次投影泛函 $F$ 仍具上述性质。
+
+先取有限个轴和足以容纳原表的共同深度上限，允许补入所有缺少的混合指数列。原行对应的投影位置保持不变。模数互异保证每个完整指数向量至多用一行。为统一计数，把每个未来指数向量与全部旧指数向量配对，纯幂位置只作占位，在计算本层质量时略去。所有已比较轴均使用共同嵌套指标后，若已激活的旧指数向量有 $x$ 个（含零向量），当前每个正指数恰有 $x-1$ 个非零旧向量。对含有后续非零指数的组，每个当前指数保留全部 $x$ 个位置，包括可能的占位。因此取共同深度 $T$ 后，下一状态为 $x(1+T)$，其中仍恰有一个全零旧向量。于是标量反推 $H$ 用 (1)，取
+\[
+a=r_p(x-1),\quad K_\rho=\mathbb E_\rho H_{\rm next}(x(1+T)),\qquad
+\Pr_\rho(T\ge e)=\rho\tau_p(e)\quad(e\ge1).
+\tag{2}
+\]
+
+在有限深度 $m$ 的比较里，$T$ 先截为 $\min(T,m)$，$r_p$ 先取前 $m$ 项。改用完整的 (2) 只会增大上界。事实上从零后续质量上界归纳，两个期望均保持关于 $x$ 的递增性，$\kappa(a)$ 随 $a$ 递增，故第一支的期望随之递增，第二支的扣款随之递减。不可约次数的无穷尾见 §4.5。
+
+取 $t\ge H(1)$。令 $\xi_i$ 独立，$\Pr(\xi_i=d)=8/9^d$，$d\ge1$，这是一次坐标的正深度律。设
+\[
+q_h\ge \mathbb E\bigg(H\bigg(\prod_{i=1}^h(1+\xi_i)\bigg)-t\bigg)_+,\qquad q_0=0.
+\]
+
+若覆盖，则
+\[
+1\le J:=1-s_9+\int_{R_{[9]}}F\,d\nu_{[9]}
+\le 1+(t-1)s_9+\int_{R_{[9]}}(F-t)_+\,d\nu_{[9]} .
+\tag{3}
+\]
+
+右端的正部仍递增方向凸，因而可以在同一漏集上比较全部列。
+
+\subsection{逐条纤维选取保留集}
+
+给一次坐标附加独立均匀变量以便分割原子。对 $f\ge0$，定义
+\[
+T_i f=\inf_{\nu_i(C)=u}\int_{C^c}f\,d\nu_i .
+\]
+
+这里先固定其余坐标，再取下确界，且 $T_i f$ 已不含坐标 $i$。在有限表中只需按函数值排序。若 $0\le f\le g$，则
+\[
+0\le T_i g-T_i f\le\int(g-f)\,d\nu_i .
+\tag{4}
+\]
+
+右式只需对两者暂用同一块 $C$。对有序子列 $K=(i_1,\dots,i_d)$ 记 $T_K=T_{i_d}\cdots T_{i_1}$。定义
+\[
+S_{k,d}=\mathbb E_{I,K}\int T_K\mathbf1_{R_I},\qquad S_{k,0}=s_k ,
+\]
+
+其中 $I$ 是均匀 $k$ 元集，$K$ 在 $I$ 内无放回均匀有序选取，积分用余下坐标的积律。
+
+设已比较而未命中的轴为 $K$，未命中及未比较的轴合为 $I$。取 $j\in I\setminus K$，令
+\[
+f=T_K\mathbf1_{R_I},\qquad f'=T_K\mathbf1_{R_{I\setminus\{j\}}}.
+\]
+
+有 $0\le f\le f'$，且 $f'$ 不含 $j$。已经比较而未命中的 $K$ 上，凡在其中任一轴有正指数的列都已置零，故此时的泛函不依赖 $K$ 上的坐标值，可以先对这些坐标积分。对非负递增方向凸泛函 $\Psi$，以 $\Psi_0,\Psi_\xi$ 表示当前轴正指数列均未命中、或按共同正深度 $\xi$ 命中时的值。固定其余坐标，令 $m=\int f\,d\nu_j$。在权 $f$ 下每个深度 $e$ 柱的质量至多 $u9^{1-e}f'=uf'\Pr(\xi\ge e)$，故
+\[
+\int f\Psi\,d\nu_j
+\le m\Psi_0+uf'\mathbb E(\Psi_\xi-\Psi_0)
+\le (T_j f)\Psi_0+uf'\mathbb E\Psi_\xi .
+\tag{5}
+\]
+
+第一步只对增量补足柱集质量上界。即使 $uf'>m$，也可先在总质量 $\max(m,uf')$ 上补入指标全零的点，嵌套比较后减去所补点的原费用。第二步由 $m-T_j f\le uf'$。
+
+未命中时添 $j$ 到 $K$ 末尾，命中时从 $I$ 删去 $j$，并在较小的子表重算 $T_K$。以 $\Psi=(F-t)_+$ 在九条轴上作均匀随机顺序的比较。固定最终未命中的 $k$ 元集，所得 $K$ 在其中均匀有序。命中的深度在每一项均按独立的正深度律取期望，故由 (3) 得
+\[
+J-1\le (t-1)s_9+\sum_{k=0}^8\binom9k u^{9-k}q_{9-k}S_{k,k}.
+\tag{6}
+\]
+
+把未命中项写成
+\[
+S_{k,d}=S_{k,d-1}-uS_{k-1,d-1}+e_{k,d},\qquad 1\le d\le k\le8 .
+\tag{7}
+\]
+
+为估计 $e_{k,d}$，现在才要求保留集在整条轴上固定。记
+\[
+B_{I,j}=\inf_{\nu_j(C)=u}\int_{\{x_j\in C\}}
+(\mathbf1_{R_{I\setminus\{j\}}}-\mathbf1_{R_I})\,d\nu_I,\qquad
+B_k=\mathbb E_{I,j} B_{I,j}.
+\]
+
+在 $|I|=k$ 上均匀选 $I$，再均匀选 $j\in I$。有
+\[
+0\le e_{k,d}\le B_k\le u(s_{k-1}-s_k)
+\le ur((1+r)^{k-1}-1).
+\tag{8}
+\]
+
+事实上，在 (5) 前已有 $d-1$ 条未命中轴时，(7) 的误差就是对
+\[
+uf'-m+T_j f=\inf_{\nu_j(C)=u}\int_C(f'-f)\,d\nu_j
+\]
+
+积分再平均。改用固定的 $C$，对前 $d-1$ 步逐次用 (4)，就至多为 $B_{I,j}$ 对应的固定保留集积分。再取下确界。固定保留集可取损失最小的 $u$ 比例，故不超过全轴平均的 $u$ 倍。最后对含新增轴的行按其余非空支撑求和即可。
+
+\subsection{新增一轴时的重合}
+
+在九根一次轴中均匀选取 $k$ 元集 $N$，再从其余轴中均匀选取 $i$。新行支撑写成 $\{i\}\cup A$，$A\subseteq N$，$|A|=z\ge1$。对每个指数向量，以各前缀质量上界之积乘 $s_{N\setminus A}$ 作初始上界。实际新增坏质量只能来自 $R_N$，各行取并至多取和。平均后初始上界扣去新增坏质量为
+\[
+D_k=s_{k+1}-s_k+\sum_{z=1}^k\binom kz r^{z+1}s_{k-z},\qquad 1\le k\le8 .
+\tag{9}
+\]
+
+每行的初始上界与它在 $R_N$ 上命中质量的差均非负。缺行的实际质量按零计。下面只相加不同指数向量的损失，不要求相应遮挡事件互斥。
+
+若某个 $j\in A$ 的指数为一，从所有这样的 $j$ 中均匀选一个。把 $j$ 柱扩大到质量 $u$ 的集合 $C$，令 $I=(N\setminus A)\cup\{j\}$。有 $R_N\subseteq R_I$，故在 $I$ 上的命中质量至多
+\[
+u s_{N\setminus A}-B_{I,j}.
+\]
+
+其余轴仍按各自的柱集质量上界计算。以柱集质量上界为权，$A$ 中至少一个指数为一的比例是 $1-9^{-z}$。平均所选的 $(I,j)$ 后得
+\[
+D_k\ge L_k:=\sum_{z=1}^k\binom kz r^{z+1}\frac{1-9^{-z}}u B_{k+1-z}.
+\tag{10}
+\]
+
+记 $P_k$ 为只对 $L_iL_j$ 这种两端指数均为一的行，逐行计算初始上界减去在 $R_N$ 上命中质量，再求和取平均。这里 $L_i$ 表示第 $i$ 个首一一次素元。它们在 (10) 恰占 $kuB_k$。故也有
+\[
+D_k\ge L_k-kuB_k+P_k .
+\tag{11}
+\]
+
+下文仅对 $k=6,7,8$ 用 (11)。特别地，$z=1$ 而新轴指数大于一的行仍留在 (10) 的其余部分。
+
+\subsection{八个首位与八个邻轴}
+
+\Needspace{5\baselineskip}\noindent\textbf{固定一个首位后的未覆盖质量。}
+
+先记下所用的避开估计。独立坐标上，每种非空支撑 $E$ 的事件概率至多 $w_E$，定义
+\[
+Z(\varnothing)=1,\qquad
+Z(U)=Z(U\setminus\{i\})-\sum_{i\in E\subseteq U}w_E Z(U\setminus E),\quad i\in U .
+\]
+
+它等于在 $U$ 内对不交支撑族取 $\prod_E(-w_E)$ 求和，故与所选 $i$ 无关。若各子集的 $Z$ 为正，则真实漏量 $\sigma(U)\ge Z(U)$。事实上从 $\sigma(U\setminus\{i\})$ 中新增删量至多 $\sum_{i\in E\subseteq U} w_E\sigma(U\setminus E)$，因为事件与 $U\setminus E$ 上的子表独立。归纳用
+$\sigma(V)/\sigma(V\setminus\{j\})\ge Z(V)/Z(V\setminus\{j\})$
+沿链相乘，再代入新增删量即得同一比值式。这是这里所需的 Shearer 估计。同一支撑的事件先取并。
+
+对普通一次轴记
+\[
+Z_0=1,\quad
+Z_n=Z_{n-1}-\sum_{a=2}^n\binom{n-1}{a-1}r^a Z_{n-a}.
+\]
+
+特别地 $s_I\ge Z_{|I|}$。
+
+现在固定一条轴 $\ell$ 的一个剩余首位，另有 $n$ 条自由轴。考虑这 $n+1$ 条轴上的只含一次因子的混合行。称模为 $L_iL_j$ 的行为二元根行，以下只统计两端均有正质量的二元根行。若恰有 $m$ 条自由轴所对应的二元根行在 $\ell$ 上要求这个首位，则这 $m$ 个单点支撑的权为 $r$，其余为 $r-u$。后者仍须计入自由轴指数大于一、$\ell$ 指数为一的行。大小 $a\ge2$ 的自由支撑对应的上界为 $2r^a$，分别对应 $\ell$ 指数为零和一。把 $\ell$ 的剩余深位看作一个辅助坐标。$\ell$ 指数至少二时，条件柱集质量上界之和至多 $(r-u)/v=r$，因此辅助坐标连同 $a\ge1$ 个自由轴的权为 $r^{a+1}$。
+
+若二元根行在固定首位后排除了自由轴的一个首位，称该轴有禁根。先设所有自由轴都有禁根，记未加辅助坐标及加入后的多项式分别为 $X_n,Y_n$。于是
+\[
+\begin{aligned}
+X_0&=1,\\
+X_n&=(1-r)X_{n-1}-2\sum_{a=2}^n\binom{n-1}{a-1}r^a X_{n-a},\\
+Y_n&=X_n-\sum_{a=1}^n\binom na r^{a+1}X_{n-a},\\
+U(n,m)&=\sum_{j=0}^{n-m}\binom{n-m}j u^jY_{n-j}.
+\end{aligned}
+\tag{12}
+\]
+
+最后一式把 $n-m$ 个单点的权从 $r$ 改回 $r-u$，按选出哪些单点贡献增量 $u$ 展开。$Z_0,\ldots,Z_9$ 及 $n\le6$ 的 $X_n,Y_n$ 均为正，$Y_6>.00756$。没有辅助坐标的子集同理用 $X$ 代替 $Y$，故全部子集均通过。这样 $U(n,m)$ 是固定该首位后实际漏量的下界，随 $m$ 不增。
+
+\Needspace{5\baselineskip}\noindent\textbf{同一首位上的重合。}
+
+对每条二元根行 $L_iL_j$，以 $p_{j,i}$ 记它在轴 $j$ 所要求首位的质量。行缺席或任一端无效时，两端都置零，且把这种端点各自单独成组。在轴 $j$ 把八个邻轴按所要求的同一有效首位分组，记 $i$ 所在组大小为 $g_{j,i}$。写
+\[
+\Delta_{ij}=u^2-p_{i,j}p_{j,i},\qquad \Delta=\sum_{i<j}\Delta_{ij},\qquad
+\mathcal R=\{(j,i):g_{j,i}\ge2\}.
+\]
+
+添 $i$ 到 $N$，$j\in N$。二元根行 $ij$ 的初始上界为 $u^2s_{N\setminus\{j\}}$。只要求避开 $N\setminus\{j\}$ 上的旧行时，命中质量为 $p_{i,j}p_{j,i}s_{N\setminus\{j\}}$。两者之差平均后至少贡献 $kZ_{k-1}\Delta/36$。
+
+若 $(j,i)\in\mathcal R$，从同组其余邻轴中均匀选一个 $\ell$。当 $j,\ell\in N$ 时，同时命中 $ij,j\ell$ 且属于 $R_{N\setminus\{j\}}$ 的点，在上一步还算作可能命中，却必不在 $R_N$。这是同一行余下的损失。只选一个见证，每一行只扣一次。
+
+固定 $i,j,\ell$，条件于新轴为 $i$ 且 $j,\ell\in N$，余下 $k-2$ 轴从其余六轴中均匀选取。在 $\ell$ 取 $j\ell$ 所指定首位后，六轴中至多 $\min(6,g_{\ell,j}-1)$ 个可有禁根。因此令
+\[
+F_k(g)=\sum_{m=0}^{k-2}
+\frac{\binom{b_g}m\binom{6-b_g}{k-2-m}}{\binom6{k-2}}U(k-2,m),
+\qquad b_g=\min(6,g-1).
+\tag{13}
+\]
+
+$F_k$ 随 $g$ 不增。这里多出的损失条件平均至少为
+$p_{i,j}p_{j,i}p_{\ell,j}F_k(g_{\ell,j})$。新轴指定且两旧轴均入选的概率为 $\lambda_k=k(k-1)/504$。
+
+由
+\[
+u^3-p_{i,j}p_{j,i}p_{\ell,j}\le u(\Delta_{ij}+\Delta_{j\ell})
+\]
+
+可把三根乘积升至 $u^3$ 再扣误差。一个大小为 $g$ 的组中，每个成员作为 $i$ 出现一次，作为见证 $\ell$ 的总权也是 $(g-1)/(g-1)=1$。一条无向边最多有两个方向，故误差总和至多 $4u\lambda_k F_k(1)\Delta$。同时
+\[
+\sum_{(j,i)\in\mathcal R}\mathbb E_{\ell} F_k(g_{\ell,j})
+=\sum_{(j,\ell)\in\mathcal R} F_k(g_{\ell,j})
+\ge \sum_{(j,i)\in\mathcal R} F_k(g_{j,i}).
+\]
+
+最后一步是把有向端全部反向。反向后的集合与原集合等大，新换入的端点均有 $g=1$，故和不减。得到
+\[
+P_k\ge \left(\frac{kZ_{k-1}}{36}-4u\lambda_k F_k(1)\right)\Delta
++u^3\lambda_k\sum_{(j,i)\in\mathcal R}F_k(g_{j,i}).
+\tag{14}
+\]
+
+若轴 $j$ 没有重复组，记此类轴数为 $a$。这时 $\sum_i p_{j,i}\le1$。每条有效边有
+$\Delta_{ij}\ge v((u-p_{i,j})+(u-p_{j,i}))$。
+对无效边把 $u^2$ 平分给两端，每端已有 $u^2/2\ge v(8u-1)$。故
+\[
+\Delta\ge a\,v(8u-1).
+\tag{15}
+\]
+
+这里不需要二元根行齐全，也没有假设每个首位最多服务两条边。
+
+\subsection{二次及以上各层的上界}
+
+下面从高次向低次递推，求出 (6) 所需的 $t,q_0,\ldots,q_9$。
+
+\Needspace{5\baselineskip}\noindent\textbf{七次起的尾界。}
+
+统一取 $\delta=.39$。以下分别取 $h=2,4$，记 $p_0=9^7,\ Q=9^{h-1}$，
+\[
+C=\frac{2^h-1+.0001}{1-\delta},\qquad
+A=\frac{1.000003(h-1)^{h-1}}{h^h\delta^{h-1}(1-\delta)} .
+\]
+
+由 $(a-\delta)_+\le (h-1)^{h-1}a^h/(h^h\delta^{h-1})$ 及 $(p/(p-2))^h\le1.000003$，本步源项至多 $Ax^h/p^h$。令 $\Delta_e=(e+1)^h-e^h$，则 $\Delta_{e+1}\le2^{h-1}\Delta_e$，从而
+\[
+p\sum_{e\ge1}\tau_p(e)\Delta_e\le
+\frac{p_0-1}{p_0-2}\left(2^h-1+\frac{3^h-2^h}{p_0-2^{h-1}}\right)
+\le(1-\delta)C .
+\]
+
+若后续质量至多 $B x^h$，一步可取 $B\gets(1+C/p)B+A/p^h$。次数 $d$ 的素元至多 $9^d/d$ 个，令 $z_d=\exp(C/d)$，整块更新为
+\[
+B_d=z_d B_{d+1}+\frac{A(z_d-1)}{C Q^d}.
+\]
+
+从十二次起统一控制 $z_d\le z_{12}$，故 $B_{12}\le A(z_{12}-1)/(CQ^{12}(1-z_{12}/Q))$，再退至七次。指数函数取前 $36$ 阶，另加第 $36$ 项乘 $x/(37-x)$。对同一组扭曲参数得到
+\[
+H_{\ge7}(x)\le 5.59\cdot10^{-8}x^2,\qquad
+H_{\ge7}(x)\le \frac{2.50\cdot10^{-9}}{262144^2}x^4 .
+\]
+
+两式分别控制同一组参数下的后续质量。方向凸比较在取这两个上界之前已完成。
+
+\Needspace{5\baselineskip}\noindent\textbf{二至六次的整数递推。}
+
+次数 $2,\ldots,6$ 的轴数分别为 $36,240,1620,11808,88440$，由 $\sum_{j\mid d} jI_9(j)=9^d$ 求出。各次数的参数节点列在附录 A。
+
+取 $M=262144$，存所有不超过 $M$ 且素因子只含 $2,3,5,7$ 的正整数，共 $905$ 个。另对所有 $x$ 保留上界 $Ax+Bx^2$，初始 $A=0,\ B=5.59\cdot10^{-8}$。由 (2) 的两个完整矩得到
+\[
+A\gets A+c r_p(1+A),\qquad B\gets B\left(1+c\frac{3p-1}{(p-1)(p-2)}\right).
+\]
+
+因为 $g_\delta(a)\le c r_p x$ 且两支都受 $K_c$ 控制，该包络始终有效。网格内用第四阶界初始化。
+
+每次反推时，令 $h$ 为节点 $x$ 的后续质量上界，$m$ 为条件于 $T\ge1$ 的后续质量上界。条件律为 $(p-1)/p^d$，$d\ge1$。对 $1\le d\le9$ 用节点 $x(1+d)$，超过 $M$ 则用原包络。条件于 $T\ge10$ 时，$1+T$ 的一、二阶矩分别至多 $12,145$，故尾段先取 $12Ax+145Bx^2$，再从 $d=9$ 至 $1$ 依次替换成
+\[
+m\gets \frac{(p-1)H_{\rm next}^{\rm up}(x(1+d))+m}p .
+\]
+
+令 $z=\tau_p(1)(m-h)_+$。节点新上界为
+\[
+h+c(a-\delta)_++\max\{\kappa(a)z,\ cz-(c-\kappa(a))/c\}.
+\]
+
+这里对每支先看 $h+\rho\tau_p(1)(m-h)$，因 $\rho\tau_p(1)\le1$，它对两个输入都递增，之后才能用正部放大。网格、包络分别以 $10^{16},10^{22}$ 为单位放大为整数，正费用每步向上取整，扣款向下取整。程序启用有符号溢出检查，并核验 $A\le100,\ B\le.01$ 及节点值至多 $10^{10}$。长整型分母小于 $3\cdot10^{17}$，大数乘积用有符号 $128$ 位整数。
+
+最后取 $t$ 为节点 $2$ 的上界，也核验了节点 $1$。九条一次轴的正深度各自枚举 $1$ 至 $7$，$\prod(1+\xi_i)$ 未超网格时恰为节点，超过时用包络。对深度超出的部分，以 $\mathbb E(1+\xi)=17/8,\ \mathbb E(1+\xi)^2=149/32$ 的完整矩减已枚举部分，再乘 $A,B$ 补回。所得 $t,q_0,\ldots,q_9$ 乘 $10^{13}$ 后向上取整如下。
+\[
+\begin{array}{c|r@{\qquad}c|r}
+y & \lceil10^{13}y\rceil & y & \lceil10^{13}y\rceil\\ \hline
+t&17006405552&q_5&320217641395244\\
+q_0&0&q_6&1140232151037355\\
+q_1&10291743507&q_7&3563388100501129\\
+q_2&510951168832&q_8&10418547354461558\\
+q_3&7067104977473&q_9&29029718699932951\\
+q_4&61413035350578&&
+\end{array}
+\]
+
+$t$ 向上取整只会减小正部的上界。所有上界均在 (6) 右端各质量非负时替换，随后才作有符号消元。
+
+\subsection{消元与结论}
+
+把 (7)、(9) 代入 (6)，将右端写成
+\[
+C_0-\sum_{k=1}^8 a_k D_k+\sum_{1\le d\le k\le8} c_{k,d} e_{k,d}.
+\tag{16}
+\]
+
+系数的简便求法是以 $s_0=s_1=x_0$ 开始，先由 (9) 依次求 $s_2,\ldots,s_9$，再用 (7) 求 $S_{k,d}$。轮流把 $x_0,D_k,e_{k,d}$ 中一项置一、其余置零，即得各系数。算得 $a_1<0$，$a_2,\ldots,a_8>0$。用 $D_1\le r^2$、(8) 及 (10)、(11)，记
+\[
+\beta_j=\sum_{d=1}^j(c_{j,d})_+
+-\sum_{\substack{2\le k\le8,\ 1\le z\le k\\ k+1-z=j}}
+a_k\binom kz r^{z+1}\frac{1-9^{-z}}u
++\mathbf1_{j\ge6} a_j j u .
+\]
+
+$B_1=0$，其余只有 $\beta_4,\beta_5$ 为正。以 (8) 估计这两项，得
+\[
+J-1\le C_*-\sum_{k=6}^8 a_k P_k,\qquad
+C_*=C_0-a_1r^2+\sum_{j=4}^5\beta_j ur((1+r)^{j-1}-1).
+\tag{17}
+\]
+
+写
+\[
+\begin{aligned}
+R&=\sum_{k=6}^8 a_k\left(k Z_{k-1}/36-4u\lambda_k F_k(1)\right)>0,\\
+G_1&=9R\,v(8u-1),\\
+G_g&=9u^3g\sum_{k=6}^8 a_k\lambda_k F_k(g),\qquad 2\le g\le8.
+\end{aligned}
+\]
+
+每个无重复的轴由 (15) 给出 $G_1/9$，每个有重复的轴至少有一组大小 $g\ge2$，由 (14) 给出 $G_g/9$。因此 $\sum_{k=6}^8a_kP_k\ge\min_gG_g$。注意各 $k$ 共用同一张二元根表。
+
+以 $10^{-12}$ 为单位，$C_*$ 向上取整为 $2263316222$，各 $G_g$ 向下取整如下。
+\[
+\begin{array}{c|r|c|r}
+g & \lfloor10^{12}G_g\rfloor & g & \lfloor10^{12}G_g\rfloor\\ \hline
+1 &4768421567&5&3599944999\\
+2 &2579823796&6&3502173444\\
+3 &3207179255&7&3278439800\\
+4 &3522084972&8&3746788343
+\end{array}
+\]
+
+最小值在 $g=2$ 取得。由 (17)，
+\[
+J\le1+0.002263316222-0.002579823796=0.999683492426<1.
+\]
+
+先用有理数相减再向上取整，得 $J\le0.999683492425$。这与 (3) 矛盾。至此定理 1 得证。$\square$
+
+\section*{附录 A　复算}
+\addcontentsline{toc}{section}{附录 A　复算}
+
+在 \url{https://github.com/Naszt/covering-system-papers} 的根目录运行以下命令。
+
+\begingroup\small
+\begin{verbatim}
+python -B verifier/checks/verify_polynomial_large.py
+python -B verifier/checks/verify_q11_linear_degree_split.py
+python -B verifier/checks/f9_root_overlap.py --full
+\end{verbatim}
+\endgroup
+
+\textbf{$q\ge13$。} 第一条复算 §2 的指数级数、四组局部引理参数和全部次数块。§2 和 §3 的等比和均用二分递推，区间端点取 $10^{-70}$ 的整数倍，逐次向外舍入。
+
+\textbf{$q=11$。} 第二条以有理数计算 $Z_n,A_s,F_\ell,L_\ell(D)$。将单轴生成函数截至各变量次数十，再乘 $10\cdot11^9$，最大深度为 $h$ 的非零项系数即 $11^{10-h}$。加上参数 \texttt{--json} 可逐块核对\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/examples/q11_certificate.json}{区间证书}。
+
+\textbf{$q=9$。} 第三条先复核七次起的解析尾，在临时目录用支持有符号 $128$ 位整数的 GNU C++17 编译整数核，再逐轴计算 §4.5 的上界，最后以有理数复算 §4.6。去掉 \texttt{--full} 时直接读取脚本内的 $t,q_0,\ldots,q_9$，只需 Python 标准库。
+
+\clearpage
+下表列出 §4.5 的参数。表中 $a^{[m]}$ 表示把整数 $a$ 连写 $m$ 次。每一行的节点等距放在该次数的首轴至末轴之间，按轴序线性插值，四舍五入到整数后除以 $10^6$。反推时倒序读取。
+\[
+\begin{array}{c|l}
+d & \text{Knots}\\ \hline
+2 & 215190^{[5]},240506,291139^{[22]},392405^{[8]}\\
+3 & 262724^{[3]},295736^{[17]},328748^{[4]},350757^{[146]},394773^{[70]}\\
+4 & 351121^{[20]},360287,390151,395030,457456,468212^{[21]}\\
+5 & 416194^{[16]},468220^{[4]},478959,490000^{[4]}\\
+6 & 490000^{[15]}
+\end{array}
+\]
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em]
+\item Chunyin Zhao, Jiachen Bi. \emph{A Framework for Abstract Covering Systems}.\newline \biblink{https://doi.org/10.5281/zenodo.24838013}{doi:10.5281/zenodo.24838013}.
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, M. Tiba. On the Erdős covering problem: the density of the uncovered set. \emph{Invent. Math.} 228 (2022), 377–414. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{doi:10.1007/s00222-021-01087-5}.
+\item H. Li, B. Wang, C. Wang, S. Yi. On covering systems of polynomial rings over finite fields. \emph{Proc. Amer. Math. Soc.} 152 (2024), 3731–3742. \biblink{https://arxiv.org/abs/2308.05378}{arXiv:2308.05378}.
+\item H. Li, B. Wang, C. Wang, S. Yi. On Erdős covering systems in global function fields. \emph{J. Number Theory} 266 (2025), 269–280. \biblink{https://arxiv.org/abs/2402.03810}{arXiv:2402.03810}.
+\item B. Wang. Bounds for Erdős covering systems in global function fields. \emph{Int. J. Number Theory} 22 (2026), 1327–1336. \biblink{https://arxiv.org/abs/2408.10460}{arXiv:2408.10460}.
+\item X. Dai, H. Li, J. Li, S. Yi. On the moduli of distinct covering systems. \biblink{https://arxiv.org/html/2611.15110v1\#S3}{arXiv:2611.15110v1, §3}.
+\end{enumerate}
+
+\end{document}

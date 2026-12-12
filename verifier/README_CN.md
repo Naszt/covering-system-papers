@@ -37,10 +37,20 @@ python -B verifier/checks/verify_exit_constructions.py
 python -B verifier/checks/verify_f2_degree_seven.py
 python -B verifier/checks/verify_f2_degree_eight.py
 python -B verifier/checks/verify_f3_degree_three.py
+python -B verifier/checks/verify_polynomial_large.py
 python -B verifier/checks/verify_q11_linear_degree_split.py
+python -B verifier/checks/f9_root_overlap.py --full
 ~~~
 
-第一条读取已随仓库提供的出口表，核对三至五元域的基本有限构造。中间三条分别针对二元域次数七、次数八及三元域次数三。最后一条复算 $q=11$ 的严格上界。[固定区间证书](examples/q11_certificate.json)
+《有限域上具有大最小模次数的覆盖系统》的下列三项检查依次复算第 5.4 节的 $103$ 个八次模、第 7.3 节的五个三次模及第 8 节的五组上界。请保留 Python 断言。[二元域 Lean 证明](leanF2/README.md)
+
+~~~sh
+python -B verifier/checks/verify_four_degree_constructions.py
+python -B verifier/checks/f3_five_joint.py
+python -B verifier/checks/verify_degree_credits.py
+~~~
+
+第一条读取已随仓库提供的出口表，核对三至五元域的基本有限构造。中间三条分别针对二元域次数七、次数八及三元域次数三。最后三条分别复算 $q\ge13$、$q=11$ 和 $q=9$ 的严格上界。九元域的完整复算需要支持有符号 128 位整数的 GNU C++17。[固定区间证书](examples/q11_certificate.json)
 
 ## 分圆整数环
 
@@ -58,6 +68,29 @@ python -B verifier/checks/cyclotomic/verify_small_real.py
 
 从仓库根目录运行 `python -B verifier/checks/verify_exit_constructions.py`。输出中的 `Squarefree side 20 21 uncovered: 4` 核对显式排布达到四个漏格。
 
+## 最小模数为 6 的覆盖系统密度上界
+
+从仓库根目录运行以下命令，使用 Python 3.10 或更高版本的标准库并启用断言。[总核验程序](checks/minimum_modulus_6/verify_all.py) 用整数和有理数核对分支表、指数限制及各次替换的费用。有限逐点覆盖由引理 1 证明，无须枚举收尾后的全部剩余类。
+
+~~~sh
+python -B verifier/checks/minimum_modulus_6/verify_all.py
+~~~
+
+附录 A.5 的最后两种分配可另行复算。
+
+~~~sh
+python -B verifier/checks/minimum_modulus_6/verify_density_six_partial.py
+python -B verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py
+~~~
+
 ## 最小模数构造表
 
-从仓库根目录运行 `python -B verifier/checks/read_construction_tables.py`。需要支持 C++23 的 G++。程序逐块比较 Markdown 读取结果与随仓库提供的三份有序树表达式。此项比较核验的是转录一致性。
+程序直接读取论文源码 `papers/minimum-modulus-48/minimum-modulus-48.tex` 中的附录 A。从仓库根目录运行 `python -B verifier/checks/read_construction_tables.py`。需要支持 C++23 的 G++。程序逐块比较 中英文 TeX 表格的读取结果与随仓库提供的三份有序树表达式。此项比较核验的是转录一致性。
+
+## 最小模数 48 的 Lean 证明
+
+从仓库根目录运行以下命令。输入、工具链及证明范围见[最小模数为 48 的整数覆盖系统](../papers/minimum-modulus-48/README_CN.md)。
+
+~~~text
+python -B verifier/lean48/verify.py
+~~~

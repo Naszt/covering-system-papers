@@ -8,7 +8,7 @@ from pathlib import Path
 
 PAPERS = Path(__file__).resolve().parents[2]
 EXAMPLES = PAPERS / "verifier/examples"
-MANUSCRIPT = PAPERS / "papers/minimum-modulus-44/construction-tables.md"
+MANUSCRIPT = PAPERS / "papers/minimum-modulus-48/minimum-modulus-48.tex"
 MODULI = {"N": 40, "O": 42, "C": 44}
 
 
@@ -174,16 +174,22 @@ class Formula:
         return ("$" if kind == "let" else "@") + raw
 
 
-def read_tables():
+def read_tables(language):
     names = identifier_types()
     blocks = {m: [] for m in MODULI.values()}
     heading_or_math = re.compile(
-        r"^## (Nielsen|Owens|毕嘉宸).*$|^### §([34])\.(\d+).*?$|^### 整树$|"
+        r"^\\label\{tab:" + language + r":(40|42|44)\}$|"
+        r"^\\subsubsection\*\{§([34])\.(\d+).*?$|"
+        r"^\\subsubsection\*\{(?:Complete tree|整树)\}$|"
         r"\\begin\{aligned\}([\s\S]*?)\\end\{aligned\}", re.M
     )
-    for match in heading_or_math.finditer(MANUSCRIPT.read_text(encoding="utf-8")):
+    manuscript = MANUSCRIPT.read_text(encoding="utf-8")
+    prefix = r"\label{tab:" + language + ":"
+    start = manuscript.index(prefix + "40}")
+    end = manuscript.index(prefix + "finite}", start)
+    for match in heading_or_math.finditer(manuscript, start, end):
         if match[1]:
-            family = {"Nielsen": "N", "Owens": "O", "毕嘉宸": "C"}[match[1]]
+            family = {modulus: key for key, modulus in MODULI.items()}[int(match[1])]
             scope = family, 44 if family == "C" else 0
         elif match[2]:
             scope = family, int(match[3])
@@ -202,7 +208,9 @@ def read_tables():
 
 
 def main():
-    tables = read_tables()
+    tables = read_tables("EN")
+    if tables != read_tables("ZH"):
+        raise ValueError("English and Chinese construction tables differ")
     source = (Path(__file__).parent / "compare_recipe.cpp").resolve()
     with tempfile.TemporaryDirectory() as directory:
         work = Path(directory)

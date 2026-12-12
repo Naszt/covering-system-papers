@@ -1,0 +1,3795 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+\usepackage{mathrsfs}
+\hypersetup{pdftitle={Covering Systems with Large Minimum Degrees over Finite Fields / 有限域上具有大最小模次数的覆盖系统},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Minimum modulus degrees, DOI: 10.5281/zenodo.25118373},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25118373}{doi:10.5281/zenodo.25118373}}
+\newsavebox{\formulaBox}
+\newcommand{\fitmath}[1]{\sbox{\formulaBox}{$\displaystyle #1$}%
+  \ifdim\wd\formulaBox>\linewidth
+  \resizebox{\linewidth}{!}{\usebox{\formulaBox}}%
+  \else\usebox{\formulaBox}\fi}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\title{Covering Systems with Large Minimum Degrees\\over Finite Fields}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+\begin{abstract}
+Distinct positive integer moduli have distinct norms. Over a polynomial ring many moduli can have the same degree. We use irreducibles of equal norm to assign uncovered rectangles to different trees with the same branching degree. For $q=2,3,4,5$ we construct finite distinct covering systems over $\mathbb F_q[x]$ with minimum modulus degrees $8,3,1,1$, respectively. Only $103,5,1,3$ moduli, respectively, attain these minima. Conversely, by grouping divisors supported on earlier primes by degree, we prove that the minimum degrees of arbitrary finite distinct covers over these fields are at most $19,8,5,3$, respectively.
+
+Construction data, checkers and the Lean proof are available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, finite fields, polynomial rings, minimum modulus degree, products of trees, distortion method.
+
+\section{Introduction}
+
+Let $R=\mathbb F_q[x]$. A finite distinct covering system is an equality
+\[
+\fitmath{
+R=\bigcup_{i=1}^n(a_i+m_iR)
+}
+\]
+
+where $a_i\in R$ and the $m_i$ are pairwise distinct nonconstant monic polynomials. We allow arbitrary positive powers of irreducibles. A modulus $m$ has norm $q^{\deg m}$ and its class has density $q^{-\deg m}$.
+
+For covering systems over polynomial rings see Azlin [2] and Li, Wang, Wang and Yi [3]. Increasing the minimum degree decreases the density of the largest class. We first seek a large minimum degree and then try to reduce the number of moduli attaining it.
+
+\smallskip\noindent \textbf{Theorem 1.} Each row is realized by a finite distinct covering system over $R$. Here $d$ is the minimum modulus degree, $n_d$ counts moduli of that degree and $e$ bounds the degree of every irreducible factor used.
+\[
+\fitmath{
+\begin{array}{c|rrr}
+q&d&n_d&e\\\hline
+2&8&103&9\\
+3&3&5&5\\
+4&1&1&2\\
+5&1&3&2
+\end{array}
+}
+\]
+
+Using fewer moduli of minimum degree can cost many more classes. Over the ternary field we first attain degree three with $7030$ classes. Our construction with just five cubic moduli uses $176\,021\,547\,631$ classes. When the available primes are fixed we can sometimes prove optimality.
+
+\smallskip\noindent \textbf{Theorem 2.} In $\mathbb F_2[x]$ put
+\[
+\fitmath{
+X=x,\qquad Y=x+1,\qquad Z=x^2+x+1,\qquad U=x^3+x+1.
+}
+\]
+
+When all factors must belong to $\{X,Y\}$, $\{X,Y,Z\}$ or $\{X,Y,Z,U\}$, the largest possible minimum degrees are $3,4,5$, respectively. With only linear factors in $\mathbb F_q[x]$ the corresponding maxima for $q=3,4,5$ are $2,1,1$.
+
+In general let $D_q$ be the largest minimum degree attainable by a finite distinct covering system over $\mathbb F_q[x]$. Li, Wang, Wang and Yi [3] proved boundedness for fixed $q$. For the four fields here we give explicit bounds.
+
+\smallskip\noindent \textbf{Theorem 3.} Allowing all monic irreducibles and arbitrary positive powers as factors, we have
+\[
+\fitmath{
+8\le D_2\le19,\qquad 3\le D_3\le8,\qquad
+1\le D_4\le5,\qquad 1\le D_5\le3 .
+}
+\]
+
+The lower bounds follow from Theorem 1. For the upper bounds we temporarily remove the classes of minimum degree supported on low-degree primes and estimate the proportion covered by the rest. This also gives lower bounds on the number of removed classes.
+
+Start with rectangles on two linear axes. If $r-1$ different moduli each admit a class covering the same missing rectangle, put these classes on the first $r-1$ branches of a fresh tree and repeat on the last branch. The tree must come from an available prime, and different rectangles must avoid using the same modulus.
+
+Our Lean proof gives a binary cover of minimum degree eight with prime factors of degree at most nine. A C++ check verifies pointwise coverage and distinctness for the $7030$ ternary classes. Sections 5.4 and 7.3 give the improved counts of degree-eight and degree-three moduli in Theorem 1.
+
+Section 2 sets up notation. Sections 3 and 4 prove Theorem 2 and treat linear moduli for $q=4,5$. Section 5 raises the binary minimum from seven to eight. Sections 6 and 7 construct ternary covers and reduce the number of cubics. Section 8 proves Theorem 3 and gives lower bounds for the number of moduli of minimum degree. Appendix A gives the block expressions used in §5.
+
+\section{From residue classes to products of trees}
+
+We follow [1, §§2, 4–6]. Each monic irreducible $P$ gives a tree of branching degree $r=q^{\deg P}$. Number the field elements with zero first. Encode polynomials of degree below $\deg P$ by their coefficients, lowest first, as digits $0,\ldots,r-1$. Write $[j]_P$ for the polynomial of digit $j$. Thus
+\[
+\fitmath{
+P_{j_0\cdots j_{a-1}}
+=\left\{g\in R:g\equiv\sum_{h=0}^{a-1}[j_h]_P P^h\pmod{P^a}\right\}.
+}
+\]
+
+Separate digits by commas when necessary. Juxtaposition intersects conditions on different axes and concatenates prefixes on the same axis. Addition lists families, zero means the empty family and one the whole space. The Chinese remainder theorem gives a single class for each leaf, with modulus and degree
+\[
+\fitmath{
+m=\prod_P P^{a_P},\qquad \deg m=\sum_P a_P\deg P .
+}
+\]
+
+Thus distinctness reduces to comparing complete exponent vectors. For example $X_{00}$ and $Y_{00}$ have equal modulus degree but $X^2\ne Y^2$.
+
+Repeat on the last branch below $P_w$. For several covers of the same target write
+\[
+\fitmath{
+\begin{aligned}
+L_P(w;i)&=\sum_{n\ge0}P_{w(r-1)^ni},\\
+\Phi_{P,w}(A_0,\ldots,A_{r-2})
+&=P_wP^\uparrow(A_0,\ldots,A_{r-2})
+=\sum_{i=0}^{r-2}L_P(w;i)A_i .
+\end{aligned}
+}
+\]
+
+Omit the empty word $\epsilon$. On a binary axis put $\lambda_P(w)=P_wP^\uparrow=L_P(w;0)$. Powers in subscripts repeat digits. If every $A_i$ covers $B$, the arrow covers $P_wB$ except possibly along the continuing ray. If the inputs omit $P$ and have jointly distinct moduli, expansion preserves distinctness. Branch numbers do not affect the modulus, so different branches must receive different input moduli.
+
+Before truncation, coverage and equality of covered sets are understood almost everywhere for uniform product measure. After completion, coverage holds pointwise. With fixed prime factors the moduli of degree at least $d$ are closed under taking multiples on those axes. One unused admissible modulus therefore suffices for completion on the same axes by [1, Theorem 2], preserving any prescribed finite set of leaves.
+
+\section{Rectangles over the binary field}
+
+\subsection{Two linear primes}
+
+First use only $X,Y$. Write $(a,b;r,s)$ for a rectangle prescribing $a,b$ local digits from the low bits of $r,s$, respectively. For instance $(1,3;1,5)$ means $X_1Y_{101}$, giving $g\equiv1\bmod x$ and $g\equiv1+(x+1)^2\bmod (x+1)^3$. The rows below group triples $(b;r,s)$ by $a$.
+\[
+\fitmath{
+\begin{array}{c|c}
+a&(b;r,s)\\\hline
+0&(3;0,0),(4;0,4),(5;0,12)\\
+1&(2;1,2),(3;1,5),(4;1,9),(5;1,28)\\
+2&(1;2,1),(2;1,3),(3;2,6),(4;1,1),(5;2,28)\\
+3&(0;0,0),(1;7,1),(2;3,3),(3;6,2),(4;3,1)\\
+4&(0;4,0),(1;12,1),(2;2,2),(3;10,2)\\
+5&(0;12,0),(1;28,0)
+\end{array}
+}
+\]
+
+Each depth pair occurs once and $a+b\ge3$. For $0\le u,v<32$ count entries with $u\equiv r\bmod 2^a$ and $v\equiv s\bmod2^b$. Of the $1024$ cells, $920$ are hit once and $104$ twice. These are all classes modulo $x^5(x+1)^5$, so no completion is needed.
+
+Read digits relative to the local prime. For example $(0,4;0,4)$ means $g\equiv(x+1)^2=x^2+1\pmod{(x+1)^4}$.
+
+A recursive cover of the same minimum degree will also fit inside a smaller rectangle in §5.
+
+Define
+\[
+\fitmath{
+\begin{aligned}
+\mathcal T={}&
+\lambda_X(10)+\lambda_Y(10)
++\lambda_X(0)Y_0+X_0\lambda_Y(1)+X_{11}Y_{11}\\
+&+\sum_{\substack{i,j\ge0\\(i,j)\ne(0,0)}}
+X_{1^{i+1}0}Y_{01^j0}.
+\end{aligned}
+}
+\]
+
+The four first-level squares satisfy
+\[
+\fitmath{
+\begin{array}{c|l}
+X_0Y_0&\lambda_X(0)Y_0\\
+X_0Y_1&X_0\lambda_Y(1)\\
+X_1Y_0&
+\displaystyle\sum_{\substack{i,j\ge0\\(i,j)\ne(0,0)}}
+X_{1^{i+1}0}Y_{01^j0}\\
+X_1Y_1&\lambda_X(10)+\lambda_Y(10)+X_{11}Y_{11}.
+\end{array}
+}
+\]
+
+The first term $X_{10}Y_{00}$ removed in the third line is covered by $\lambda_X(10)$. Hence
+\[
+\fitmath{
+\mathcal T=1.
+}
+\]
+
+The exponent pairs lie respectively in
+\[
+\fitmath{
+\begin{gathered}
+(a\ge3,b=0),\quad(a=0,b\ge3),\\
+(a\ge2,b=1),\quad(a=1,b\ge2),\quad(a\ge2,b\ge2),
+\end{gathered}
+}
+\]
+
+These regions are disjoint and $a+b\ge3$.
+
+For words $u,v$ let $\tau_{u,v}$ denote the substitution
+\[
+\fitmath{
+X_s\longmapsto X_{us},\qquad Y_t\longmapsto Y_{vt}.
+}
+\]
+
+Supply empty words on missing axes before prefixing both words. Thus a leaf $X_s$ becomes $X_{us}Y_v$. For $|u|=|v|=2$, $\tau_{u,v}(\mathcal T)$ covers $X_uY_v$ with all degrees at least $2+2+3=7$.
+
+\subsection{Adding the quadratic prime}
+
+With only $X,Y$ and minimum degree at least four the available sum of reciprocal norms is
+\[
+\fitmath{
+\sum_{n\ge4}\frac{n+1}{2^n}=\frac34.
+}
+\]
+
+Each family of pure-power strips has total width $1/8$. Even if internally disjoint the horizontal and vertical strips overlap in area $1/64$. In general their union has area $u+v-uv\le1/4-1/64$ for marginal measures $u,v\le1/8$. At least $1/4+1/64$ remains. We realize the two parts as rectangles and fill them using $Z$.
+
+In the table $a,b$ are the exponents of $X,Y$. For $i/j$ use fixed-length binary expansions of $i,j$, highest bit first. For index $\ge5$ take a word $w$ of length four followed by $\lambda_P$ in the sense of $\lambda_P(w)$. Use $\lambda_X(000),\lambda_Y(000)$ for pure powers.
+\[
+\fitmath{
+\begin{array}{c|ccccc}
+a\backslash b&1&2&3&4&\ge5\\\hline
+1&\text{--}&\text{--}&1/2&1/2&1/3\\
+2&\text{--}&1/1&3/3&2/6&2/7\\
+3&3/1&1/2&1/2&3/3&3/2\\
+4&5/1&2/3&3/1&5/3&5/2\\
+\ge5&4/1&3/3&4/1&2/3&2/2
+\end{array}
+}
+\]
+
+Union on the $16\times16$ grid gives overlap only at the intersection of the pure strips. The holes $X_1Y_1$ and $X_{001}Y_{011}$ have areas $1/4,1/64$. Use $\Phi_Z(\lambda_X(1),\lambda_Y(1),X_1Y_1)$ and $\Phi_Z(X_{001}Y_{011},X_0Y_{011},X_{001}Y_0)$ respectively. Each argument covers its hole. The depth pairs $(\ge2,0),(0,\ge2),(1,1)$ and $(3,3),(1,3),(3,1)$ are disjoint. All new moduli contain $Z$ and have degree at least four. Complete with the unused $Z^2$.
+
+\subsection{Adding one cubic prime}
+
+Index five again means a binary arrow below depth four, and zero leaves an axis free. Both matrices have rows $a=0,\ldots,5$ and columns $b=0,\ldots,5$. The first specifies positions $i/j$ at $X,Y$. The second adds exit $L_Z(k)$ in $i/j/k$. A dash denotes omission. For example $0/1/2$ at $(1,2)$ gives $X_0Y_{01}Z_{3^n2}$ of degree at least $1+2+2=5$.
+
+\begingroup\small
+\begin{verbatim}
+-   -   -   -   -   0/1
+-   -   -   -   1/0 1/4
+-   -   -   3/1 2/5 3/5
+-   -   2/0 5/1 4/2 0/0
+-   3/1 6/0 0/1 8/3 9/3
+2/0 0/1 1/2 3/1 3/0 7/3
+\end{verbatim}
+\endgroup
+
+\begingroup\small
+\begin{verbatim}
+-     -     -     0/2/0 0/6/1  0/7/0
+-     -     0/1/2 1/3/2 1/7/1  1/6/0
+-     1/1/2 0/1/1 1/2/1 0/6/0  1/7/1
+3/0/0 2/1/1 3/2/1 3/6/1 3/15/1 2/6/0
+1/0/1 5/1/0 7/0/1 1/1/0 7/0/2  7/14/1
+1/0/2 4/1/0 1/3/0 -     7/2/2  6/14/1
+\end{verbatim}
+\endgroup
+
+Each cell is used once. Each further arrow level increments the corresponding exponent, so all expanded moduli are distinct. The two matrices have $a+b\ge5$ and $a+b+2\ge5$, respectively. For $0\le s,t<16$ and $k=0,1,2$, look in cell $(a,b)$ for
+\[
+\fitmath{
+i=\left\lfloor s/2^{4-\min(a,4)}\right\rfloor,\qquad
+j=\left\lfloor t/2^{4-\min(b,4)}\right\rfloor .
+}
+\]
+
+Match $i/j$ in the first matrix and $i/j/k$ in the second. For every $k$ exactly $192$ pairs are covered. The $64$ missing pairs have $s,t\ge8$. This checks every finite exit depth since the labels ignore the number of repetitions.
+
+The remaining quarter is $X_1Y_1$. Set $A_0=1$, $A_1=X_1$, $A_2=\lambda_X(1)$ and define $B_0,B_1,B_2$ similarly at $Y$. Here $\lambda_X(1)$ uses $11^n0$ with exponent at least two. The nine $A_iB_j$ each cover the quarter with disjoint exponent regions. Use the six with $i+j\ge2$ directly and one further input
+\[
+\fitmath{
+\Phi_Z(A_0B_0,A_0B_1,A_1B_0).
+}
+\]
+
+All three branches have positive $Z$ exponent and degree at least two. Feeding these seven inputs to $\Phi_U$ covers the quarter at every exit level. All new moduli contain $U$ and have degree at least $3+2=5$. Only a null set of continuing rays may remain. Complete with the unused $U^2$ by [1, Theorem 2].
+
+\subsection{Optimality for prescribed factors}
+
+For threshold $k$ and allowed prime degrees $d_i$, the sum of reciprocal norms over moduli with support exactly $S$ and degree at least $k$ is
+\[
+\fitmath{
+C_S=\prod_{i\in S}\frac{1}{2^{d_i}-1}
+-\sum_{\substack{e_i\ge1\ (i\in S)\\ \sum_{i\in S}d_i e_i<k}}
+2^{-\sum_{i\in S}d_i e_i}\qquad(S\ne\varnothing).
+}
+\]
+
+Subtract the shallow terms excluded by the threshold from the full geometric series. Put $v_i=1-C_{\{i\}}$. At least this proportion on axis $i$ avoids all pure powers there. Independence leaves at least $\prod_i v_i$ avoiding all pure powers simultaneously. Condition on this product set. A class of support $S$ has conditional mass at most its original mass divided by $\prod_{i\in S}v_i$, since the other axes cancel. Each modulus contributes at most once. Thus when the parentheses are positive the actual uncovered measure is at least
+\[
+\fitmath{
+\left(\prod_i v_i\right)\left(1-\sum_{|S|\ge2}
+\frac{C_S}{\prod_{i\in S}v_i}\right).
+}
+\]
+\[
+\fitmath{
+\begin{array}{c|ccc}
+(d_i)&k&\sum_m 1/|m|&\mathrm{gap}\\\hline
+1,1&4&3/4&17/64\\
+1,1,2&5&49/48&127/12288\\
+1,1,2,3&6&347/336&1215/917504
+\end{array}
+}
+\]
+
+The middle row has pure capacities $1/16,1/16,1/48$. The capacities on $XY,XZ,YZ,XYZ$ are $5/16,7/48,7/48,13/48$. The raw sum exceeds one but the conditional sum for mixed classes is below one. The first bound $17/64$ equals the two areas in §3.2. In the last row either irreducible cubic works. The exclusions allow arbitrary representatives and the full infinite tails.
+
+A cover of minimum degree six using only factors of degree at most three must use both linears, the quadratic and both cubics. For a missing cubic apply the last row. Missing the quadratic leaves spectrum $(1,1,3,3)$ of total capacity $617/784$. Missing a linear leaves $(1,2,3,3)$ of capacity $2125/4704$. Both follow from the same series and are below one.
+
+Check the three placement tables and the fractions from the repository root with \nolinkurl{python verifier/checks/verify_binary_degree_thresholds.py}.
+
+\section{Covers and minimum degrees on linear axes}
+
+\subsection{Three covers using only linear primes}
+
+Order the $q$ linear primes $x-\alpha$. A digit $j\in\{0,\ldots,q-2\}$ represents all prefixes $(q-1)^nj$, $n\ge0$, and a dot leaves that axis free. Each label records the first exit. Every specified coordinate contributes an independently varying positive exponent. Different supports therefore avoid repeated moduli. Over the ternary field two axes suffice, with rows $0.,.0,11$.
+
+The three rows expand to
+\[
+\fitmath{
+L_A(0)+L_B(0)+L_A(1)L_B(1).
+}
+\]
+
+For $q=4$ there are four trees with three exits each. For $q=5$ there is one more tree and one more exit per tree. The first fifteen rows of the latter table leave exactly $22$ of the $4^4$ points on its first four axes. Use the fifth axis to treat those points. Each word is a row.
+
+\begingroup\small
+\begin{verbatim}
+q=4
+0... .0.. 11.. ..0. 2.1. .22. 212.
+...0 ..11 .2.2 21.2
+
+q=5
+0.... .0... 11... ..0.. 2.1.. .22.. 212..
+...0. 3..1. .2.2. 21.2. ..33. 3.13. .323. 3123.
+....0
+..3.1 1.1.1 .32.1 31.21 33121
+.3..2 121.2 3..22 ..312 .2312
+1...3 ...23 .3.13 2.313
+\end{verbatim}
+\endgroup
+
+Remove points with a zero label, covered by singleton rows. Comparing every remaining point of $\{1,2\}^4$ or $\{1,2,3\}^5$ with all specified positions gives zero misses. The tables use $11,30$ distinct nonempty supports. Restoring arrows gives almost-everywhere coverage. Supports consisting of axes one and four for $q=4$, and one, two and five for $q=5$, are unused. Thus completion requires only the same linear primes.
+
+\subsection{Finite versions of all three covers}
+
+Write $r=q-1$ for the continuing digit. Keep the first $N$ exits $r^nj$, $0\le n<N$. If every axis exits in time the tables apply. Otherwise some axis starts with $r^N$. It suffices to cover these tail cylinders with distinct nonunit moduli.
+
+\textbf{The ternary field.} Denote the two axes by $A,B$ and the third linear prime by $U$. Take $N=2$. Use opposite depth orders on $A,B$ and add
+\[
+\fitmath{
+U_0,\quad U_1A_2,\quad U_2A_{22},\quad U_1B_{22},\quad U_2B_2.
+}
+\]
+
+On $U_1$ a remaining point exits at depth one on $A$ and by depth two on $B$. On $U_2$ interchange them. Keep two levels each for $0.,.0$ and only $(1,1),(1,2),(2,1)$ for $11$. This gives $2+2+3+5=12$ distinct moduli.
+
+\textbf{The four-element field.} Rearrange the rows as follows. The first four cover all zero labels. Otherwise labels are $1,2$. If $A=1$, avoiding $1.1.$ forces $C=2$, and avoiding $.12.$ forces $B=2$. The two values of $D$ are covered by $.2.1,.222$. If $A=2$, avoiding $2..2$ forces $D=1$, then avoiding $.2.1$ forces $B=1$. The two values of $C$ are covered by $211.,.12.$.
+
+\begingroup\small
+\begin{verbatim}
+finite-q4
+0... .0.. ..0. ...0
+1.1. .12. .2.1 .222 211. 2..2
+\end{verbatim}
+\endgroup
+
+No row has support exactly $AB$ or $CD$. Take $N=3$. On $AB$ add
+\[
+\fitmath{
+A_3B_3,\quad A_{33}B_1,\quad A_{333}B_2,\quad
+A_1B_{33},\quad A_2B_{333},
+}
+\]
+
+Do the same on $CD$. If $A$ starts with $333$, first digit zero on $B$ is handled by its singleton row and digits $1,2,3$ by the display. The other axes are symmetric. Each pair uses five new depth vectors. Four singleton, four double and two triple supports give the total
+\[
+\fitmath{
+4\cdot3+4\cdot3^2+2\cdot3^3+10=112.
+}
+\]
+
+\textbf{The five-element field.} Row $.2312$ is contained in $..312$. To reserve short supports for completion keep the fifteen rows with a dot at the fifth position and replace the others as follows. Each word represents a separate family.
+
+\begingroup\small
+\begin{verbatim}
+finite-q5-last
+....0
+1...1 2.3.1 .32.1 3..21
+...12 1.132 .3.22 31.22
+121.3 ..3.3 .3..3 .1123 31223
+\end{verbatim}
+\endgroup
+
+The first row handles zero on the fifth axis. Each group for $1,2,3$ covers the same $22$ remaining points. The $29$ distinct supports have counts $(5,10,8,5,1)$ by size. Only $ABE,CDE$ are absent among triples.
+
+The table lists the remaining $ABC$ for each $D$. For example $D=3$ leaves only $121,131$. At $E=1,2,3$ these are covered respectively by $1...1$, $1.132$, and either $121.3$ or $.3..3$.
+\[
+\fitmath{
+\begin{array}{c|c}
+D&ABC\\\hline
+1&121,123,131,132,133,213,223,232,233\\
+2&131,132,133,232,233,311,312,313,331,332,333\\
+3&121,131
+\end{array}
+}
+\]
+
+Take $N=16$. Add $A_4B_4E_4$. If an axis $i$ in $ABE$ starts with $4^{16}$, a zero first digit on either other axis is already covered. Of the $4^2$ other pairs, $(4,4)$ is now covered. Assign the fifteen remaining pairs in lexicographic coordinate order to depths $d=2,\ldots,16$. Use $4^d$ at $i$ and the specified first digits elsewhere in the triple. Repeat for $i=A,B,E$. The deeper coordinate and its depth identify the class. For $CDE$ add the all-four class and fifteen classes each for $C,D$, since $E$ is already handled. The total is
+\[
+\fitmath{
+5\cdot16+10\cdot16^2+8\cdot16^3+5\cdot16^4+16^5+(2+5\cdot15)
+=1\,411\,741 .
+}
+\]
+
+\textbf{Pruning by first digits.} We can reduce the counts to $73$ and $17194$. For $q=5$ order the fifteen pairs first by decreasing number of continuing digits and then lexicographically, assigning depths $2,\ldots,16$. A shallow ancestor then catches a tail when the other axes are deep too. For $q=4$ retain the five classes per pair.
+
+Let $h$ be the first-digit vector. For a zero digit retain the corresponding depth-one singleton. If all digits on a reserved support are $r$, its all-$r$ class suffices. Otherwise each digit belongs to $\{1,\ldots,r\}$. Outside the completion classes the exit labels $x_i$ and depths $e_i$ satisfy
+\[
+\fitmath{
+\begin{array}{c|cc}
+h_i&x_i&I_i(h)\\\hline
+h_i<r&x_i=h_i&\{1\}\\
+h_i=r&0\le x_i<r&\{2,\ldots,d_i\}
+\end{array}
+}
+\]
+
+Here $d_i$ is the depth assigned to the other first digits. A prefix $r^{d_i}$ would already be covered, so exit occurs by $d_i$. For each possible $(h,x)$ choose a matching row $w$ minimizing $\prod_{i\in S(w)}|I_i(h)|$, breaking ties by table order, where $S(w)$ is its support. Retain all classes of that row with $e_i\in I_i(h)$, once per exponent tuple. Every remaining point belongs to its selected row. This removes whole groups of deep tuples without searching the full tree.
+
+The ten rows for $q=4$ leave $3,3,3,3,9,8,9,10,8,7$ classes. The old fifteen and new fourteen rows for $q=5$ leave $8273$ and $8844$. Including completion gives $63+10=73$ and $17117+77=17194$.
+
+All three recipes use only linear primes and their powers. Combine local words by the Chinese remainder theorem. These are explicit upper bounds on the number of classes. Check exits, tail assignments and counts with \nolinkurl{python verifier/checks/verify_exit_constructions.py}.
+
+\subsection{Optimal minimum degree using only linear factors}
+
+Allow all positive powers of the linear primes. Write $d$ for the minimum modulus degree. Sections 3.1 and 3.4 and the argument below give the following maxima under this restriction.
+\[
+\fitmath{
+\begin{array}{c|cccc}
+q&2&3&4&5\\\hline
+\max d&3&2&1&1
+\end{array}
+}
+\]
+
+\textbf{The ternary field.} The twelve classes above use linear moduli. With all three linear primes $A,B,C$ we can avoid them. Write $J_p=L_p(2;0)$ and take
+\[
+\fitmath{
+\begin{aligned}
+&L_A(2;1)+L_B(2;1)+L_C(2;1)\\
+&+A_0B_0+A_0J_B+J_AB_0\\
+&+A_1C_0+A_1J_C+J_AC_0\\
+&+B_1C_1+B_1J_C+J_BC_1\\
+&+A_0B_1C_0+L_A(1;0)B_0C_1+A_1L_B(0;0)C_1\\
+&+L_A(1;1)L_B(0;1)C_1+J_AJ_BJ_C .
+\end{aligned}
+}
+\]
+
+After the first line each axis has three cases, first digits $0,1$ and $J_p$, labelled $2$. The next three lines leave only $010,101,222$ of the $3^3$ cells. In $101$ read a further exit under $A_1,B_0$, so the last two lines suffice. Pair rows have depths $(1,1),(1,\ge2),(\ge2,1)$. Triple rows differ in the set of depths exceeding one. Complete with the unused $A^2B^2$.
+
+Direct truncation leaves $250$ classes after removing contained ones, as checked by \nolinkurl{python verifier/checks/verify_f3_linear_degree_two.py}. Conversely, at minimum degree three the available reciprocal norms sum to only
+\[
+\fitmath{
+(3/2)^3-1-3/3-6/9=17/24<1 .
+}
+\]
+
+\textbf{The fields of orders four and five.} Allow linear moduli on $k$ specified axes. Remove the union of pure powers on each axis. The proportions left are at least $v_i=1-1/(q-1)$ on those axes and $v_i=1-1/(q(q-1))$ elsewhere. The remainder is a product space. Under its conditional measure the union $E_S$ of mixed classes of exact support $S$ satisfies
+\[
+\fitmath{
+\Pr(E_S)\le c_S=\prod_{i\in S}\frac{1}{(q-1)v_i}.
+}
+\]
+
+Sum over all positive exponents on the support and divide by the retained proportions there.
+
+Disjoint supports give independent events, with union of probability at most $c_S+c_T-c_Sc_T$. For four axes pair opposite edges of the complete graph. For five index the axes by $\mathbb Z/5\mathbb Z$ and pair $\{i-1,i+1\},\{i-2,i+2\}$ for each $i$. This uses all ten edges. Putting $t_i=1/((q-1)v_i)$, the actual uniform uncovered measure is at least
+\[
+\fitmath{
+\left(\prod_i v_i\right)
+\left(1-\sum_{|S|\ge2}\prod_{i\in S}t_i+
+\begin{cases}
+3\prod_i t_i,&q=4,\\
+\sum_i\prod_{j\ne i}t_j,&q=5 .
+\end{cases}\right)
+}
+\]
+\[
+\fitmath{
+\begin{array}{c|c}
+(q,k)&\mathrm{gap}\\\hline
+(4,0)&721/20736\\
+(5,0)&153487/1600000\\
+(5,1)&4029/320000
+\end{array}
+}
+\]
+
+All three lower bounds are positive. Thus at least one linear modulus is required for $q=4$ and two for $q=5$. Both have $d\le1$, attained in §4.2. This proves Theorem 2.
+
+\subsection{Reducing the number of linear moduli with quadratic primes}
+
+\smallskip\noindent \textbf{Proposition.} There are finite distinct covers with $2307$ classes and exactly one linear modulus for $q=4$, and with $394\,148\,086\,534$ classes and exactly three linear moduli for $q=5$. Both use only linear and quadratic factors and their powers.
+
+Label the first exit on each linear axis by $0,\ldots,q-2$. For $q=4$ add a singleton of label two only on the first axis. For $q=5$ add singletons of label three only on the first three axes. The following mixed rows use each support of size at least two once.
+
+\begingroup\small
+\begin{verbatim}
+q=4
+02.. 1.0. .11. 121. 0..2 .0.0 00.1 ..21 1.22 .120 1220
+
+q=5
+11... 0.0.. .22.. 012.. 2..3. .2.2. 12.3. ..10. 0.13. .211. 2120.
+2...3 .0..2 10..3 ..1.0 2.0.0 .02.0 100.0 ...11 2..12 .0.21 10.31
+..001 0.213 .0201 00231
+\end{verbatim}
+\endgroup
+
+\textbf{Four elements.} Only $0100,0101,1011,1012$ of the $3^4$ vectors are missed. Assign a different quadratic $Q$ to each miss $b$. For each subset of the four linear coordinates prescribe the projection of $b$ and a first digit at $Q$. Match all sixteen subsets bijectively to the sixteen digits. This covers the entire cylinder at the first level of $Q$, and the low supports separate the moduli.
+
+\textbf{Five elements.} The mixed and singleton rows leave $26$ of the $4^5$ vectors. The following ten lines contain all of them, with one varying coordinate per line. Assign distinct quadratics $Q_j$ from top to bottom.
+\[
+\fitmath{
+\begin{array}{c|c}
+j&ABCDE\\\hline
+1&21210,\ 21220\\
+2&00113,\ 00123\\
+3&21002,\ 22002\\
+4&01112,\ 01113\\
+5&12010,\ 12012,\ 12013\\
+6&00203,\ 00223,\ 00233\\
+7&21022,\ 21122,\ 21222\\
+8&21021,\ 21121,\ 21221\\
+9&12000,\ 12001,\ 12002,\ 12003\\
+10&01120,\ 01121,\ 01122,\ 01123
+\end{array}
+}
+\]
+
+For a line of $m$ points each of the $24$ exits at $Q_j$ needs a full input. The sixteen supports omitting the varying axis give one each. Each of the other sixteen can specify the projection of any one point. For $m=2$ pair these supports to hit both points, giving eight more inputs.
+
+For $m=3,4$ again make eight inputs. Use the first $h=4(m-2)$ quadratic axes to cover the first two points by the two-point recipe. Each of the first $h$ inputs takes one such recipe and adds the remaining points singly. Cover the entire line pointwise in the other $8-h$ inputs. The number of single-point supports used is
+\[
+\fitmath{
+h(m-2)+(8-h)m=16.
+}
+\]
+
+Together with the first sixteen this gives $24$. Auxiliary quadratics precede $Q_j$. With one quadratic the prime and low support distinguish moduli. With two, the later prime identifies the line and the earlier prime the two-point recipe. Exponent vectors remain distinct even for intersecting target lines.
+
+\textbf{Finite completion.} For four elements truncate the last three linear axes at depth two and add a pure square tail each. Truncate the first axis $A$ at $16$. Assign the sixteen first digits of a fifth quadratic $R$ to continuing prefixes on $A$ of depths $1,\ldots,16$. These moduli $RA^d$ are unused. The first four quadratics use only their first digit.
+
+For five elements truncate $D,E$ at two and add two pure squares. Truncate each of the first three axes $p$ at $125$. Match the $125$ residues modulo $D^3$ to continuing prefixes on $p$ of depths $1,\ldots,125$. The body uses depth at most two on $D$, leaving $D^3p^d$ free. Pair the quadratics as $(1,2),(3,4),(5,6),(7,8),(9,10)$. The two members $Q,R$ never occur together. Assign the $25$ first digits at $R$ to continuing prefixes on $Q$ of depths $2,\ldots,26$, then reverse the roles. The larger exponent identifies the direction. Truncate quadratic arrows at $26$. Each tail is covered for every residue on the other axis, including points that never exit. No new modulus is linear.
+
+\textbf{Removing the sole linear modulus for four elements.} After deleting $A_2$ a miss must have first digit two on $A$ and exit by depth two on each other linear axis. A specified label there has mass $1/4+1/16=5/16$. With the first digit fixed the mixed rows miss $17$ vectors $w$. For each of the four quadratic targets $b$, let $h(w,b)$ count matching coordinates. Exactly $2^{h(w,b)}$ subset projections agree, leaving $16-2^{h(w,b)}$ first digits. The four quadratic digits are independent and the fifth quadratic acts only on continuing prefixes of $A$. Thus the exact uniform uncovered measure is
+\[
+\fitmath{
+\frac14\left(\frac5{16}\right)^3\sum_w\prod_b
+\left(1-\frac{2^{h(w,b)}}{16}\right)=\frac{18026625}{268435456}.
+}
+\]
+
+This describes the seventeen pieces and their higher-degree conditions for this finite family.
+
+The checker tests all exit vectors, the ten input lists, the unused pairs and support distinctness. Multiply the truncation lengths of active axes within each row, sum and add the completion classes. From the repository root run
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f45_low_moduli.py
+\end{verbatim}
+\endgroup
+
+\section{A binary cover of minimum degree eight}
+
+\subsection{Eight blocks}
+
+Prefix both coordinates of each of the $23$ classes of §3.1 by $11$. This covers $X_{11}Y_{11}$ in degrees at least seven. The other blocks depend on the number $I_q(d)$ of monic irreducibles of degree $d$. Comparing degrees in the factorization of $x^{q^d}-x$ and applying Möbius inversion gives
+\[
+\fitmath{
+I_q(d)=\frac1d\sum_{h\mid d}\mu(h)q^{d/h},\qquad
+\begin{array}{c|rrrrrr}
+d&1&2&3&4&5&6\\\hline
+I_2(d)&2&1&2&3&6&9
+\end{array}
+}
+\]
+
+Order primes of equal degree by increasing binary coefficient code. Besides $X,Y,Z$ use cubics $U,V$, quartics $W_1,W_2,W_3$, quintics $R_1,\ldots,R_6$ and initially only $S_1,\ldots,S_8$ of degree six, reserving $S_9$.
+
+Fix
+\[
+\fitmath{
+\begin{array}{llll}
+B_1=X_{00}Y_0,&B_2=X_{00}Y_1,&
+B_3=X_{01}Y_0,&B_4=X_{01}Y_1,\\
+B_5=X_{10}Y_0,&B_6=X_{10}Y_1,&
+B_7=X_{11}Y_0,&B_8=X_{11}Y_1.
+\end{array}
+}
+\]
+
+Then
+\[
+\fitmath{
+B_1+\cdots+B_8=1.
+}
+\]
+
+Split each of $B_4,B_5$ along $Z$ into three chains. Put
+\[
+\fitmath{
+C_{t,i}=B_t\sum_{n\ge0}Z_{3^ni}
+\qquad(t=4,5,\ 0\le i\le2).
+}
+\]
+
+Assign the six blocks in order to the six primes of norm $32$.
+
+Split $B_6,B_7,B_8$ once along $Y$.
+\[
+\fitmath{
+\begin{array}{lll}
+H_1=X_{10}Y_{10},&H_2=X_{10}Y_{11},&
+H_3=X_{11}Y_{00},\\
+H_4=X_{11}Y_{01},&H_5=X_{11}Y_{10},&
+H_6=X_{11}Y_{11}.
+\end{array}
+}
+\]
+
+Assign $H_1,H_2,H_3$ to $W_1,W_2,W_3$ respectively. Put
+\[
+\fitmath{
+K_{4i+k+1}=H_{4+i}Z_k
+\qquad(i=0,1,\ 0\le k\le3).
+}
+\]
+
+Assign the eight $K_j$ in order to eight primes of norm $64$. Finally
+\[
+\fitmath{
+H_6=\tau_{11,11}(\mathcal T).
+}
+\]
+
+Thus $B_1,B_2,B_3$ go to $Z,U,V$ and the remaining targets match the higher-degree primes above. Appendix A lists the inputs in this order and combines them in A.6. We first make the degree-seven cover finite and then change it to raise the threshold by one.
+
+\subsection{A finite cover of minimum degree seven}
+
+\smallskip\noindent \textbf{Proposition.} There is a finite distinct cover of $\mathbb F_2[x]$ with $277\,293$ classes, of minimum degree seven and maximum degree $48$. It uses $2,1,2,3,6,8$ prime factors of degrees one through six respectively. Each prime of degree at least three has exponent at most two in any modulus.
+
+Use the low-degree inputs of Appendix A. The coefficient ordering gives $X=x$, $Y=x+1$, $Z=x^2+x+1$ and selects the first eight of the nine sextics.
+
+\textbf{One and two levels.} Suppose each member of $L=(A_0,\ldots,A_{n-1})$ covers the same block and the entire list has distinct moduli. With a fresh prime $P$ of branching degree $q$, each group of $q$ consecutive entries gives another cover
+\[
+\fitmath{
+\Psi_P(A_i,\ldots,A_{i+q-1})=\sum_{j=0}^{q-1}P_jA_{i+j}.
+}
+\]
+
+Append the covers from all complete groups in order, increasing the length to $n+\lfloor n/q\rfloor$. The old and new exponents at $P$ are zero and one. The old exponent vectors distinguish groups and children within groups.
+
+For outer prime $P$ put $e=\deg P$, $q=2^e$. Suppose $q-1$ covers $G_0,\ldots,G_{q-2}$ have minimum degree at least $7-e$ and $q$ covers $A_0,\ldots,A_{q-1}$ have minimum degree at least $7-2e$. All cover the target, omit $P$ and have distinct moduli within each list. Take
+\[
+\fitmath{
+\sum_{j=0}^{q-2}P_jG_j+
+\sum_{j=0}^{q-1}P_{(q-1)j}A_j .
+}
+\]
+
+The first sum covers the first $q-1$ children and the second covers all $q$ grandchildren under the last child. The exponents one and two permit reuse between lists. Take the first $q-1$ eligible entries for level one and the first $q$ entries of the entire list for level two.
+
+\par\medskip\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+Target and norm & Inputs in order \\\midrule
+$B_2,B_3$, $8$ & List $F_1,F_2,G_1,G_2,Q_1,Q_2,Q_3$, then $X_{\bar u}$. The first seven have degree at least four. The last has degree one, giving $6+1=7$ at level two. \\\addlinespace
+$H_1,H_2,H_3$, $16$ & List $P_0,\ldots,P_9,Q_0,\ldots,Q_4$, then the unit. The first fifteen have degree at least three. Level two alone gives eight. \\\addlinespace
+$C_{t,i}$, $32$ & Start with $P_1,\ldots,P_{24}$ and apply $\Psi$ at $W_1,W_2,U,V,W_3$. Lengths are $24,25,26,29,32,34$. Only $P_1,P_2,P_4$ fall below two, leaving $31$ for level one. \\\addlinespace
+$K_j$, $64$ & List $A_0Z_k,\ldots,A_{15}Z_k$, then $A_0,\ldots,A_{15}$ and the five $\Phi_{Z,k}$ entries. Add groups at $R_1,\ldots,R_6,U,W_1,W_2,W_3,V$. Lengths are $37,38,39,40,41,42,43,48,51,54,57,64$. Only the direct $A_0=1$ has degree zero, leaving $63$. \\\addlinespace
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+Keep $\mathcal E_Z$ on $B_1$. On $H_6$ prefix both words of each of the $23$ finite classes by $11$. Depths become $(a+2,b+2)$ and degrees are at least seven. Outer primes distinguish the blocks, with only $X,Y$ in the last.
+
+\textbf{Fourteen pure powers on the three low axes.} Only $X,Y,Z$ still carry arrows. On axis $p$ put $\delta=2^{\deg p}-1$. The continuing ray from $w$ is $w\delta^\infty$. Remove all trailing copies of $\delta$ from $w$ to obtain $v$. Equal reduced words identify exactly the same ray. Match words and depths in order in each row, with $\epsilon$ empty.
+\[
+\fitmath{
+\begin{array}{c|cc}
+p&v&d\\\hline
+X&\epsilon,0,00,10,000,010&7,8,9,10,11,12\\
+Y&\epsilon,0,00,10&7,8,9,10\\
+Z&\epsilon,0,1,2&4,5,6,7
+\end{array}
+}
+\]
+
+Keep $w\delta^nj$ only when $|w|+n+1\le d$. The pure power class $p_{v\delta^{d-|v|}}$ covers all omitted terms and the continuing ray. Every assigned depth exceeds all corresponding starting lengths. The new powers $p^d$ are distinct and have degree at least seven. The body on $B_1$ uses $Z$ and a binary factor, the translated classes contain $XY$, and every other block has an outer factor of degree at least three. Thus all fourteen powers are free. Outside the tails all exits occur in time, proving pointwise coverage.
+
+\textbf{Counting and recovering classes.} Expanding the finite groups gives $45\,407$ leaf families. A variable branch $w\delta^nj$ gives $d-|w|$ choices on its axis and a fixed word gives one. Multiply along leaves and sum to get $277\,279$ classes before the fourteen additions. For a word $(j_0,\ldots,j_{a-1})$ use the bits of $j_t$ as coefficients of $j_t(x)$ of degree below $\deg p$. The local residue is $\sum_{t=0}^{a-1}j_t(x)p^t\bmod p^a$. Combine by the Chinese remainder theorem.
+
+The following command checks local inputs, all finite exponent vectors and degrees. For row $100000$ the binary coefficient codes for the residue and modulus in hexadecimal are \texttt{0xd365a76f} and \texttt{0x28b55a874}.
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f2_degree_seven.py --row 100000
+\end{verbatim}
+\endgroup
+
+\subsection{From seven to eight}
+
+\smallskip\noindent \textbf{Proposition.} There is a finite distinct cover of $\mathbb F_2[x]$ with minimum modulus degree exactly eight and all prime factors of degree at most nine.
+
+Keep the blocks of §5.1. On trees with many branches rearrange inputs so that the lowest degrees occur in unused positions. On smaller trees remove the degree-seven classes and repair the resulting gaps.
+
+\textbf{Generating inputs with distinct moduli.} Sort covers of a common target stably by decreasing minimum degree. For a fresh prime $P$ of degree $e$ and norm $q=2^e$, suppose the target specifies $P_w$ of depth $d$. Pair every old input with each ancestor of depths $0,\ldots,d$. Also put each complete consecutive group of $q-1$ old inputs in $\Phi_{P,w}$. A depth-$j$ ancestor adds $je$ to the degree. An arrow adds $(d+1)e$ to the minimum of its group. From $n$ entries we obtain
+\[
+\fitmath{
+(d+1)n+\left\lfloor n/(q-1)\right\rfloor .
+}
+\]
+
+A free axis has $d=0$. For a specified single exit at the root retain the old list and a copy multiplied by that exit, increasing minimum degrees by $e$. Sort stably again after each step. Ancestors and arrows occupy disjoint exponent ranges. Old vectors distinguish children and complete groups, preserving distinctness.
+
+\textbf{The three larger norms.} Start each target with the unit. Use the fixed nodes and exits of the target and leave the other listed axes free. The $W_i,R_i,S_i$ have degrees four, five and six. Feed the selected inputs into the root arrow of the corresponding outer prime.
+
+\par\medskip\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.17\linewidth}@{}}\toprule
+Target & Generation and selection & Minimum degree \\\midrule
+$H_1,H_2,H_3$ & Use $X,Y,Z,U,V$ in order. Both binary depths are two. Take fifteen inputs of minimum degree at least four. & $4+4=8$ \\\addlinespace
+Six $C_{t,i}$ & Use $X,Y,Z,U,V,W_1,W_2,W_3$ with one specified exit at $Z$. Of $36$ entries take the first $29$ of degree at least three. For outer $R_i$ also feed the first $31$ original entries to each of $\Phi_{R_{i+1}}$ and $\Phi_{R_{i+2}}$, cyclically modulo six. & $5+3=8$ \\\addlinespace
+Eight $K_j$ & Depths $2,2,1$ on $X,Y,Z$ give $37$ entries. Add $R_1,\ldots,R_5,U,W_1,W_2,W_3,V,R_6$ in order. Take the first $63$ of $67$. & $6+2=8$ \\\addlinespace
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+Among quintics the twelve directed pairs $i\to i+1,i+2$ give different unordered pairs, preventing reverse collisions. Each modulus at the sextic stage contains just one sextic label.
+
+\textbf{Shallow deletions.} Keep $\mathcal E_Z$ of A.1 on $B_1$ and the two-level constructions at $U,V$ on $B_2,B_3$. Delete the degree-seven terms. In a family of minimum seven this deletes just the term with every variable exponent minimal. Intersecting with the corresponding $B_i$ gives $6,9,9$ fixed prefix blocks. The first two for $B_1$ are $X_{00}Y_{000}Z_0$ and $X_{000}Y_{01}Z_0$. All retained moduli have degree at least eight.
+
+\textbf{The last binary block.} Normalize each coordinate of $H_6=X_{11}Y_{11}$ to a unit interval. A row spanning its width can use $X$ exponent $0,1,2$, with $Y$ exponent starting at $8,7,6$, respectively. Together these rows form a strip of width
+\[
+\fitmath{
+\frac1{32}+\frac1{16}+\frac18=\frac7{32}
+}
+\]
+
+Interchanging axes gives a second strip. Combine exponents at least nine into binary arrows below depth eight on both axes. Positions now lie on a $64\times64$ grid in $H_6$. Rearrange mixed rectangles outside the strips. The certificate gives $52$ binary rectangles and one further block
+\[
+\fitmath{
+D_*=X_{111}Y_{1101}
+}
+\]
+
+Together these cover all $4096$ cells. Use the ninth sextic on $D_*$. The rule below supplies $75$ inputs of degree at least two, of which we need $63$. Ancestors at different absolute depths can have the same projection on $H_6$.
+
+\textbf{Certificate for the twenty-five targets.} In the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/examples/f2_degree_eight.json}{input file}, \texttt{plane} lists binary words. Nonnegative exponents denote fixed words and $-k$ a binary arrow under the listed word of length $k-1$. Each row of \texttt{actions} gives the operation, target number, absolute words at $X,Y,Z,U,V$ and parameters. Number the first $24$ targets in deletion order and put $D_*$ last. For each target the specified subcylinders are disjoint and their masses sum to its mass. Being fixed cylinders, they partition it pointwise.
+
+\textbf{Operation l.} The $154$ rows use ancestors at the indicated depths, with negative indices only below binary target words. Compare the entire exponent ranges with the retained moduli.
+
+\textbf{Operation h.} Two rows reuse $W_1,W_2$ with fifteen ordered low inputs each. Their low ranges avoid those previously used with that label. Other quartic or higher labels distinguish the remaining cases.
+
+\textbf{Operation p.} In $104$ rows parameter $v$ gives outer degree $e=6+v$. The counts of labels in degrees six through nine are $1,17,30,56$. Use $S_9$ and then increasing coefficient order in each degree. The minimum numbers of available inputs of degree at least $8-e$ are $75,127,256,512$, against requirements $63,127,255,511$.
+
+For the last operation start with $X,Y,Z,U,V$. If necessary put nonempty words first, sorting within groups stably by increasing prime degree. Next try $Y,X,Z,V,U$. Add three quartics, six quintics and eight free sextics, allowing the first two batches to swap. For $e>6$ add $S_9$ and then all primes of degrees seven through $e-1$ in degree and label order. Use the first successful order and take the first $2^e-1$ stably sorted entries. Only $S_9$ may use earlier labels of its own degree. To test intersections of the low exponent ranges, cap exponents above all fixed depths and interval starts. This preserves whether two ranges intersect.
+
+\textbf{Finite completion.} There are finitely many starting words and each body modulus contains at most one degree-nine factor of that degree counted without multiplicity. Fix three distinct degree-nine primes already used. For each recursive axis $p$ let $M_p$ be the product of two of them different from $p$. For each ray at $p$ assign $2^{18}$ distinct depths at least two and beyond its starting depths, using disjoint groups along the same axis. Truncate at the largest assigned depth. Pair each residue $j$ modulo $M_p$ with the ancestor of its assigned depth $d_j$. The resulting classes of moduli $M_p p^{d_j}$ cover the whole tail including points that never exit. Each contains two distinct degree-nine factors and the unique factor of exponent at least two identifies $p$ and its depth. All factors have degree at most nine. The fixed class of modulus $X^8$ survives, proving exactness. $\square$
+
+Check the grid, partitions, low exponent collisions, input counts and prime counts from the repository root. Completion uses the preceding formula.
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f2_degree_eight.py
+\end{verbatim}
+\endgroup
+
+\textbf{Lean formalization.} Index by a finite set $s$ of moduli, with one representative $a(m)$ per modulus. The statement is
+
+\begin{quote}\small\ttfamily
+\hspace*{0.0em}theorem minimum\_degree\_eight :\\
+\hspace*{2.12em}$\exists$ (s : Finset (Polynomial (ZMod 2)))\\
+\hspace*{3.18em}(a : Polynomial (ZMod 2) $\to$ Polynomial (ZMod 2)),\\
+\hspace*{3.18em}($\forall$ m $\in$ s, m.Monic $\land$ 8 $\le$ m.natDegree $\land$\\
+\hspace*{4.24em}$\forall$ p, Irreducible p $\to$ p $\mid$ m $\to$ p.natDegree $\le$ 9) $\land$\\
+\hspace*{3.18em}($\exists$ m $\in$ s, m.natDegree = 8) $\land$\\
+\hspace*{3.18em}$\forall$ f, $\exists$ m $\in$ s, m $\mid$ f - a m
+\end{quote}
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/leanF2/BinaryCover.lean}{Lean theorem} proves this existence result including the factor bound and all continuing rays. It chooses representatives by exponent vector, reorders quintic inputs, skips low degrees by index from degree six onwards and uses a larger uniform cutoff. The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/leanF2/README.md}{certificate notes} describe these changes and the use of native evaluation. The count in §5.4 is checked separately.
+
+\subsection{Using only 103 moduli of degree eight}
+
+We attain exactly $103$ degree-eight moduli, all supported on primes of degree at most five. Every modulus with a factor of degree at least six now has degree at least nine. Keep the twenty-five targets and their partitions. Change only their inputs. Each $\Phi_p$ uses $2^{\deg p}-1$ covers of the same target in label order.
+
+\textbf{Quartics and quintics.} Each $W_i$ has four inputs of minimum four, one with two quartic moduli and three with one each. Replace the first kind by $\Phi_{W_{i+1}}$ on all fifteen original inputs of this target, cyclically modulo three. Besides the existing quintic pairs $R_i\to R_{i+1},R_{i+2}$, use $R_i\to R_{i+3}$ for $i=1,2,3$ to replace another input of minimum three each. Take the first $31$ original entries without an $R$ label. Each unordered pair occurs at most once.
+
+\textbf{Sextics.} Three of the $63$ inputs at each $S_i$, $1\le i\le8$, have minimum two. Replace them by $\Phi_{S_{i+j}}$ for $j=1,2,3$ modulo eight on the same $63$ original inputs. The other sixty have minimum at least three. No two of the $24$ edges are reversals. Reserve $S_9$ for the last block.
+
+\textbf{Operation p.} For outer degree $e$ try all $120$ orders of the five low axes with depths $d_1,\ldots,d_5$, sorting by decreasing degree after each step. At a fixed node of depth $d$ on a degree-$f$ axis use ancestors of depths $0,\ldots,d$ and group by $2^f-1$ for arrows below the node. Add three free quartics and six free quintics in either batch order, then the higher axes as before. Each free axis increases length from $n$ to $n+\lfloor n/(2^f-1)\rfloor$, adding entries of minimum at least four. Filtering at $9-e$ leaves only three deficits among the $1,17,30,56$ outer labels. Each is short by two at degree seven. Number the seventeen septics $P_i$ cyclically in table order. At a deficient $P_i$ use $\Phi_{P_{i+1}},\Phi_{P_{i+2}}$ on $127$ unfiltered entries of the target. All new leaves contain two septics. The six unordered pairs differ.
+
+Keep operations $\mathrm h,\mathrm l$. Inspect the highest prime degree first. Directed edges identify same-degree double labels, and higher outer labels separate later uses. Every double sextic at $S_9$ contains $S_9$. Each body modulus still has at most one distinct degree-nine factor, so the same completion works. Enumerating exponent vectors of weighted sum eight before pruning gives
+\[
+\fitmath{
+\begin{array}{c|rrrrrr|r}
+& X,Y,Z,U,V\ \mathrm{and\ plane}&W&R&\mathrm l&\mathrm h&\mathrm{others}&\mathrm{total}\\\hline
+n_8&35&9&27&24&8&0&103
+\end{array}
+}
+\]
+
+Check these substitutions and counts with \nolinkurl{python verifier/checks/verify_four_degree_constructions.py}. This proves the binary part of Theorem 1.
+
+\section{A ternary cover with 7030 classes}
+
+\smallskip\noindent \textbf{Proposition.} There is a finite distinct cover over $\mathbb F_3[x]$ with $7030$ classes, minimum degree three and maximum degree $22$, using only factors of degree at most three.
+
+\subsection{Leaving one cell}
+
+Use the three linear primes $A=x,B=x-1,C=x+1$, the three quadratics $Q_1,Q_2,Q_3$ and eight cubics $T_1,\ldots,T_8$. Indeed $(3^2-3)/2=3$ and $(3^3-3)/3=8$. Use the notation of §2.
+
+\textbf{Eight cells on the linear axes.} The rows $00.,1.0,.11$ denote $L_A(0)L_B(0)$, $L_A(1)L_C(0)$, $L_B(1)L_C(1)$. They cover six cells of $\{0,1\}^3$. Use $010$ for the seventh, leaving $H=(1,0,1)$. Add the pure powers $L_p(22;H_p)$ on each axis $p$. Only two prefixes per axis remain in $H$
+\[
+\fitmath{
+S_p=p_{H_p},\qquad D_p=p_{2H_p}.
+}
+\]
+
+In each pair row put the axis matching the label in $H$ in position $V$ as follows.
+\[
+\fitmath{
+\begin{array}{c|ccc}
+&U_u&V_v&W\\\hline
+00.&A_0&B_0&C\\
+1.0&C_0&A_1&B\\
+.11&B_1&C_1&A
+\end{array}
+}
+\]
+
+Pure powers cover the terms of depth at least three on $V$. Assign the degree-two class $U_uV_v$ to $Q_i$. Retain only
+\[
+\fitmath{
+L_U(2;u)V_v+L_U(u)V_{2v}.
+}
+\]
+
+This frees $V^dU$ for every $d\ge3$ for use in completion.
+
+\textbf{Two tasks for each quadratic.} Put $X=U_u$, $Y=V_v$, $D_X=\Phi_{U,u}(1,Y)$ and $D_Y=\Phi_{V,v}(1,X)$. The following eight inputs cover $XY$ individually. Assign them in order to exits $0,\ldots,7$ of $\Phi_{Q_i}$.
+\[
+\fitmath{
+Y,\quad \Phi_W(1,Y),\quad X,\quad XY,\quad D_X,\quad D_Y,\quad
+\Phi_W(X,XY),\quad\Phi_W(D_X,D_Y).
+}
+\]
+
+The depths of $1,Y,X,XY$ exhaust $\{0,1\}^2$. Those of $D_X,D_Y$ lie in $(\ge2,\{0,1\})$ and $(\{0,1\},\ge2)$, with their two inputs distinguished by the other axis. Each of the three arrows at $W$ uses a different pair of these six terms. None of the eight inputs uses a unit modulus, so attaching $Q_i$ gives degree at least three. The first two inputs each cover all of $Y$. Thus points in $S_AS_BS_C$ missing these three groups can exit each $Q_i$ only at digits $2,\ldots,7$.
+
+\subsection{One cubic prime per target}
+
+Generate inputs covering the same target with jointly distinct moduli. On a fixed prefix $p_w$ use all ancestors of depths $0,\ldots,|w|$. On $L_p(w;i)$ also use the exit itself. Take all products choosing one per axis. Then for each fixed axis pair the products on the other two axes and feed them to $\Phi_{p,w}$, omitting a singleton remainder. Each added group goes deeper than the target on exactly its chosen axis, separating the moduli.
+
+For a free $Q_i$ retain the $n$ entries and add one arrow per complete group of $k$ entries. Normally $k=8$. On the shallow block we need only exits $2,\ldots,7$, so $k=6$ since the quadratic family covers the other two. The new count is $n+\lfloor n/k\rfloor$. Positive depth at $Q_i$ separates the additions and old inputs distinguish them from one another.
+
+In the table $(p,u,v)$ runs over cyclic permutations of $(A,B,C)$. The last column gives successive counts after adding $Q_1,Q_2,Q_3$.
+\[
+\fitmath{
+\begin{array}{c|ccc}
+\mathrm{target}&\#&n&(n_1,n_2,n_3)\\\hline
+L_A(1;j)S_BS_C,\ j=0,1&2&3\cdot2\cdot2+3+3=18&21,24,28\\
+D_pS_uS_v&3&3\cdot2\cdot2+2+3+3=20&22,24,27\\
+D_uD_vL_p(H_p)&3&3\cdot3\cdot2+3+3=24&27,30,33
+\end{array}
+}
+\]
+
+The first row splits $S_AS_BS_C$ by the next exit at $A$. The last includes the case of three deep prefixes $D$, so the eight targets cover the remainder. Each list contains the unit once and has at least $26$ inputs after discarding it. Assign a distinct $T_i$ to each target and feed $26$ inputs to $\Phi_{T_i}$. This exhausts the cubics. The body uses no pure quadratic or cubic powers. The highest-degree prime label distinguishes the outer groups.
+
+\subsection{Completion with 29 classes}
+
+Truncate the quadratic arrows at depth two and add $(Q_i)_{88}$ for each. Truncate the cubic arrows at one and add the eight $(T_i)_{26}$. After stripping trailing twos the starting words of the rays on a linear axis $p$ belong to $\epsilon,0,1,2H_p$. Truncate at depths $5,6,7,8$ respectively.
+
+For each pair $(U,V)$ add $V_{2^{j+3}}U_j$, $0\le j\le2$, with repeated digits in the subscript. If the first five digits on $V$ are twos, use the first digit on $U$ as $j$. The moduli $V^{j+3}U$ were freed above. For each other ray use one pure power $p_{v2^{d-|v|}}$ at $v=0,1,2H_p$ and $d=6,7,8$, respectively. The old pure powers stop at five. The $3+8+3(3+3)=29$ new moduli are distinct. The tails contain all omitted words and all continuing rays. Outside them every test finishes by its cutoff, proving pointwise coverage.
+
+\textbf{Class count.} A fixed word gives one choice and $L_p(w;i)$ truncated at $d$ gives $d-|w|$. Multiply over axes and sum over leaves. At each cubic choose the $26$ nonunit inputs with fewest classes after truncation, breaking ties by generation order. The linear, quadratic and cubic parts and the completion give respectively
+\[
+\fitmath{
+161+930+7038+29=8158 .
+}
+\]
+
+Process the $8158$ classes by increasing modulus degree. Discard a class if a retained class is a prefix on every axis. The four parts leave $136,642,6223,29$ classes, totalling $7030$. For example $A_{20}B_0$ gives $g\equiv x^2+2\pmod{x^2(x-1)}$, witnessing degree three. Use ternary coefficient codes for local digits and increasing coefficient order for quadratic and cubic primes. The Chinese remainder theorem recovers every class.
+
+\textbf{C++ verification.} The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_degree_three.py}{generator} checks the unpruned finite cover and writes the $7030$ retained classes as prefixes on fourteen axes. The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_degree_three.cpp}{C++ checker} identifies moduli by depth vectors and degrees by their weighted sums. It finds $7030$ distinct moduli of degrees three through $22$, including exactly $27$ cubics.
+
+Taking maximum depths on each axis gives a least common multiple of degree $60$. A \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/src/prefix_mdd.hpp}{prefix decision diagram} represents the empty and full sets by zero and one. Take unions along local digit branches, collapsing a node whose children agree to that common child. The root reduces to one, proving coverage of all $3^{60}$ residues.
+
+Run from the repository root, choosing unused output filenames.
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f3_degree_three.py --export-box f3.box
+g++ -std=c++23 -O2 verifier/checks/verify_f3_degree_three.cpp -o verify_f3
+./verify_f3 f3.box
+\end{verbatim}
+\endgroup
+
+\section{From 27 cubic moduli to five}
+
+\subsection{Removing the irreducible cubics}
+
+The $8158$ classes of §6 use all $27$ monic cubics, eight irreducible. Extend each cubic root arrow from depth one to two and replace $T_{26}$ by $T_{26,26}$. All old cubic inputs are nonunits, so the extended moduli have degree at least four.
+
+Keep inputs zero and one of the eight for $XY$ at $Q_i$, since they also cover the wider strip $Y$. Replace input two, $X$, by $\Phi_{Q_{i+1}}$ on the \textbf{original eight inputs of this target} with indices modulo three. Both arrows stop at two, and $Q_{8,8}$ covers their tails. The three directed pairs give different unordered quadratic pairs.
+
+The linear part now contributes ten cubics, the quadratic part six and the remaining parts none. After pruning there are $14\,523$ classes of maximum degree $25$. Only the fourteen primes of §6 occur. Use the checker of §5.4.
+
+\textbf{Adding quartics.} Combine the deep branches of the three pure cubes and use eighteen quartics for three prescribed four-axis blocks to reach ten cubics. Removing the class at $A_0B_0(Q_1)_0$ directly leaves a miss. Split this block by actual first digits. When each of two quartics already covers some first digits of the other, allocate inputs only on the remaining digits. This removes one more cubic.
+
+Exchange a pair of equal depths between two pure-power families and concentrate the shallow block on a single cubic axis. Use projections on two quadratic axes to complete $A_1C_0(Q_2)_0$ and remove $AQ_2$. Merging two targets differing in depth on just one axis removes $CQ_3$. This leaves $ABC$ and six moduli of the form $U^2V$. The steps give the following counts and maximum degrees.
+\[
+\fitmath{
+\begin{array}{r|rr}
+n_3&n&\max\deg m\\\hline
+10&372\,206&35\\
+9&76\,590\,731&71\\
+8&53\,283\,845&67\\
+7&82\,554\,005&73
+\end{array}
+}
+\]
+
+The input tables and checkers correspond in order to \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_quartic_replacements.py}{ten}, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_shared_quartics.py}{nine}, \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_eight_cubics.py}{eight} and \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_seven_cubics.py}{seven} cubics. For the last run \nolinkurl{python verifier/checks/verify_f3_seven_cubics.py}.
+
+\subsection{\texorpdfstring{Removing $ABC$}{Removing ABC}}
+
+\smallskip\noindent \textbf{Proposition.} There is a finite distinct cover over $\mathbb F_3[x]$ whose moduli of degree below four are precisely
+\[
+\fitmath{
+\{U^2V:U,V\in\{A,B,C\},\ U\ne V\}.
+}
+\]
+
+Number the cubic axes from zero to seven henceforth. A triple of letters denotes conditions on $A,B,C$ in order, for example $SSS=S_AS_BS_C$.
+
+\textbf{Construction.} Keep the exits of §6 with the new cutoffs specified by the tables. Put $H=(1,0,1)$ on $A,B,C$ and set $S_p=p_{H_p}$, $X_p=p_{1-H_p}$, $E_p=L_p(2;H_p)$, $L_p=L_p(\varnothing;H_p)$. From $L_A(\varnothing;0)L_B(\varnothing;1)L_C(\varnothing;0)$ remove only the shallow term $XXX$.
+
+Associate $Q_1,Q_2,Q_3$ with $(U,V,W)=(A,B,C),(C,A,B),(B,C,A)$ respectively. For the quadratic arrow on $X_US_V$ put $a=1-H_U$, $b=H_V$, $M_W=L_W(\varnothing;1-H_W)$. Change inputs six and seven to
+\[
+\fitmath{
+\begin{aligned}
+I_6&=M_WX_U+L_W X_U S_V,\\
+I_7&=M_W\big(L_U(a;1)+L_U(a;0)S_V\big)
+     +L_W\big(L_V(b;0)+L_V(b;1)X_U\big).
+\end{aligned}
+}
+\]
+
+Both cover $X_US_V$. On $XXX$ exit six already hits. Below the first digit of $U$, exit zero hits branch four by $L_U(a;0)$, and exit one hits branch seven by $I_7$. Thus each quadratic needs only six positions, either seven or four according to that exit, and the fixed $0,1,2,3,5$.
+
+The linear axes supply eight ancestor projections, six binary groups and one group pairing equal binary exits. Each quadratic supplies two groups covering all six positions. For two further inputs first take strips. In the first cover the first three positions on each of the first two axes and fill nine crossing cells with double labels. In the second take three positions on axis three and pair the other planes with axes one, one and two respectively. Write the switching position separately for both exits. This gives $15+6+2=23$ inputs including the unit.
+
+Write $D=A_1C_0(Q_2)_0$ and $D'=B_1C_1(Q_3)_0$. Treat the six quartic targets temporarily as whole blocks. After low-axis recursion the cubic targets outside the all-deep block and their initial counts are
+\[
+\fitmath{
+\begin{array}{c|cccccccc}
+i&0&1&2&3&4&5&6&7\\ \hline
+P_i&SSS&D&ELS&SEL&SSE&D'&ESE&XXX\\
+n_i&22&24&22&22&26&24&27&23
+\end{array}
+}
+\]
+
+For $ELS,SEL$ combine two blocks on one branch. The deep axis leaves only $2H_p,22H_p$, allowing a binary split beyond depth four. Discard each unit. Use branches covered in other columns to narrow the strips and complete each list to $26$. The quartic targets are three blocks $X_US_VX_W(Q_i)_1$ and three $A_0B_0C_j(Q_1)_0$, $j=0,1,2$. Fix an additional digit on $C,B,A,C,C,B$ respectively and fill each of the eighteen resulting columns to $81$.
+
+On $EEE$ there remain $3\times5\times5$ quadratic cells. A free projection at cubic axis six covers a plane, three double projections cover lines of length three and seventeen triple projections cover individual cells. Assign a quintic to each of the $75-15-9-17=34$ remaining cells. Each linear axis offers the unit, digit two or a deep exit, and each quadratic the unit or its specified exit. The $3^3 2^3=216$ inputs yield another $\lfloor216/26\rfloor=8$ each on four cubic axes, enough for all $243$ first digits.
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_six_cubics.py}{input tables and checker} specify projections, cutoffs and order. Branch recursively on the low target, retaining rows omitting the axis or matching the chosen branch until an unconditional hit. Verify omitted auxiliary exits using fixed initial rows alone. Initial projections have disjoint exponent ranges. Each extension introduces a fresh label and no two main columns borrow the same pair in reverse. Thus moduli are distinct. Combine by the Chinese remainder theorem. Running \nolinkurl{python verifier/checks/verify_f3_six_cubics.py} gives $189223525$ classes of degrees three through $73$ with exactly these six cubics.
+
+\subsection{\texorpdfstring{Removing $A^2B$}{Removing A2B}}
+
+\smallskip\noindent \textbf{Proposition.} For three distinct monic linear primes $A,B,C$ over $\mathbb F_3$ there is a finite distinct cover whose moduli below degree four are precisely
+\[
+\fitmath{
+AB^2,\quad AC^2,\quad A^2C,\quad B^2C,\quad BC^2 .
+}
+\]
+
+Use all primes of degree at most three, eighteen quartics and $48$ quintics, allowing powers. Expansion gives $176\,021\,547\,631$ classes of degrees three through $111$.
+
+Retain the words, arrows, $H=(1,0,1)$ and $S,E,L,X$ of §7.2. Subscript $20$ reads two then zero. Write $F_C=L_C(2;0)$ for an initial two followed by further twos and exit zero, truncated as specified. The code numbers $Q_1,Q_2,Q_3$ as $3,4,5$ and $T_0,\ldots,T_7$ as $6,\ldots,13$.
+
+\textbf{Two triangles.}
+
+Remove $A_{20}B_0$ of modulus $A^2B$, retaining $L_A(22;0)B_0$. With $B_0$ fixed combine $E_AS_BS_C$ and $E_AS_BE_C$ with parts of the new gap to obtain
+\[
+\fitmath{
+\begin{aligned}
+U&= A_2B_0C_1 + A_{20}B_0F_C,\\
+V&= A_2B_0E_C + A_{20}B_0C_0.
+\end{aligned}
+}
+\]
+
+On $A_{20}B_0$ split $C$ by first digit and first exit as
+\[
+\fitmath{
+1=C_0+C_1+L_C(2;0)+L_C(2;1).
+}
+\]
+
+Assign $C_1,L_C(2;0)$ to $U$ and $C_0,L_C(2;1)$ to $V$. Enlarge $A_{20}$ to $A_2$ over $C_1$ in the former and over $L_C(2;1)$ in the latter. This includes both old targets.
+
+Under $A_2$ only $20,21,221$ remain at low depth. Merge the other mixed blocks in reverse as $LES,SLE$. Keep $D=A_1C_0(Q_2)_0$, $D'=B_1C_1(Q_3)_0$. Initial counts include the unit to be discarded. A star marks an explicit residual block in the last input.
+\[
+\fitmath{
+\begin{array}{c|cccccccc}
+i&0&1&2&3&4&5&6&7\\\hline
+P_i&SSS&D&LES&SLE&U&D'&V&XXX\\
+n_i&24&26&23^*&23^*&21&26&22&24\\
+\text{helpers}&1,5,7&4&5,0,1,7&1,0,2,5&6,0,2,5,3,7&1&(2,5),3,1,0,7&1,5,3
+\end{array}
+}
+\]
+
+Fill each column to $27$ including the unit and assign the other $26$ to exits. For two axes take strips first and then fill the crossing cells. Axis numbers start at zero and nonunit input numbers at one.
+
+\textbf{Twenty-six inputs each for the fixed quadratic blocks $D,D'$.}
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_quadratics.py}{low rows} on $Q_1,Q_2$ use the unit at $(2,0)$, $B_0$ at $(2,1)$, $C_0$ at $(3,0)$ and $B_2L_C$ at $(6,3)$. Use $C_1$ at $(0,0)$ on $Q_1,Q_3$. Seven triple projections exclude the seven nonzero branches at $Q_2$ when $Q_1=1,Q_3=0$, where equality denotes a root branch. The two other quadratic axes on $D,D'$ now require six and seven branches.
+
+The binary exits under two fixed linear digits and the root exits on the third axis form eight cells. Nine inputs exhaust projections excluding simultaneous use of the first two binary exits. With or without the fixed quadratic digit this gives eighteen. Width six gives three more, width seven two, and four strips with $3\cdot6$ crossings one. Eight second-level exits under the fixed quadratic digit give input $25$. For the last input cover six cells by free projections. The two remaining cells fix the first two binary exits. Three strips on each auxiliary axis reduce the widths to three and four. Cover three second-level branches directly, four with width three and one with width four. This gives input $26$. The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_native_receive.py}{receiving table} also exchanges local rows between the eighth and last inputs of $D$ to retain extra hits on $V$.
+
+\textbf{Completing triangles on the borrowed branches.}
+
+Low projections can be reassigned when borrowing a column. Borrowing $V$ on $U$ already covers inputs $2,6,8,12$. Remove $A_{20}B_0$ from input eleven of $U$, retain just the two rows under $C_1$ in input thirteen and add $A_{21}B_0+A_{221}B_0$. Of the resulting $22$ inputs three are needed only on branches $4,3,10$ of $V$ respectively, where the other column supplies the missing parts.
+
+When borrowing $SSS$, change the pairing of binary groups under $B,C$ so all five cover $A_2B_0C_1$. Supply the missing $G=A_{20}B_0F_C$ with $26$ inputs carrying $T_1$. The directed triangle on $T_4,T_0,T_1$ prevents collisions with other columns when all three occur. Use $T_1$ similarly for $D'$. For $LES$ leave $G$ to the quartic columns. Whenever a borrowed input is reused the missing block must acquire the new label too.
+
+For $V$ obtain one input by crossing two axes. Borrowing $SLE$ gives twenty full inputs and four covering only $A_{20}B_0C_0$. Borrowing $D$ gives $21$ full inputs and two covering only $A_2B_0E_C$. Together with earlier inputs and branches already covered this suffices. See the \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_transfers.py}{cubic columns} and \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_mixed_partial.py}{mixed blocks}.
+
+\textbf{Completion and verification.} As in §6.3 complete each ray just once. For distinct pure powers truncate rays starting at $2H_p0,2H_p1,22H_p$ on each linear axis at depths $19,20,21$, respectively. On $A$ truncate the ray from $201$ at $22$. Keep the other cutoffs of §7.2.
+
+Move a shallow row at $Q_1$ to cover $A_{02}B_0(Q_1)_0$ and restore two rows at branch four, freeing quartic columns. This consumes the former projection of $E_AE_B$ on $Q_1$. The old $LES$ inputs $17,18,21$ now fail on $E_AE_BC_1$. For the first two use branches below depth four on $A,B$ respectively. Cover seven of eight branches and use seven positions at $Q_3$ for the last. Input $21$ needs only branch six at $Q_3$. Two ancestors on each linear axis pay for all eight positions on $Q_2$.
+
+Complete fifteen \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_freeaxes_quintics.py}{quartic columns} as before. The other three receive $A_1B_{20}C_1$, $A_1B_0C_{21}$ and $G$ with the relevant main cubic branch. They have $12,12,8$ copies. Reserve every cubic label that a copy might add, giving $72,72,90$ inputs initially. Use the first $81$ in the third column. Complete the first two by strips with one or two labels from the first fifteen columns. Copies have distinct added label sets. Change the main cubic digit only when its label occurs in the original projection.
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_deep.py}{all-deep allocation} groups positions on the first quadratic axis after fixing the other two. There are $8,5,8,5$ groups of lengths $3,4,5,6$ respectively. Give each a quintic. Eighteen more handle a block released by the quartics. The last four handle \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_freeaxes_double.py}{four residual blocks} on $G$ with $T_4,T_5$ fixed. The extra restrictions on these two cubic axes can be relaxed.
+
+Run \nolinkurl{python verifier/checks/f3_five_joint.py} with assertions enabled. The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_joint.py}{joint checker} calls a \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_audit.py}{branch audit} in reverse borrowing order. Only initial rows justify omitted digits. After eliminating cubic labels it branches on finite prefixes of the six low axes. Designated high targets are temporarily treated as whole blocks and discharged by the higher columns. Low and cubic rows including extra tails give $43\,453\,373$ classes. Compare exponent boxes at low levels. Higher columns use new labels, disjoint ancestor indices and exponent ranges, without reverse use of a pair at the same level. The iterator \texttt{iter\_classes()} generates local words class by class. Fixed digit encodings and the Chinese remainder theorem give the actual cover.
+
+This completes the four constructions of Theorem 1. With arbitrary factors we have not attained minimum degree four for $q=3$ or degree two for $q=4,5$.
+
+\section{General upper bounds for the minimum degree}
+
+Sections 3.4 and 4.3 restricted the available primes. Without that restriction the $q^j$ monic moduli of each degree $j$ have reciprocal norms summing to one. Summing all available classes cannot give an upper bound. Instead we add classes in order of the degree of their largest prime factor and charge only excess coverage on the earlier coordinates.
+
+\subsection{Removing some moduli of the lowest degree}
+
+Assume every modulus has degree at least $d$. Temporarily remove the classes of degree exactly $d$ whose prime factors all have degree at most $b$, and denote their number by $n_b$. We will prove positive lower bounds for $n_b$ in §8.6. For instance a binary cover attaining minimum degree $19$ must have at least $3611$ degree-$19$ moduli with factors of degree at most $11$, including at least $1511$ with factors of degree at most nine. The two counts cannot be added. A minimum above $d$ would give $n_b=0$, so any positive bound rules it out.
+
+Order monic irreducibles by increasing degree, breaking ties in any fixed order. Assign each retained class to the last prime $P$ of its modulus. If $e=\deg P$, its modulus degree is at least
+\[
+\fitmath{
+k_e=\begin{cases}
+d+1,&e\le b,\\
+d,&e>b.
+\end{cases}
+}
+\]
+
+The finite product for the least common multiple suffices to check coverage. For uniform estimates we may insert unused primes and extend each coordinate by arbitrarily many free digits.
+
+\subsection{Changing the measure one coordinate at a time}
+
+Fix the earlier coordinates. Let $\alpha$ be the uniform fraction of the new coordinate covered by retained classes assigned to $P$. Choose $0\le\delta_e<1$, put $N=q^e$ and $\omega_e=(1-\delta_e)^{-1}$. Give the covered part of this fibre mass
+\[
+\fitmath{
+\omega_e(\alpha-\delta_e)_+,\qquad x_+=\max(x,0).
+}
+\]
+
+Give the remaining mass to the complement, uniformly within each part. If $\alpha\le\delta_e$, the complement carries the entire mass at density $1/(1-\alpha)\le\omega_e$. Otherwise its density is $\omega_e$ and the covered part has density at most one. Empty parts receive zero mass. Each step preserves earlier marginals. The sum charged over the steps therefore bounds the final measure of the retained union.
+
+For each earlier prime $P_i$ introduce an independent nonnegative integer variable $Y_i$. Put $e_i=\deg P_i$ and prescribe
+\[
+\fitmath{
+\Pr(Y_i\ge a)=\omega_{e_i}q^{-ae_i}\qquad(a\ge1).
+}
+\]
+
+Our parameters satisfy $\omega_{e_i}\le q^{e_i}$. Write $u\mid Y$ if $u$ is a monic product of earlier primes with $v_{P_i}(u)\le Y_i$, including $u=1$. Then
+\[
+\fitmath{
+\mathbb E_{\rm old}(\alpha-\delta_e)_+
+\le\mathbb E(\beta-\delta_e)_+,\qquad
+\beta=\sum_{u\mid Y}\ \sum_{\substack{a\ge1\\\deg u+ae\ge k_e}}N^{-a}.
+}\tag{8.1}
+\]
+
+\textbf{Proof.} Bound $\alpha$ by the sum of individual fractions. A class modulo $uP^a$ contributes $N^{-a}$ times a product of earlier prefix indicators. For events $E_j$ on a single axis and fixed coefficients $b_j\ge0$ we have
+\[
+\fitmath{
+\begin{aligned}
+\mathbb E\left(\sum_j b_j1_{E_j}-t\right)_+
+&=\sup_{0\le g\le1}\mathbb E\left[g\left(\sum_j b_j1_{E_j}-t\right)\right]\\
+&\le\sup_{0\le s\le1}
+\left(\sum_j b_j\min\{s,\Pr(E_j)\}-ts\right).
+\end{aligned}
+}
+\]
+
+Here $s=\mathbb E g$. If all events are initial intervals of the unit interval, take $g=1_{[0,s]}$ to attain equality. We can then extend each interval to its probability bound.
+
+Replace the old axes in reverse order. At each step condition on the earlier actual coordinates and sample the already replaced later ones independently. A depth-$a$ prefix has conditional probability at most $\omega_{e_i}q^{-ae_i}$ for $a\ge1$, so all such tests can be replaced by $Y_i\ge a$. Distinctness allows each $uP^a$ at most once. Adding all other eligible moduli proves (8.1). $\square$
+
+\subsection{Deductions by degree of the earlier divisor}
+
+Without the degree threshold each old divisor in (8.1) contributes $1/(N-1)$. The smaller its degree, the more initial powers of the new prime it may have to skip. Put
+\[
+\fitmath{
+A(z)=\prod_{i}\left(1+z^{e_i}+\cdots+z^{e_iY_i}\right),
+\qquad A_j=[z^j]A(z),\qquad D=A(1).
+}
+\]
+
+For $k_e=9,e=4$, the unit skips $P,P^2$, whereas divisors of degrees one through four skip only $P$. Degree-four divisors include products of two different quadratics and squares of quadratics. Summing the geometric series gives
+\[
+\fitmath{
+(N-1)\beta=D-\gamma,\qquad
+\gamma=\sum_{0\le j<k_e-e} A_j
+\left(1-N^{-\lfloor(k_e-1-j)/e\rfloor}\right).
+}\tag{8.2}
+\]
+
+Put $T=(N-1)\delta_e$. Split the positive part into three terms
+\[
+\fitmath{
+(D-\gamma-T)_+
+=D-\min(D,T)-\min\big((D-T)_+,\gamma\big).
+}\tag{8.3}
+\]
+
+Keep the full mean in the first term. The first deduction needs only the divisor count $D$. Only the second needs the counts $A_j$ by degree. Computing them separately lets rare states omitted from the joint distribution still contribute to the first deduction through the distribution of $D$. Both deductions are nonnegative and nondecreasing in each $Y_i$. Truncating exponents or dropping states can only reduce these deductions, preserving the upper bound on covered mass.
+
+\subsection{Equal-degree primes and the infinite tail}
+
+For primes of degree at most $c\le b$ set $\delta_e=0$. With $I_q(e)$ as in §5.1 put
+\[
+\fitmath{
+F_c(z)=\prod_{e\le c}(1-z^e/q^e)^{-I_q(e)} .
+}
+\]
+
+Summing reciprocal norms of all eligible moduli here gives $F_c(1)-\sum_{j=0}^d[z^j]F_c(z)$.
+
+Now let $e>c$, $n=I_q(e)$, $\delta=\delta_e$ and $\omega=\omega_e$. Just before these $n$ axes write $M=\mathbb E D$, $H=\mathbb E D^2$. The tail probabilities give
+\[
+\fitmath{
+\mathbb E(1+Y)=1+\frac{\omega}{N-1},\qquad
+\mathbb E(1+Y)^2=1+\frac{\omega(3N-1)}{(N-1)^2}.
+}
+\]
+
+Put $u=\omega(3N-1)/(N-1)^2$, $g=(1+\omega/(N-1))^n$ and $g_2=(1+u)^n$. After all primes of degree $e$ the moments are $Mg,Hg_2$.
+
+Let $L_e$ be a lower bound on the sum, over these $n$ axes, of the expectations of both deductions in (8.3) immediately before each insertion. The total mass charged at degree $e$ is at most
+\[
+\fitmath{
+\min\left\{
+M(g-1)-\frac{\omega L_e}{N-1},\
+\frac{H(g_2-1)}{4\delta(1-\delta)u(N-1)^2}
+\right\}.
+}\tag{8.4}
+\]
+
+In the first bound $\omega\mathbb E D/(N-1)$ is exactly the increase in the mean at each step. For the second use $\beta\le D/(N-1)$ and $(x-\delta)_+\le x^2/(4\delta)$, then sum the geometric progression of second moments.
+
+The table lists $100\delta_e$ from $e=c+1$ onwards. Repeat the last entry through degree $E$. From $E+1$ set $100\delta_e=32$ and use only the second bound of (8.4). The precision parameter $r$ is used in §8.5.
+\[
+\fitmath{
+\begin{array}{c|rrr|l}
+q&c&E&r&100\delta_e\\\hline
+2&5&24&9&3,9,18,26,32,36,39,40\\
+3&3&18&11&18,26,33,36,38,39,38,36,34,36\\
+4&2&16&10&21,30,35,38\\
+5&1&15&10&17,29,35,37,38
+\end{array}
+}
+\]
+
+Compute through degree $30$ and write $H_{30}$ for the resulting second moment. For $e>30$, $n\le N/e$ gives $nu\le5/e$. Hence
+\[
+\fitmath{
+H_e\le H_{30}\exp\left(5\sum_{j=31}^e\frac1j\right)
+\le H_{30}(e/30)^5 .
+}
+\]
+
+Using $n/(N-1)^2\le2/(eq^e)$ and $2/[4\delta(1-\delta)]<3$, the entire mass from degree $31$ onwards is at most
+\[
+\fitmath{
+\frac{3H_{30}}{30^5}\sum_{e\ge31}\frac{e^4}{q^e}
+\le\frac{3H_{30}\,31^4}{30^5q^{31}}
+\frac1{1-(32/31)^4/q}.
+}\tag{8.5}
+\]
+
+\subsection{Finite sums and verification}
+
+Group primes of a common degree by the number of positive exponents. Put $p=\omega/N$. Then $\Pr(Y>0)=p$ and
+\[
+\fitmath{
+\Pr(Y=a\mid Y>0)=\frac{N-1}{N^a}\qquad(a\ge1).
+}
+\]
+
+Starting with the distribution before this degree, multiply $D$ by $1+a$ and $A(z)$ by $1+z^e+\cdots+z^{ae}$ for each positive exponent $a$. Retain only coefficients still needed in (8.2). After $j$ convolutions we have the law conditional on exactly $j$ positive exponents. Its weight at the end of the degree is $\Pr(\operatorname{Bin}(n,p)=j)$, while its weight for $L_e$ is
+\[
+\fitmath{
+\sum_{i=0}^{n-1}\Pr(\operatorname{Bin}(i,p)=j)
+=\frac{\Pr(\operatorname{Bin}(n,p)>j)}p .
+}
+\]
+
+Indeed the binomial tail increases by $p\Pr(\operatorname{Bin}(i,p)=j)$ on adding axis $i+1$.
+
+Keep only probabilities for $j\le18$ in the deductions and sum only retained terms in the tails. Cap $Y$ at $\max(2,\lceil\log_N10^{18}\rceil)$ for the first deduction and $\min(24,\lceil\log_N10^{r+1}\rceil)$ for the second, folding the excess probability into the final bin. The two convolutions may discard probability contributions below $10^{-17}$ and $10^{-r}$ respectively without renormalizing.
+
+The \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_degree_credits.py}{verifier} uses integers and rationals. Round probabilities and deductions down in units of $10^{-22}$. Write the second deduction as
+\[
+\fitmath{
+\min(D,T+\gamma)-\min(D,T).
+}
+\]
+
+Round the first minimum down, increase $T$ in the subtracted minimum by one rounding unit from its floor and take the maximum with zero. Round moment and mass bounds up in units of $10^{-34}$. Store the $A_j$ in base $2^{32}$, discarding a term if its updated $D\ge2^{32}$. Otherwise $A_j\le D$ prevents carries in polynomial multiplication. These truncations affect only the deductions. The complete mean, second moment and tail (8.5) are included.
+
+\subsection{Restoring the removed moduli}
+
+Let $J$ bound the final covered mass of the retained family. The removed classes must cover mass at least $1-J$. Applying the conditional density bound on each axis, a removed modulus $m$ contributes at most
+\[
+\fitmath{
+q^{-d}\prod_{P\mid m}\omega_{\deg P},
+}
+\]
+
+The product runs over distinct monic irreducible factors. Charging repeated factors again only increases the upper bound. Set
+\[
+\fitmath{
+C_0=1,\qquad C_j=\max_{1\le e\le\min(j,b)}\omega_e C_{j-e}.
+}
+\]
+
+Thus $n_b\ge\lceil q^d(1-J)/C_d\rceil$. From the repository root run
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_degree_credits.py
+\end{verbatim}
+\endgroup
+
+Rounding $J$ upwards to nine decimal places gives
+\[
+\fitmath{
+\begin{array}{ccc|rcr}
+q&d&b&J&C_d&\lceil q^d(1-J)/C_d\rceil\\\hline
+2&19&9 &0.994739872&2500/1369&1511\\
+2&19&11&0.986313136&1250/629&3611\\
+3&8 &5 &0.947589382&2500/1681&232\\
+4&5 &2 &0.928536044&1&74\\
+5&3 &2 &0.964055746&100/83&4
+\end{array}
+}
+\]
+
+These are the positive lower bounds of §8.1. A minimum degree above the corresponding $d$ would force $n_b=0$, a contradiction. Together with Theorem 1 this proves Theorem 3. $\square$
+
+\clearpage
+\section*{Appendix A. Binary construction of minimum degree seven}
+\addcontentsline{toc}{section}{Appendix A. Binary construction of minimum degree seven}
+
+Use the blocks of §5.1. Here we give their recursive covers. Section 5.2 gives the finite grouping and cutoff depths.
+
+\subsection*{A.1 Covering the first block with the quadratic prime}
+\addcontentsline{toc}{subsection}{A.1 Covering the first block with the quadratic prime}
+
+Write
+\[
+\fitmath{
+u=00,\qquad v=0,\qquad \bar u=0.
+}
+\]
+
+Define
+\[
+\fitmath{
+\begin{aligned}
+A_1={}&X_u\lambda_Y(v0)+\lambda_X(u)Y_{v1},\\
+A_2={}&\lambda_X(u0)Y_v+X_{u1}\lambda_Y(v0)
+       +\lambda_X(u1)\lambda_Y(v1),\\
+A_3={}&X_{\bar u}\lambda_Y(v),\\
+A_4={}&X_uY_v,\\
+A_5={}&X_u\lambda_Y(v),\\
+A_6={}&\lambda_X(u),\\
+A_7={}&\lambda_X(u)Y_v,\\
+A_8={}&\lambda_X(u)\lambda_Y(v).
+\end{aligned}
+}
+\]
+
+The first input splits $B_1$ in half along $Y$. The second splits along $X$ and then halves the second part along $Y$. Thus
+\[
+\fitmath{
+A_1=A_2=B_1.
+}
+\]
+
+Each of $A_3,\ldots,A_8$ also covers $B_1$. Take
+\[
+\fitmath{
+\boxed{
+\mathcal E_Z=
+Z_0A_1+Z_1A_2
++\Phi_{Z,2}(A_3,A_4,A_5)
++\Phi_{Z,3}(A_6,A_7,A_8).
+}
+}
+\]
+
+Hence $\mathcal E_Z\supseteq B_1$. Local covers can extend beyond the target, as $A_6$ leaves $Y$ free.
+
+At the first level of $Z$ the exponent regions are
+\[
+\fitmath{
+\begin{gathered}
+(2,b,1)\ (b\ge3),\quad(a,2,1)\ (a\ge3),\\
+(a,1,1)\ (a\ge4),\quad(3,b,1)\ (b\ge3),\quad
+(a,b,1)\ (a\ge4,b\ge3).
+\end{gathered}
+}
+\]
+
+At the inner level they are
+\[
+\fitmath{
+\begin{gathered}
+(1,b,c)\ (b\ge2),\quad(2,1,c),\quad(2,b,c)\ (b\ge2),\\
+(a,0,c)\ (a\ge3),\quad(a,1,c)\ (a\ge3),\quad
+(a,b,c)\ (a\ge3,b\ge2),\qquad c\ge2.
+\end{gathered}
+}
+\]
+
+They are disjoint. The minimum degrees are respectively
+\[
+\fitmath{
+2+3+2=7,\qquad 3+2+2=7,\qquad
+1+2+4=7,\qquad 3+4=7.
+}
+\]
+
+\subsection*{A.2 The next two blocks and the cubic primes}
+\addcontentsline{toc}{subsection}{A.2 The next two blocks and the cubic primes}
+
+For each
+\[
+\fitmath{
+B=X_uY_v,\qquad |u|=2,\quad |v|=1
+}
+\]
+
+construct seven covers. Let $\bar u$ be the first digit of $u$ and put
+\[
+\fitmath{
+\begin{aligned}
+F_1={}&X_u\lambda_Y(v0)+\lambda_X(u)Y_{v1},\\
+F_2={}&\lambda_X(u0)Y_v+X_{u1}\lambda_Y(v0)
+       +\lambda_X(u1)\lambda_Y(v1),\\
+G_1={}&X_uY_{v0}+X_{\bar u}Y_{v10}+\lambda_Y(v11),\\
+G_2={}&X_{u0}Y_v+\lambda_X(u1),\\
+J_0={}&\lambda_Y(v),\\
+J_1={}&X_{\bar u}Y_v,\\
+J_2={}&X_u.
+\end{aligned}
+}
+\]
+
+Also set
+\[
+\fitmath{
+\begin{aligned}
+Q_1&=\Phi_Z(X_{\bar u}\lambda_Y(v),\,X_uY_v,\,X_u\lambda_Y(v)),\\
+Q_2&=\Phi_Z(\lambda_X(u),\,\lambda_X(u)Y_v,\,
+                    \lambda_X(u)\lambda_Y(v)),\\
+Q_3&=\Phi_Z(J_0,J_1,J_2).
+\end{aligned}
+}
+\]
+
+Union along the branches at $X,Y,Z$ gives
+\[
+\fitmath{
+B\subseteq F_1\cap F_2\cap G_1\cap G_2\cap Q_1\cap Q_2\cap Q_3.
+}
+\]
+
+The seven exponent regions are
+\[
+\fitmath{
+\begin{array}{c|l}
+F_1&(2,b,0)\ (b\ge3);\ (a,2,0)\ (a\ge3)\\
+F_2&(a,1,0)\ (a\ge4);\ (3,b,0)\ (b\ge3);\\
+     (a,b,0)\ (a\ge4,b\ge3)\\
+G_1&(2,2,0);\ (1,3,0);\ (0,b,0)\ (b\ge4)\\
+G_2&(3,1,0);\ (a,0,0)\ (a\ge4)\\
+Q_1&(1,b,c)\ (b\ge2);\ (2,1,c);\ (2,b,c)\ (b\ge2)\\
+Q_2&(a,0,c)\ (a\ge3);\ (a,1,c)\ (a\ge3);\\
+     (a,b,c)\ (a\ge3,b\ge2)\\
+Q_3&(0,b,c)\ (b\ge2);\ (1,1,c);\ (2,0,c)
+\end{array}
+}
+\]
+
+The last three rows have $c\ge1$. These regions are disjoint and all low degrees are at least four.
+
+Hence
+\[
+\fitmath{
+\boxed{\mathcal E_U(B)=\Phi_U(F_1,F_2,G_1,G_2,Q_1,Q_2,Q_3)}
+}
+\]
+
+covers $B$ with degrees at least $4+3=7$. Take
+\[
+\fitmath{
+\mathcal E_U(B_2)+\mathcal E_V(B_3)
+}
+\]
+
+to cover $B_2+B_3$.
+
+\subsection*{A.3 Three blocks with quartic outer primes}
+\addcontentsline{toc}{subsection}{A.3 Three blocks with quartic outer primes}
+
+For any
+\[
+\fitmath{
+H=X_uY_v,\qquad |u|=|v|=2
+}
+\]
+
+write $u_a,v_b$ for the prefixes of lengths $a,b$ of $u,v$ and define
+\[
+\fitmath{
+\begin{array}{lll}
+P_0=\lambda_Y(v),&
+P_1=X_{u_1}\lambda_Y(v),&
+P_2=X_u\lambda_Y(v),\\
+P_3=\lambda_X(u),&
+P_4=\lambda_X(u)Y_{v_1},&
+P_5=\lambda_X(u)Y_v,\\
+P_6=\lambda_X(u)\lambda_Y(v),&
+P_7=X_{u_1}Y_v,&
+P_8=X_uY_{v_1},\\
+P_9=X_uY_v.& &
+\end{array}
+}
+\]
+
+Put
+\[
+\fitmath{
+R_{ab}=X_{u_a}Y_{v_b}\qquad(0\le a,b\le2),
+}
+\]
+
+where $X_{u_0}=Y_{v_0}=1$, and define
+\[
+\fitmath{
+\begin{aligned}
+Q_0&=\Phi_Z(R_{10},R_{01},R_{11}),\\
+Q_1&=\Phi_Z(R_{20},R_{02},R_{22}),\\
+Q_2&=\Phi_Z(R_{12},R_{21},P_6),\\
+Q_3&=\Phi_Z(P_0,P_1,P_2),\\
+Q_4&=\Phi_Z(P_3,P_4,P_5).
+\end{aligned}
+}
+\]
+
+All of $P_0,\dots,P_9,Q_0,\dots,Q_4$ cover $H$.
+
+The ten regions without $Z$ are
+\[
+\fitmath{
+\begin{gathered}
+(0,b)\ (b\ge3),\ (1,b)\ (b\ge3),\ (2,b)\ (b\ge3),\\
+(a,0)\ (a\ge3),\ (a,1)\ (a\ge3),\ (a,2)\ (a\ge3),\\
+(a,b)\ (a,b\ge3),\quad(1,2),\quad(2,1),\quad(2,2).
+\end{gathered}
+}
+\]
+
+The five groups with $Z$ are respectively
+\[
+\fitmath{
+\begin{gathered}
+\{(1,0),(0,1),(1,1)\},\\
+\{(2,0),(0,2),(2,2)\},\\
+\{(1,2),(2,1)\}\cup\{(a,b):a,b\ge3\},\\
+\{(a,b):0\le a\le2,\ b\ge3\},\\
+\{(a,b):a\ge3,\ 0\le b\le2\}.
+\end{gathered}
+}
+\]
+
+These are disjoint and all low degrees are at least three.
+
+Define
+\[
+\fitmath{
+\boxed{
+\mathcal E_W(H)=
+\Phi_W(P_0,\dots,P_9,Q_0,\dots,Q_4).
+}
+}
+\]
+
+Then $\mathcal E_W(H)\supseteq H$ with all degrees at least $3+4=7$. Hence
+\[
+\fitmath{
+\mathcal E_{W_1}(H_1)+
+\mathcal E_{W_2}(H_2)+
+\mathcal E_{W_3}(H_3)
+}
+\]
+
+covers $H_1+H_2+H_3$.
+
+\subsection*{A.4 Six blocks with quintic outer primes}
+\addcontentsline{toc}{subsection}{A.4 Six blocks with quintic outer primes}
+
+Fix a block
+\[
+\fitmath{
+C=X_uY_vG_i,\qquad
+G_i=\sum_{n\ge0}Z_{3^ni},
+\qquad |u|=2,\quad |v|=1.
+}
+\]
+
+Define
+\[
+\fitmath{
+\begin{array}{llll}
+\mathsf X_0=1,&\mathsf X_1=X_{u_1},&
+\mathsf X_2=X_u,&\mathsf X_3=\lambda_X(u),\\
+\mathsf Y_0=1,&\mathsf Y_1=Y_v,&
+\mathsf Y_2=\lambda_Y(v).&
+\end{array}
+}
+\]
+
+Each of
+\[
+\fitmath{
+A_{rs}=\mathsf X_r\mathsf Y_s
+\qquad(0\le r\le3,\ 0\le s\le2)
+}
+\]
+
+covers $X_uY_v$, with the twelve exponent regions mutually disjoint.
+
+In order of $r$ and then $s$ define twenty-four covers
+\[
+\fitmath{
+\begin{aligned}
+P_{3r+s+1}&=A_{rs},\\
+P_{3r+s+13}&=A_{rs}G_i
+\end{aligned}
+\qquad(0\le r\le3,\ 0\le s\le2).
+}
+\]
+
+They all cover $C$. The list
+\[
+\fitmath{
+\mathscr P_0=
+\{P_3,P_5,P_6,\dots,P_{24}\}
+}
+\]
+
+omits $P_1,P_2,P_4$ and contains $21$ covers. Every low degree in $\mathscr P_0$ is at least two.
+
+Set
+\[
+\fitmath{
+\begin{aligned}
+\mathcal U_a&=\Phi_U(P_{7a+1},\dots,P_{7a+7}),\\
+\mathcal V_a&=\Phi_V(P_{7a+1},\dots,P_{7a+7})
+\end{aligned}
+\qquad(0\le a\le2),
+}
+\]
+
+and
+\[
+\fitmath{
+\mathcal W_j=\Phi_{W_j}(P_1,\dots,P_{15})
+\qquad(1\le j\le3).
+}
+\]
+
+Each covers $C$. Argument groups for the same prime are disjoint. Occurrence of $U,V,W_j$ distinguishes different primes.
+
+Finally define
+\[
+\fitmath{
+\mathcal U_3=
+\Phi_U(P_{22},\mathcal V_0,\mathcal V_1,\mathcal V_2,
+              \mathcal W_1,\mathcal W_2,\mathcal W_3).
+}
+\]
+
+The input $P_{22}$ does not occur in $\mathcal U_0,\mathcal U_1,\mathcal U_2$. The other six arguments carry labels among $V,W_1,W_2,W_3$. Thus $\mathcal U_3$ introduces no repeated modulus.
+
+The exact number of arguments is
+\[
+\fitmath{
+21+3+3+3+1=31
+}
+\]
+
+Fix the order
+\[
+\fitmath{
+\begin{aligned}
+\mathscr P_{32}=(&P_3,P_5,P_6,\dots,P_{24},\\
+&\mathcal U_0,\mathcal U_1,\mathcal U_2,
+\mathcal V_0,\mathcal V_1,\mathcal V_2,
+\mathcal W_1,\mathcal W_2,\mathcal W_3,\mathcal U_3).
+\end{aligned}
+}
+\]
+
+They cover $C$ with disjoint modulus sets and low degrees at least two.
+
+For a prime $R$ of norm $32$ write the ordered list as
+\[
+\fitmath{
+\mathscr P_{32}=(T_0,T_1,\dots,T_{30}),
+}
+\]
+
+and define
+\[
+\fitmath{
+\boxed{\mathcal E_R(C)=\Phi_R(T_0,T_1,\dots,T_{30}).}
+}
+\]
+
+Then $\mathcal E_R(C)\supseteq C$ with all degrees at least $5+2=7$.
+
+Take six primes $R_1,\ldots,R_6$ of norm $32$ and use
+\[
+\fitmath{
+j=3(t-4)+i+1
+}
+\]
+
+to assign $\mathcal E_{R_j}(C_{t,i})$ to $C_{t,i}$.
+
+\subsection*{A.5 Eight blocks with sextic outer primes}
+\addcontentsline{toc}{subsection}{A.5 Eight blocks with sextic outer primes}
+
+Fix a block
+\[
+\fitmath{
+K=X_uY_vZ_k,\qquad |u|=|v|=2.
+}
+\]
+
+Define
+\[
+\fitmath{
+\begin{array}{llll}
+\mathsf X_0=1,&\mathsf X_1=X_{u_1},&
+\mathsf X_2=X_u,&\mathsf X_3=\lambda_X(u),\\
+\mathsf Y_0=1,&\mathsf Y_1=Y_{v_1},&
+\mathsf Y_2=Y_v,&\mathsf Y_3=\lambda_Y(v),
+\end{array}
+}
+\]
+
+and write
+\[
+\fitmath{
+A_0,A_1,\dots,A_{15}
+}
+\]
+
+for the sixteen products $\mathsf X_r\mathsf Y_s$ in lexicographic order. They cover $X_uY_v$ with disjoint modulus sets.
+
+First define thirty-one covers.
+\[
+\fitmath{
+\begin{aligned}
+P_1,\dots,P_{16}&=A_0Z_k,\dots,A_{15}Z_k,\\
+P_{17},\dots,P_{31}&=A_1,\dots,A_{15}.
+\end{aligned}
+}
+\]
+
+Next define
+\[
+\fitmath{
+P_{32+a}=\Phi_{Z,k}(A_{3a},A_{3a+1},A_{3a+2})
+\qquad(0\le a\le4).
+}
+\]
+
+Then $P_1,\ldots,P_{36}$ cover $K$ with respective $Z$ exponents in
+\[
+\fitmath{
+c=1,\qquad c=0,\qquad c\ge2,
+}
+\]
+
+Within each region the $A_i$ differ, giving disjoint modulus sets. Each low degree is at least one.
+
+Define ten covers using primes of norm eight.
+\[
+\fitmath{
+\begin{aligned}
+\mathcal U_a&=\Phi_U(P_{7a+1},\dots,P_{7a+7}),\\
+\mathcal V_a&=\Phi_V(P_{7a+1},\dots,P_{7a+7})
+\end{aligned}
+\qquad(0\le a\le4).
+}
+\]
+
+For $1\le j\le3$ define two covers using $W_j$.
+\[
+\fitmath{
+\begin{aligned}
+\mathcal W_{j,0}&=\Phi_{W_j}(P_1,\dots,P_{15}),\\
+\mathcal W_{j,1}&=\Phi_{W_j}(P_{16},\dots,P_{30}).
+\end{aligned}
+}
+\]
+
+For $1\le j\le6$ define
+\[
+\fitmath{
+\mathcal R_j=\Phi_{R_j}(P_1,\dots,P_{31}).
+}
+\]
+
+We now have
+\[
+\fitmath{
+36+10+6+6=58
+}
+\]
+
+covers with disjoint modulus sets.
+
+Further define
+\[
+\fitmath{
+\begin{aligned}
+\mathcal U_5={}&
+\Phi_U(\mathcal W_{1,0},\mathcal W_{1,1},
+       \mathcal W_{3,0},\mathcal W_{3,1},
+       \mathcal R_1,\mathcal R_2,\mathcal R_3),\\
+\mathcal V_5={}&
+\Phi_V(\mathcal R_1,\mathcal R_2,\mathcal R_3,
+       \mathcal R_4,\mathcal R_5,\mathcal R_6,
+       \mathcal W_{2,0}),\\
+\mathcal W_{1,2}={}&
+\Phi_{W_1}(P_{31},\dots,P_{36},
+           \mathcal V_0,\dots,\mathcal V_4,
+           \mathcal R_1,\dots,\mathcal R_4),\\
+\mathcal W_{2,2}={}&
+\Phi_{W_2}(P_{31},\dots,P_{36},
+           \mathcal U_0,\dots,\mathcal U_4,
+           \mathcal R_1,\dots,\mathcal R_4),\\
+\mathcal W_{3,2}={}&
+\Phi_{W_3}(P_{31},\dots,P_{36},
+           \mathcal V_0,\dots,\mathcal V_4,
+           \mathcal R_1,\dots,\mathcal R_4).
+\end{aligned}
+}
+\]
+
+The five lists have lengths $7,7,15,15,15$, so these expressions are defined and cover $K$.
+
+The prime supports of the five new covers lie respectively in
+\[
+\fitmath{
+\begin{array}{c|l}
+\mathcal U_5&UW_1,\ UW_3,\ UR_j\\
+\mathcal V_5&VR_j,\ VW_2\\
+\mathcal W_{1,2}&W_1,\ W_1V,\ W_1R_j\\
+\mathcal W_{2,2}&W_2,\ W_2U,\ W_2R_j\\
+\mathcal W_{3,2}&W_3,\ W_3V,\ W_3R_j.
+\end{array}
+}
+\]
+
+Terms with only $W_j$ as higher label use $P_{31},\ldots,P_{36}$, whereas $\mathcal W_{j,0},\mathcal W_{j,1}$ use only $P_1,\ldots,P_{30}$. Different rows also have distinct supports. Thus all moduli remain distinct.
+
+The number of covers is now
+\[
+\fitmath{
+58+5=63
+}
+\]
+
+Fix the order
+\[
+\fitmath{
+\begin{aligned}
+\mathscr P_{64}=(&P_1,\dots,P_{36},
+\mathcal U_0,\dots,\mathcal U_4,
+\mathcal V_0,\dots,\mathcal V_4,\\
+&\mathcal W_{1,0},\mathcal W_{1,1},
+\mathcal W_{2,0},\mathcal W_{2,1},
+\mathcal W_{3,0},\mathcal W_{3,1},\\
+&\mathcal R_1,\dots,\mathcal R_6,
+\mathcal U_5,\mathcal V_5,
+\mathcal W_{1,2},\mathcal W_{2,2},\mathcal W_{3,2})\\
+=&(T_0,T_1,\dots,T_{62}).
+\end{aligned}
+}
+\]
+
+For a prime $S$ of norm $64$ define
+\[
+\fitmath{
+\boxed{\mathcal E_S(K)=\Phi_S(T_0,T_1,\dots,T_{62}).}
+}
+\]
+
+Then $\mathcal E_S(K)\supseteq K$. The inputs have degree at least one, giving degrees at least $6+1=7$.
+
+Take eight distinct primes $S_1,\ldots,S_8$ of norm $64$ and use
+\[
+\fitmath{
+\mathcal E_{S_j}(K_j)\qquad(1\le j\le8).
+}
+\]
+
+\subsection*{A.6 Combining the blocks}
+\addcontentsline{toc}{subsection}{A.6 Combining the blocks}
+
+The final expression is
+\[
+\fitmath{
+\begin{aligned}
+\mathcal E={}&
+\mathcal E_Z+
+\mathcal E_U(B_2)+\mathcal E_V(B_3)\\
+&+\sum_{j=1}^3\mathcal E_{W_j}(H_j)
++\sum_{\substack{t=4,5\\0\le i\le2}}
+  \mathcal E_{R_{3(t-4)+i+1}}(C_{t,i})\\
+&+\sum_{j=1}^8\mathcal E_{S_j}(K_j)
++\tau_{11,11}(\mathcal T).
+\end{aligned}
+}
+\]
+
+By the block decomposition,
+\[
+\fitmath{
+\mathcal E=B_1+\cdots+B_8=1.
+}
+\]
+
+For each outer prime the input modulus sets were separated above. Different outer groups are distinguished by their prime in
+\[
+\fitmath{
+Z,\ U,\ V,\ W_j,\ R_j,\ S_j
+}
+\]
+
+Thus the recursive body has distinct moduli of degree at least seven.
+
+Completion is possible on the original axes. Every modulus with an outer prime contains a positive-degree low factor, and the last block uses $XY$ throughout. Hence every pure power is free. Choose a sufficiently deep node on each continuing ray, using different depths for different rays on one axis. Truncate there and add the pure power class of that node to cover the whole tail cylinder. Section 5.2 gives a concrete finite version.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Michael Wayne Azlin. \biblink{https://egrove.olemiss.edu/etd/39/}{Covering Systems of Polynomial Rings over Finite Fields}. Master's thesis, University of Mississippi, 2011.
+\item Huixi Li, Biao Wang, Chunlin Wang and Shaoyun Yi. \biblink{https://arxiv.org/abs/2308.05378}{On covering systems of polynomial rings over finite fields}. \emph{Proc. Amer. Math. Soc.} \textbf{152} (2024), 3731–3742.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 有限域上具有大最小模次数的覆盖系统\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+整数覆盖系统中，要求各模互异，便同时要求它们的范数互异。到了多项式环，同一次数却有许多不同的模。我们利用等范数的素元，把尚未覆盖的矩形分给几棵分支数相同的树，在 $\mathbb F_q[x]$ 上构造有限模互异覆盖。对于 $q=2,3,4,5$，所得最小模次数分别为 $8,3,1,1$。进一步，二元域只需 $103$ 个八次模，三元域只需 $5$ 个三次模，四、五元域分别只需 $1,3$ 个一次模。另一方面，按已有素因子的除数次数估计各层的覆盖比例，我们证明了这四个域上任意有限模互异覆盖的最小模次数分别不超过 $19,8,5,3$。
+
+构造数据、核验程序及 Lean 证明见\par\noindent\url{https://github.com/Naszt/covering-system-papers}。
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，有限域，多项式环，最小模次数，乘积树，扭曲方法。
+
+\section{引言}
+
+设 $R=\mathbb F_q[x]$。我们称
+\[
+\fitmath{
+R=\bigcup_{i=1}^n(a_i+m_iR)
+}
+\]
+
+为一个有限模互异覆盖，其中 $a_i\in R$，$m_i$ 是两两不同的首一非常数多项式。本文允许素因子取任意正整数次幂。模 $m$ 的范数为 $q^{\deg m}$，相应剩余类的密度为 $q^{-\deg m}$。
+
+多项式环上的覆盖问题见 Azlin [2] 和 Li、Wang、Wang、Yi [3]。在已有有限模互异覆盖的环上，最小模次数越大，覆盖中最大的剩余类密度就越小。我们先尽量提高最小模次数，再在保持这一次数的条件下减少取到它的模的个数。
+
+\smallskip\noindent \textbf{定理 1。} 下表每一行的参数都可由 $R$ 上一个有限模互异覆盖实现。这里 $d$ 是最小模次数，$n_d$ 是恰有该次数的模的个数，$e$ 是所用不可约因子次数的上界。
+\[
+\fitmath{
+\begin{array}{c|rrr}
+q&d&n_d&e\\\hline
+2&8&103&9\\
+3&3&5&5\\
+4&1&1&2\\
+5&1&3&2
+\end{array}
+}
+\]
+
+减少最低次数的模常会增加总类数。例如在三元域，我们先用 $7030$ 个类达到最小模次数 $3$。若将三次模减至 $5$ 个，本文的构造就要用到 $176\,021\,547\,631$ 个类。若把允许使用的素元固定下来，有时还能证明最小模次数已无法提高。
+
+\smallskip\noindent \textbf{定理 2。} 在 $\mathbb F_2[x]$ 中取
+\[
+\fitmath{
+X=x,\qquad Y=x+1,\qquad Z=x^2+x+1,\qquad U=x^3+x+1.
+}
+\]
+
+只许模的素因子取自 $\{X,Y\}$、$\{X,Y,Z\}$、$\{X,Y,Z,U\}$ 时，最小模次数的最大值依次为 $3,4,5$。在 $\mathbb F_q[x]$ 中只许用一次素因子时，$q=3,4,5$ 对应的最大值依次为 $2,1,1$。
+
+一般情形下，记 $D_q$ 为 $\mathbb F_q[x]$ 上有限模互异覆盖所能达到的最大最小模次数。Li、Wang、Wang、Yi [3] 证明了固定 $q$ 时最小模次数有界。对这里的四个域，我们得到如下显式估计。
+
+\smallskip\noindent \textbf{定理 3。} 允许任意首一不可约多项式及其任意正整数次幂作为模的因子，则
+\[
+\fitmath{
+8\le D_2\le19,\qquad 3\le D_3\le8,\qquad
+1\le D_4\le5,\qquad 1\le D_5\le3 .
+}
+\]
+
+下界由定理 1 给出。为证上界，我们暂时移走最低次数的模中只含低次素因子的部分，估计余下各类所能覆盖的比例。这样还可得到被移走的模的个数下界。
+
+我们先在两个一次素元上画矩形。若有 $r-1$ 个互异的模，各能用一个剩余类盖住同一个未覆盖的矩形，便可以把它们分别放到一棵新树的前 $r-1$ 个分支，最后一支递归。困难在于，新树必须来自环里实际存在的素元，而且不同矩形不能用到同一个模。
+
+我们在 Lean 中证明了二元域上最小模次数恰为 $8$、不可约因子次数至多为 $9$ 的覆盖存在。三元域的 $7030$ 类构造通过了 C++ 的逐点覆盖和模互异核验。定理 1 中八次模与三次模个数的进一步改进分别见 §5.4 和 §7.3。
+
+第 2 节说明记号。第 3、4 节证明定理 2，并处理四、五元域的一次模。第 5 节把二元域的最小模次数从 $7$ 提高到 $8$。第 6、7 节构造三元域的覆盖并逐步减少三次模。第 8 节证明定理 3 并给出最低次数的模的个数下界。附录 A 给出第 5 节所用的逐块表达式。
+
+\section{从剩余类到乘积树}
+
+沿用《抽象覆盖系统框架》[1, §§2、4–6] 的约定。每个首一不可约多项式 $P$ 给出一棵 $r=q^{\deg P}$ 叉树。固定 $\mathbb F_q$ 的一套数字编码，以 $0$ 表示零。将次数小于 $\deg P$ 的多项式按系数从低到高编码成 $0,\ldots,r-1$，记数字 $j$ 对应的多项式为 $[j]_P$。于是
+\[
+\fitmath{
+P_{j_0\cdots j_{a-1}}
+=\left\{g\in R:g\equiv\sum_{h=0}^{a-1}[j_h]_P P^h\pmod{P^a}\right\}.
+}
+\]
+
+含有两位以上数字的词用逗号分隔各位。不同轴上的并置表示交，同一轴上的并置拼接前缀。加号列出各族，$0$ 表示空族，$1$ 表示整个空间。由中国剩余定理，一个叶子给出一个剩余类，其模及次数为
+\[
+\fitmath{
+m=\prod_P P^{a_P},\qquad \deg m=\sum_P a_P\deg P .
+}
+\]
+
+因此查模互异只须查完整的指数向量。例如 $X_{00}$ 与 $Y_{00}$ 的模次数相同，但 $X^2\ne Y^2$。
+
+在 $P_w$ 下让末支递归。为便于反复列出同一目标的不同覆盖，记
+\[
+\fitmath{
+\begin{aligned}
+L_P(w;i)&=\sum_{n\ge0}P_{w(r-1)^ni},\\
+\Phi_{P,w}(A_0,\ldots,A_{r-2})
+&=P_wP^\uparrow(A_0,\ldots,A_{r-2})
+=\sum_{i=0}^{r-2}L_P(w;i)A_i .
+\end{aligned}
+}
+\]
+
+空词 $\epsilon$ 省去不写。二叉树上简记 $\lambda_P(w)=P_wP^\uparrow=L_P(w;0)$。下标中的幂表示数字重复。若每份输入 $A_i$ 都盖住同一目标 $B$，则上式盖住 $P_wB$，至多漏掉末支一直递归的射线。若各输入均不含 $P$ 且合在一起模互异，展开后仍模互异。分支编号不改变模，故不同分支也必须分配不同的输入模。
+
+下文未截断的覆盖关系在乘积均匀测度下几乎处处成立，等号表示所盖集合相同。截断并收尾后，覆盖逐点成立。特别地，固定素因子并要求模次数至少为 $d$ 时，允许的模对取倍数封闭。只要有一个符合次数要求的模在递归式中未用，就能由 [1, 定理 2] 在原坐标内自收尾，并保留指定的有限个叶子。
+
+\section{二元域上的矩形}
+
+\subsection{两个一次素元}
+
+先看一个只用 $X,Y$ 的有限构造。以 $(a,b;r,s)$ 表示在 $X,Y$ 两轴分别指定前 $a,b$ 个局部数字。$r,s$ 的低位依次给出从根向下的数字。例如 $(1,3;1,5)$ 是 $X_1Y_{101}$，对应 $g\equiv 1\bmod x$ 和 $g\equiv 1+(x+1)^2\bmod (x+1)^3$。下表按深度分行，以 $(b;r,s)$ 记录各矩形位置。
+\[
+\fitmath{
+\begin{array}{c|c}
+a&(b;r,s)\\\hline
+0&(3;0,0),(4;0,4),(5;0,12)\\
+1&(2;1,2),(3;1,5),(4;1,9),(5;1,28)\\
+2&(1;2,1),(2;1,3),(3;2,6),(4;1,1),(5;2,28)\\
+3&(0;0,0),(1;7,1),(2;3,3),(3;6,2),(4;3,1)\\
+4&(0;4,0),(1;12,1),(2;2,2),(3;10,2)\\
+5&(0;12,0),(1;28,0)
+\end{array}
+}
+\]
+
+每个深度对只出现一次，且 $a+b\ge3$。取任意 $0\le u,v<32$，数满足 $u\equiv r\bmod 2^a,\ v\equiv s\bmod 2^b$ 的表项。全部 $1024$ 格中，$920$ 格命中一次，$104$ 格命中两次。由中国剩余定理，这些格正是模 $x^5(x+1)^5$ 的全部多项式类，无需收尾。
+
+这里局部数字必须相对于各自的素元读取。例如 $(0,4;0,4)$ 指定的是 $g\equiv(x+1)^2=x^2+1\pmod{(x+1)^4}$。
+
+下面给出同一次数的递归构造。它可以直接放进一个更小的矩形，供第 5 节使用。
+
+定义
+\[
+\fitmath{
+\begin{aligned}
+\mathcal T={}&
+\lambda_X(10)+\lambda_Y(10)
++\lambda_X(0)Y_0+X_0\lambda_Y(1)+X_{11}Y_{11}\\
+&+\sum_{\substack{i,j\ge0\\(i,j)\ne(0,0)}}
+X_{1^{i+1}0}Y_{01^j0}.
+\end{aligned}
+}
+\]
+
+四个第一层方块分别满足
+\[
+\fitmath{
+\begin{array}{c|l}
+X_0Y_0&\lambda_X(0)Y_0\\
+X_0Y_1&X_0\lambda_Y(1)\\
+X_1Y_0&
+\displaystyle\sum_{\substack{i,j\ge0\\(i,j)\ne(0,0)}}
+X_{1^{i+1}0}Y_{01^j0}\\
+X_1Y_1&\lambda_X(10)+\lambda_Y(10)+X_{11}Y_{11}.
+\end{array}
+}
+\]
+
+第三行去掉的首项 $X_{10}Y_{00}$ 已被 $\lambda_X(10)$ 覆盖。因此
+\[
+\fitmath{
+\mathcal T=1.
+}
+\]
+
+各项的模指数依次位于
+\[
+\fitmath{
+\begin{gathered}
+(a\ge3,b=0),\quad(a=0,b\ge3),\\
+(a\ge2,b=1),\quad(a=1,b\ge2),\quad(a\ge2,b\ge2),
+\end{gathered}
+}
+\]
+
+两两不交，且 $a+b\ge3$。
+
+对两个字符串 $u,v$，记 $\tau_{u,v}$ 为替换
+\[
+\fitmath{
+X_s\longmapsto X_{us},\qquad Y_t\longmapsto Y_{vt}.
+}
+\]
+
+在每一叶中，省略的轴先补为空词，再在两轴同时拼接前缀。例如只含 $X_s$ 的叶平移为 $X_{us}Y_v$。若 $|u|=|v|=2$，则 $\tau_{u,v}(\mathcal T)$ 覆盖 $X_uY_v$，所有模的次数至少为 $2+2+3=7$。
+
+\subsection{加入二次素元}
+
+若要求模次数至少为 $4$，只用 $X,Y$ 能取到的倒范数和为
+\[
+\fitmath{
+\sum_{n\ge4}\frac{n+1}{2^n}=\frac34.
+}
+\]
+
+其中两组纯幂条带的宽度之和各为 $1/8$。即使各自没有重叠，横、纵条带仍要相交 $1/64$。更一般地，若横、纵条带各自的并所占比例为 $u,v$，则 $u,v\le1/8$，合起来至多覆盖 $u+v-uv\le 1/4-1/64$。因此至少留下 $1/4+1/64$。我们把这两部分各排成一个矩形，分别用 $Z$ 收尾。
+
+下表以 $a,b$ 表示 $X,Y$ 的指数。位置 $i/j$ 分别取 $i,j$ 的定长二进制展开作前缀，最高位在先。指数为 $\ge5$ 时先按深度 $4$ 取词 $w$，再放入 $\lambda_P(w)$。纯幂另取 $\lambda_X(000),\lambda_Y(000)$。
+\[
+\fitmath{
+\begin{array}{c|ccccc}
+a\backslash b&1&2&3&4&\ge5\\\hline
+1&\text{--}&\text{--}&1/2&1/2&1/3\\
+2&\text{--}&1/1&3/3&2/6&2/7\\
+3&3/1&1/2&1/2&3/3&3/2\\
+4&5/1&2/3&3/1&5/3&5/2\\
+\ge5&4/1&3/3&4/1&2/3&2/2
+\end{array}
+}
+\]
+
+在 $16\times16$ 网格上逐格作并，重叠仅在两条纯幂的交处。余下是 $X_1Y_1$ 和 $X_{001}Y_{011}$，面积分别为 $1/4,1/64$。两洞依次交给 $\Phi_Z(\lambda_X(1),\lambda_Y(1),X_1Y_1)$ 和  $\Phi_Z(X_{001}Y_{011},X_0Y_{011},X_{001}Y_0)$。每个参数都覆盖对应的洞，第一组占用 $(\ge2,0),(0,\ge2),(1,1)$，第二组占用 $(3,3),(1,3),(3,1)$。这六组两两不交，均带正 $Z$ 指数，且模次数至少四。未用模 $Z^2$ 可供自收尾定理使用。
+
+\subsection{再加入一个三次素元}
+
+与 §3.2 一样，指标 $5$ 表示在深度 $4$ 的节点下放入二叉箭头。指标 $0$ 表示不限制该轴。两张矩阵都以 $a=0,\ldots,5$ 为行，$b=0,\ldots,5$ 为列。第一张的 $i/j$ 指定 $X,Y$ 的位置，第二张的 $i/j/k$ 还指定 $Z$ 分支 $L_Z(k)$。横杠表示不用。比如第二张第 $a=1,b=2$ 格 $0/1/2$ 展开为 $X_0Y_{01}Z_{3^n2}$，次数至少 $1+2+2=5$。
+
+\begingroup\small
+\begin{verbatim}
+-   -   -   -   -   0/1
+-   -   -   -   1/0 1/4
+-   -   -   3/1 2/5 3/5
+-   -   2/0 5/1 4/2 0/0
+-   3/1 6/0 0/1 8/3 9/3
+2/0 0/1 1/2 3/1 3/0 7/3
+\end{verbatim}
+\endgroup
+
+\begingroup\small
+\begin{verbatim}
+-     -     -     0/2/0 0/6/1  0/7/0
+-     -     0/1/2 1/3/2 1/7/1  1/6/0
+-     1/1/2 0/1/1 1/2/1 0/6/0  1/7/1
+3/0/0 2/1/1 3/2/1 3/6/1 3/15/1 2/6/0
+1/0/1 5/1/0 7/0/1 1/1/0 7/0/2  7/14/1
+1/0/2 4/1/0 1/3/0 -     7/2/2  6/14/1
+\end{verbatim}
+\endgroup
+
+每格只用一次。同一格内的箭头每增加一层，就增加对应素元的指数，所以完全展开的模数两两不同。按行列检查，第一张 $a+b\ge5$，第二张 $a+b+2\ge5$。下面给出整个有限检查的规则。对 $0\le s,t<16$ 和 $k=0,1,2$，在第 $a,b$ 格查找
+\[
+\fitmath{
+i=\left\lfloor s/2^{4-\min(a,4)}\right\rfloor,\qquad
+j=\left\lfloor t/2^{4-\min(b,4)}\right\rfloor .
+}
+\]
+
+第一张查 $i/j$，第二张查 $i/j/k$。每个 $k$ 都恰好覆盖 $192$ 个 $(s,t)$。空格恰为 $s,t\ge8$ 的 $64$ 格。这个检查包括了每个已退出的箭头深度，因为标签只记录从哪一支退出，递归步数任意。
+
+记剩下的四分之一块为 $X_1Y_1$。令 $A_0=1,\ A_1=X_1,\ A_2=\lambda_X(1)$，并在 $Y$ 轴同样定义 $B_0,B_1,B_2$。这里 $\lambda_X(1)$ 使用 $11^n0$，二叉指数 $\ge2$。九个参数 $A_iB_j$ 都覆盖该块，模指数区域互异。取 $i+j\ge2$ 的六个作直接参数，另取一个四叉参数
+\[
+\fitmath{
+\Phi_Z(A_0B_0,A_0B_1,A_1B_0).
+}
+\]
+
+其三个分支均带正 $Z$ 指数，最低次数为 $2$。把这七个参数交给 $\Phi_U$，即在 $U$ 的每个退出层覆盖剩余块。所有新增模均含 $U$ 且次数至少 $3+2=5$。原乘积测度下只余有限种递归射线的零测集。由 [1, 定理 2] 取未用的 $U^2$ 自收尾，即得有限覆盖。
+
+\subsection{固定素因子时的最优性}
+
+设门槛为 $k$，允许素元的次数为 $d_i$。仅用支撑 $S$ 且次数至少为 $k$ 的所有模数，其倒范数之和为
+\[
+\fitmath{
+C_S=\prod_{i\in S}\frac{1}{2^{d_i}-1}
+-\sum_{\substack{e_i\ge1\ (i\in S)\\ \sum_{i\in S}d_i e_i<k}}
+2^{-\sum_{i\in S}d_i e_i}\qquad(S\ne\varnothing).
+}
+\]
+
+第一项是完整几何级数，第二项只减掉被门槛排除的浅模。记 $v_i=1-C_{\{i\}}$。第 $i$ 轴上不被任何纯 $i$ 幂类覆盖的实际比例至少为 $v_i$。各轴独立，同时避开所有纯幂的比例至少为 $\prod_i v_i$。在这个乘积集内取条件测度，一条支撑为 $S$ 的类的条件质量最多为其原质量除以 $\prod_{i\in S}v_i$。其余轴的条件在分子分母中抵消。模互异保证每个模最多贡献一次。因此，当括号为正时，全空间的实际漏失质量至少为
+\[
+\fitmath{
+\left(\prod_i v_i\right)\left(1-\sum_{|S|\ge2}
+\frac{C_S}{\prod_{i\in S}v_i}\right).
+}
+\]
+\[
+\fitmath{
+\begin{array}{c|ccc}
+(d_i)&k&\sum_m 1/|m|&\mathrm{gap}\\\hline
+1,1&4&3/4&17/64\\
+1,1,2&5&49/48&127/12288\\
+1,1,2,3&6&347/336&1215/917504
+\end{array}
+}
+\]
+
+例如中行三个纯幂容量为 $1/16,1/16,1/48$。其余支撑 $XY,XZ,YZ,XYZ$ 的容量依次为 $5/16,7/48,7/48,13/48$。原始倒范数和超过一，但限制到避开纯幂的部分后，所有混合类的条件质量之和仍小于 $1$。首行的下界 $17/64$ 恰等于 §3.2 两块之和 $1/4+1/64$。末行中 $U$ 也可以换成另一个三次不可约多项式。以上排除允许任意代表元及完整无穷指数尾。
+
+还有一个必要条件。若次数至少六的覆盖只使用次数不超过三的素元，它必须用齐两个一次、一个二次和两个三次素元。缺一个三次素元时用末行。缺二次素元时，剩余次数谱 $(1,1,3,3)$ 的全部允许模倒范数和只有 $617/784$。缺一个一次素元时，谱 $(1,2,3,3)$ 的相应和只有 $2125/4704$。后两数均小于一，由同一几何级数公式即可复算。
+
+三张位置表和上述分数可在论文仓库根目录运行 \nolinkurl{python verifier/checks/verify_binary_degree_thresholds.py} 核对。
+
+\section{一次素元上的覆盖与最小模次数}
+
+\subsection{只用一次素元的三个覆盖}
+
+固定 $q$ 个一次素元 $x-\alpha$ 的次序。一个数字 $j\in\{0,\ldots,q-2\}$ 表示相应轴上所有前缀 $(q-1)^nj$，$n\ge0$，点号表示该轴自由。标签记录第一次离开递归分支时所取的数字。一行中每个非点号贡献一个正指数，所有指数可以独立变化。故两行只要指定的坐标集合不同，就不可能用到同一个模。三元域只需前两个轴，三行 $0.,\ .0,\ 11$ 就足够。
+
+例如三元域中的三行展开为
+\[
+\fitmath{
+L_A(0)+L_B(0)+L_A(1)L_B(1).
+}
+\]
+
+四元域有 $4$ 棵树，每棵有 $3$ 个非递归分支。五元域多了一棵树，每棵也多了一个分支。先在前四轴上排好下表的前 $15$ 行，$4^4$ 个点中恰余 $22$ 个。再按第五轴的分支分别处理这 $22$ 个点。表中每个词表示一行。
+
+\begingroup\small
+\begin{verbatim}
+q=4
+0... .0.. 11.. ..0. 2.1. .22. 212.
+...0 ..11 .2.2 21.2
+
+q=5
+0.... .0... 11... ..0.. 2.1.. .22.. 212..
+...0. 3..1. .2.2. 21.2. ..33. 3.13. .323. 3123.
+....0
+..3.1 1.1.1 .32.1 31.21 33121
+.3..2 121.2 3..22 ..312 .2312
+1...3 ...23 .3.13 2.313
+\end{verbatim}
+\endgroup
+
+检查时可先删去含有标签 $0$ 的点，单坐标的各行已覆盖这些点。余下分别是 $\{1,2\}^4$ 的 $16$ 点、$\{1,2,3\}^5$ 的 $243$ 点。把每点与各行的所有指定位置逐一比较，未命中数均为零。两表分别使用 $11,30$ 个不同的非空坐标集合。恢复箭头即在原树的乘积均匀测度下几乎处处覆盖。四元表未用恰由第一、四轴组成的支撑，五元表未用恰由第一、二、五轴组成的支撑。故两者都可以只用表中的一次素元，由自收尾定理得到有限覆盖。
+
+\subsection{把三个覆盖收成有限族}
+
+给每个一次素元选定一套局部数字，把递归数字记为 $r=q-1$，并保留 $r^nj$ 的前 $N$ 个分支（$0\le n<N$）。若每根轴都在这 $N$ 层内退出，§4.1 的分支表逐点适用。否则至少一根轴有前缀 $r^N$。因此只须给这些尾柱分配互异的真模。
+
+\textbf{三元域。} 以 $A,B$ 表示原表两轴，$U$ 为第三个一次素元，取 $N=2$。在 $A,B$ 上用相反的深度次序收尾，取五类
+\[
+\fitmath{
+U_0,\quad U_1A_2,\quad U_2A_{22},\quad U_1B_{22},\quad U_2B_2.
+}
+\]
+
+在 $U_1$ 上，尚待覆盖的点必须在 $A$ 的第一层和 $B$ 的前两层退出。在 $U_2$ 上两轴互换。因此原表 $0.,.0$ 各取前两层，$11$ 只取深度对 $(1,1),(1,2),(2,1)$。连同五个收尾类，恰有 $2+2+3+5=12$ 个互异模。
+
+\textbf{四元域。} 重配分支如下。前四行覆盖至少有一个零标签的点。其余点的标签为 $1,2$。若 $A=1$，避开 $1.1.$ 就迫使 $C=2$，再避开 $.12.$ 就迫使 $B=2$，余下两个 $D$ 值由 $.2.1,.222$ 盖住。若 $A=2$，避开 $2..2$ 就迫使 $D=1$。再避开 $.2.1$ 就迫使 $B=1$，两个 $C$ 值由 $211.,.12.$ 盖住。
+
+\begingroup\small
+\begin{verbatim}
+finite-q4
+0... .0.. ..0. ...0
+1.1. .12. .2.1 .222 211. 2..2
+\end{verbatim}
+\endgroup
+
+十行中没有恰用 $AB$ 或 $CD$ 的行。取 $N=3$。在 $AB$ 上增加
+\[
+\fitmath{
+A_3B_3,\quad A_{33}B_1,\quad A_{333}B_2,\quad
+A_1B_{33},\quad A_2B_{333},
+}
+\]
+
+在 $CD$ 上同样放五类。若 $A$ 有前缀 $333$，$B$ 的首位为 $0$ 时由原单轴类覆盖，为 $1,2,3$ 时分别由上式覆盖。其余三轴同理。两对新类各占五个不同深度向量。原表有四个单支撑、四个双支撑、两个三支撑，故总数为
+\[
+\fitmath{
+4\cdot3+4\cdot3^2+2\cdot3^3+10=112.
+}
+\]
+
+\textbf{五元域。} 原表中 $.2312$ 已包含于 $..312$。为了给有限尾保留较短的支撑，这里保留原表第五位为点号的十五行，将其余各行重配如下。同一行文本中的词分别对应独立的模族。
+
+\begingroup\small
+\begin{verbatim}
+finite-q5-last
+....0
+1...1 2.3.1 .32.1 3..21
+...12 1.132 .3.22 31.22
+121.3 ..3.3 .3..3 .1123 31223
+\end{verbatim}
+\endgroup
+
+第五轴取 $0$ 时第一行全盖。取 $1,2,3$ 时，每组都覆盖前四轴所剩的同一批 $22$ 点。二十九种支撑两两不同，按大小的个数为 $(5,10,8,5,1)$。恰缺 $ABE,CDE$ 两种三坐标支撑。
+
+逐片核对只需下表。固定 $D$ 后，第二列列出尚未覆盖的全部 $ABC$。例如 $D=3$ 只余 $121,131$。对 $E=1,2,3$，两点分别落入 $1...1$、$1.132$、以及 $121.3$ 或 $.3..3$。
+\[
+\fitmath{
+\begin{array}{c|c}
+D&ABC\\\hline
+1&121,123,131,132,133,213,223,232,233\\
+2&131,132,133,232,233,311,312,313,331,332,333\\
+3&121,131
+\end{array}
+}
+\]
+
+取 $N=16$。先在 $ABE$ 三轴上各取首位 $4$，得到一类 $A_4B_4E_4$。若这三轴中某一轴 $i$ 的前缀为 $4^{16}$，另外两轴有首位零时原单轴类已覆盖。其余首位组合有 $4^2$ 种。组合 $(4,4)$ 由刚加入的一类负责。把另外十五种按坐标顺序和字典序配给深度 $d=2,\ldots,16$，在 $i$ 上取 $4^d$，另两轴取该组合的首位。对 $i=A,B,E$ 都这样做。深度大于一的坐标及其深度唯一确定所加的类。对 $CDE$ 同样加入全 $4$ 首位的一类，再给 $i=C,D$ 各配十五类。$E$ 的尾已由第一组负责。总数为
+\[
+\fitmath{
+5\cdot16+10\cdot16^2+8\cdot16^3+5\cdot16^4+16^5+(2+5\cdot15)
+=1\,411\,741 .
+}
+\]
+
+\textbf{按首位删去多余的截断类。} 四元域可进一步只取 $73$ 类，五元域可只取 $17194$ 类。五元域在两根旁轴首位的十五种组合中，先按所含递归数字 $4$ 的个数从多到少排列，同数时再用字典序，依次配深度 $2,\ldots,16$。这样当旁轴也很深时，较浅的祖先就足以截住尾。四元域沿用上面的五类配对。
+
+设首位向量为 $h$。有首位 $0$ 时，保留对应单轴的深度一类即可。若任一预留支撑上的首位全是 $r$，其全 $r$ 首位类已经覆盖。余下的 $h$ 各坐标属于 $\{1,\ldots,r\}$。在尚未被收尾类覆盖的点上，第 $i$ 轴的退出标签 $x_i$ 和退出深度 $e_i$ 可按下表取值。
+\[
+\fitmath{
+\begin{array}{c|cc}
+h_i&x_i&I_i(h)\\\hline
+h_i<r&x_i=h_i&\{1\}\\
+h_i=r&0\le x_i<r&\{2,\ldots,d_i\}
+\end{array}
+}
+\]
+
+这里 $d_i$ 是旁轴首位组合所配的深度。若前 $d_i$ 位仍为 $r$，该点已被收尾类覆盖。故尚未覆盖的点至迟在第 $d_i$ 位退出。对每个可取的 $(h,x)$，从分支表中匹配 $x$ 的行里选一行 $w$，使 $\prod_{i\in S(w)}|I_i(h)|$ 最小，平手按表中先后。这里 $S(w)$ 是该行指定的坐标集合。保留这一行在 $e_i\in I_i(h)$ 上的全部类。同一行、同一指数元组只保留一次。任一收尾类以外的点，都有上述首位、退出标签和深度，故必落入其选中行。这也解释了为何可以整批删去深层组合，而不必在整棵树上搜索。
+
+按这个有限配方对指数元组取并，四元表的十行各留下 $3,3,3,3,9,8,9,10,8,7$ 类。五元表的旧十五行与新的十四行分别留下 $\,8273$ 和 $8844$ 类。加回收尾类，总数分别为 $63+10=73$ 和 $17117+77=17194$。
+
+三套配方均只用相应域中的一次素元及其幂。每根轴所取的词指定一个局部多项式类，按中国剩余定理合并即为实际剩余类。这里给出的是显式有限类数上界。由本文所在论文仓库运行 \nolinkurl{python verifier/checks/verify_exit_constructions.py} 可复算两张新表的全部分支、尾柱分配和类数。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_exit_constructions.py}{核验程序}
+
+\subsection{只用一次素因子时的最佳最小模次数}
+
+允许各一次素元取任意正整数次幂。记 $d$ 为覆盖中的最小模次数。由 §3.1、§3.4 和下面的证明，在这一限制下有
+\[
+\fitmath{
+\begin{array}{c|cccc}
+q&2&3&4&5\\\hline
+\max d&3&2&1&1
+\end{array}
+}
+\]
+
+\textbf{三元域。} 上述 $12$ 类用到了一次模。我们把三个一次素元 $A,B,C$ 一起用上，就可以避开所有一次模。记 $J_p=L_p(2;0)$。取
+\[
+\fitmath{
+\begin{aligned}
+&L_A(2;1)+L_B(2;1)+L_C(2;1)\\
+&+A_0B_0+A_0J_B+J_AB_0\\
+&+A_1C_0+A_1J_C+J_AC_0\\
+&+B_1C_1+B_1J_C+J_BC_1\\
+&+A_0B_1C_0+L_A(1;0)B_0C_1+A_1L_B(0;0)C_1\\
+&+L_A(1;1)L_B(0;1)C_1+J_AJ_BJ_C .
+\end{aligned}
+}
+\]
+
+第一行放好后，每轴只剩首位 $0,1$ 和 $J_p$ 三种情形。用 $2$ 标记后一种。接下来的三行在 $3^3$ 格中只留下 $010,101,222$。其中 $101$ 在 $A_1,B_0$ 下再看一次非递归分支，故末两行恰好足够。各双轴行分别取深度 $(1,1),(1,\ge2),(\ge2,1)$。三轴行由深度大于 $1$ 的坐标集合区分。因此各模互异。取未用的 $A^2B^2$ 自收尾即可。
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_linear_degree_two.py}{直接截断的有限版本} 删去被包含的类后有 $250$ 类，可用 \nolinkurl{python verifier/checks/verify_f3_linear_degree_two.py} 复算。反过来，若模次数至少为 $3$，所有可用模的倒范数和只有
+\[
+\fitmath{
+(3/2)^3-1-3/3-6/9=17/24<1 .
+}
+\]
+
+\textbf{四、五元域。} 假设至多有 $k$ 个一次模，指定 $k$ 根允许用一次模的轴。先从每根一次轴删去所有纯幂类的并。允许用一次模的轴剩下的比例至少为 $1-1/(q-1)$，其余轴至少为 $1-1/(q(q-1))$，分别记这些下界为 $v_i$。删掉纯幂后仍为乘积空间。在其条件概率下，支撑恰为 $S$ 的所有混合类的并 $E_S$ 满足
+\[
+\fitmath{
+\Pr(E_S)\le c_S=\prod_{i\in S}\frac{1}{(q-1)v_i}.
+}
+\]
+
+这是将该支撑的所有正指数相加，再除以有关各轴的保留比例所得。
+
+不交的两个支撑给出独立事件，其并的概率至多 $c_S+c_T-c_Sc_T$。在四元域，把六个二元支撑按对边配成三组。在五元域，给轴编号 $\mathbb Z/5\mathbb Z$，第 $i$ 组取两条边 $\{i-1,i+1\},\{i-2,i+2\}$，五组恰好用尽十条边。因此设 $t_i=1/((q-1)v_i)$，实际均匀漏失质量至少为
+\[
+\fitmath{
+\left(\prod_i v_i\right)
+\left(1-\sum_{|S|\ge2}\prod_{i\in S}t_i+
+\begin{cases}
+3\prod_i t_i,&q=4,\\
+\sum_i\prod_{j\ne i}t_j,&q=5 .
+\end{cases}\right)
+}
+\]
+\[
+\fitmath{
+\begin{array}{c|c}
+(q,k)&\mathrm{gap}\\\hline
+(4,0)&721/20736\\
+(5,0)&153487/1600000\\
+(5,1)&4029/320000
+\end{array}
+}
+\]
+
+表中三个下界均为正，故四元域至少要用 $1$ 个一次模，五元域至少要用 $2$ 个一次模。两域都有 $d\le1$，而 §4.2 的有限覆盖均取到等号。这就证明了定理 2。
+
+\subsection{借助二次素元减少一次模}
+
+\smallskip\noindent \textbf{命题。} 在 $\mathbb F_4[x]$ 上有恰用一个一次模的有限模互异覆盖，含 $2307$ 个类。在 $\mathbb F_5[x]$ 上有恰用三个一次模的有限模互异覆盖，含 $394\,148\,086\,534$ 个类。两者均只用一次、二次不可约因子及其幂。
+
+仍在每根一次轴上以 $\{0,\ldots,q-2\}$ 记录第一次离开递归数字 $q-1$ 的标签。四元域只在第一轴加标签 $2$ 的单轴行，五元域只在前三轴各加标签 $3$ 的单轴行。其余一次轴上的混合行如下，每种大小至少二的支撑恰用一次。
+
+\begingroup\small
+\begin{verbatim}
+q=4
+02.. 1.0. .11. 121. 0..2 .0.0 00.1 ..21 1.22 .120 1220
+
+q=5
+11... 0.0.. .22.. 012.. 2..3. .2.2. 12.3. ..10. 0.13. .211. 2120.
+2...3 .0..2 10..3 ..1.0 2.0.0 .02.0 100.0 ...11 2..12 .0.21 10.31
+..001 0.213 .0201 00231
+\end{verbatim}
+\endgroup
+
+\textbf{四元域。} $3^4$ 个分支向量中只漏 $0100,0101,1011,1012$。每个漏点 $b$ 分配一个不同的二次素元 $Q$。对四个一次坐标的每个子集 $S$，只指定 $b$ 在 $S$ 上的分支，给这项附加 $Q$ 的一个首位。$2^4=16$ 个子集与全部 $16$ 个首位一一配对，故整个 $b$ 柱逐点通过 $Q$ 的首层。低轴支撑即区分这 $16$ 项。
+
+\textbf{五元域。} 对 $4^5$ 个分支向量，混合行和三条单轴行合计漏掉 $26$ 个。下表十行的并包含这些点，每行只有一个变化坐标。每行分给一个二次素元 $Q_j$，次序自上而下。
+\[
+\fitmath{
+\begin{array}{c|c}
+j&ABCDE\\\hline
+1&21210,\ 21220\\
+2&00113,\ 00123\\
+3&21002,\ 22002\\
+4&01112,\ 01113\\
+5&12010,\ 12012,\ 12013\\
+6&00203,\ 00223,\ 00233\\
+7&21022,\ 21122,\ 21222\\
+8&21021,\ 21121,\ 21221\\
+9&12000,\ 12001,\ 12002,\ 12003\\
+10&01120,\ 01121,\ 01122,\ 01123
+\end{array}
+}
+\]
+
+设一行有 $m$ 个点。要盖住 $Q_j$ 的 $24$ 个非递归分支，每个分支都要有一份能盖住全行的输入。不含变化坐标的 $16$ 个低轴支撑各给一份。含变化坐标的另 $16$ 个支撑，每个可以指定本行任意一个点的投影。当 $m=2$ 时，两两配对，每对分别命中两点，又得到八份完整输入。
+
+当 $m=3,4$ 时，仍组织八份输入。选前 $h=4(m-2)$ 根二次轴，各用上述两点配方盖住本行前两点。前 $h$ 份各取这样一个两点配方，再逐点补上后 $m-2$ 点。其余 $8-h$ 份逐点盖住全行。所花的单点支撑恰为
+\[
+\fitmath{
+h(m-2)+(8-h)m=16.
+}
+\]
+
+加入前面的 $16$ 份即得 $24$ 份。辅助二次素元总在 $Q_j$ 之前。只含一个二次素元的模由该素元及低轴支撑区分。含两个时，较后的素元唯一确定所处理的行，较早的素元唯一确定那份两点配方。因此所有深度向量互异。这一步允许不同目标行在一次坐标上相交。
+
+\textbf{有限收尾。} 四元域后三根一次轴均截到深度二，各加一个纯平方尾类。第一轴 $A$ 截到深度 $16$。取第五个二次素元 $R$，把它的 $16$ 个首位依次配给 $A$ 的全递归前缀深度 $1,\ldots,16$，盖住长尾。新模 $RA^d$ 均未使用。原四根二次轴只取首位。
+
+五元域最后两根一次轴 $D,E$ 都截到深度二，添两个纯平方尾类。前三根一次轴 $p$ 各截到深度 $125$。把 $D^3$ 的 $125$ 个余式分别配给 $p$ 的全递归前缀深度 $1,\ldots,125$。主体的 $D$ 深度至多二，故这些新模 $D^3p^d$ 均可用。在二次轴上配对 $(1,2),(3,4),(5,6),(7,8),(9,10)$。每一对 $Q,R$ 从未共同出现。把 $R$ 的 $25$ 个首位分别配给 $Q$ 的全递归前缀深度 $2,\ldots,26$，再交换两轴。方向由指数大于一的轴区分。二次箭头统一截到深度 $26$。每个截尾柱都按另一坐标的全部余式分完，故永不退出的点也被覆盖。各新增模的次数至少二，恰好保留原来一个或三个一次模。
+
+\textbf{四元域删去唯一一次模后的未覆盖比例。} 删除 $A_2$ 后，漏点一定满足 $A$ 首位为 $2$，而后三轴均已在深度二以内退出。在这三轴上，每个指定标签的质量为 $1/4+1/16=5/16$。把 $A$ 的首位固定为 $2$ 后，表中混合行漏掉 $17$ 个分支向量 $w$。设 $b$ 遍历上面的四个二次轴目标，$h(w,b)$ 为相同坐标的个数。恰有 $2^{h(w,b)}$ 个子集的投影相合，所以相应二次轴有 $16-2^{h(w,b)}$ 个首位仍可取。四个二次首位独立，且第五个二次轴的收尾只作用在 $A$ 的全递归前缀上。因此删去 $A_2$ 后，实际均匀漏量恰为
+\[
+\fitmath{
+\frac14\left(\frac5{16}\right)^3\sum_w\prod_b
+\left(1-\frac{2^{h(w,b)}}{16}\right)=\frac{18026625}{268435456}.
+}
+\]
+
+这给出了该具体有限族余下的 $17$ 片及每片的高次坐标条件。
+
+程序核对全部分支向量、十组二次轴输入、空闲二次轴对与完整支撑互异性。有限叶数按一行各活动轴的截断长度取乘积，再加收尾类。在论文仓库运行以下命令即可复算。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f45_low_moduli.py}{标准库核验程序}
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f45_low_moduli.py
+\end{verbatim}
+\endgroup
+
+\section{\texorpdfstring{二元域上最小模次数为 $8$ 的覆盖}{二元域上最小模次数为 8 的覆盖}}
+
+\subsection{八块分解}
+
+在 §3.1 的 $23$ 类前各拼接 $X_{11}Y_{11}$，就能用次数至少为 $7$ 的模盖住整个 $X_{11}Y_{11}$。其余部分的分块取决于各次不可约多项式的个数。记 $I_q(d)$ 为 $\mathbb F_q[x]$ 中首一 $d$ 次不可约多项式的个数。对 $x^{q^d}-x$ 的不可约分解比较次数，再作 Möbius 反演，得
+\[
+\fitmath{
+I_q(d)=\frac1d\sum_{h\mid d}\mu(h)q^{d/h},\qquad
+\begin{array}{c|rrrrrr}
+d&1&2&3&4&5&6\\\hline
+I_2(d)&2&1&2&3&6&9
+\end{array}
+}
+\]
+
+同次素元按二进系数编码递增排列。除 $X,Y,Z$ 外，三次用 $U,V$，四次用 $W_1,W_2,W_3$，五次用 $R_1,\ldots,R_6$，六次先用 $S_1,\ldots,S_8$，留下 $S_9$。
+
+固定
+\[
+\fitmath{
+\begin{array}{llll}
+B_1=X_{00}Y_0,&B_2=X_{00}Y_1,&
+B_3=X_{01}Y_0,&B_4=X_{01}Y_1,\\
+B_5=X_{10}Y_0,&B_6=X_{10}Y_1,&
+B_7=X_{11}Y_0,&B_8=X_{11}Y_1.
+\end{array}
+}
+\]
+
+于是
+\[
+\fitmath{
+B_1+\cdots+B_8=1.
+}
+\]
+
+$B_4,B_5$ 各沿 $Z$ 分成三条递归链。令
+\[
+\fitmath{
+C_{t,i}=B_t\sum_{n\ge0}Z_{3^ni}
+\qquad(t=4,5,\ 0\le i\le2).
+}
+\]
+
+这六块依次交给六个范数为 $32$ 的素元。
+
+再将 $B_6,B_7,B_8$ 沿 $Y$ 分一次。
+\[
+\fitmath{
+\begin{array}{lll}
+H_1=X_{10}Y_{10},&H_2=X_{10}Y_{11},&
+H_3=X_{11}Y_{00},\\
+H_4=X_{11}Y_{01},&H_5=X_{11}Y_{10},&
+H_6=X_{11}Y_{11}.
+\end{array}
+}
+\]
+
+$H_1,H_2,H_3$ 依次交给 $W_1,W_2,W_3$。令
+\[
+\fitmath{
+K_{4i+k+1}=H_{4+i}Z_k
+\qquad(i=0,1,\ 0\le k\le3).
+}
+\]
+
+八个 $K_j$ 依次交给八个范数为 $64$ 的素元。最后
+\[
+\fitmath{
+H_6=\tau_{11,11}(\mathcal T).
+}
+\]
+
+这样，$B_1,B_2,B_3$ 依次交给 $Z,U,V$，余下各块恰与上面的高次素元一一配对。附录 A 按此顺序列出每块所用的输入，最后在 A.6 合并。下面先给出次数 $7$ 的有限化，再说明为提高一次门槛，哪些部分需要改动。
+
+\subsection{\texorpdfstring{次数 $7$ 的有限覆盖}{次数 7 的有限覆盖}}
+
+\smallskip\noindent \textbf{命题。} 在 $\mathbb F_2[x]$ 上有一个由 $277\,293$ 个剩余类构成的有限覆盖。首一模多项式两两不同，最小次数为 $7$，最大次数为 $48$。按次数 $1,2,3,4,5,6$，所用不可约因子各有 $2,1,2,3,6,8$ 个。次数至少三的因子在每个模中的指数至多为二。
+
+低次输入见附录 A。对次数相同的首一不可约多项式，按其二进系数编码从小到大分配上文的标签。因此 $X=x,\ Y=x+1,\ Z=x^2+x+1$，九个六次不可约多项式只取前八个。
+
+\textbf{一层和两层的分法。} 设 $L=(A_0,\ldots,A_{n-1})$ 中各项都覆盖同一块，且整列的模互异。取尚未用过的 $q$ 叉素元 $P$。每连续 $q$ 项可另得一份覆盖
+\[
+\fitmath{
+\Psi_P(A_i,\ldots,A_{i+q-1})=\sum_{j=0}^{q-1}P_jA_{i+j}.
+}
+\]
+
+保留旧列，依序在末尾添上所有完整组所得的覆盖，长度由 $n$ 变为 $n+\lfloor n/q\rfloor$。旧列的 $P$ 指数为零，新添的指数为一。组与组、同组的不同儿子，均由所用输入的旧指数向量分开。
+
+若外层素元为 $P$，记 $e=\deg P$、$q=2^e$。设已有 $q-1$ 份覆盖 $G_0,\ldots,G_{q-2}$ 的低次部分次数至少 $7-e$，另有 $q$ 份覆盖 $A_0,\ldots,A_{q-1}$ 的低次部分次数至少 $7-2e$。每份均覆盖目标，两列各自模互异，且全都不含 $P$。取
+\[
+\fitmath{
+\sum_{j=0}^{q-2}P_jG_j+
+\sum_{j=0}^{q-1}P_{(q-1)j}A_j .
+}
+\]
+
+前一和覆盖前 $q-1$ 个儿子，后一和覆盖最后一个儿子的全部 $q$ 个儿子。两列可以复用输入，因为外层指数分别是 $1,2$。下列配方都从现有列按顺序选第一层合格的前 $q-1$ 项，第二层选全列前 $q$ 项。
+
+\par\medskip\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}X@{}}\toprule
+目标与外层 & 输入列和生成顺序 \\\midrule
+$B_2,B_3$，范数 $8$ & 先列 $F_1,F_2,G_1,G_2,Q_1,Q_2,Q_3$，再添 $X_{\bar u}$。前七项的低次部分次数至少四，第八项次数一，第二层最低次数为 $6+1=7$。 \\\addlinespace
+$H_1,H_2,H_3$，范数 $16$ & 先列 $P_0,\ldots,P_9,Q_0,\ldots,Q_4$，再添根 $1$。前十五项的低次部分次数至少三，第二层的外层次数已经是八。 \\\addlinespace
+$C_{t,i}$，范数 $32$ & 从该节的 $P_1,\ldots,P_{24}$ 出发，按 $W_1,W_2,U,V,W_3$ 依次用 $\Psi$ 添组，列长为 $24,25,26,29,32,34$。只有原 $P_1,P_2,P_4$ 的最低次数小于二，恰余三十一项供第一层使用。 \\\addlinespace
+$K_j$，范数 $64$ & 先列 $A_0Z_k,\ldots,A_{15}Z_k$，再列 $A_0,\ldots,A_{15}$，再列该节的五个 $\Phi_{Z,k}$ 输入，共三十七项。按 $R_1,\ldots,R_6,U,W_1,W_2,W_3,V$ 添组，列长为 $37,38,39,40,41,42,43,48,51,54,57,64$。只有直接项 $A_0=1$ 不足一次，恰余六十三项供第一层使用。 \\\addlinespace
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+$B_1$ 仍用 $\mathcal E_Z$。对最后的 $H_6$，取本文前面的有限 $23$ 类表，在每一行的两个局部词前都加 $11$。局部深度从 $(a,b)$ 变为 $(a+2,b+2)$，故模次数至少 $7$。各大块沿用原来的外层素元标签，最后一块只含 $X,Y$。这证明了各块之间的模互异性。
+
+\textbf{十四个纯幂封住三根低次轴。} 现在只剩 $X,Y,Z$ 三轴带箭头。取其中一根 $p$，写 $\delta=2^{\deg p}-1$。起点 $w$ 的递归射线为 $w\delta^\infty$。删去 $w$ 末尾的全部 $\delta$ 得 $v$，则相同的 $v$ 恰给出同一条射线。下表各行的词和深度一一对应，$\epsilon$ 表示空词。
+\[
+\fitmath{
+\begin{array}{c|cc}
+p&v&d\\\hline
+X&\epsilon,0,00,10,000,010&7,8,9,10,11,12\\
+Y&\epsilon,0,00,10&7,8,9,10\\
+Z&\epsilon,0,1,2&4,5,6,7
+\end{array}
+}
+\]
+
+对每个单分支 $w\delta^n j$ 只保留 $|w|+n+1\le d$ 的项。被截掉的每一项和永不退出的射线均在同一个柱内，补入纯幂类 $p_{v\delta^{d-|v|}}$ 就覆盖整柱。表中每个 $d$ 都超过对应的实际箭头起点长度。同一轴的新增模 $p^d$ 互不相等，新增模次数均至少七。主体中 $B_1$ 的模同时含 $Z$ 和二叉因子，平移的 $23$ 类均含 $XY$，其余各块都带次数至少三的外层因子，所以十四个新模全部空闲。在这些尾柱外，一切用到的退出均已在截断内发生。由八块分解得到逐点的有限覆盖。
+
+\textbf{类数与实际剩余类。} 展开高次轴的有限分组后有 $45\,407$ 个叶族。若一叶在 $p$ 轴有变长分支 $w\delta^nj$，该轴贡献 $d-|w|$ 个深度。定长轴贡献一个。各叶取乘积再求和，得到 $277\,279$ 个主体类，加上十四个纯幂类即为命题中的数目。对词 $(j_0,\ldots,j_{a-1})$，以 $j_t$ 的二进位作为次数小于 $\deg p$ 的多项式系数，其局部余式为 $\sum_{t=0}^{a-1}j_t(x)p^t\bmod p^a$。将各轴余式用中国剩余定理合并，就得到对应模多项式的实际剩余类。
+
+在论文仓库根目录运行以下命令，可核对局部输入覆盖、全部有限模指数向量的互异性和逐行次数。参数 \texttt{--row 100000} 同时给出第十万类的完整余式和模数，二进系数的十六进制编码分别为 \texttt{0xd365a76f}、\texttt{0x28b55a874}。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f2_degree_seven.py}{核验程序}
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f2_degree_seven.py --row 100000
+\end{verbatim}
+\endgroup
+
+\subsection{\texorpdfstring{从 $7$ 到 $8$}{从 7 到 8}}
+
+\smallskip\noindent \textbf{命题。} 在 $\mathbb F_2[x]$ 上存在有限覆盖，模多项式首一、两两不同，最小次数恰为 $8$。所有不可约因子的次数均不超过 $9$。
+
+仍用 §5.1 的分块。对于分支较多的树，重新排列输入，使次数最低的几项落在不需要使用的位置。分支较少的树直接删去次数为 $7$ 的类，再处理删去的部分。
+
+\textbf{给一块生成互不重模的输入。} 给定一列均覆盖目标的输入，按每份输入的最低模次数从高到低排列，同次保持原顺序。设新轴 $P$ 的次数为 $e$，叉数 $q=2^e$。若目标在该轴上是深度 $d$ 的节点 $P_w$，就把每份旧输入分别与深度 $0,\ldots,d$ 的祖先拼接。再把旧列每连续 $q-1$ 项在 $w$ 下交给一个 $\Phi_{P,w}$，只取完整分组。深度 $j$ 的祖先增加 $je$ 次。箭头组的最低次数是组内最小值加 $(d+1)e$。若旧列长为 $n$，新列长为
+\[
+\fitmath{
+(d+1)n+\left\lfloor n/(q-1)\right\rfloor .
+}
+\]
+
+特别地，自由轴取 $d=0$。若目标是根处的一个指定单分支，只取不附加该轴的旧列以及附加该单分支的旧列，两列最低次数相差 $e$。每次生成后重新稳定排序。祖先和箭头的指数范围互不相交。同一箭头的各输入及不同完整组由旧指数向量分开。因此每列中的全部模始终两两不同。
+
+\textbf{三个较大范数层。} 对下表每个目标从根输入 $1$ 开始，固定节点与单分支按目标本身选取，其余列出的轴自由。$W_i,R_i,S_i$ 分别为四、五、六次素元。选够输入以后，用相应外层素元的根箭头覆盖该目标。
+
+\par\medskip\begingroup\small\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.17\linewidth}@{}}\toprule
+目标 & 输入生成次序与选择 & 第一退出层的最低模次数 \\\midrule
+三个 $H_1,H_2,H_3$ & 对 $X,Y,Z,U,V$ 依次生成。两根二叉轴上的深度都是二，最后可取十五份最低次数至少四的输入。 & $4+4=8$ \\\addlinespace
+六个 $C_{t,i}$ & 对 $X,Y,Z,U,V,W_1,W_2,W_3$ 依次生成，其中 $Z$ 是指定单分支。三十六份输入中取最低次数至少三的前二十九份。对外层 $R_i$，另把原列前 $31$ 项分别交给 $\Phi_{R_{i+1}}$ 和 $\Phi_{R_{i+2}}$，下标按模六循环。 & $5+3=8$ \\\addlinespace
+八个 $K_j$ & 对 $X,Y,Z$ 的深度 $2,2,1$ 生成三十七份输入，再依次加入 $R_1,\ldots,R_5,U,W_1,W_2,W_3,V,R_6$。末列有六十七份，取前六十三份。 & $6+2=8$ \\\addlinespace
+\bottomrule\end{tabularx}\endgroup\par\medskip
+
+五次层里，跨块复用 $R$ 标签只产生有向配对 $i\to i+1,i+2$。十二条边对应十二个不同的无序对，故不会从另一个外层反向生成同一模。六次层的每个模只含一个六次素元标签。
+
+\textbf{浅层删项。} 在 $B_1$ 保留附录 A.1 的 $\mathcal E_Z$，在 $B_2,B_3$ 保留次数七有限配方中 $U,V$ 各用两层的分法，然后删去这三处所有恰好七次的类。一个叶族若最低次数恰为七，删去的正是各变长指数同时取最小值的那一项。与对应的 $B_i$ 相交，分别剩下 $6,9,9$ 个待补的固定前缀块。例如 $B_1$ 的前两块为 $X_{00}Y_{000}Z_0$ 和 $X_{000}Y_{01}Z_0$。其余块直接由同一个交运算得到。保留部分的所有模次数已经至少为八。
+
+\textbf{最后的二叉块。} 在 $H_6=X_{11}Y_{11}$ 内，分别将两个坐标归一化成单位区间。取一个在 $H_6$ 上横贯全宽的行，其 $X$ 指数可以是 $0,1,2$。相应的 $Y$ 指数分别从 $8,7,6$ 开始。三组行可依次排成总宽
+\[
+\fitmath{
+\frac1{32}+\frac1{16}+\frac18=\frac7{32}
+}
+\]
+
+的条带。交换 $X,Y$ 得另一条带。将两轴的指数 $\ge9$ 各合并为深度八节点下的二叉箭头，所有位置都可在 $H_6$ 内的 $64\times64$ 网格上读取。两条带以外重新放置混合矩形。证书中 $52$ 个二叉矩形连同一块
+\[
+\fitmath{
+D_*=X_{111}Y_{1101}
+}
+\]
+
+盖住全部 $4096$ 格。$D_*$ 使用第九个六次素元。按下面的生成规则，有 $75$ 个最低次数至少二的输入可选，只需 $63$ 个。这一步同时用到不同绝对深度的祖先在 $H_6$ 内覆盖同一投影的事实。
+
+\textbf{二十五个目标的证书。} 输入文件的 \texttt{plane} 给出二叉矩形的实际词。正或零指数表示固定词，指数 $-k$ 表示在所列长度 $k-1$ 的词下使用二叉箭头。\texttt{actions} 的每行依次指定操作、目标编号、五轴 $X,Y,Z,U,V$ 的绝对词及参数。前 $24$ 个目标按上述三块逐叶删项的次序编号，最后一个是 $D_*$。对每个目标，证书内各行指定的子柱两两不交，质量和等于整块质量。它们都是固定柱，因而逐点分完该块。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/examples/f2_degree_eight.json}{前缀与参数表}
+
+\texttt{l} 有 $154$ 行。每轴直接取所列深度的祖先，负指数只用于二叉轴的目标词下。所得输入覆盖该子柱，按完整指数范围与前述保留模核对。
+
+\texttt{h} 有两行，分别复用 $W_1,W_2$。每行给出十五个低轴输入，按表序交给外层箭头。它们的低轴指数范围与该 $W_j$ 原来使用的低轴范围分开。其余含另一个四次或更高次标签的模由标签分开。
+
+\texttt{p} 有 $104$ 行。参数 $v$ 指定外层次数 $e=6+v$。六、七、八、九次各用 $1,17,30,56$ 个不同的外层标签。六次用 $S_9$，其余各次数按首一不可约多项式的二进系数编码递增分配。每行都生成至少 $2^e-1$ 个最低次数 $\ge8-e$ 的输入。各次数实际核得的最小可用数依次为 $75,127,256,512$，所需数为 $63,127,255,511$。
+
+最后一种输入列也按本节开头的规则构造。先按 $X,Y,Z,U,V$ 排列五根低轴。若合格的输入不足，便将非空目标词排在空词之前，组内按素元次数递增，同次保持原序。若仍不足，再试 $Y,X,Z,V,U$。随后依次加入三根四次、六根五次、八根六次自由轴，前两批也可交换。外层次数大于六时再加入 $S_9$，随后按次数递增加入次数 $7,\ldots,e-1$ 的全部素元。同一次数内按标签顺序。选首个达到门槛的次序，将稳定排序后前 $2^e-1$ 项交给外层箭头。同次数的外层标签从不互作内层标签，只有 $S_9$ 允许使用先前的 $S_1,\ldots,S_8$。因此各行可同时使用。符号指数范围的核验是有限的。固定深度及区间起点均不超过核验截点的低轴规则，将更大的指数降至截点，恰好保留区间是否相交。
+
+\textbf{有限收尾。} 主体只含有限种箭头起点，每个主体模至多含一个九次素元。固定三个已用的不同九次素元。对出现在递归射线中的每个素元 $p$，从三者中选两个异于 $p$ 的，其积记为 $M_p$。在 $p$ 的每条射线上分配 $2^{18}$ 个互异深度，均大于该射线上的起点深度且至少为二。同一轴的不同射线分配不交的深度组。在所分配的最大深度截断。对模 $M_p$ 的每个剩余类 $j$ 取一个分配深度 $d_j$，再取该射线深度 $d_j$ 的祖先。由中国剩余定理合成的类，模为 $M_p p^{d_j}$。这些类盖住整个被截尾柱，包括永不退出的点。每个新模都含两个不同的九次因子，又由唯一指数至少二的因子 $p$ 及其指数区分彼此。有限化以后仍只用次数至多九的素元。二叉表中模 $X^8$ 的固定类保留，故最小模次数恰为八。$\square$
+
+在论文仓库根目录运行下列命令，可复核二叉网格、二十五块的完整分割、低轴模指数碰撞、各外层的输入数和素元数。有限收尾使用上面的统一公式。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f2_degree_eight.py}{标准库核验程序}
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f2_degree_eight.py
+\end{verbatim}
+\endgroup
+
+\textbf{Lean 形式化。} 在 Lean 中直接以有限集 $s$ 中的模为指标，每个模 $m$ 只配一个代表元 $a(m)$，因而模互异。相应的定理陈述如下。
+
+\begin{quote}\small\ttfamily
+\hspace*{0.0em}theorem minimum\_degree\_eight :\\
+\hspace*{2.12em}$\exists$ (s : Finset (Polynomial (ZMod 2)))\\
+\hspace*{3.18em}(a : Polynomial (ZMod 2) $\to$ Polynomial (ZMod 2)),\\
+\hspace*{3.18em}($\forall$ m $\in$ s, m.Monic $\land$ 8 $\le$ m.natDegree $\land$\\
+\hspace*{4.24em}$\forall$ p, Irreducible p $\to$ p $\mid$ m $\to$ p.natDegree $\le$ 9) $\land$\\
+\hspace*{3.18em}($\exists$ m $\in$ s, m.natDegree = 8) $\land$\\
+\hspace*{3.18em}$\forall$ f, $\exists$ m $\in$ s, m $\mid$ f - a m
+\end{quote}
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/leanF2/BinaryCover.lean}{定理 \texttt{BinaryCover.minimum\_degree\_eight}} 证明了本节的存在性命题，包括不可约因子的次数上界和永不退出的点。证明按指数向量选取代表元。五次层调整了输入顺序，六次以上按编号避开次数不足的输入，收尾采用较大的统一深度上界。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/leanF2/README.md}{证书与复算说明} 列出这些改动及原生求值的使用范围。§5.4 中恰有 $103$ 个八次模的计数另由程序核验。
+
+\subsection{\texorpdfstring{只用 $103$ 个八次模}{只用 103 个八次模}}
+
+次数八有限覆盖可以做到恰有 $103$ 个八次模，它们的全部素因子次数至多五。含六次或更高次素因子的每个模都已有次数至少九。保留原构造的 $25$ 个块及其分割，只改块内输入。这里 $\Phi_p$ 取 $2^{\deg p}-1$ 份同一目标的输入，按标号分给 $p$ 的分支。
+
+1. 三个四次外层 $W_i$ 各有四份最低次数为四的输入，其中一份含两个四次模，另三份各含一个。把含两个的换成 $\Phi_{W_{i+1}}$，用本目标原来的十五份输入，下标模三。六个五次外层原已用 $R_i\to R_{i+1},R_{i+2}$。对前三个 $i$ 各用 $R_i\to R_{i+3}$ 再换一份最低次数为三的输入。内层取本目标不带 $R$ 的原始列前 $31$ 份。每个无序对至多使用一次。
+
+2. 八个六次外层 $S_i$ 的 $63$ 份中恰有三份最低次数为二。分别换成 $\Phi_{S_{i+j}}$，$j=1,2,3$，下标模八。每次都取本目标原来的 $63$ 份。其余六十份的最低次数至少三。这二十四条边没有反向重合。第九个六次素元仍专供末块。
+
+3. 对原表每条 $\mathrm p$ 操作，设外层次数为 $e$，低轴目标词深度为 $d_1,\ldots,d_5$。枚举五轴的 $120$ 种次序，在每一步对次数列降序排列。固定深度 $d$ 的轴给每份输入添上 $0,\ldots,d$ 层祖先，另外每 $2^f-1$ 份组成一份该节点下的 $f$ 次轴箭头。继而加入三根四次、六根五次自由轴，两批可交换，再照旧加入六次及更高的自由轴。自由 $f$ 次轴将列长 $n$ 增至 $n+\lfloor n/(2^f-1)\rfloor$，新增输入最低次数至少四。以 $9-e$ 筛选后，所需的 $1,17,30,56$ 个六至九次外层中，只有三个七次外层各少两份。依原表顺序循环编号这十七个 $P_i$。对不足的 $P_i$，用 $\Phi_{P_{i+1}},\Phi_{P_{i+2}}$ 补足，各取本目标未经筛选的 $127$ 份。新叶已经含两个七次因子。所用六个无序对互异。
+
+操作 $\mathrm h,\mathrm l$ 保持不变。为检查模互异，只须先看次数最高的素元。同次双标签的新模由定向边识别，较高外层另有其外层标签。$S_9$ 的双六次模都含 $S_9$。主体每个模仍至多含一个九次标签，故可沿用原文的两个九次素元乘积收尾，包括永不退出的点。直接展开各指数范围中加权和恰为八的一层，得到下表。计数在删除可能冗余的类之前。
+\[
+\fitmath{
+\begin{array}{c|rrrrrr|r}
+& X,Y,Z,U,V\ \mathrm{and\ plane}&W&R&\mathrm l&\mathrm h&\mathrm{others}&\mathrm{total}\\\hline
+n_8&35&9&27&24&8&0&103
+\end{array}
+}
+\]
+
+运行 \nolinkurl{python verifier/checks/verify_four_degree_constructions.py} 可核对上述替换及各部分的计数。这就给出定理 1 的二元域构造。
+
+\section{\texorpdfstring{三元域上 $7030$ 个类的构造}{三元域上 7030 个类的构造}}
+
+\smallskip\noindent \textbf{命题。} $\mathbb F_3[x]$ 有一个由 $7030$ 个剩余类组成的有限覆盖。模多项式首一、互异，实际最小、最大次数分别为 $3,22$，全部素因子次数至多为 $3$。
+
+\subsection{先留下一个格}
+
+取三个一次素元 $A=x,B=x-1,C=x+1$，再取三个二次素元 $Q_1,Q_2,Q_3$ 和八个三次素元 $T_1,\ldots,T_8$。后两组的可用数目分别为 $(3^2-3)/2=3$ 和 $(3^3-3)/3=8$。沿用第 2 节的记号。
+
+\textbf{一次轴上的八个分支格。} 用 $00.,1.0,.11$ 三行分别表示 $L_A(0)L_B(0)$、$L_A(1)L_C(0)$、$L_B(1)L_C(1)$。它们在 $\{0,1\}^3$ 中盖住六格。取三轴行 $010$ 盖住第七格，记最后一格为 $H=(1,0,1)$。在每根轴 $p$ 加入纯幂族 $L_p(22;H_p)$，从而在 $H$ 中尚须处理的每轴只有两个前缀
+\[
+\fitmath{
+S_p=p_{H_p},\qquad D_p=p_{2H_p}.
+}
+\]
+
+对三条双轴行，按下表把与 $H$ 同标签的轴一律写在 $V$ 位。
+\[
+\fitmath{
+\begin{array}{c|ccc}
+&U_u&V_v&W\\\hline
+00.&A_0&B_0&C\\
+1.0&C_0&A_1&B\\
+.11&B_1&C_1&A
+\end{array}
+}
+\]
+
+$V$ 深度至少三的项已由纯幂族盖住。把恰好二次的类 $U_uV_v$ 交给对应的 $Q_i$，双轴行只须保留
+\[
+\fitmath{
+L_U(2;u)V_v+L_U(u)V_{2v}.
+}
+\]
+
+这一步还腾出了 $V^dU$ 的全部深度 $d\ge3$，将在收尾时使用。
+
+\textbf{二次轴同时照顾两个位置。} 写 $X=U_u,\ Y=V_v$，令 $D_X=\Phi_{U,u}(1,Y),\ D_Y=\Phi_{V,v}(1,X)$。下列八个输入均盖住 $XY$，依次交给 $\Phi_{Q_i}$ 的分支 $0,\ldots,7$。
+\[
+\fitmath{
+Y,\quad \Phi_W(1,Y),\quad X,\quad XY,\quad D_X,\quad D_Y,\quad
+\Phi_W(X,XY),\quad\Phi_W(D_X,D_Y).
+}
+\]
+
+为查模互异，先看 $1,Y,X,XY,D_X,D_Y$ 的 $U,V$ 深度。前四个取 $\{0,1\}^2$ 的四个不同点，后两个分别在 $(\ge2,\{0,1\})$ 和 $(\{0,1\},\ge2)$，每个箭头内的两个输入又由旁轴深度区分。三个带 $W$ 的箭头各用上述六项中的不同一对。八个输入都不含单位模，乘入 $Q_i$ 后次数至少三。更重要的是，前两个输入各自盖住整个 $Y$。故在 $S_AS_BS_C$ 内避开这三组以后，每根 $Q_i$ 的第一次退出数字只能取 $2,\ldots,7$。
+
+\subsection{一个三次素元负责一个目标}
+
+给每一份输入规定所盖的同一目标，并要求各份输入展开后的模数互异。在固定前缀 $p_w$ 上，可用深度 $0,\ldots,|w|$ 的全部祖先。在单分支 $L_p(w;i)$ 上，还可在这些祖先之外用该分支本身。先取三轴各选一项的所有乘积。再对每根目标为固定前缀的轴 $p$，把其余两轴的乘积两两配对，送入 $\Phi_{p,w}$，余单舍去。新项恰在 $p$ 轴进入比目标更深的指数区间，故各组互不重模。
+
+加入一根自由的 $Q_i$ 时，保留全部 $n$ 份输入，再按每 $k$ 份一组加入该轴的箭头。通常 $k=8$。在刚才的浅块上只须照顾 $2,\ldots,7$ 六个分支，可取 $k=6$。其余两个分支已由对应的二次模族覆盖。新输入数为 $n+\lfloor n/k\rfloor$。附加的正 $Q_i$ 指数区分新旧两列，同一新列内由原输入区分模数。
+
+下表中 $(p,u,v)$ 遍历 $(A,B,C)$ 的循环置换。最后一列依次记录加入 $Q_1,Q_2,Q_3$ 后的输入数。
+\[
+\fitmath{
+\begin{array}{c|ccc}
+\mathrm{target}&\#&n&(n_1,n_2,n_3)\\\hline
+L_A(1;j)S_BS_C,\ j=0,1&2&3\cdot2\cdot2+3+3=18&21,24,28\\
+D_pS_uS_v&3&3\cdot2\cdot2+2+3+3=20&22,24,27\\
+D_uD_vL_p(H_p)&3&3\cdot3\cdot2+3+3=24&27,30,33
+\end{array}
+}
+\]
+
+首行把 $S_AS_BS_C$ 沿 $A$ 的下一次退出分成两份。末行也盖住三轴全取 $D$ 的情形，故表中八个目标盖住全部余块。每行生成的输入列仅有一份含单位模，弃去后仍有至少 $26$ 份。给每个目标分配不同的 $T_i$，选 $26$ 份送入 $\Phi_{T_i}$。这用完八个三次素元，且整个主体没有使用任何纯二次素元幂或纯三次素元幂。不同外层素元之间由最大次数的素元标签区分。
+
+\subsection{\texorpdfstring{用 $29$ 个类收尾}{用 29 个类收尾}}
+
+二次箭头统一截到深度二，加三类 $(Q_i)_{88}$。三次箭头截到深度一，加八类 $(T_i)_{26}$。一次轴 $p$ 的全部递归射线去掉起点词末尾的 $2$ 后，起点属于 $\epsilon,0,1,2H_p$，分别截到深度 $5,6,7,8$。
+
+对表中每对 $(U,V)$ 加入 $V_{2^{j+3}}U_j,\ 0\le j\le2$，这里下标中的幂表示数字重复。若 $V$ 的前五位全是 $2$，取 $j$ 为 $U$ 的首位便命中一类。其模 $V^{j+3}U$ 正是双轴行腾出的模。另三条射线各用一个纯 $p$ 幂类，在 $v=0,1,2H_p$ 下分别取 $p_{v2^{d-|v|}}$，其中 $d=6,7,8$。原纯 $p$ 族已截到深度五。这些新模互异，合计 $3+8+3(3+3)=29$ 类。截尾柱包含所有被截掉的词，以及永不退出的射线。在其补集内，前面的每个箭头判断都能在截点内完成，所以有限族逐点覆盖。
+
+\textbf{类数。} 固定词贡献一个取值。单分支 $L_p(w;i)$ 截到深度 $d$ 时贡献 $d-|w|$ 个取值。叶上取乘积，同一输入内求和。三次轴选取截断后类数最少的 $26$ 份非单位输入，同数时按生成顺序。一次、二次、三次主体和收尾依次给出
+\[
+\fitmath{
+161+930+7038+29=8158 .
+}
+\]
+
+按模次数递增考察这 $8158$ 个类。若已有保留类在每个坐标的词都是当前词的前缀，便可删去当前类。四部分分别留下 $136,642,6223,29$ 类，共 $7030$ 类。例如 $A_{20}B_0$ 即 $g\equiv x^2+2\pmod{x^2(x-1)}$，故最小次数恰为三。取局部数字为次数小于 $\deg p$ 的多项式的三进制系数编码，并按系数编码递增给二、三次素元编号，即可由中国剩余定理恢复每一类。
+
+\textbf{C++ 核验。} \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_degree_three.py}{构造程序} 先核对删项前的有限覆盖，再将保留的 $7030$ 个类逐一写成 $14$ 个素元上的前缀。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_degree_three.cpp}{C++ 核验程序} 直接读取这些前缀。每个类的深度向量唯一确定其模，按素元次数加权求和即得模次数。核验得到 $7030$ 个不同的模，次数从 $3$ 到 $22$，其中恰有 $27$ 个三次模。
+
+各轴分别取所有前缀的最大深度，对应的最小公倍式次数为 $60$。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/src/prefix_mdd.hpp}{前缀决策图} 以 $0,1$ 分别表示空集和全集。沿每个局部数字分支取并，若一个节点的所有分支都相同，就用这个共同的子节点代替它。将上述 $7030$ 个类取并后，根节点化为 $1$，故全部 $3^{60}$ 个余式均被覆盖。
+
+在论文仓库根目录运行以下命令，导出文件名取尚未使用的路径。
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_f3_degree_three.py --export-box f3.box
+g++ -std=c++23 -O2 verifier/checks/verify_f3_degree_three.cpp -o verify_f3
+./verify_f3 f3.box
+\end{verbatim}
+\endgroup
+
+\section{\texorpdfstring{把三次模从 $27$ 个减至 $5$ 个}{把三次模从 27 个减至 5 个}}
+
+\subsection{先去掉不可约的三次模}
+
+第 6 节的 $8158$ 个类用到了全部 $27$ 个首一三次模，其中 $8$ 个是不可约多项式。把每个三次轴 $T$ 的根箭头从深度一延伸到深度二，把原尾类 $T_{26}$ 换成 $T_{26,26}$。旧三次主体中每份输入均非单位，故延长后的各模次数至少四。
+
+对二次轴 $Q_i$，原目标 $XY$ 有八份输入。第 $0,1$ 份还负责较宽的 $Y$ 条带，保持原分配。将第 $2$ 份 $X$ 换成 $\Phi_{Q_{i+1}}$，其八个分支取\textbf{当前 $XY$ 的原八份输入}，下标模三。内层、外层都截在深度二，它们的全递归词仍由原来的 $Q_{8,8}$ 盖住。新叶含两个二次标签，三个有向对对应三个不同无序对。
+
+这样一次轴留下 $10$ 个三次模，二次轴留下 $6$ 个，三次轴与收尾均不再产生三次模。删去被包含的类后共 $14\,523$ 类，最大次数 $25$。这一步仍只用第 6 节的 $14$ 个素元，可用 §5.4 的同一程序复算。
+
+\textbf{引入四次素元。} 合并三个纯立方的深分支，再用 $18$ 个四次素元覆盖三个指定的四轴块，可将三次模减至 $10$ 个。若直接撤去对应于 $A_0B_0(Q_1)_0$ 的类，就会留下未覆盖的点。我们把这个块按实际首位细分。两个四次素元若已经在对方的某些首位上提供了覆盖，就只须在剩下的首位上分配输入。这样能再撤去一个三次模。
+
+接着把两个纯幂族交换深度相同的一对，将全浅块集中到一根三次轴，利用双二次轴的投影补足 $A_1C_0(Q_2)_0$，撤去 $AQ_2$。再把两个只差一轴深浅的目标合到同一分支下，可以撤去 $CQ_3$。此时只剩 $ABC$ 和六个形如 $U^2V$ 的模。各步的总类数及最大模次数如下。
+\[
+\fitmath{
+\begin{array}{r|rr}
+n_3&n&\max\deg m\\\hline
+10&372\,206&35\\
+9&76\,590\,731&71\\
+8&53\,283\,845&67\\
+7&82\,554\,005&73
+\end{array}
+}
+\]
+
+各行的完整输入和核验程序依次为 \href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_quartic_replacements.py}{10 项}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_shared_quartics.py}{9 项}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_eight_cubics.py}{8 项}、\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_seven_cubics.py}{7 项}。例如最后一行可在仓库根目录运行 \nolinkurl{python verifier/checks/verify_f3_seven_cubics.py} 复算。
+
+\subsection{\texorpdfstring{撤去 $ABC$}{撤去 ABC}}
+
+\smallskip\noindent \textbf{命题。} 在 $\mathbb F_3[x]$ 上有一个有限首一模互异覆盖，模次数小于四的部分恰为
+\[
+\fitmath{
+\{U^2V:U,V\in\{A,B,C\},\ U\ne V\}.
+}
+\]
+
+从这里起将八根三次轴从 $0$ 到 $7$ 编号。三个字母并列时依次指 $A,B,C$ 轴上的相应条件，例如 $SSS=S_AS_BS_C$。
+
+\textbf{构造。} 沿用 §6 的 $L_p(w;i)$，截断深度按本节的输入表重新选取。置 $H=(1,0,1)$，按 $A,B,C$ 排列三根一次轴。令 $S_p=p_{H_p}$，$X_p=p_{1-H_p}$，$E_p=L_p(2;H_p)$，$L_p=L_p(\varnothing;H_p)$。先把 $L_A(\varnothing;0)L_B(\varnothing;1)L_C(\varnothing;0)$ 中首位全浅的 $XXX$ 一项撤下，保留其余项。
+
+令 $Q_1,Q_2,Q_3$ 依次对应 $(U,V,W)=(A,B,C),(C,A,B),(B,C,A)$。对 $X_U S_V$ 的二次箭头，记 $a=1-H_U$，$b=H_V$，$M_W=L_W(\varnothing;1-H_W)$。把分支 $6,7$ 的输入改为
+\[
+\fitmath{
+\begin{aligned}
+I_6&=M_WX_U+L_W X_U S_V,\\
+I_7&=M_W\big(L_U(a;1)+L_U(a;0)S_V\big)
+     +L_W\big(L_V(b;0)+L_V(b;1)X_U\big).
+\end{aligned}
+}
+\]
+
+两组均盖住 $X_US_V$。在 $XXX$ 上，分支 $6$ 已中。$U$ 在首位下的二元分支为 $0$ 时，原来的 $L_U(a;0)$ 命中分支 $4$，为 $1$ 时 $I_7$ 命中分支 $7$。故每根二次轴只须处理六个位置，依次为随二元分支切换的 $7$ 或 $4$，以及固定的 $0,1,2,3,5$。
+
+一次轴给出八个祖先投影，六个二元分组和一个取相等二元分支对的分组。每根二次轴再给两组完整的六位置输入。余下两组各先取条带。第一组取前两轴各前三个位置，余九格用双标签补。第二组取第三轴的前三个位置，余三个平面分别与第一、第一、第二轴配对。切换位置按两个二元分支分写。这样共得 $15+6+2=23$ 份，含单位。
+
+写 $D=A_1C_0(Q_2)_0$，$D'=B_1C_1(Q_3)_0$。把六个四次目标暂作整块，低轴递归后除全深块外，八根三次轴的目标与初始输入数如下。
+\[
+\fitmath{
+\begin{array}{c|cccccccc}
+i&0&1&2&3&4&5&6&7\\ \hline
+P_i&SSS&D&ELS&SEL&SSE&D'&ESE&XXX\\
+n_i&22&24&22&22&26&24&27&23
+\end{array}
+}
+\]
+
+$ELS,SEL$ 各将两个块合到同一根分支，利用深轴只剩 $2H_p,22H_p$ 两个词的性质，在深度四以后再分二元分支。各列舍去单位。用其他列已盖住的分支缩小条带宽度，再依次补到二十六份。六个四次目标为 $X_US_VX_W(Q_i)_1$ 三块及 $A_0B_0 C_j(Q_1)_0$ 三块，$j=0,1,2$。按 $C,B,A,C,C,B$ 分别再固定一个实际数字，所得十八列同法各补到八十一份。
+
+$EEE$ 还需处理二次分支的 $3\times5\times5$ 格。第六号三次轴的空余投影盖一平面，三个双标签投影各盖一条长三的线，十七个三标签投影各盖一格。余 $75-15-9-17=34$ 格，每格给一根五次轴。每根一次轴取单位、首位 $2$、深分支之一，每根二次轴取单位或指定分支，先得 $3^3 2^3=216$ 份。配上四根三次轴，各可再分出 $\lfloor216/26\rfloor=8$ 份，足以覆盖全部 $243$ 个实际首位。
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_f3_six_cubics.py}{完整输入表及核验器}给出各投影、截断和补列顺序。对固定低轴目标逐轴分支，保留不带该轴的行和命中本枝的行，递归到无条件命中为止。省去辅助分支只用已确定的初始行验证。不同初始投影的指数区间不交，补列每步引入新标签，禁止两主列相互借用同一对，故各模互异。由中国剩余定理得到所需覆盖。在论文仓库根目录运行 \nolinkurl{python verifier/checks/verify_f3_six_cubics.py}，核验输出为 $189223525$ 类，模次数从 $3$ 至 $73$，其中恰有上述六个三次模。
+
+\subsection{\texorpdfstring{再撤去 $A^2B$}{再撤去 A2B}}
+
+\smallskip\noindent \textbf{命题。} 在 $\mathbb F_3[x]$ 上，取三个一次首一素元 $A,B,C$。有一个有限首一模互异覆盖，其次数低于四的模恰为
+\[
+\fitmath{
+AB^2,\quad AC^2,\quad A^2C,\quad B^2C,\quad BC^2 .
+}
+\]
+
+用到次数不超过 $3$ 的全部素元、$18$ 个四次和 $48$ 个五次素元，允许素元的高次幂。展开共 $176\,021\,547\,631$ 类，模次数从 $3$ 到 $111$。
+
+沿用 §7.2 的局部词、箭头、$H=(1,0,1)$ 和 $S,E,L,X$。下标 $20$ 表示局部数字先 $2$ 后 $0$。记 $F_C=L_C(2;0)$，表示 $2$ 后若干个 $2$ 再从 $0$ 退出，按指定深度截断。$Q_1,Q_2,Q_3$ 分别记作程序中的轴 $3,4,5$，$T_0,\ldots,T_7$ 记作 $6,\ldots,13$。
+
+\textbf{两个三角形。}
+
+去掉 $A^2B$ 对应的 $A_{20}B_0$，保留 $L_A(22;0)B_0$。固定 $B_0$ 后，原来的 $E_AS_BS_C$、$E_AS_BE_C$ 分别与新缺口的一部分合并为
+\[
+\fitmath{
+\begin{aligned}
+U&= A_2B_0C_1 + A_{20}B_0F_C,\\
+V&= A_2B_0E_C + A_{20}B_0C_0.
+\end{aligned}
+}
+\]
+
+在 $A_{20}B_0$ 上，$C$ 轴按首位和第一次离开递归分支的数字分成
+\[
+\fitmath{
+1=C_0+C_1+L_C(2;0)+L_C(2;1).
+}
+\]
+
+其中 $C_1,L_C(2;0)$ 归入 $U$，$C_0,L_C(2;1)$ 归入 $V$。前者把 $C_1$ 上的 $A_{20}$ 放宽到 $A_2$，后者在 $L_C(2;1)$ 上作同样的放宽。这样就同时接住了原来的两个目标。
+
+$A_2$ 下低层只剩 $20,21,221$ 三个词。其余混合块反向合并成 $LES,SLE$。仍记 $D=A_1C_0(Q_2)_0$，$D'=B_1C_1(Q_3)_0$。八根三次轴的表如下，初始数包含随后要扣掉的单位。星号表示最后一份有明确的剩余块。
+\[
+\fitmath{
+\begin{array}{c|cccccccc}
+i&0&1&2&3&4&5&6&7\\\hline
+P_i&SSS&D&LES&SLE&U&D'&V&XXX\\
+n_i&24&26&23^*&23^*&21&26&22&24\\
+\text{helpers}&1,5,7&4&5,0,1,7&1,0,2,5&6,0,2,5,3,7&1&(2,5),3,1,0,7&1,5,3
+\end{array}
+}
+\]
+
+每列先补至含单位共二十七份，去掉单位后分给二十六个分支。共同补两轴时先盖两组条带，再补交叉格。所有表均按从零开始的轴号及从一开始的非单位输入号读取。
+
+\textbf{固定二次首位的两个块 $D,D'$ 各有 $26$ 份输入。}
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_quadratics.py}{低层行表}将 $Q_1,Q_2$ 上的 $(2,0)$ 改用单位，$(2,1)$ 用 $B_0$，$(3,0)$ 用 $C_0$，$(6,3)$ 用 $B_2 L_C$。$Q_1,Q_3$ 上的 $(0,0)$ 给 $C_1$。用七个三标签投影组在 $Q_1=1,Q_3=0$ 下依次排除 $Q_2$ 的七个非零分支。这里的等号指根分支。这样在 $D,D'$ 上，另外两根二次轴各只须处理六和七个分支。
+
+两个固定一次首位下的二元分支与第三轴的根分支组成八格。九个输入用尽除同时取前两根二元分支外的投影。各自带或不带指定二次首位，共十八份。六宽给三份，七宽给两份，余下四条与 $3\cdot6$ 个交叉格再给一份。固定二次首位下的第二层八分支又给一份，合计二十五。最后一份先用空出的投影去掉八格中的六格。余下两格的前两根二元分支已确定，两根辅助轴上各先盖三条，宽度降到三和四。第二层先盖三个分支，再按三宽给四个分支、四宽给一个分支。这给出第二十六份。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_native_receive.py}{第二块的接收表}还在 $D$ 的第八份和末份间交换局部行，保留对 $V$ 的额外命中。
+
+\textbf{只在借用的分支上补足三角形。}
+
+最重要的是借入一列时，可以重新分配低投影。在 $U$ 上借 $V$，第 $2,6,8,12$ 份已经完全命中。对原 $U$ 的第十一份删去 $A_{20}B_0$，第十三份只保留 $C_1$ 下两条，另添 $A_{21}B_0+A_{221}B_0$。现在有二十二份，其中三份只需在 $V$ 的第 $4,3,10$ 个分支上分别使用，对方恰好补齐缺失部分。
+
+借 $SSS$ 时交换 $B,C$ 两轴下二元分组的配对次序，使五份都盖住 $A_2B_0C_1$。缺少的 $G=A_{20}B_0F_C$ 可以用带 $T_1$ 的二十六份补足。这里利用 $T_4,T_0,T_1$ 之间的定向三角形，三个标签同时出现时不与别列撞模。借 $D'$ 时同样用 $T_1$。借 $LES$ 时把整个 $G$ 留给四次列。借回的输入再次用于后续分支时，所欠的块也必须同时带上新的标签。
+
+$V$ 先从两轴交叉取得一份。随后借 $SLE$ 时拆成二十份全块、四份只盖 $A_{20}B_0C_0$。借 $D$ 时拆成二十一份全块和两份只盖 $A_2B_0E_C$。加上此前取得的输入及对方已覆盖的分支，恰好付清。具体分配见\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_transfers.py}{三次列}和\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_mixed_partial.py}{混合块}。
+
+\textbf{高次收尾与核验。} 与 §6.3 一样，同一射线只须补一个尾柱。为使不同射线所用的纯幂模互异，一次轴 $p$ 上以 $2H_p0,2H_p1,22H_p$ 为起点的三条射线分别截至深度 $19,20,21$。另在 $A$ 轴上将起点为 $201$ 的射线截至深度 $22$。其余截点和 §7.2 相同。
+
+把 $Q_1$ 上一条浅行改去覆盖 $A_{02}B_0(Q_1)_0$，在原分支 $4$ 补回两条，以此腾出四次列。这一步占去 $E_AE_B$ 在 $Q_1$ 上的旧投影。若照抄旧的混合列，$LES$ 的第 $17,18,21$ 份在 $E_AE_BC_1$ 上失效。前两份分别用 $A,B$ 的深度四以下分支，各先补八枝中的七枝，最后一枝用 $Q_3$ 的七个位置。第二十一份只剩 $Q_3$ 分支 $6$，在三个一次轴各取两个祖先，支付 $Q_2$ 的全部八个位置。
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_freeaxes_quintics.py}{四次分配}的十五列照常补齐。其余三列依次接 $A_1B_{20}C_1$、$A_1B_0C_{21}$、$G$，并带相应的主三次分支。三列各有 $12,12,8$ 个副本。将可能随副本加入的三次标签预先全部留空，初始分别得到 $72,72,90$ 份，第三列取前八十一份。前两列通过前十五列的单标签或两标签条带补齐。各副本所加的标签集合两两不同。主三次标签只在原投影用到时才随副本改变数字。
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_deep.py}{全深分配}按另外两个二次分支固定后第一轴的剩余位置数分组，长度 $3,4,5,6$ 的组分别有 $8,5,8,5$ 个。各取一根五次轴。另十八根处理四次列让出的一块，最后四根分别处理 $G$ 上固定 $T_4,T_5$ 后的\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_freeaxes_double.py}{四个余块}。后两根三次轴的附加条件可直接放宽。
+
+在论文仓库根目录运行 \nolinkurl{python verifier/checks/f3_five_joint.py}，保留 Python 的断言检查。\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_joint.py}{联合核验器}调用\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/f3_five_audit.py}{逐分支检查}，按借入顺序逆向分支，省去的数字只用对方初始行。所有三次标签消去后，在低六轴上作有限前缀递归。标出的高次目标临时作为整块，分别用上述高次列兑现。低层与三次行连同额外截尾共 $43\,453\,373$ 类。模互异在低层按指数盒检查。高次列每次用新标签，所接的祖先编号及新增指数区间分离，同级两列不得互借同一对。整个构造可以用 \texttt{iter\_classes()} 按局部词逐类生成。固定各素元的数字编码后由中国剩余定理即得实际覆盖。
+
+至此，定理 1 的四个构造均已给出。允许任意素因子时，本文尚未得到三元域上最小模次数至少为 $4$ 的覆盖，也未得到四、五元域上最小模次数至少为 $2$ 的覆盖。
+
+\section{最小模次数的一般上界}
+
+§3.4 和 §4.3 固定了允许使用的素元。去掉这一限制以后，每个次数 $j$ 都有 $q^j$ 个首一模，它们的倒范数和恰为 $1$。直接把所有允许的模加起来便得不到上界。我们按最大素因子的次数逐层加入剩余类，只估计每层在已有坐标上覆盖得过多的部分。
+
+\subsection{先删去一部分最低次数的模}
+
+设所有模的次数都至少为 $d$。暂时移走次数恰为 $d$ 且素因子次数均不超过 $b$ 的模所对应的类，记移走的类数为 $n_b$。下文给出 $n_b$ 的正下界，具体数值见 §8.6。例如，二元域上若最小模次数达到 $19$，则至少有 $3611$ 个十九次模只含次数至多 $11$ 的素因子，其中至少 $1511$ 个只含次数至多 $9$ 的素因子。这两项下界不能相加。若最小模次数大于 $d$，则 $n_b=0$。因此一个正下界就能排除这种情形。
+
+按次数递增排列所有首一不可约多项式，同次任取固定次序。每个保留类归给其模的最后一个素因子 $P$。若 $e=\deg P$，则该类的模次数至少为
+\[
+\fitmath{
+k_e=\begin{cases}
+d+1,&e\le b,\\
+d,&e>b.
+\end{cases}
+}
+\]
+
+实际检验覆盖时只需考虑模的最小公倍式所给出的有限乘积。为统一估计，可以补入未使用的素元，并在各轴上补入任意多层自由数字。
+
+\subsection{逐轴改变测度}
+
+固定已经加入的坐标。归给 $P$ 的所有保留类在新坐标上覆盖的比例记为 $\alpha$，这里先用均匀测度。取 $0\le\delta_e<1$，记 $N=q^e$，$\omega_e=(1-\delta_e)^{-1}$。将这一纤维上已覆盖部分的质量改为
+\[
+\fitmath{
+\omega_e(\alpha-\delta_e)_+,\qquad x_+=\max(x,0).
+}
+\]
+
+其余质量分给未覆盖部分，两部分内部各自均匀。若 $\alpha\le\delta_e$，全部质量放在未覆盖部分，密度为 $1/(1-\alpha)\le\omega_e$。若 $\alpha>\delta_e$，未覆盖部分的密度为 $\omega_e$，已覆盖部分的密度至多为 $1$。空集不分配质量。每步都保持旧坐标的边际分布，故各步所付的质量之和是最终测度下保留族并集质量的上界。
+
+为估计一步的质量，对每个旧素元 $P_i$ 引入独立的非负整数随机变量 $Y_i$。令 $e_i=\deg P_i$，规定
+\[
+\fitmath{
+\Pr(Y_i\ge a)=\omega_{e_i}q^{-ae_i}\qquad(a\ge1).
+}
+\]
+
+下文参数均满足 $\omega_{e_i}\le q^{e_i}$。写 $u\mid Y$ 表示 $u$ 是旧素元的首一乘积且 $v_{P_i}(u)\le Y_i$，允许 $u=1$。我们有
+\[
+\fitmath{
+\mathbb E_{\rm old}(\alpha-\delta_e)_+
+\le\mathbb E(\beta-\delta_e)_+,\qquad
+\beta=\sum_{u\mid Y}\ \sum_{\substack{a\ge1\\\deg u+ae\ge k_e}}N^{-a}.
+}\tag{8.1}
+\]
+
+\textbf{证明。} 先用各类的比例之和上估 $\alpha$。模 $uP^a$ 对应的一项是 $N^{-a}$ 乘以旧坐标上若干前缀的指示函数。固定其余坐标后，对同一轴上的事件 $E_j$ 和系数 $b_j\ge0$，有
+\[
+\fitmath{
+\begin{aligned}
+\mathbb E\left(\sum_j b_j1_{E_j}-t\right)_+
+&=\sup_{0\le g\le1}\mathbb E\left[g\left(\sum_j b_j1_{E_j}-t\right)\right]\\
+&\le\sup_{0\le s\le1}
+\left(\sum_j b_j\min\{s,\Pr(E_j)\}-ts\right).
+\end{aligned}
+}
+\]
+
+这里取 $s=\mathbb E g$。若将各事件换成从 $0$ 开始的区间，取 $g=1_{[0,s]}$ 即得等号。因此可将这些区间同时延长到各自的概率上界。
+
+从最后一根旧轴开始逆序替换。每一步给定更早的实际坐标，已经替换的后续坐标独立抽取。深度 $a\ge1$ 的前缀条件概率至多为 $\omega_{e_i}q^{-ae_i}$，故这一轴上所有深度 $a$ 的条件均可改为 $Y_i\ge a$。由于模互异，每个 $uP^a$ 至多出现一次。补入其余满足次数限制的模即得 (8.1)。$\square$
+
+\subsection{按旧除数的次数扣除}
+
+若不管次数限制，(8.1) 中每个旧除数都贡献 $1/(N-1)$。实际上，次数越低的旧除数，必须跳过的新指数越多。记
+\[
+\fitmath{
+A(z)=\prod_{i}\left(1+z^{e_i}+\cdots+z^{e_iY_i}\right),
+\qquad A_j=[z^j]A(z),\qquad D=A(1).
+}
+\]
+
+例如 $k_e=9,e=4$ 时，旧除数 $1$ 要跳过 $P,P^2$，次数为 $1$ 至 $4$ 的旧除数只须跳过 $P$。这里的四次除数包括两个二次素元的乘积，也包括二次素元的平方。一般地，求几何和得到
+\[
+\fitmath{
+(N-1)\beta=D-\gamma,\qquad
+\gamma=\sum_{0\le j<k_e-e} A_j
+\left(1-N^{-\lfloor(k_e-1-j)/e\rfloor}\right).
+}\tag{8.2}
+\]
+
+置 $T=(N-1)\delta_e$。将正部分成三项
+\[
+\fitmath{
+(D-\gamma-T)_+
+=D-\min(D,T)-\min\big((D-T)_+,\gamma\big).
+}\tag{8.3}
+\]
+
+第一项保留完整均值。第一个扣除项只用到除数总数 $D$，第二个扣除项才需要各次除数的个数 $A_j$。分别计算的好处是，即使舍去联合分布中概率很小的状态，仍可在 $D$ 的分布中保留它们对第一项扣除的贡献。两项扣除都非负，且随各 $Y_i$ 单调不减。因此截短指数或舍去部分状态只会减小扣除量，所得覆盖质量上界仍然有效。
+
+\subsection{同次素元与无穷尾}
+
+次数至多 $c$ 的素元取 $\delta_e=0$，其中 $c\le b$。沿用 §5.1 的 $I_q(e)$，置
+\[
+\fitmath{
+F_c(z)=\prod_{e\le c}(1-z^e/q^e)^{-I_q(e)} .
+}
+\]
+
+这一段直接把所有合格模的倒范数相加，得到上界 $F_c(1)-\sum_{j=0}^d[z^j]F_c(z)$。
+
+以下设 $e>c$，$n=I_q(e)$，$\delta=\delta_e$，$\omega=\omega_e$。在加入这 $n$ 根轴以前，记 $M=\mathbb E D,\ H=\mathbb E D^2$。由 $Y$ 的尾概率，
+\[
+\fitmath{
+\mathbb E(1+Y)=1+\frac{\omega}{N-1},\qquad
+\mathbb E(1+Y)^2=1+\frac{\omega(3N-1)}{(N-1)^2}.
+}
+\]
+
+令 $u=\omega(3N-1)/(N-1)^2$，$g=(1+\omega/(N-1))^n$，$g_2=(1+u)^n$。加入该次的全部素元后，$M,H$ 分别变为 $Mg,Hg_2$。
+
+设 $L_e$ 是逐轴加入前 (8.3) 中两项扣除的期望之和的下界，求和遍及本次的 $n$ 根轴。该次所付的总质量至多为
+\[
+\fitmath{
+\min\left\{
+M(g-1)-\frac{\omega L_e}{N-1},\
+\frac{H(g_2-1)}{4\delta(1-\delta)u(N-1)^2}
+\right\}.
+}\tag{8.4}
+\]
+
+第一式中每步的 $\omega\mathbb E D/(N-1)$ 正是均值的增量。第二式用 $\beta\le D/(N-1)$ 及 $(x-\delta)_+\le x^2/(4\delta)$，再对二阶矩求几何和。
+
+下表从 $e=c+1$ 起依次列出 $100\delta_e$。列出的数用完后，重复最后一个数至 $e=E$。从 $E+1$ 起一律取 $100\delta_e=32$，只用 (8.4) 的第二式。$r$ 为下一节所用的精度参数。
+\[
+\fitmath{
+\begin{array}{c|rrr|l}
+q&c&E&r&100\delta_e\\\hline
+2&5&24&9&3,9,18,26,32,36,39,40\\
+3&3&18&11&18,26,33,36,38,39,38,36,34,36\\
+4&2&16&10&21,30,35,38\\
+5&1&15&10&17,29,35,37,38
+\end{array}
+}
+\]
+
+计算到次数 $30$，记这一层结束时的二阶矩为 $H_{30}$。当 $e>30$ 时，由 $n\le N/e$ 得 $nu\le5/e$，故
+\[
+\fitmath{
+H_e\le H_{30}\exp\left(5\sum_{j=31}^e\frac1j\right)
+\le H_{30}(e/30)^5 .
+}
+\]
+
+再用 $n/(N-1)^2\le2/(eq^e)$ 及 $2/[4\delta(1-\delta)]<3$，从次数 $31$ 起的全部质量至多为
+\[
+\fitmath{
+\frac{3H_{30}}{30^5}\sum_{e\ge31}\frac{e^4}{q^e}
+\le\frac{3H_{30}\,31^4}{30^5q^{31}}
+\frac1{1-(32/31)^4/q}.
+}\tag{8.5}
+\]
+
+\subsection{有限求和与核验}
+
+同次素元只须按正指数的个数分组。令 $p=\omega/N$，则 $Y>0$ 的概率为 $p$，且
+\[
+\fitmath{
+\Pr(Y=a\mid Y>0)=\frac{N-1}{N^a}\qquad(a\ge1).
+}
+\]
+
+从进入本次前的分布出发，每加入一个正指数 $a$，就将 $D$ 乘以 $1+a$，将 $A(z)$ 乘以 $1+z^e+\cdots+z^{ae}$。只保留 (8.2) 以后仍会用到的系数。做 $j$ 次这样的卷积，便得到恰有 $j$ 根轴取正指数时的条件分布。该分布在本次结束时的权重为 $\Pr(\operatorname{Bin}(n,p)=j)$，在计算 $L_e$ 时的权重为
+\[
+\fitmath{
+\sum_{i=0}^{n-1}\Pr(\operatorname{Bin}(i,p)=j)
+=\frac{\Pr(\operatorname{Bin}(n,p)>j)}p .
+}
+\]
+
+事实上，加入第 $i+1$ 根轴时，二项尾概率的增量恰为 $p\Pr(\operatorname{Bin}(i,p)=j)$。
+
+计算两项扣除时只保留 $j\le18$ 的概率，求尾和时也只加保留下来的项。对第一项扣除，将 $Y$ 截在 $\max(2,\lceil\log_N10^{18}\rceil)$，对第二项截在 $\min(24,\lceil\log_N10^{r+1}\rceil)$。截点以上的概率并入末档。两次卷积分别可舍去低于 $10^{-17}$ 和 $10^{-r}$ 的概率贡献，舍去后不重新归一化。
+
+\href{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_degree_credits.py}{核验程序} 用整数和有理数计算。概率与扣除量以 $10^{-22}$ 为单位向下取整。第二项扣除写成
+\[
+\fitmath{
+\min(D,T+\gamma)-\min(D,T).
+}
+\]
+
+前一项向下取整，后一项中的 $T$ 向上放宽一个单位，最后与零取大。矩和质量上界以 $10^{-34}$ 为单位向上取整。存储 $A_j$ 时以 $2^{32}$ 为进制，若更新后的 $D\ge2^{32}$，便舍去这一项。其余各项满足 $A_j\le D$，多项式相乘时不会进位。这些截断只用于两项扣除，完整的均值、二阶矩及 (8.5) 均已计入。
+
+\subsection{恢复删去的模}
+
+记保留族在最终测度下的覆盖质量上界为 $J$。移走的类必须覆盖至少 $1-J$ 的质量。对每个移走的模 $m$，逐轴使用条件密度上界，得相应类的质量至多为
+\[
+\fitmath{
+q^{-d}\prod_{P\mid m}\omega_{\deg P},
+}
+\]
+
+乘积只取不同的首一不可约因子。允许同一因子重复贡献倍率只会增大上界。置
+\[
+\fitmath{
+C_0=1,\qquad C_j=\max_{1\le e\le\min(j,b)}\omega_e C_{j-e}.
+}
+\]
+
+于是 $n_b\ge\lceil q^d(1-J)/C_d\rceil$。在论文仓库根目录运行
+
+\begingroup\small
+\begin{verbatim}
+python verifier/checks/verify_degree_credits.py
+\end{verbatim}
+\endgroup
+
+将 $J$ 向上取整至小数点后 $9$ 位，得到
+\[
+\fitmath{
+\begin{array}{ccc|rcr}
+q&d&b&J&C_d&\lceil q^d(1-J)/C_d\rceil\\\hline
+2&19&9 &0.994739872&2500/1369&1511\\
+2&19&11&0.986313136&1250/629&3611\\
+3&8 &5 &0.947589382&2500/1681&232\\
+4&5 &2 &0.928536044&1&74\\
+5&3 &2 &0.964055746&100/83&4
+\end{array}
+}
+\]
+
+这就给出了 §8.1 所述的正下界。特别地，若最小模次数大于对应的 $d$，则 $n_b=0$，与上表矛盾。结合定理 1 即得定理 3。$\square$
+
+\clearpage
+\section*{附录 A　\texorpdfstring{二元域次数 $7$ 的逐块构造}{二元域次数 7 的逐块构造}}
+\addcontentsline{toc}{section}{附录 A　\texorpdfstring{二元域次数 $7$ 的逐块构造}{二元域次数 7 的逐块构造}}
+
+沿用 §5.1 的分块。以下给出各块的递归覆盖，§5.2 列出了相应的有限分组和截断深度。
+
+\subsection*{A.1 \texorpdfstring{用 $Z$ 覆盖 $B_1$}{用 Z 覆盖 B1}}
+\addcontentsline{toc}{subsection}{A.1 \texorpdfstring{用 $Z$ 覆盖 $B_1$}{用 Z 覆盖 B1}}
+
+以下记
+\[
+\fitmath{
+u=00,\qquad v=0,\qquad \bar u=0.
+}
+\]
+
+定义
+\[
+\fitmath{
+\begin{aligned}
+A_1={}&X_u\lambda_Y(v0)+\lambda_X(u)Y_{v1},\\
+A_2={}&\lambda_X(u0)Y_v+X_{u1}\lambda_Y(v0)
+       +\lambda_X(u1)\lambda_Y(v1),\\
+A_3={}&X_{\bar u}\lambda_Y(v),\\
+A_4={}&X_uY_v,\\
+A_5={}&X_u\lambda_Y(v),\\
+A_6={}&\lambda_X(u),\\
+A_7={}&\lambda_X(u)Y_v,\\
+A_8={}&\lambda_X(u)\lambda_Y(v).
+\end{aligned}
+}
+\]
+
+$A_1$ 沿 $Y$ 把 $B_1$ 分成两半。$A_2$ 先沿 $X$ 分成两半，再把后一半沿 $Y$ 分成两半。因此
+\[
+\fitmath{
+A_1=A_2=B_1.
+}
+\]
+
+$A_3,\dots,A_8$ 也分别覆盖 $B_1$。取
+\[
+\fitmath{
+\boxed{
+\mathcal E_Z=
+Z_0A_1+Z_1A_2
++\Phi_{Z,2}(A_3,A_4,A_5)
++\Phi_{Z,3}(A_6,A_7,A_8).
+}
+}
+\]
+
+于是 $\mathcal E_Z\supseteq B_1$。例如 $A_6$ 没有限制 $Y$，局部配方可以覆盖目标块以外的位置。
+
+第一层 $Z$ 中的指数区域为
+\[
+\fitmath{
+\begin{gathered}
+(2,b,1)\ (b\ge3),\quad(a,2,1)\ (a\ge3),\\
+(a,1,1)\ (a\ge4),\quad(3,b,1)\ (b\ge3),\quad
+(a,b,1)\ (a\ge4,b\ge3).
+\end{gathered}
+}
+\]
+
+内层 $Z$ 中的指数区域为
+\[
+\fitmath{
+\begin{gathered}
+(1,b,c)\ (b\ge2),\quad(2,1,c),\quad(2,b,c)\ (b\ge2),\\
+(a,0,c)\ (a\ge3),\quad(a,1,c)\ (a\ge3),\quad
+(a,b,c)\ (a\ge3,b\ge2),\qquad c\ge2.
+\end{gathered}
+}
+\]
+
+它们两两不交。最浅的模次数分别为
+\[
+\fitmath{
+2+3+2=7,\qquad 3+2+2=7,\qquad
+1+2+4=7,\qquad 3+4=7.
+}
+\]
+
+\subsection*{A.2 \texorpdfstring{用 $U,V$ 覆盖 $B_2,B_3$}{用 U,V 覆盖 B2,B3}}
+\addcontentsline{toc}{subsection}{A.2 \texorpdfstring{用 $U,V$ 覆盖 $B_2,B_3$}{用 U,V 覆盖 B2,B3}}
+
+先对任意
+\[
+\fitmath{
+B=X_uY_v,\qquad |u|=2,\quad |v|=1
+}
+\]
+
+定义七个覆盖。记 $\bar u$ 为 $u$ 的第一位，并令
+\[
+\fitmath{
+\begin{aligned}
+F_1={}&X_u\lambda_Y(v0)+\lambda_X(u)Y_{v1},\\
+F_2={}&\lambda_X(u0)Y_v+X_{u1}\lambda_Y(v0)
+       +\lambda_X(u1)\lambda_Y(v1),\\
+G_1={}&X_uY_{v0}+X_{\bar u}Y_{v10}+\lambda_Y(v11),\\
+G_2={}&X_{u0}Y_v+\lambda_X(u1),\\
+J_0={}&\lambda_Y(v),\\
+J_1={}&X_{\bar u}Y_v,\\
+J_2={}&X_u.
+\end{aligned}
+}
+\]
+
+再令
+\[
+\fitmath{
+\begin{aligned}
+Q_1&=\Phi_Z(X_{\bar u}\lambda_Y(v),\,X_uY_v,\,X_u\lambda_Y(v)),\\
+Q_2&=\Phi_Z(\lambda_X(u),\,\lambda_X(u)Y_v,\,
+                    \lambda_X(u)\lambda_Y(v)),\\
+Q_3&=\Phi_Z(J_0,J_1,J_2).
+\end{aligned}
+}
+\]
+
+直接按 $X,Y,Z$ 的分支合并可得
+\[
+\fitmath{
+B\subseteq F_1\cap F_2\cap G_1\cap G_2\cap Q_1\cap Q_2\cap Q_3.
+}
+\]
+
+七个覆盖的模指数区域为
+\[
+\fitmath{
+\begin{array}{c|l}
+F_1&(2,b,0)\ (b\ge3);\ (a,2,0)\ (a\ge3)\\
+F_2&(a,1,0)\ (a\ge4);\ (3,b,0)\ (b\ge3);\\
+     (a,b,0)\ (a\ge4,b\ge3)\\
+G_1&(2,2,0);\ (1,3,0);\ (0,b,0)\ (b\ge4)\\
+G_2&(3,1,0);\ (a,0,0)\ (a\ge4)\\
+Q_1&(1,b,c)\ (b\ge2);\ (2,1,c);\ (2,b,c)\ (b\ge2)\\
+Q_2&(a,0,c)\ (a\ge3);\ (a,1,c)\ (a\ge3);\\
+     (a,b,c)\ (a\ge3,b\ge2)\\
+Q_3&(0,b,c)\ (b\ge2);\ (1,1,c);\ (2,0,c)
+\end{array}
+}
+\]
+
+其中最后三行 $c\ge1$。这些区域两两不交，低次部分的次数均至少为 $4$。
+
+则
+\[
+\fitmath{
+\boxed{\mathcal E_U(B)=\Phi_U(F_1,F_2,G_1,G_2,Q_1,Q_2,Q_3)}
+}
+\]
+
+覆盖 $B$，模次数至少为 $4+3=7$。取
+\[
+\fitmath{
+\mathcal E_U(B_2)+\mathcal E_V(B_3)
+}
+\]
+
+即覆盖 $B_2+B_3$。
+
+\subsection*{A.3 \texorpdfstring{用 $W_1,W_2,W_3$ 覆盖 $H_1,H_2,H_3$}{用 W1,W2,W3 覆盖 H1,H2,H3}}
+\addcontentsline{toc}{subsection}{A.3 \texorpdfstring{用 $W_1,W_2,W_3$ 覆盖 $H_1,H_2,H_3$}{用 W1,W2,W3 覆盖 H1,H2,H3}}
+
+对任意
+\[
+\fitmath{
+H=X_uY_v,\qquad |u|=|v|=2
+}
+\]
+
+记 $u_a,v_b$ 为 $u,v$ 的长度为 $a,b$ 的前缀，并定义
+\[
+\fitmath{
+\begin{array}{lll}
+P_0=\lambda_Y(v),&
+P_1=X_{u_1}\lambda_Y(v),&
+P_2=X_u\lambda_Y(v),\\
+P_3=\lambda_X(u),&
+P_4=\lambda_X(u)Y_{v_1},&
+P_5=\lambda_X(u)Y_v,\\
+P_6=\lambda_X(u)\lambda_Y(v),&
+P_7=X_{u_1}Y_v,&
+P_8=X_uY_{v_1},\\
+P_9=X_uY_v.& &
+\end{array}
+}
+\]
+
+再记
+\[
+\fitmath{
+R_{ab}=X_{u_a}Y_{v_b}\qquad(0\le a,b\le2),
+}
+\]
+
+其中 $X_{u_0}=Y_{v_0}=1$，并定义
+\[
+\fitmath{
+\begin{aligned}
+Q_0&=\Phi_Z(R_{10},R_{01},R_{11}),\\
+Q_1&=\Phi_Z(R_{20},R_{02},R_{22}),\\
+Q_2&=\Phi_Z(R_{12},R_{21},P_6),\\
+Q_3&=\Phi_Z(P_0,P_1,P_2),\\
+Q_4&=\Phi_Z(P_3,P_4,P_5).
+\end{aligned}
+}
+\]
+
+$P_0,\dots,P_9,Q_0,\dots,Q_4$ 都覆盖 $H$。
+
+不含 $Z$ 的十个指数区域为
+\[
+\fitmath{
+\begin{gathered}
+(0,b)\ (b\ge3),\ (1,b)\ (b\ge3),\ (2,b)\ (b\ge3),\\
+(a,0)\ (a\ge3),\ (a,1)\ (a\ge3),\ (a,2)\ (a\ge3),\\
+(a,b)\ (a,b\ge3),\quad(1,2),\quad(2,1),\quad(2,2).
+\end{gathered}
+}
+\]
+
+含 $Z$ 的五组区域依次为
+\[
+\fitmath{
+\begin{gathered}
+\{(1,0),(0,1),(1,1)\},\\
+\{(2,0),(0,2),(2,2)\},\\
+\{(1,2),(2,1)\}\cup\{(a,b):a,b\ge3\},\\
+\{(a,b):0\le a\le2,\ b\ge3\},\\
+\{(a,b):a\ge3,\ 0\le b\le2\}.
+\end{gathered}
+}
+\]
+
+这些区域两两不交，低次部分的次数均至少为 $3$。
+
+定义
+\[
+\fitmath{
+\boxed{
+\mathcal E_W(H)=
+\Phi_W(P_0,\dots,P_9,Q_0,\dots,Q_4).
+}
+}
+\]
+
+则 $\mathcal E_W(H)\supseteq H$，所有模次数至少为 $3+4=7$。因此
+\[
+\fitmath{
+\mathcal E_{W_1}(H_1)+
+\mathcal E_{W_2}(H_2)+
+\mathcal E_{W_3}(H_3)
+}
+\]
+
+覆盖 $H_1+H_2+H_3$。
+
+\subsection*{A.4 \texorpdfstring{用 $R_1,\ldots,R_6$ 覆盖六个 $C_{t,i}$}{用 R1,…,R6 覆盖六个 Ct,i}}
+\addcontentsline{toc}{subsection}{A.4 \texorpdfstring{用 $R_1,\ldots,R_6$ 覆盖六个 $C_{t,i}$}{用 R1,…,R6 覆盖六个 Ct,i}}
+
+固定其中一块
+\[
+\fitmath{
+C=X_uY_vG_i,\qquad
+G_i=\sum_{n\ge0}Z_{3^ni},
+\qquad |u|=2,\quad |v|=1.
+}
+\]
+
+定义
+\[
+\fitmath{
+\begin{array}{llll}
+\mathsf X_0=1,&\mathsf X_1=X_{u_1},&
+\mathsf X_2=X_u,&\mathsf X_3=\lambda_X(u),\\
+\mathsf Y_0=1,&\mathsf Y_1=Y_v,&
+\mathsf Y_2=\lambda_Y(v).&
+\end{array}
+}
+\]
+
+每个
+\[
+\fitmath{
+A_{rs}=\mathsf X_r\mathsf Y_s
+\qquad(0\le r\le3,\ 0\le s\le2)
+}
+\]
+
+都覆盖 $X_uY_v$，并且十二个模指数区域两两不交。
+
+按 $r$ 优先、$s$ 次优先的顺序，定义二十四个覆盖
+\[
+\fitmath{
+\begin{aligned}
+P_{3r+s+1}&=A_{rs},\\
+P_{3r+s+13}&=A_{rs}G_i
+\end{aligned}
+\qquad(0\le r\le3,\ 0\le s\le2).
+}
+\]
+
+它们都覆盖 $C$。其中
+\[
+\fitmath{
+\mathscr P_0=
+\{P_3,P_5,P_6,\dots,P_{24}\}
+}
+\]
+
+去掉了 $P_1,P_2,P_4$，共含 $21$ 个覆盖。$\mathscr P_0$ 中每个模的低次部分次数至少为 $2$。
+
+令
+\[
+\fitmath{
+\begin{aligned}
+\mathcal U_a&=\Phi_U(P_{7a+1},\dots,P_{7a+7}),\\
+\mathcal V_a&=\Phi_V(P_{7a+1},\dots,P_{7a+7})
+\end{aligned}
+\qquad(0\le a\le2),
+}
+\]
+
+以及
+\[
+\fitmath{
+\mathcal W_j=\Phi_{W_j}(P_1,\dots,P_{15})
+\qquad(1\le j\le3).
+}
+\]
+
+这些式子都覆盖 $C$。同一素元下所用的参数组互不相交。不同素元由 $U,V,W_j$ 是否出现区分。
+
+最后定义
+\[
+\fitmath{
+\mathcal U_3=
+\Phi_U(P_{22},\mathcal V_0,\mathcal V_1,\mathcal V_2,
+              \mathcal W_1,\mathcal W_2,\mathcal W_3).
+}
+\]
+
+$P_{22}$ 没有出现在 $\mathcal U_0,\mathcal U_1,\mathcal U_2$ 中。其余六个参数分别含 $V,W_1,W_2,W_3$。因此 $\mathcal U_3$ 的模也不与前面的参数重复。
+
+于是下面恰有
+\[
+\fitmath{
+21+3+3+3+1=31
+}
+\]
+
+个参数。固定顺序为
+\[
+\fitmath{
+\begin{aligned}
+\mathscr P_{32}=(&P_3,P_5,P_6,\dots,P_{24},\\
+&\mathcal U_0,\mathcal U_1,\mathcal U_2,
+\mathcal V_0,\mathcal V_1,\mathcal V_2,
+\mathcal W_1,\mathcal W_2,\mathcal W_3,\mathcal U_3).
+\end{aligned}
+}
+\]
+
+它们都覆盖 $C$，模支撑两两不交，低次部分的次数至少为 $2$。
+
+对一个范数为 $32$ 的素元 $R$，按上述顺序记
+\[
+\fitmath{
+\mathscr P_{32}=(T_0,T_1,\dots,T_{30}),
+}
+\]
+
+并定义
+\[
+\fitmath{
+\boxed{\mathcal E_R(C)=\Phi_R(T_0,T_1,\dots,T_{30}).}
+}
+\]
+
+则 $\mathcal E_R(C)\supseteq C$，所有模次数至少为 $5+2=7$。
+
+令六个范数为 $32$ 的素元为 $R_1,\dots,R_6$，并按
+\[
+\fitmath{
+j=3(t-4)+i+1
+}
+\]
+
+把 $\mathcal E_{R_j}(C_{t,i})$ 配给 $C_{t,i}$。
+
+\subsection*{A.5 \texorpdfstring{用 $S_1,\ldots,S_8$ 覆盖八个 $K_j$}{用 S1,…,S8 覆盖八个 Kj}}
+\addcontentsline{toc}{subsection}{A.5 \texorpdfstring{用 $S_1,\ldots,S_8$ 覆盖八个 $K_j$}{用 S1,…,S8 覆盖八个 Kj}}
+
+固定其中一块
+\[
+\fitmath{
+K=X_uY_vZ_k,\qquad |u|=|v|=2.
+}
+\]
+
+定义
+\[
+\fitmath{
+\begin{array}{llll}
+\mathsf X_0=1,&\mathsf X_1=X_{u_1},&
+\mathsf X_2=X_u,&\mathsf X_3=\lambda_X(u),\\
+\mathsf Y_0=1,&\mathsf Y_1=Y_{v_1},&
+\mathsf Y_2=Y_v,&\mathsf Y_3=\lambda_Y(v),
+\end{array}
+}
+\]
+
+并按字典序记
+\[
+\fitmath{
+A_0,A_1,\dots,A_{15}
+}
+\]
+
+为十六个乘积 $\mathsf X_r\mathsf Y_s$。它们都覆盖 $X_uY_v$，模支撑两两不交。
+
+先定义三十一个覆盖。
+\[
+\fitmath{
+\begin{aligned}
+P_1,\dots,P_{16}&=A_0Z_k,\dots,A_{15}Z_k,\\
+P_{17},\dots,P_{31}&=A_1,\dots,A_{15}.
+\end{aligned}
+}
+\]
+
+再定义
+\[
+\fitmath{
+P_{32+a}=\Phi_{Z,k}(A_{3a},A_{3a+1},A_{3a+2})
+\qquad(0\le a\le4).
+}
+\]
+
+于是 $P_1,\dots,P_{36}$ 都覆盖 $K$。它们的 $Z$ 指数分别位于
+\[
+\fitmath{
+c=1,\qquad c=0,\qquad c\ge2,
+}
+\]
+
+而同一区域内使用的 $A_i$ 又互不相同，所以模支撑两两不交。每个模的低次部分次数至少为 $1$。
+
+定义十个使用范数为 $8$ 的素元的覆盖。
+\[
+\fitmath{
+\begin{aligned}
+\mathcal U_a&=\Phi_U(P_{7a+1},\dots,P_{7a+7}),\\
+\mathcal V_a&=\Phi_V(P_{7a+1},\dots,P_{7a+7})
+\end{aligned}
+\qquad(0\le a\le4).
+}
+\]
+
+对每个 $1\le j\le3$，定义两个含 $W_j$ 的覆盖。
+\[
+\fitmath{
+\begin{aligned}
+\mathcal W_{j,0}&=\Phi_{W_j}(P_1,\dots,P_{15}),\\
+\mathcal W_{j,1}&=\Phi_{W_j}(P_{16},\dots,P_{30}).
+\end{aligned}
+}
+\]
+
+对每个 $1\le j\le6$，定义
+\[
+\fitmath{
+\mathcal R_j=\Phi_{R_j}(P_1,\dots,P_{31}).
+}
+\]
+
+至此共有
+\[
+\fitmath{
+36+10+6+6=58
+}
+\]
+
+个覆盖，模支撑两两不交。
+
+再定义
+\[
+\fitmath{
+\begin{aligned}
+\mathcal U_5={}&
+\Phi_U(\mathcal W_{1,0},\mathcal W_{1,1},
+       \mathcal W_{3,0},\mathcal W_{3,1},
+       \mathcal R_1,\mathcal R_2,\mathcal R_3),\\
+\mathcal V_5={}&
+\Phi_V(\mathcal R_1,\mathcal R_2,\mathcal R_3,
+       \mathcal R_4,\mathcal R_5,\mathcal R_6,
+       \mathcal W_{2,0}),\\
+\mathcal W_{1,2}={}&
+\Phi_{W_1}(P_{31},\dots,P_{36},
+           \mathcal V_0,\dots,\mathcal V_4,
+           \mathcal R_1,\dots,\mathcal R_4),\\
+\mathcal W_{2,2}={}&
+\Phi_{W_2}(P_{31},\dots,P_{36},
+           \mathcal U_0,\dots,\mathcal U_4,
+           \mathcal R_1,\dots,\mathcal R_4),\\
+\mathcal W_{3,2}={}&
+\Phi_{W_3}(P_{31},\dots,P_{36},
+           \mathcal V_0,\dots,\mathcal V_4,
+           \mathcal R_1,\dots,\mathcal R_4).
+\end{aligned}
+}
+\]
+
+每行的参数个数依次为 $7,7,15,15,15$，所以这些式子都有定义并覆盖 $K$。
+
+五个新覆盖的素元支撑依次位于
+\[
+\fitmath{
+\begin{array}{c|l}
+\mathcal U_5&UW_1,\ UW_3,\ UR_j\\
+\mathcal V_5&VR_j,\ VW_2\\
+\mathcal W_{1,2}&W_1,\ W_1V,\ W_1R_j\\
+\mathcal W_{2,2}&W_2,\ W_2U,\ W_2R_j\\
+\mathcal W_{3,2}&W_3,\ W_3V,\ W_3R_j.
+\end{array}
+}
+\]
+
+其中单独含 $W_j$ 的部分使用 $P_{31},\dots,P_{36}$，而 $\mathcal W_{j,0},\mathcal W_{j,1}$ 只使用 $P_1,\dots,P_{30}$。上表各行之间也没有相同的素元支撑。因此新旧模仍两两不同。
+
+现在恰有
+\[
+\fitmath{
+58+5=63
+}
+\]
+
+个覆盖。固定顺序为
+\[
+\fitmath{
+\begin{aligned}
+\mathscr P_{64}=(&P_1,\dots,P_{36},
+\mathcal U_0,\dots,\mathcal U_4,
+\mathcal V_0,\dots,\mathcal V_4,\\
+&\mathcal W_{1,0},\mathcal W_{1,1},
+\mathcal W_{2,0},\mathcal W_{2,1},
+\mathcal W_{3,0},\mathcal W_{3,1},\\
+&\mathcal R_1,\dots,\mathcal R_6,
+\mathcal U_5,\mathcal V_5,
+\mathcal W_{1,2},\mathcal W_{2,2},\mathcal W_{3,2})\\
+=&(T_0,T_1,\dots,T_{62}).
+\end{aligned}
+}
+\]
+
+对一个范数为 $64$ 的素元 $S$，定义
+\[
+\fitmath{
+\boxed{\mathcal E_S(K)=\Phi_S(T_0,T_1,\dots,T_{62}).}
+}
+\]
+
+则 $\mathcal E_S(K)\supseteq K$。参数中的模次数至少为 $1$，所以所有模次数至少为 $6+1=7$。
+
+取八个不同的范数为 $64$ 的素元 $S_1,\dots,S_8$，分别使用
+\[
+\fitmath{
+\mathcal E_{S_j}(K_j)\qquad(1\le j\le8).
+}
+\]
+
+\subsection*{A.6 合并}
+\addcontentsline{toc}{subsection}{A.6 合并}
+
+最终表达式为
+\[
+\fitmath{
+\begin{aligned}
+\mathcal E={}&
+\mathcal E_Z+
+\mathcal E_U(B_2)+\mathcal E_V(B_3)\\
+&+\sum_{j=1}^3\mathcal E_{W_j}(H_j)
++\sum_{\substack{t=4,5\\0\le i\le2}}
+  \mathcal E_{R_{3(t-4)+i+1}}(C_{t,i})\\
+&+\sum_{j=1}^8\mathcal E_{S_j}(K_j)
++\tau_{11,11}(\mathcal T).
+\end{aligned}
+}
+\]
+
+由前面的块分解，
+\[
+\fitmath{
+\mathcal E=B_1+\cdots+B_8=1.
+}
+\]
+
+同一外层素元内，参数的模支撑已经逐组分开。不同外层素元又由
+\[
+\fitmath{
+Z,\ U,\ V,\ W_j,\ R_j,\ S_j
+}
+\]
+
+中的外层素元区分。因此递归主体中的模两两不同，且次数均至少为 $7$。
+
+原递归式也可以在原有素元内收尾。每个带外层素元的模都含一个正次数的低次因子。最后一块的每个模都含 $XY$。因而各轴的纯幂全部空出。对同一轴上的每条不同递归射线，沿射线选一个足够深的节点，给不同射线分配不同深度。截断在该节点处，再补上这个节点对应的单个纯幂类，即盖住这根轴上的整个尾柱。具体的有限版本见 §5.2。
+
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Michael Wayne Azlin. \biblink{https://egrove.olemiss.edu/etd/39/}{Covering Systems of Polynomial Rings over Finite Fields}. Master's thesis, University of Mississippi, 2011.
+\item Huixi Li, Biao Wang, Chunlin Wang and Shaoyun Yi. \biblink{https://arxiv.org/abs/2308.05378}{On covering systems of polynomial rings over finite fields}. \emph{Proc. Amer. Math. Soc.} \textbf{152} (2024), 3731–3742.
+\end{enumerate}
+
+\end{document}
