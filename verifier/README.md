@@ -75,6 +75,14 @@ python -B verifier/checks/minimum_modulus_6/verify_density_six_partial.py
 python -B verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py
 ~~~
 
+## Lower bound for the density sum at minimum modulus 6
+
+Run the following command from the repository root with Python assertions enabled. The [verifier](checks/verify_density_lower_bound.py) uses integer and rational arithmetic from the standard library to check the resampling parameters, grid sums and infinite tail bound in [Appendix A](../papers/minimum-modulus-6-density-lower-bound/minimum-modulus-6-density-lower-bound.pdf#page=8). The last line reports `gap`, approximately $0.00250048225544$, the excess over $1$ in the lower bound of Theorem 1.
+
+~~~sh
+python -B verifier/checks/verify_density_lower_bound.py
+~~~
+
 ## Minimum-modulus construction tables
 
 This check reads Appendix A in both languages from `papers/minimum-modulus-48/minimum-modulus-48.tex`. From the repository root, run `python -B verifier/checks/read_construction_tables.py` with a C++23-capable G++. The script compares each ordered tree transcribed from the TeX tables with the corresponding bundled input. This checks transcription equivalence.

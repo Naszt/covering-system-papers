@@ -1,0 +1,840 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\predisplaypenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+
+\hypersetup{pdftitle={A Lower Bound on the Density Sum of Covering Systems with Minimum Modulus 6 / 最小模数为 6 的覆盖系统的密度下界},pdfauthor={Chunyin Zhao},pdfsubject={Sum of reciprocal moduli, DOI: 10.5281/zenodo.25142662},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25142662}{doi:10.5281/zenodo.25142662}}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao}
+\date{\small\paperdoi}
+\title{A Lower Bound on the Density Sum of\\Covering Systems with Minimum Modulus 6}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+\begin{abstract}
+Every finite covering system of the integers with distinct moduli and minimum modulus at least $5$ has sum of reciprocal moduli greater than $1.00250048$. We first bound the density left uncovered by moduli supported on $2,3,5,7$. We then use the five residue classes modulo $5$ to bound the mass of the remaining classes. We resample the remaining prime coordinates in blocks and use the distortion method to bound the infinite tail.
+
+Verification code is available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, sum of reciprocal moduli, minimum modulus, resampling, distortion method.
+
+\section{Introduction}
+
+Let $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ be a finite covering of the integers, with $1<m_1<\cdots<m_n$. Write
+\[
+\rho(\mathcal C)=\sum_i\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+\]
+Over a common period, $\rho(\mathcal C)-1$ is the average number of times a point is covered beyond the first. Filaseta and Kalogirou [1, Theorem 1] proved that for $m_1\ge5$ the sum is at least $1+\exp(-3.363054\cdot10^{21})$. We prove the following bound.
+
+\smallskip\noindent \textbf{Theorem 1.} If $m_1\ge5$, then
+\[
+\rho(\mathcal C)>1+\frac{1/32-0.00002349}{12.488195}.
+\]
+Since the right-hand side is independent of the covering, it remains a non-strict lower bound on taking the infimum for $m_1=6$. Together with the construction in [2] this gives
+\[
+\boxed{1.00250048<\rho(6)<1.030933078776.}
+\]
+An integer is $y$-smooth if all its prime factors are at most $y$. We use uniform measure $\mu$ on a common period. By the Chinese remainder theorem the prime coordinates are independent. The \emph{mass} of a family of classes is the sum of their densities. Its \emph{overlap} is its mass minus the density of its union. Write $R=\rho(\mathcal C)-1$. Retain only the classes with $3$-smooth moduli. Write $R_3$ for their overlap, $D$ for the uncovered set and $\Delta=\mu(D)$.
+
+\Needspace{6\baselineskip}\smallskip\noindent \textbf{Theorem 2.} For every such covering, with arbitrary prime powers allowed and without the restriction $m_1\ge5$, we have
+\[
+12.488195(R-R_3)>\frac{\Delta}{8}-0.00002349. \tag{1}
+\]
+\smallskip\noindent \textbf{Proof of Theorem 1 assuming Theorem 2.} For $m_1\ge5$ the classes with moduli that are pure powers of $2$ and those with moduli that are pure powers of $3$ have union densities $x\le1/4$ and $y\le1/6$, respectively. The intersection of the two unions has density $xy\le R_3$. The remaining $3$-smooth moduli contribute at most $\sum_{a,b\ge1}2^{-a}3^{-b}=1/2$. Since $(1/4-x)(1/4-y)\ge0$,
+\[
+\Delta\ge\tfrac12-x-y+xy\ge\tfrac14-3xy\ge\tfrac14-3R_3.
+\]
+Substitution in (1) gives $12.488195R>1/32-0.00002349+(12.488195-3/8)R_3$, as required. \hfill$\square$
+
+The construction in [2] places copies of the same part on different branches at $5$ and $7$. Conversely, once the coordinates at $2$ and $3$ are fixed, a class restricting only the coordinate at $5$ necessarily meets any class restricting only the coordinate at $7$. Sections 2 and 3 use this observation to bound the uncovered density and the mass of the remaining classes. We resample over the uncovered set in Section 4 and combine the block estimates in Section 5. Section 6 bounds the infinite tail and completes the proof of Theorem 2.
+
+\section{Projection multiplicities and the uncovered set}
+
+\smallskip\noindent \textbf{Lemma 1.} Fix a finite set of primes, called old primes, and put $a=\prod_p p/(p-1)$ over this set. Fix a positive integer $f$ coprime to the old primes. Consider the classes with moduli $bf$ where $b$ is supported on the old primes. Let $k$ count their projections containing a given point in the old coordinates. For distinct positive integers $n_1,\ldots,n_g$ supported on the old primes,
+\[
+\int\min(k,g)\,d\mu\ge\frac1a\sum_{j=1}^g\frac1{n_j}\int k\,d\mu. \tag{2}
+\]
+\smallskip\noindent \textbf{Proof.} Move all residues to zero one coordinate at a time. With the other coordinates fixed, the integral of the truncated count is at least the sum of the densities of the $g$ largest active classes in this coordinate, taking all if fewer are active. After the move the classes are nested, so equality holds.
+
+Adjoin independent uniform higher digits in each coordinate. After alignment the valuations specify an integer $n$ with probability $1/(an)$. The multiplicity is the number of chosen $b$ dividing $n$. Count only those with $n/b\in\{n_1,\ldots,n_g\}$. Distinctness of the moduli leaves at most $g$ terms. Their integral is $\sum_b\sum_j1/(abn_j)$, which gives (2). \hfill$\square$
+
+We omit $d\mu$ from now on. After the $3$-smooth moduli, add the remaining $7$-smooth classes in the following order according to their exponents at $5$ and $7$. Each increment in overlap equals the mass added minus the newly covered density.
+\[
+\begin{array}{c|ccc}
+(v_5,v_7)&(i,0)&(0,j)&(i,j)\\ \hline
+\mathrm{Mass}&M&N&B\\
+\mathrm{Overlap}&X&Y&Z
+\end{array}
+\qquad i,j\ge1.
+\]
+Write $v$ for the uncovered density after the first group and $U$ for the uncovered set after all three groups, with $u=\mu(U)$. Put
+\[
+r_*=X+Y+Z,\quad d=u-\Delta/8+6r_*,\quad\delta=v-\Delta/4.
+\]
+\smallskip\noindent \textbf{Lemma 2.} We have $d\ge0$ and
+\[
+\begin{aligned}
+M&=3\Delta/4-\delta+X,\\
+N&\ge\delta-d+6X+7Y+4Z,\\
+\delta&\le3d+16X+15Y-12Z.
+\end{aligned} \tag{3}
+\]
+\smallskip\noindent \textbf{Proof.} Fix the coordinates at $2,3$ and let $p,q$ be the conditional union probabilities of the first two groups. Put $a=\min(p,1/4)$, $b=\min(q,1/6)$ and $I=\int_Dpq$. For each exponent at $5$ in the first group choose one class whose projection contains the point, if any. Their conditional mass is at most $\sum_{i\ge1}5^{-i}=1/4$. Applying (2) with $n_1=1$ separately for each exponent shows that its integral is at least $M/3$. Removing the part on $D^c$ and internal overlap costs at most $X$. The second group alone adds overlap $Y-I$ since the two groups are conditionally independent. Thus
+\[
+\int_Da\ge M/3-X,\qquad \int_Db\ge N/3-Y+I.
+\]
+Put $P=p+q-pq$. We have $4a+6b-24ab=1-(1-4a)(1-6b)\le\min(1,6P)$ and $ab\le pq$. Integrating and using $I\le Y$ gives
+\[
+4M+6N-12X-72Y\le3\int_D\min(1,6P)\le3\Delta. \tag{4}
+\]
+For the third group one representative per pair $i,j$ gives $B\le3\Delta/(4\cdot6)+3Z$. Now include $7$ among the old primes and add the second group first. Its overlap increment is $Y'=Y-I$, leaving density $\Delta-N+Y'$ uncovered. The Euler product for the old primes is $7/2$. Taking one representative per exponent at $5$ across the other two groups gives
+\[
+M+B\le\tfrac72\left((\Delta-N+Y')/4+r_*-Y'\right).
+\]
+Consequently
+\[
+\begin{aligned}
+4M+6N&\le3(\Delta+24r_*),\\
+24B&\le3(\Delta+24r_*),\\
+4(M+B)+\tfrac72N&\le\tfrac72(\Delta+4r_*).
+\end{aligned}
+\]
+Multiply by $1/20,1/120,1/5$, respectively, and add. We obtain $M+N+B\le7\Delta/8+7r_*$. Since $u=\Delta-M-N-B+r_*$, this proves $d\ge0$.
+
+The identities $M=\Delta-v+X$ and $N+B=v-u+Y+Z$, together with $B\le\Delta/8+3Z$, give the first two lines of (3). Equation (4) implies the weaker bound $N\le2\delta/3+34X/3+12Y$. Comparing with the lower bound proves the last line. \hfill$\square$
+
+\section{The five residue classes modulo 5}
+
+Write each remaining modulus uniquely as $bz$, where $b$ is $7$-smooth and all prime factors of $z>1$ exceed $7$. For fixed $z$ write $m_z$ for the mass of these classes and $r_z$ for their mass on $U^c$. Applying (2) with $g=n_1=1$ and bounding the truncated count by one on $U$ and by the full count elsewhere gives
+\[
+zm_z\le A(u+zr_z),\qquad A=\tfrac{35}8. \tag{5}
+\]
+We now reduce the coefficient of $u$ to $2.2$. Set
+\[
+c=\frac4{1+1/2+1/3+1/4}=\frac{48}{25},\quad Q=\frac{216}{25},
+\quad K_d=10.2c+\frac83-2.2,\quad K_r=58.2c+\frac{40}3+13.2.
+\]
+\Needspace{5\baselineskip}\smallskip\noindent \textbf{Lemma 3.} For every $z$ as above,
+\[
+zm_z\le2.2u+K_dd+K_rr_*+Qzr_z. \tag{6}
+\]
+\smallskip\noindent \textbf{Proof.} A subscript $i$ denotes the exponent at $5$. First consider the initial base-$5$ digits used by the first group. Let $S\subseteq D$ be the union in $D$ of the projections onto the coordinates at $2,3$ of first-group classes with exponent one at $5$. By (2), $5M_1/3\le\mu(S)+5X$. On $S$ we have $p\ge1/5$, so at least a fifth of the conditional mass of the second group contributes to overlap. On $D^c$ all of it does. On $D\setminus S$ one representative per exponent at $7$ contributes at most $1/6$. Hence
+\[
+N/3\le5Y+(\Delta-\mu(S))/6,\qquad
+M_1\le3\Delta/5-6N/5+3X+18Y. \tag{7}
+\]
+Fix the coordinates at $2,3$ and the first digit $l$ at $5$. Let $T_l$ be the conditional union probability of all three groups. Put
+\[
+O=\int_D\sum_{l=0}^4\min(1,6T_l).
+\]
+Call a class active when its projection contains the old point. Mark the first digits used by active first-group classes of exponent one or two at $5$. Each marked digit has $T_l\ge1/5$. On $D$ the integral of the number of digits marked by exponent one is at least $5M_1-5X$. By (2) the set with an active class of exponent two has density at least $25M_2/3$. At a point of this set outside $D$, or where no new digit is marked, at least $1/25$ of conditional mass contributes to overlap. Thus the integral of the number of new digits on $D$ is at least $25M_2/3-25X$.
+
+Next take third-group classes of exponent one at $5$. For each digit let $s_l,t_l$ be their conditional mass and union probability at $7$. For this digit take one active class per exponent at $7$ whenever possible and denote their mass by $y_l$. By (2),
+\[
+y_l\le\min(s_l,1/6),\qquad \int\sum_l y_l\ge5B_1/3.
+\]
+On unmarked digits in $D$ we have $y_l-\min(t_l,1/6)\le s_l-t_l$. On marked digits, conditional independence from the remaining digits at $5$ gives overlap at least $s_l-t_l+t_l/5\ge y_l/5$. On $D^c$ all mass contributes to overlap. Accounting for the probability $1/5$ of each digit, retaining only $\min(t_l,1/6)$ on unmarked digits in $D$ costs at most $25Z$ in the integral of the sum over digits. Thus
+\[
+O\ge5M_1+25M_2/3-30X+10B_1-150Z.
+\]
+Summing (2) over the indicated exponents gives $\sum_{i\ge3}M_i\le3\Delta/100+3X$ and $\sum_{i\ge2}B_i\le\Delta/40+3Z$. Substitute $M_2=M-M_1-\sum_{i\ge3}M_i$ and $B=v-u+Y+Z-N$, then apply (7) to obtain
+\[
+5\Delta-O\le-\tfrac53\delta+10d-\tfrac{10}3X-10Y+110Z+6N. \tag{8}
+\]
+Group the classes with fixed $z$ by the exponents of $5,7$ in $b$. Denote the mass of a group and its part on $U^c$ by $m,s$. For the projection multiplicity $k$ we use
+\[
+\min(k,g)\le g(1-\min(1,ht))+htk\qquad(h,t\ge0).
+\]
+\smallskip\noindent \textbf{Both exponents zero.} Apply (2) on the coordinates at $2,3$ with quotients $1,2,3,4$. Write $H_4=25/12$. Take $h=6$ and $t=P$ on $D$ and use $k$ directly on $D^c$. By (4),
+\[
+\begin{aligned}
+H_4zm/3&\le4\left(\Delta-\int_D\min(1,6P)\right)+6zs,\\
+zm&\le c(4\delta-6N+8X+72Y)+Qzs.
+\end{aligned}
+\]
+\smallskip\noindent \textbf{Exponent one at 5 and zero at 7.} Truncate separately for each digit. The sum dominates the truncation of the total multiplicity. With $h=6,t=T_l$ we obtain
+\[
+5H_4zm/3\le4(5\Delta-O)+30zs.
+\]
+Substituting (8), the two groups together contribute, apart from the terms $Qzs$, at most
+\[
+\begin{aligned}
+&c(3\delta-12N/5+6d+6X+66Y+66Z)\\
+&\quad\le c(0.6\delta+8.4d-8.4X+49.2Y+56.4Z),
+\end{aligned}
+\]
+where the last step uses (3).
+
+\smallskip\noindent \textbf{Exponent zero at 5 and positive at 7.} Fix the exponent $j$ at $7$ and put $f=7^jz$. Use $h=4,t=p$ and quotients $1,2$ and count only coverage by the first group. Since $\int_D\min(1,4p)\ge4(M/3-X)$,
+\[
+fm/2\le2(\Delta-4M/3+4X)+4fs.
+\]
+Divide by $7^j$ and sum over $j$. For the whole group $zm\le8\delta/9+16X/9+8zs$.
+
+\smallskip\noindent \textbf{The remaining two groups.} Take one representative for each pair $(i,0)$ with $i\ge2$ and each pair $(i,j)$ with $i,j\ge1$. Together these give
+\[
+zm\le3\Delta\left(\frac1{20}+\frac1{24}\right)+3zs.
+\]
+Use $Q\ge8$, the upper bound for $\delta$ in (3) and $\Delta=8(u-d+6r_*)$. The coefficient of $d$ is $K_d$ and those of $X,Y,Z$ are respectively
+\[
+1.2c+29.2,\qquad K_r,\qquad49.2c-32/3+13.2.
+\]
+The middle coefficient is largest, proving (6). \hfill$\square$
+
+\section{Resampling in blocks}
+
+Start with uniform measure restricted to $U$, keeping its mass $u$. Introduce one block of primes at a time and resample only its coordinates. Count each class in the last block meeting its modulus. Expectations below are integrals against a measure of mass $u$, with ordinary conditional probabilities at a fixed old point.
+
+\smallskip\noindent \textbf{Lemma 4.} Suppose the coordinates of a block are independent. Each bad event $E$ uses a nonempty set $S_E$ of primes and possibly a private independent coin. Take $x_p\ge0$ and set $W(S)=\prod_{p\in S}(1+x_p)$. Suppose that for each prime in the block
+\[
+\sum_{E:\,p\in S_E}\Pr(E)W(S_E)\le x_p, \tag{9}
+\]
+Whenever a bad event occurs, take the first such event in a fixed order and resample all its variables. The procedure stops almost surely. Let $F$ be a test on coordinates $S$. If it uses the coin of a bad event, require $S$ to contain that event's prime set. Then
+\[
+\Pr(F_{\rm end})\le W(S)\Pr(F),\qquad
+\Pr(F_{\rm end}\setminus F_{\rm start})\le(W(S)-1)\Pr(F).
+\]
+\smallskip\noindent \textbf{Proof.} Use the witness trees of Moser and Tardos [3]. Root a tree at a bad event just before resampling or at the final test. Read the preceding log backwards. Attach each event sharing a variable with the tree to a deepest node with which it shares a variable. Siblings have disjoint variable sets.
+
+Prepare an independent sample sequence for every variable. At a node the zero-based sample index of a variable is the number of deeper nodes using that variable. Thus a fixed tree occurs with probability at most the product of its node probabilities. Assign each child of the root one shared prime, necessarily distinct among siblings. For a shared coin the support condition ensures such a prime exists. Summing over the choices of no child or one child for each prime and inducting on height, (9) bounds the total weight of trees rooted at $E$ by $\Pr(E)W(S_E)$. Successive resamplings of the same event give trees with different numbers of occurrences of that event. Thus the expected total number of resamplings is finite. The same tree bound holds for a test root. A new hit requires some variable to have been resampled, so we may omit the one-node tree in the second bound. \hfill$\square$
+
+Fix the old point. For each block part $f>1$ of a modulus let $k'$ be the number of classes whose old projections contain it. Put $g=g_f$. Select the first $\lfloor g\rfloor$ in a fixed order, or all if fewer are available. Select the next, if present, with probability $g-\lfloor g\rfloor$. For each class the bad event is that it is selected and hit. Write $W(f)$ for the weight of its prime support. A sufficient condition for Lemma 4 is
+\[
+\sum_{f:\,p\mid f}\frac{g_f W(f)}f\le x_p. \tag{10}
+\]
+At termination a hit on the candidate for random selection requires its coin to have rejected it. Including this condition in the test bounds the expected number of hits by $W(f)(k'-g_f)_+/f$, where $t_+=\max(t,0)$.
+
+Write $k$ for the old projection multiplicity before any resampling. On the same sample space the increase from $(k-g)_+$ to $(k'-g)_+$ is at most the number of new hits. Let $a$ be the Euler product of the old primes and $H_g$ the linear interpolation of the harmonic numbers, with $H_0=0$. Our parameters ensure that $1,\ldots,\lceil g\rceil$ use only old primes. Since $k$ is integral, interpolating (2) and using $(k-g)_+\ge(1-g)_+k$ on $U^c$ gives
+\[
+\int_U(k-g)_+\le(1-H_g/a)\int k-(1-g)_+\int_{U^c}k.
+\]
+Write $z=z'f$. Let $v'$ be the product of earlier block weights on $z'$ and $w'=W(f)$. By Lemma 4 the probability of a final hit absent initially is at most $v'-1$ times the original probability. Indeed the incremental factors $(W_j-1)\prod_{i<j}W_i$ telescope. New hits thus contribute at most $w'(v'-1)(m_z-r_z)$. Summing first over all old parts for each fixed $f$, we bound the expected number of hits in this block by
+\[
+\sum_z(C_zm_z-D_zr_z),\qquad
+C_z=w'(v'-H_g/a),\quad D_z=w'(v'-\min(1,g)). \tag{11}
+\]
+Process $11,13,17,19,23,29,31,37$ individually. With $x_p=g/(p-1-g)$, summing $\sum_{j\ge1}p^{-j}=1/(p-1)$ gives equality in (10) when all powers are included. Apply (11) for each of the fifteen orders in Appendix A. Since $m_z,r_z$ refer to the same classes under uniform measure in every plan, we can average their coefficients before proceeding. In subsequent blocks only the weight product on the first eight primes in $z'$ needs averaging.
+
+\section{Combining the block estimates}
+
+Set $\beta=0.91,\eta=0.00001$. For fixed $z$ put
+\[
+e=C_z-\beta,\quad L=\eta+D_z/A,\quad F(t)=(e-tL)_+.
+\]
+Let $n_1<\cdots<n_{24}$ be the first $24$ positive $7$-smooth integers, with $h_j=\sum_{i\le j}1/n_i$ and $h_0=n_0=0$. Apply (2), bounding the truncated count by $j$ on $U$ and by the full count elsewhere. Then
+\[
+h_jzm_z/A\le ju+zr_z.
+\]
+Interpolate between consecutive integers and choose $t\in[0,24]$ with $Lh(t)=\min(e_+,Lh_{24})$. Since $m_z\le A/z$ and
+\[
+Lt=\sum_{j=1}^{24}n_j(F(h_{j-1})-F(h_j))
+\le\sum_{j=1}^{24}(n_j-n_{j-1})F(h_{j-1})=:B_0
+\]
+we obtain $em_z\le ALr_z+A(uB_0+F(h_{24}))/z$.
+
+For $0<e\le L$ we have $B_0=e$ and can use (5) and (6) together. Put
+\[
+w_z=\min\left(e_+,\left(\frac{A(L-e)}{Q-A}\right)_+\right),
+\qquad B'=B_0-(1-2.2/A)w_z.
+\]
+Multiply (5) and (6) by $e-w_z$ and $w_z$, respectively. The coefficient of $zr_z$ is at most $AL$. Outside this range $w_z=0$. In all cases,
+\[
+C_zm_z-D_zr_z\le\beta m_z+A\eta r_z+
+\frac A z\big(uB'+F(h_{24})\big)+\frac{w_z}z(K_dd+K_rr_*). \tag{12}
+\]
+Let $p_i$ denote the $i$th prime and put $N_0=10^8$. For primes below $p_{N_0}$, Appendix A distributes (11) over a finite grid before applying (12). Let $T_0,T_1,W$ bound the weighted sums of $AB'/z,AF(h_{24})/z,w_z/z$ on the retained grid, respectively. Write $E$ for the contribution beyond the grid. Section 6 bounds the sum of the union measures of all subsequent layers by $E_\infty$. The verifier gives
+\[
+\begin{aligned}
+T_0&<0.017128,\qquad W<0.003349,\\
+T_1&<0.000000017,\qquad E<0.000000024,\qquad E_\infty<0.000001672.
+\end{aligned}
+\]
+Put $R_1=R-R_3-r_*$. The classes with $z>1$ cover $U$, so $\sum m_z=u+R_1$ and $\sum r_z\le R_1$. Each step preserves old marginals. The final measure still has mass $u$, all of which must be covered by these classes. Applying (12) and setting $H=1-\beta-T_0$ gives
+\[
+Hu\le(\beta+A\eta)R_1+K_dWd+K_rWr_*+T_1+E+E_\infty. \tag{13}
+\]
+\section{The infinite tail and the proof of Theorem 2}
+
+For $i\ge N_0$ group the moduli by largest prime factor $p_i$ and use the distortion method of [1, Section 2]. At a fixed old point, if the layer covers a fraction $\lambda$ of the new coordinate, give this part conditional mass $(2\lambda-1)_+\le\lambda^2$ and the complement the balance, uniformly within each part. The conditional density is at most two. Since the system is finite, only finitely many layers act on the measure. We sum their upper bounds over all primes to avoid a cutoff depending on the system.
+
+Bound $\lambda$ by the sum of the conditional class probabilities and expand the square. The intersection probability on old coordinates is at most the reciprocal of the least common multiple of the old parts times the density bounds on the restricted coordinates. Use Lemma 4 on resampled blocks and a factor two per subsequent distorted coordinate. For each old prime $q$ there are $2j+1$ ordered exponent pairs with maximum $j$. Thus with
+\[
+J(q)=\sum_{j\ge1}\frac{2j+1}{q^j}=\frac{3q-1}{(q-1)^2},
+\]
+the layer has measure at most
+\[
+\frac1{(p_i-1)^2}
+\prod_{q<p_{N_0}}(1+(1+x_q)J(q))
+\prod_{p_{N_0}\le q<p_i}(1+2J(q)).
+\]
+Here $x_q=0$ for $q\le7$. Both positive exponents on the new coordinate have been summed to infinity. Since $1+J(q)=(1-q^{-2})(1-1/q)^{-3}$, the first product is at most $0.61\cdot38.6^3 B_*$, where $B_*$ bounds the maximum of $\prod_{7<q<p_{N_0}}(1+x_qJ(q))$ over the plans. The factor $0.61$ follows by multiplying $1-q^{-2}$ up to $1000$.
+
+Write $A_y=\prod_{p\le y}p/(p-1)$. The Rosser--Schoenfeld estimates quoted in [1, (22), (23)] give
+\[
+\begin{aligned}
+\log p_{N_0}&<21.5,\qquad A_{p_{N_0-1}}<38.6,\\
+p_i-1&>iT_i,\qquad T_i=T+\log(i/N_0),\quad T=19.82.
+\end{aligned}
+\]
+Indeed, insert $18.42<\log N_0<18.43$ and $2.91<\log\log N_0<2.92$ into the bounds $i(\log i+\log\log i-1.5)<p_i<i(\log i+\log\log i)$ for $i\ge N_0$ and $A_p\le e^\gamma(\log p+1/(2\log p))$ for large primes. Also $1+2J(q)\le(1+1/(q-1))^6$ and
+\[
+\sum_{N_0\le j<i}\frac1{jT_j}\le\frac1{N_0T}+\log(T_i/T).
+\]
+Hence the second product is at most $(T_i/T)^6/(1-6/(N_0T))$. Bound the sum of the decreasing function $i^{-2}(T_i/T)^4$ by its first term plus an integral. Substituting $s=\log(i/N_0)$ and expanding the fourth power gives the bound
+\[
+E_\infty=
+\frac{0.61\cdot38.6^3B_*}{(1-6/(N_0T))N_0T^2}
+\left(\frac1{N_0}+\sum_{j=0}^4\frac{4!}{(4-j)!T^j}\right).
+\]
+Finally, the rational values from Appendix A before decimal rounding satisfy
+\[
+\begin{aligned}
+H&>K_dW,\qquad (T_1+E+E_\infty)/H<0.00002349,\\
+6+K_rW/H&<12.354<(\beta+A\eta)/H<12.488195.
+\end{aligned}
+\]
+Divide (13) by $H$. Since $d\ge0$ and $u-d=\Delta/8-6r_*$, we obtain
+\[
+\Delta/8<12.488195(R_1+r_*)+0.00002349.
+\]
+This proves Theorem 2. \hfill$\square$
+
+\Needspace{6\baselineskip}
+\section*{Appendix A. Parameters and verification}
+\addcontentsline{toc}{section}{Appendix A. Parameters and verification}
+
+From the repository root run
+
+\begin{verbatim}
+python -B verifier/checks/verify_density_lower_bound.py
+\end{verbatim}
+
+The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_density_lower_bound.py}{verification script} contains all inputs and uses only the Python standard library. All decisions use integers and rational numbers. Floating point is used only for display. We describe how the finite calculation accounts for arbitrary prime powers and the full tail.
+
+\Needspace{6\baselineskip}
+\subsection*{A.1 Resampling parameters}
+\addcontentsline{toc}{subsection}{A.1 Resampling parameters}
+
+Each row of \texttt{plans} gives the plan weight multiplied by $10^8$, the order of processing and the values $10^7g_p$ in increasing prime order. The script checks positivity and unit sum of the fifteen weights. For every nonempty subset of the first eight primes the last processed prime in each order determines $g,a,w'$ in (11). Summing over all positive exponents on a support $I$ gives $\prod_{p\in I}1/(p-1)$.
+
+In the next four blocks $(l,h]$ choose $g_f$ according to the number of distinct primes in $f$. For a single prime $p$ the lower range ends at $\lfloor\sqrt{lh}\rfloor$, inclusively.
+\[
+\begin{array}{c|rrrr}
+(l,h]&1_{\rm low}&1_{\rm high}&2&\ge3\\ \hline
+(37,80]&2&2.1&2.51&3.54\\
+(80,218]&3.97&4.55&4.76&5.76\\
+(218,753]&9.34&11.33&11.04&13.16\\
+(753,4001]&29.19&39.14&32.64&37.93
+\end{array}
+\]
+Write $g_p$ for the single-prime value in that row, $g_2,g_3$ for the last two entries and $b_q=(1+x_q)/(q-1)$. Expanding by the number of other prime factors, the left side of (10) is
+\[
+b_p\left(g_p+(g_2-g_3)\sum_{q\ne p}b_q+
+g_3\left(\prod_{q\ne p}(1+b_q)-1\right)\right).
+\]
+Starting at zero the script iterates this expression thirteen times, adds $10^{-10}$ to each entry and checks (10) term by term. Since $g_2-g_3\le0$, the sum is rounded down and the product up.
+
+In the last three blocks take constant $g$ and $x_p=c'/(p-c')$.
+\[
+\begin{array}{c|rr}
+p&g&c'\\ \hline
+4001<p\le24007&110&134.08\\
+24007<p\le10^5&480&549\\
+10^5<p<p_{N_0}&2400&4800
+\end{array}
+\]
+It suffices to have $g\prod_q(1+b_q)\le c'$ since $b_p/(1+b_p)=(1+x_p)/(p+x_p)$. For the final block use $x_p<5100/p$ and $\sum_{n>10^5}n^{-2}\le10^{-5}$ to get
+\[
+2400\prod_q(1+b_q)
+\le\frac{2400\cdot38.6}{A_{10^5}(1-5100/10^5)}<4800.
+\]
+\Needspace{6\baselineskip}
+\subsection*{A.2 Summation on a grid}
+\addcontentsline{toc}{subsection}{A.2 Summation on a grid}
+
+Put $\alpha=2.2/A,t_0=A/Q,\sigma=(1-\alpha t_0)/(1-t_0)$. In $B_0$ replace $F(0)+F(1)$ by
+\[
+\alpha F(0)+(\sigma-\alpha)F(t_0)+(2-\sigma)F(1)
+\]
+This gives $B'$ by considering the intervals for $e/L$ cut out by $0,t_0,1$. All three coefficients are positive. The function \texttt{correction} evaluates the change. Dividing this change, computed on the same grid with the outer factor $A/z$, by $-A(1-\alpha)$ gives the corresponding sum of $w_z/z$.
+
+Enumerate supports directly in the first eight steps, rounding $C_z$ up and $D_z$ down. For later blocks first rewrite (11) as
+\[
+w'\big(v'(m_z-r_z)+r_z-H_gm_z/a\big).
+\]
+This is affine and nondecreasing in each weight separately. Put $b=1+1/4000$. For the average support weight on the first eight primes and for each factor $y=1+x_p$ with $37<p\le4001$, distribute $b^{k-1}<y\le b^k$ between adjacent grid points using
+\[
+P_y(t)=(1-\lambda)t^{k-1}+\lambda t^k,\qquad
+\lambda=\frac{y-b^{k-1}}{b^k-b^{k-1}}
+\]
+For $y=1$ take the constant one. For larger primes use $t^k$ directly. Distribute the linear expression first, then apply (12) at each point. This requires no convexity of $w_z$.
+
+Expand $\prod_p(1+P_{1+x_p}(t)/(p-1))$ over the block. Where quotas differ, compute the one- and two-prime contributions separately and subtract lower bounds for them and the constant term from the product. Retain degrees through $2700$ for the old and current blocks separately, substituting their weights for $v',w'$. For $t\in\{h_0,\ldots,h_{24},t_0\}$ the argument of the positive part is
+\[
+e-tL=w'\left(1-H_g/a+(v'-1)(1-t/A)
+              -t(1-\min(1,g))/A\right)-\beta-t\eta .
+\]
+For fixed $v'$ it is positive only on a final interval of $w'$, possibly empty. The function \texttt{cost} sums from the first positive term. The convolution in \texttt{multiply} packs coefficients into $192$-bit fields and checks that no carry is possible. With fixed denominator $10^{22}$ round weights up and $H_g/a$ down before applying (12), then round coefficients of nonnegative extra terms up. Count the base term $\beta m_z+A\eta r_z$ at most once using the original allocation.
+
+In the final block $\log(38.6/A_{10^5})<0.649$ gives $\sum_{10^5<p<p_{N_0}}1/(p-1)<0.65$. Sieve up to $3200000$, summing $1/(p-1)$ by degree $k$. Subtract a lower bound for the sieved sum from $0.65$ and assign the remainder to the degree of the last sieved prime. Since $x_p$ decreases this can only increase the weights. Denote the resulting bounds by $z_k$. Dominate the product coefficientwise by the exponential series
+\[
+\exp\left(\sum_kz_kt^k\right)=\sum_{i\ge0}e_it^i,\qquad
+e_0=1,\quad ie_i=\sum_{k\le i}kz_ke_{i-k}.
+\]
+\Needspace{30\baselineskip}
+\subsection*{A.3 Beyond the grid}
+\addcontentsline{toc}{subsection}{A.3 Beyond the grid}
+
+If either degree exceeds $2700$, the combined weight satisfies $Y>b^{2700}>1.95$. Use $Y\le Y^{50}/1.95^{49}$ and count each modulus at most once. After factoring out the Euler product over all primes below the cutoff, a prime occurs with probability $1/p$. Hence
+\[
+E\le\frac{38.6}{1.95^{49}}\mathbb E Y^{50}.
+\]
+For the first eight primes compute the moment by support, multiplying the average weight bound by $b$. Through $10^5$ take the upper endpoint for each subsequent factor. This is at most $1+x_p+0.00028$, so the moment factor is at most $1+((1+x_p+0.00028)^{50}-1)/p$. In the final block the script checks $\sum_kz_k(b^{50k}-1)<2$, giving a factor below $\exp(2)<8$.
+
+For $B_*$ in Section 6 take the maximum over plans in the first eight steps and then multiply prime by prime. In the final block $J(p)\le4/p$ gives a factor at most $(1-4\cdot5100/10^5)^{-1}$. The script bounds the exponential below by its first hundred terms and above by adding twice the next term. All arguments lie in $[0,21.5]$.
+
+The outputs \texttt{price} and \texttt{miss} correspond to $(\beta+A\eta)/H$ and $(T_1+E+E_\infty)/H$. The final \texttt{gap} is the excess over one in Theorem 1, approximately $0.00250048225544$.
+
+\Needspace{10\baselineskip}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Michael Filaseta and Alexandros Kalogirou. \biblink{https://arxiv.org/abs/2407.15280v1}{Covering systems with the sum of the reciprocals of the moduli close to 1}. arXiv:2407.15280v1 (2024).
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25119897}{An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6}. Zenodo, 2026.
+\item Robin A. Moser and Gábor Tardos. \biblink{https://arxiv.org/abs/0903.0544}{A constructive proof of the general Lovász Local Lemma}. arXiv:0903.0544 (2009).
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 最小模数为 6 的覆盖系统的密度下界\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+我们证明，任意最小模数至少为 $5$ 的有限模互异整数覆盖，其模数倒数和都大于 $1.00250048$。证明先估计只用素数 $2,3,5,7$ 时未覆盖部分的密度，再利用模 $5$ 的五个分支分别限制其余剩余类的密度。对余下素数分段重抽样，最后用扭曲法估计无穷尾。
+
+核验程序见\par\noindent\url{https://github.com/Naszt/covering-system-papers}。
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，模数倒数和，最小模数，重抽样，扭曲法。
+
+\section{引言}
+
+设 $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ 是整数的有限覆盖，$1<m_1<\cdots<m_n$。记
+\[
+\rho(\mathcal C)=\sum_i\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+\]
+在一个公周期内，$\rho(\mathcal C)-1$ 是每点平均多被覆盖的次数。Filaseta 与 Kalogirou [1，定理 1] 证明，当 $m_1\ge5$ 时，倒数和至少为 $1+\exp(-3.363054\cdot10^{21})$。本文给出如下估计。
+
+\smallskip\noindent \textbf{定理 1}　若 $m_1\ge5$，则
+\[
+\rho(\mathcal C)>1+\frac{1/32-0.00002349}{12.488195}.
+\]
+右端与覆盖无关，取 $m_1=6$ 时的下确界后仍给出非严格下界。结合 [2] 的构造，得
+\[
+\boxed{1.00250048<\rho(6)<1.030933078776.}
+\]
+称素因子均不超过 $y$ 的正整数为 $y$ 光滑数。以下用一个公周期上的均匀测度 $\mu$，由中国剩余定理，各素数对应的坐标独立。称一族剩余类的密度之和为其质量，质量减去并集密度为其重复量。记 $R=\rho(\mathcal C)-1$。只保留模数为 $3$ 光滑数的类，记其重复量为 $R_3$，未覆盖集为 $D$，$\Delta=\mu(D)$。
+
+\smallskip\noindent \textbf{定理 2}　对任意上述覆盖，不要求 $m_1\ge5$，允许模数含任意次素数幂，有
+\[
+12.488195(R-R_3)>\frac{\Delta}{8}-0.00002349. \tag{1}
+\]
+\smallskip\noindent \textbf{由定理 2 推出定理 1。} 若 $m_1\ge5$，纯二幂、纯三幂两族的并集密度分别为 $x\le1/4,y\le1/6$。两族交集密度为 $xy\le R_3$。同时含 $2,3$ 的 $3$ 光滑模数的倒数和至多为 $\sum_{a,b\ge1}2^{-a}3^{-b}=1/2$。由 $(1/4-x)(1/4-y)\ge0$ 得
+\[
+\Delta\ge\tfrac12-x-y+xy\ge\tfrac14-3xy\ge\tfrac14-3R_3.
+\]
+代入 (1)，得 $12.488195R>1/32-0.00002349+(12.488195-3/8)R_3$，即得所证。\hfill$\square$
+
+[2] 的构造将同一部分分别放在五叉树和七叉树的不同分支上。反过来，固定二、三坐标后，只限制五坐标的类和只限制七坐标的类一旦同时出现，就必有交叠。第 2、3 节利用这一点估计漏集和其余各类的质量。第 4 节在漏集上重抽样，第 5 节合并各段估计，第 6 节处理无穷尾并证明定理 2。
+
+\section{投影重数与漏集}
+
+\smallskip\noindent \textbf{引理 1}　固定一组素数，称为旧素数，记 $a=\prod_p p/(p-1)$，乘积遍及旧素数。固定与它们互素的 $f$，取模数为 $bf$ 的类，其中 $b$ 只含旧素数。记这些类在旧坐标上的投影重数为 $k$。若 $n_1,\ldots,n_g$ 是只含旧素数的不同正整数，则
+\[
+\int\min(k,g)\,d\mu\ge\frac1a\sum_{j=1}^g\frac1{n_j}\int k\,d\mu. \tag{2}
+\]
+\smallskip\noindent \textbf{证明}　逐个坐标把各类的余数移到零。固定其余坐标，原截断积分至少为该坐标上最大的 $g$ 个活动剩余类的密度之和，不足 $g$ 个时全取。移到零后各类嵌套，恰取等号。
+
+各轴补上独立均匀的高位数码。对齐后，各轴赋值对应的整数 $n$ 以概率 $1/(an)$ 出现，重数等于所取的 $b$ 中整除 $n$ 的个数。只计 $n/b\in\{n_1,\ldots,n_g\}$ 的项。由模互异，至多计入 $g$ 项，积分为 $\sum_b\sum_j1/(abn_j)$。\hfill$\square$
+
+以下省去积分中的 $d\mu$。在 $3$ 光滑模数之后，按五、七指数依次加入余下的三批 $7$ 光滑模数的类。新增重复量等于该批质量减去新盖住的密度。
+\[
+\begin{array}{c|ccc}
+(v_5,v_7)&(i,0)&(0,j)&(i,j)\\ \hline
+\mathrm{Mass}&M&N&B\\
+\mathrm{Overlap}&X&Y&Z
+\end{array}
+\qquad i,j\ge1.
+\]
+第一批后漏集密度记为 $v$，第三批后漏集记为 $U$，$u=\mu(U)$。置
+\[
+r_*=X+Y+Z,\quad d=u-\Delta/8+6r_*,\quad\delta=v-\Delta/4.
+\]
+\smallskip\noindent \textbf{引理 2}　$d\ge0$，且
+\[
+\begin{aligned}
+M&=3\Delta/4-\delta+X,\\
+N&\ge\delta-d+6X+7Y+4Z,\\
+\delta&\le3d+16X+15Y-12Z.
+\end{aligned} \tag{3}
+\]
+\smallskip\noindent \textbf{证明}　固定二、三坐标，前两批的条件并集概率记为 $p,q$。令 $a=\min(p,1/4), b=\min(q,1/6), I=\int_Dpq$。第一批每个五指数只取一个投影命中的类，所取条件质量之和至多为 $\sum_{i\ge1}5^{-i}=1/4$，由 (2) 取 $n_1=1$，其积分至少为 $M/3$。去掉 $D^c$ 上的部分及内部重复，损失至多为 $X$。第二批同理，单独加入时新增重复量为 $Y-I$。故
+\[
+\int_Da\ge M/3-X,\qquad \int_Db\ge N/3-Y+I.
+\]
+两批条件独立，令 $P=p+q-pq$。由 $4a+6b-24ab=1-(1-4a)(1-6b)\le\min(1,6P)$ 及 $ab\le pq$，积分后用 $I\le Y$ 得
+\[
+4M+6N-12X-72Y\le3\int_D\min(1,6P)\le3\Delta. \tag{4}
+\]
+对第三批固定 $i,j$，同样取一个代表，得到 $B\le3\Delta/(4\cdot6)+3Z$。再把七坐标并入旧坐标，先加第二批，设其新增重复量为 $Y'=Y-I$。此时漏集密度为 $\Delta-N+Y'$，旧素数的欧拉积为 $7/2$。其余两批按五指数各取一个代表，得
+\[
+M+B\le\tfrac72\left((\Delta-N+Y')/4+r_*-Y'\right).
+\]
+因此
+\[
+\begin{aligned}
+4M+6N&\le3(\Delta+24r_*),\\
+24B&\le3(\Delta+24r_*),\\
+4(M+B)+\tfrac72N&\le\tfrac72(\Delta+4r_*).
+\end{aligned}
+\]
+依次乘 $1/20,1/120,1/5$ 相加，得 $M+N+B\le7\Delta/8+7r_*$。由 $u=\Delta-M-N-B+r_*$ 得 $d\ge0$。
+
+由 $M=\Delta-v+X$ 和 $N+B=v-u+Y+Z$，代入 $B\le\Delta/8+3Z$ 得 (3) 前两式。再由 (4) 放宽得 $N\le2\delta/3+34X/3+12Y$，与下界比较即得末式。\hfill$\square$
+
+\section{模 5 的五个分支}
+
+其余模数唯一写成 $bz$，其中 $b$ 为 $7$ 光滑数，$z>1$ 的素因子均大于 $7$。固定 $z$，记对应各类的总质量为 $m_z$，其中落在 $U^c$ 上的质量为 $r_z$。在 (2) 中取 $g=n_1=1$，在 $U$ 内用一、在外用原重数控制截断重数，有
+\[
+zm_z\le A(u+zr_z),\qquad A=\tfrac{35}8. \tag{5}
+\]
+下面把 $u$ 的系数降到 $2.2$。记
+\[
+c=\frac4{1+1/2+1/3+1/4}=\frac{48}{25},\quad Q=\frac{216}{25},
+\quad K_d=10.2c+\frac83-2.2,\quad K_r=58.2c+\frac{40}3+13.2.
+\]
+\Needspace{5\baselineskip}\smallskip\noindent \textbf{引理 3}　对每个 $z$，有
+\[
+zm_z\le2.2u+K_dd+K_rr_*+Qzr_z. \tag{6}
+\]
+\smallskip\noindent \textbf{证明}　下标 $i$ 表示五指数为 $i$。先估计第一批占用的首位数。在 $D$ 中，记第一批有五指数为一的类命中二、三坐标投影的点集为 $S$。由 (2) 得 $5M_1/3\le\mu(S)+5X$。在 $S$ 上 $p\ge1/5$，故第二批至少有五分之一的条件质量重复。在 $D^c$ 上全部重复。在 $D\setminus S$ 上，第二批每个七指数取一个代表，条件质量至多为 $1/6$。于是
+\[
+N/3\le5Y+(\Delta-\mu(S))/6,\qquad
+M_1\le3\Delta/5-6N/5+3X+18Y. \tag{7}
+\]
+固定二、三坐标及五坐标首位 $l$，记三批类的条件并集概率为 $T_l$。令
+\[
+O=\int_D\sum_{l=0}^4\min(1,6T_l).
+\]
+称旧坐标落在某个类的投影中时该类活动。先标出第一批中五指数为一、二的活动类所用的首位。每个标出的首位都有 $T_l\ge1/5$。指数为一的类所标首位数的积分至少为 $5M_1-5X$。由 (2)，有指数为二的类活动的点集密度至少为 $25M_2/3$。若该点不在 $D$ 内，或没有新增首位，则至少有 $1/25$ 的条件质量重复。因此新增首位数的积分至少为 $25M_2/3-25X$。
+
+再取第三批中五指数为一的类。对每个首位，记其七坐标上的条件质量与并集概率为 $s_l,t_l$，每个七指数只取一个活动类所得质量为 $y_l$。由 (2)，
+\[
+y_l\le\min(s_l,1/6),\qquad \int\sum_l y_l\ge5B_1/3.
+\]
+在 $D$ 内未标出的首位上，$y_l-\min(t_l,1/6)\le s_l-t_l$。已标出的首位上，由条件独立性，第三批至少重复 $s_l-t_l+t_l/5\ge y_l/5$。在 $D^c$ 上全部重复。计入首位的概率 $1/5$，只保留未标处的 $\min(t_l,1/6)$ 至多损失 $25Z$。故
+\[
+O\ge5M_1+25M_2/3-30X+10B_1-150Z.
+\]
+由 (2) 逐项求和，$\sum_{i\ge3}M_i\le3\Delta/100+3X$，$\sum_{i\ge2}B_i\le\Delta/40+3Z$。用 $M_2=M-M_1-\sum_{i\ge3}M_i$ 及 $B=v-u+Y+Z-N$，代入 (7) 得
+\[
+5\Delta-O\le-\tfrac53\delta+10d-\tfrac{10}3X-10Y+110Z+6N. \tag{8}
+\]
+现在按 $b$ 的五、七指数分组。每组的质量及其落在 $U^c$ 上的部分简记为 $m,s$。对投影重数 $k$，利用
+\[
+\min(k,g)\le g(1-\min(1,ht))+htk\qquad(h,t\ge0).
+\]
+\smallskip\noindent \textbf{两指数均为零。} 在二、三坐标上用 (2)，取商 $1,2,3,4$，记 $H_4=25/12$。在 $D$ 内取 $h=6,t=P$，在 $D^c$ 上直接用 $k$。由 (4)，
+\[
+\begin{aligned}
+H_4zm/3&\le4\left(\Delta-\int_D\min(1,6P)\right)+6zs,\\
+zm&\le c(4\delta-6N+8X+72Y)+Qzs.
+\end{aligned}
+\]
+\smallskip\noindent \textbf{五指数为一，七指数为零。} 按首位分别截断，所得之和至少为总重数的截断。取 $h=6,t=T_l$，得
+\[
+5H_4zm/3\le4(5\Delta-O)+30zs.
+\]
+将 (8) 代入，两组合计除 $Qzs$ 外至多为
+\[
+\begin{aligned}
+&c(3\delta-12N/5+6d+6X+66Y+66Z)\\
+&\quad\le c(0.6\delta+8.4d-8.4X+49.2Y+56.4Z),
+\end{aligned}
+\]
+其中最后一步用 (3)。
+
+\smallskip\noindent \textbf{五指数为零，七指数为正。} 固定七指数 $j$，令 $f=7^jz$。取 $h=4,t=p$ 和商 $1,2$，只计第一批已盖住的部分。由 $\int_D\min(1,4p)\ge4(M/3-X)$ 得
+\[
+fm/2\le2(\Delta-4M/3+4X)+4fs.
+\]
+除以 $7^j$ 对 $j$ 求和，这一组合计 $zm\le8\delta/9+16X/9+8zs$。
+
+\smallskip\noindent \textbf{其余两组。} 对 $(i,0),i\ge2$ 和 $(i,j),i,j\ge1$ 各取一个代表，合计
+\[
+zm\le3\Delta\left(\frac1{20}+\frac1{24}\right)+3zs.
+\]
+用 $Q\ge8$，代入 (3) 的 $\delta$ 上界及 $\Delta=8(u-d+6r_*)$。此时 $d$ 的系数为 $K_d$，$X,Y,Z$ 的系数依次为
+\[
+1.2c+29.2,\qquad K_r,\qquad49.2c-32/3+13.2.
+\]
+中间一项最大，得 (6)。\hfill$\square$
+
+\section{分段重抽样}
+
+从限制在 $U$ 上的均匀测度出发，保留总质量 $u$。每次加入一段素数，只重抽这一段的坐标。每个类在其模数涉及的最后一段计入。以下期望均按总质量 $u$ 积分，固定旧点后用条件概率。
+
+\smallskip\noindent \textbf{引理 4}　设本段各坐标独立，坏事件 $E$ 涉及非空素数集 $S_E$，还可使用一枚专用的独立硬币。取 $x_p\ge0$，记 $W(S)=\prod_{p\in S}(1+x_p)$。若
+\[
+\sum_{E:\,p\in S_E}\Pr(E)W(S_E)\le x_p, \tag{9}
+\]
+则每次按固定次序取一件发生的坏事件，重抽它涉及的全部变量，几乎必然停止。对涉及素数集 $S$ 的测试事件 $F$，若使用某坏事件的硬币，要求 $S$ 包含该事件的素数集。则
+\[
+\Pr(F_{\rm end})\le W(S)\Pr(F),\qquad
+\Pr(F_{\rm end}\setminus F_{\rm start})\le(W(S)-1)\Pr(F).
+\]
+\smallskip\noindent \textbf{证明}　用 Moser 与 Tardos [3] 的见证树。以某次重抽前的坏事件或最后的测试为根，倒读此前的重抽记录。遇到与树中某点共用变量的事件，接到与它共用变量的最深点下。兄弟使用的变量互不相交。
+
+预先给每个变量准备独立样本列。树中一个节点所用的某变量的样本下标，从零起算，等于树中使用该变量的更深节点数。故固定树出现的概率至多为各节点事件原概率之积。每个孩子选一个与根共用的素数，兄弟所选互异。按树高归纳，由 (9)，以 $E$ 为根的树的权重和至多为 $\Pr(E)W(S_E)$。同一事件历次重抽所生成的树包含不同个数的该事件，故重抽总次数的期望有限。测试根同理。新增命中时至少一个变量已经重抽，去掉只有根的树即得第二式。\hfill$\square$
+
+固定旧点。对每个本段模数部分 $f>1$，设有 $k'$ 个类的旧投影命中。令 $g=g_f$。按固定次序选前 $\lfloor g\rfloor$ 个，不足时全取。若还有下一个，以概率 $g-\lfloor g\rfloor$ 选它。每个类被选中且命中为坏事件。记 $W(f)$ 为其素因子集的权重。引理 4 的充分条件为
+\[
+\sum_{f:\,p\mid f}\frac{g_f W(f)}f\le x_p. \tag{10}
+\]
+结束后，最后一个随机选取的类若命中，硬币必为反面。把该条件计入测试事件，所得期望命中次数至多为 $W(f)(k'-g_f)_+/f$，其中 $t_+=\max(t,0)$。
+
+记旧坐标未重抽前的投影重数为 $k$。用同一初始样本比较，$(k'-g)_+$ 比 $(k-g)_+$ 多出的部分至多为新增命中次数。设旧素数的欧拉积为 $a$，$H_g$ 为调和数在相邻整数间的线性插值，$H_0=0$。所取参数保证 $1,\ldots,\lceil g\rceil$ 只含旧素数。由于 $k$ 为整数，对 (2) 作线性插值，再在 $U^c$ 上用 $(k-g)_+\ge(1-g)_+k$，得
+\[
+\int_U(k-g)_+\le(1-H_g/a)\int k-(1-g)_+\int_{U^c}k.
+\]
+写 $z=z'f$，记先前各段在 $z'$ 上的权重积为 $v'$，本段权重为 $w'=W(f)$。逐段用引理 4，初始未命中而最终命中的概率至多为原概率的 $v'-1$ 倍。事实上，第 $j$ 段的增量系数为 $(W_j-1)\prod_{i<j}W_i$，相加即得。故新增部分至多贡献 $w'(v'-1)(m_z-r_z)$。固定 $f$ 先合计所有旧模数，得到本段期望命中次数的上界
+\[
+\sum_z(C_zm_z-D_zr_z),\qquad
+C_z=w'(v'-H_g/a),\quad D_z=w'(v'-\min(1,g)). \tag{11}
+\]
+前八个素数 $11,13,17,19,23,29,31,37$ 逐个处理。每步取 $x_p=g/(p-1-g)$，由 $\sum_{j\ge1}p^{-j}=1/(p-1)$，(10) 取等号。用附录 A 的十五种顺序分别得到 (11)。各方案中的 $m_z,r_z$ 都是同一族类在均匀测度下的质量，故可先对 (11) 的系数取加权平均。后续各段只须平均前八个素数在 $z'$ 上的权重积。
+
+\section{合并各段估计}
+
+令 $\beta=0.91,\eta=0.00001$。固定 $z$，记
+\[
+e=C_z-\beta,\quad L=\eta+D_z/A,\quad F(t)=(e-tL)_+.
+\]
+取最小的 $24$ 个 $7$ 光滑正整数 $n_1<\cdots<n_{24}$，令 $h_j=\sum_{i\le j}1/n_i$，$h_0=n_0=0$。由 (2) 在 $U$ 内把重数截到 $j$，在外面保留原重数，得
+\[
+h_jzm_z/A\le ju+zr_z.
+\]
+将上式在相邻整数间线性插值，取 $Lh(t)=\min(e_+,Lh_{24})$。由 $m_z\le A/z$ 及
+\[
+Lt=\sum_{j=1}^{24}n_j(F(h_{j-1})-F(h_j))
+\le\sum_{j=1}^{24}(n_j-n_{j-1})F(h_{j-1})=:B_0
+\]
+得 $em_z\le ALr_z+A(uB_0+F(h_{24}))/z$。
+
+当 $0<e\le L$ 时，$B_0=e$。此时可以同时用 (5)、(6)。令
+\[
+w_z=\min\left(e_+,\left(\frac{A(L-e)}{Q-A}\right)_+\right),
+\qquad B'=B_0-(1-2.2/A)w_z.
+\]
+分别以 $e-w_z,w_z$ 乘 (5)、(6)，则 $zr_z$ 的系数至多为 $AL$。其余情形 $w_z=0$。因此总有
+\[
+C_zm_z-D_zr_z\le\beta m_z+A\eta r_z+
+\frac A z\big(uB'+F(h_{24})\big)+\frac{w_z}z(K_dd+K_rr_*). \tag{12}
+\]
+设 $p_i$ 为第 $i$ 个素数，$N_0=10^8$。对 $p<p_{N_0}$，附录 A 将 (11) 分配到有限网格，再用 (12)。记保留部分中 $AB'/z,AF(h_{24})/z,w_z/z$ 的加权和上界依次为 $T_0,T_1,W$，超出网格部分的上界为 $E$。第 6 节把其余所有层的并集测度之和估为 $E_\infty$。核验得
+\[
+\begin{aligned}
+T_0&<0.017128,\qquad W<0.003349,\\
+T_1&<0.000000017,\qquad E<0.000000024,\qquad E_\infty<0.000001672.
+\end{aligned}
+\]
+令 $R_1=R-R_3-r_*$。所有 $z>1$ 对应的类盖住 $U$，故 $\sum m_z=u+R_1$，$\sum r_z\le R_1$。各段保持旧边缘，最终测度的总质量仍为 $u$。由全覆盖及 (12)，令 $H=1-\beta-T_0$，得
+\[
+Hu\le(\beta+A\eta)R_1+K_dWd+K_rWr_*+T_1+E+E_\infty. \tag{13}
+\]
+\section{无穷尾与定理 2 的证明}
+
+对 $i\ge N_0$，按最大素因子 $p_i$ 分层，采用 [1，第 2 节] 的扭曲法。固定旧点，若本层所盖部分占新坐标的比例为 $\lambda$，赋予该部分条件质量 $(2\lambda-1)_+\le\lambda^2$，余量给补集，各自内部均匀。条件密度至多为二。因覆盖有限，实际改变测度的层数有限。为使估计与覆盖无关，以下将各层的上界求和至无穷。
+
+用本层各类的条件概率之和控制 $\lambda$，再展开平方。两类在旧坐标上的交集概率至多为旧模数最小公倍数的倒数乘各受限坐标的密度上界。对重抽样段用引理 4，对后续扭曲段每轴乘二。固定旧素数 $q$，两个指数最大值为 $j$ 时有 $2j+1$ 种有序对。故令
+\[
+J(q)=\sum_{j\ge1}\frac{2j+1}{q^j}=\frac{3q-1}{(q-1)^2},
+\]
+则本层测度至多为
+\[
+\frac1{(p_i-1)^2}
+\prod_{q<p_{N_0}}(1+(1+x_q)J(q))
+\prod_{p_{N_0}\le q<p_i}(1+2J(q)).
+\]
+这里 $q\le7$ 时 $x_q=0$。新坐标的两个正指数均已从一求至无穷。由 $1+J(q)=(1-q^{-2})(1-1/q)^{-3}$，首积至多为 $0.61\cdot38.6^3 B_*$，其中 $B_*$ 为各方案 $\prod_{7<q<p_{N_0}}(1+x_qJ(q))$ 的最大值的上界。其中 $0.61$ 由乘至 $1000$ 的 $1-q^{-2}$ 得到。
+
+由 [1，式 (22)、(23)] 所引 Rosser–Schoenfeld 估计，记 $A_y=\prod_{p\le y}p/(p-1)$，有
+\[
+\begin{aligned}
+\log p_{N_0}&<21.5,\qquad A_{p_{N_0-1}}<38.6,\\
+p_i-1&>iT_i,\qquad T_i=T+\log(i/N_0),\quad T=19.82.
+\end{aligned}
+\]
+事实上 $18.42<\log N_0<18.43$，$2.91<\log\log N_0<2.92$，对 $i\ge N_0$，将这两式代入 $i(\log i+\log\log i-1.5)<p_i<i(\log i+\log\log i)$ 及 $e^\gamma(\log p+1/(2\log p))$ 即得。又 $1+2J(q)\le(1+1/(q-1))^6$，且
+\[
+\sum_{N_0\le j<i}\frac1{jT_j}\le\frac1{N_0T}+\log(T_i/T).
+\]
+故后积至多为 $(T_i/T)^6/(1-6/(N_0T))$。对递减函数 $i^{-2}(T_i/T)^4$ 用首项加积分，令 $s=\log(i/N_0)$ 展开四次式，得
+\[
+E_\infty=
+\frac{0.61\cdot38.6^3B_*}{(1-6/(N_0T))N_0T^2}
+\left(\frac1{N_0}+\sum_{j=0}^4\frac{4!}{(4-j)!T^j}\right).
+\]
+最后，用附录 A 未取小数近似的有理数核验
+\[
+\begin{aligned}
+H&>K_dW,\qquad (T_1+E+E_\infty)/H<0.00002349,\\
+6+K_rW/H&<12.354<(\beta+A\eta)/H<12.488195.
+\end{aligned}
+\]
+在 (13) 两边除以 $H$，用 $d\ge0$ 及 $u-d=\Delta/8-6r_*$，即得
+\[
+\Delta/8<12.488195(R_1+r_*)+0.00002349.
+\]
+这就证明了定理 2。\hfill$\square$
+
+\Needspace{6\baselineskip}
+\section*{附录 A　参数与复算}
+\addcontentsline{toc}{section}{附录 A　参数与复算}
+
+从仓库根目录运行
+
+\begin{verbatim}
+python -B verifier/checks/verify_density_lower_bound.py
+\end{verbatim}
+
+\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_density_lower_bound.py}{核验程序}只用 Python 标准库，全部输入已写在文件中。判定只用整数和有理数，浮点数仅用于显示。以下说明有限计算如何包含任意素数幂和全部尾项。
+
+\Needspace{6\baselineskip}
+\subsection*{A.1　重抽样参数}
+\addcontentsline{toc}{subsection}{A.1　重抽样参数}
+
+程序 \texttt{plans} 每行依次给出方案权重乘 $10^8$、处理顺序、按素数升序排列的 $10^7g_p$。程序检查十五个权重均为正且和为一。对前八个素数的每个非空子集，按各方案中最后处理的素数确定 (11) 的 $g,a,w'$。支集为 $I$ 的所有正指数合计给出 $\prod_{p\in I}1/(p-1)$。
+
+接着四段 $(l,h]$ 按 $f$ 的不同素因子数取 $g_f$。只有一个素因子 $p$ 时，以 $\lfloor\sqrt{lh}\rfloor$ 为分界，等号归入左侧。
+\[
+\begin{array}{c|rrrr}
+(l,h]&1_{\rm low}&1_{\rm high}&2&\ge3\\ \hline
+(37,80]&2&2.1&2.51&3.54\\
+(80,218]&3.97&4.55&4.76&5.76\\
+(218,753]&9.34&11.33&11.04&13.16\\
+(753,4001]&29.19&39.14&32.64&37.93
+\end{array}
+\]
+记该行所取单素数值为 $g_p$，末两项为 $g_2,g_3$，$b_q=(1+x_q)/(q-1)$。将 (10) 按其余素因子的个数展开，左端为
+\[
+b_p\left(g_p+(g_2-g_3)\sum_{q\ne p}b_q+
+g_3\left(\prod_{q\ne p}(1+b_q)-1\right)\right).
+\]
+程序从零开始用上式迭代十三次，再各加 $10^{-10}$，逐项验证所得 $x_p$ 满足 (10)。因 $g_2-g_3\le0$，和向下舍入，积向上舍入。
+
+最后三段取常数 $g$ 及 $x_p=c'/(p-c')$。
+\[
+\begin{array}{c|rr}
+p&g&c'\\ \hline
+4001<p\le24007&110&134.08\\
+24007<p\le10^5&480&549\\
+10^5<p<p_{N_0}&2400&4800
+\end{array}
+\]
+此时只需 $g\prod_q(1+b_q)\le c'$，因为 $b_p/(1+b_p)=(1+x_p)/(p+x_p)$。末段用 $x_p<5100/p$ 及 $\sum_{n>10^5}n^{-2}\le10^{-5}$，得
+\[
+2400\prod_q(1+b_q)
+\le\frac{2400\cdot38.6}{A_{10^5}(1-5100/10^5)}<4800.
+\]
+\Needspace{6\baselineskip}
+\subsection*{A.2　网格求和}
+\addcontentsline{toc}{subsection}{A.2　网格求和}
+
+令 $\alpha=2.2/A,t_0=A/Q,\sigma=(1-\alpha t_0)/(1-t_0)$。在 $B_0$ 中把 $F(0)+F(1)$ 换成
+\[
+\alpha F(0)+(\sigma-\alpha)F(t_0)+(2-\sigma)F(1)
+\]
+即得 $B'$。按 $e/L$ 与 $0,t_0,1$ 的大小关系分别展开即可验证。三个系数均为正。程序 \texttt{correction} 计算替换后的增量。用同一组网格值计算这一增量，再除以 $-A(1-\alpha)$，便得到含外因子 $A/z$ 的求和中对应的 $w_z/z$ 之和。
+
+前八步直接枚举支集，把 $C_z$ 向上、$D_z$ 向下舍入。以后各段，先把 (11) 写成
+\[
+w'\big(v'(m_z-r_z)+r_z-H_gm_z/a\big).
+\]
+此式对每个权重因子分别仿射且单调不减。取 $b=1+1/4000$。对前八个素数的平均支集权重及 $37<p\le4001$ 的每个因子 $y=1+x_p$，若 $b^{k-1}<y\le b^k$，用
+\[
+P_y(t)=(1-\lambda)t^{k-1}+\lambda t^k,\qquad
+\lambda=\frac{y-b^{k-1}}{b^k-b^{k-1}}
+\]
+分配到相邻两点。$y=1$ 时取常数一。更大的素数直接取 $t^k$。先分配上述线性式，再在各点用 (12)，无需假定 $w_z$ 是凸函数。
+
+本段按 $\prod_p(1+P_{1+x_p}(t)/(p-1))$ 展开。需要分档时，另算选一个、两个素数的系数，再从总积中减去常数和这两项的下界。旧段和本段各保留到 $2700$ 次，分别代入 $v',w'$。对 $t\in\{h_0,\ldots,h_{24},t_0\}$，取正部前的表达式为
+\[
+e-tL=w'\left(1-H_g/a+(v'-1)(1-t/A)
+              -t(1-\min(1,g))/A\right)-\beta-t\eta .
+\]
+固定 $v'$ 后，它只可能在 $w'$ 的某个末段为正，该段也可能为空。程序 \texttt{cost} 按正部开始非零的位置累加，\texttt{multiply} 用每项 $192$ 位的整数乘法作卷积，并检查不会进位。固定精度的分母为 $10^{22}$，权重向上取，$H_g/a$ 向下取，非负附加项的系数向上取。基础项 $\beta m_z+A\eta r_z$ 按原分配比例合计至多一次。
+
+末段由 $\log(38.6/A_{10^5})<0.649$ 得 $\sum_{10^5<p<p_{N_0}}1/(p-1)<0.65$。筛至 $3200000$，按次数 $k$ 合计 $1/(p-1)$，余下之和以 $0.65$ 减去已筛部分的下界，归到最后一个已筛素数的次数。因 $x_p$ 递减，这只会增大权重。记各次所得上界为 $z_k$。将余下素数这样归类后，用指数级数逐项控制乘积。
+\[
+\exp\left(\sum_kz_kt^k\right)=\sum_{i\ge0}e_it^i,\qquad
+e_0=1,\quad ie_i=\sum_{k\le i}kz_ke_{i-k}.
+\]
+\Needspace{30\baselineskip}
+\subsection*{A.3　超出网格的部分}
+\addcontentsline{toc}{subsection}{A.3　超出网格的部分}
+
+若旧段或本段次数超过 $2700$，则总权重 $Y>b^{2700}>1.95$。用 $Y\le Y^{50}/1.95^{49}$，按每个模数至多出现一次求和。将所有素数的欧拉积提出后，各素数出现的概率为 $1/p$，故
+\[
+E\le\frac{38.6}{1.95^{49}}\mathbb E Y^{50}.
+\]
+前八个素数按支集直接求矩，取平均权重的上界乘 $b$。以后至 $10^5$，每个因子取上端点，至多为 $1+x_p+0.00028$，矩的相应因子至多为 $1+((1+x_p+0.00028)^{50}-1)/p$。末段核得 $\sum_kz_k(b^{50k}-1)<2$，故相应因子小于 $\exp(2)<8$。
+
+第 6 节的 $B_*$ 在前八步对方案取最大值，其后逐素数相乘。末段由 $J(p)\le4/p$ 得相应因子至多为 $(1-4\cdot5100/10^5)^{-1}$。程序以指数级数前一百项之和作下界，再加第 101 项的两倍作上界，所用自变量均在 $[0,21.5]$ 内。
+
+输出的 \texttt{price} 与 \texttt{miss} 分别对应 $(\beta+A\eta)/H$ 和 $(T_1+E+E_\infty)/H$。末行 \texttt{gap} 是定理 1 中超过一的部分，约为 $0.00250048225544$。
+
+\Needspace{10\baselineskip}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Michael Filaseta and Alexandros Kalogirou. \biblink{https://arxiv.org/abs/2407.15280v1}{Covering systems with the sum of the reciprocals of the moduli close to 1}. arXiv:2407.15280v1 (2024).
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25119897}{An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6}. Zenodo, 2026.
+\item Robin A. Moser and Gábor Tardos. \biblink{https://arxiv.org/abs/0903.0544}{A constructive proof of the general Lovász Local Lemma}. arXiv:0903.0544 (2009).
+\end{enumerate}
+
+\end{document}

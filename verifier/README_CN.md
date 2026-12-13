@@ -83,6 +83,14 @@ python -B verifier/checks/minimum_modulus_6/verify_density_six_partial.py
 python -B verifier/checks/minimum_modulus_6/verify_density_six_concentrated.py
 ~~~
 
+## 最小模数为 6 的覆盖系统密度下界
+
+从仓库根目录运行以下命令，保留 Python 断言。[核验程序](checks/verify_density_lower_bound.py) 使用标准库中的整数与有理数运算，核对[论文附录 A](../papers/minimum-modulus-6-density-lower-bound/minimum-modulus-6-density-lower-bound.pdf#page=18) 的重抽样参数、网格求和与无穷尾上界。末行 `gap` 约为 $0.00250048225544$，对应定理 1 的下界超过 $1$ 的部分。
+
+~~~sh
+python -B verifier/checks/verify_density_lower_bound.py
+~~~
+
 ## 最小模数构造表
 
 程序直接读取论文源码 `papers/minimum-modulus-48/minimum-modulus-48.tex` 中的附录 A。从仓库根目录运行 `python -B verifier/checks/read_construction_tables.py`。需要支持 C++23 的 G++。程序逐块比较 中英文 TeX 表格的读取结果与随仓库提供的三份有序树表达式。此项比较核验的是转录一致性。

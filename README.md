@@ -44,6 +44,11 @@ We studied this gap problem and obtained both bounds after the September 6, 2026
 The sum of reciprocal moduli $\rho(\mathcal C)=\sum_i 1/m_i$ is the average covering multiplicity over one period. We construct a finite distinct covering system of the integers with minimum modulus exactly $6$ and $\rho(\mathcal C)<1.030933078776$.
 The archived manuscript records the value $4979/4800$. After the archive we refined Jiachen Bi’s six-exit construction by redistributing overlap and reusing auxiliary primes at different depths.
 
+**[A Lower Bound on the Density Sum of Covering Systems with Minimum Modulus 6](papers/minimum-modulus-6-density-lower-bound/README.md)**
+
+Let $\rho(6)$ be the infimum of the density sums of finite distinct covering systems of the integers with minimum modulus exactly $6$. We prove $\rho(6)>1.00250048$. The same uniform bound holds whenever the minimum modulus is at least $5$.
+This lower bound was obtained on 13 December 2026, after the archive.
+
 **[Indecomposable Multiple Covering Systems with Distinct Moduli](papers/indecomposable-multiple-coverings/README.md)**
 
 A small set of completion classes serves several recursive layers at once. This gives finite double and triple covers of the integers with distinct moduli, each of which cannot be partitioned into two covers.  
