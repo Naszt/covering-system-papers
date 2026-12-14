@@ -69,6 +69,20 @@ For prime powers $q\ge9$, there is no finite cover of $\mathbb F_q[x]$ with dist
 The archived manuscript excludes $q\ge13$ using pure-power preprocessing, a local lemma and distortion estimates. The September 7–8 proof for $q=11$ splits the contribution according to total degree in linear factors and bounds the total cost strictly below $0.972$.  
 The December 12 proof for $q=9$ uses first-digit overlaps and gives $J\le0.999683492425$ with all powers allowed. Together with the constructions, this leaves $q=7,8$ open in this series.
 
+**[Covering Multiplicity over Polynomial Rings over Finite Fields](papers/polynomial-ring-multiplicity/README.md)**
+
+Let $r_q$ be the largest $r$ for which a finite family of residue classes with distinct monic nonconstant moduli covers every polynomial in $\mathbb F_q[x]$ at least $r$ times.
+
+$$
+\begin{array}{c|rrrrrr}
+q&2&3&4&5&7&8\\ \hline
+\mathrm{Lower}&6&3&2&1&0&0\\
+\mathrm{Upper}&11&5&3&2&1&1
+\end{array}
+$$
+
+For $q=7,8$, the existence of a cover remains open.
+
 **Cyclotomic rings**
 
 **[Classification of Covering Systems in Cyclotomic and Maximal Real Cyclotomic Integer Rings](papers/cyclotomic-coverings/README.md)**

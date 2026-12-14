@@ -52,6 +52,16 @@ python -B verifier/checks/verify_degree_credits.py
 
 第一条读取已随仓库提供的出口表，核对三至五元域的基本有限构造。中间三条分别针对二元域次数七、次数八及三元域次数三。最后三条分别复算 $q\ge13$、$q=11$ 和 $q=9$ 的严格上界。九元域的完整复算需要支持有符号 128 位整数的 GNU C++17。[固定区间证书](examples/q11_certificate.json)
 
+### 有限域上多项式环的覆盖重数
+
+[论文附录 A](../papers/polynomial-ring-multiplicity/polynomial-ring-multiplicity.pdf#page=22) 给出箭头展开和数值界的计算方法。从仓库根目录运行以下命令，依次核验有限构造、逐轴期望上界和五元域的三重排除。使用 Python 3.10 或以上版本，第三条还需支持有符号 128 位整数的 C++17 编译器 g++。
+
+~~~sh
+python -B verifier/checks/polynomial_multiplicity/fq_multicover.py
+python -B verifier/checks/polynomial_multiplicity/verify_pointwise_multiplicity.py
+python -B verifier/checks/polynomial_multiplicity/verify_f5_three_exclusion.py
+~~~
+
 ## 分圆整数环
 
 从仓库根目录运行。前一条核对正面构造，后四条复算一般分圆环、一般最大实子域及两个小环的排除。第三条需要支持 C++17 的 G++，最后一条需要 NumPy、Numba、mpmath。

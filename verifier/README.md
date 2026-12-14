@@ -44,6 +44,16 @@ python -B verifier/checks/f3_five_joint.py
 python -B verifier/checks/verify_degree_credits.py
 ~~~
 
+### Covering multiplicity over polynomial rings
+
+[Appendix A](../papers/polynomial-ring-multiplicity/polynomial-ring-multiplicity.pdf#page=10) describes the finite expansion and the numerical bounds. Run these commands from the repository root to check the finite constructions, the expectation bounds and the exclusion of three-fold covers for $q=5$, respectively. Use Python 3.10 or later. The third command also requires g++ with C++17 and signed 128-bit integer support.
+
+~~~sh
+python -B verifier/checks/polynomial_multiplicity/fq_multicover.py
+python -B verifier/checks/polynomial_multiplicity/verify_pointwise_multiplicity.py
+python -B verifier/checks/polynomial_multiplicity/verify_f5_three_exclusion.py
+~~~
+
 ## Cyclotomic integer rings
 
 Run from the repository root. The first command checks the positive constructions. The remaining commands check the exclusion bounds for cyclotomic rings and maximal real subfields, including the two small real cases separately. The third command requires G++ with C++17. The last requires NumPy, Numba and mpmath.

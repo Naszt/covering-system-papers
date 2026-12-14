@@ -1,0 +1,1116 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\predisplaypenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+
+\hypersetup{pdftitle={Covering Multiplicity over Polynomial Rings over Finite Fields / 有限域上多项式环的覆盖重数},pdfauthor={Chunyin Zhao},pdfsubject={Covering multiplicity over finite fields, DOI: 10.5281/zenodo.25176611},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25176611}{doi:10.5281/zenodo.25176611}}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao}
+\date{\small\paperdoi}
+\title{Covering Multiplicity over Polynomial Rings\\over Finite Fields}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+\begin{abstract}
+We construct finite covering systems with distinct moduli of multiplicities six, three and two over $\mathbb F_2[x],\mathbb F_3[x]$ and $\mathbb F_4[x]$, respectively. Excluding the unit modulus, we bound the covering multiplicity over fields of orders $2,3,4,5,7,8$ by $11,5,3,2,1,1$, respectively. Over $\mathbb F_5[x]$, overlaps forced by moduli that split into linear factors rule out a three-fold cover.
+
+Verification code is available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, finite fields, polynomial rings, covering multiplicity, distortion method.
+
+\section{Introduction}
+
+Let $\mathcal C$ be a finite family of residue classes $a_i+f_i\mathbb F_q[x]$ in $\mathbb F_q[x]$. The moduli $f_i$ are distinct monic nonconstant polynomials. Equal degrees and arbitrary powers of irreducible factors are allowed. Write
+\[
+w_{\mathcal C}(x_0)=\#\{i:f_i\mid x_0-a_i\},\qquad
+r_q=\sup_{\mathcal C}\min_{x_0\in\mathbb F_q[x]}w_{\mathcal C}(x_0).
+\]
+An $m$-fold cover covers every polynomial at least $m$ times. We do not require a partition into $m$ covers. The empty family gives multiplicity zero. Allowing the unit modulus once increases each $r_q$ by exactly one.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Theorem 1.} The pointwise covering multiplicities satisfy
+\[
+\begin{aligned}
+6\le r_2\le11,\qquad &3\le r_3\le5,\qquad 2\le r_4\le3,\\
+1\le r_5\le2,\qquad &r_7\le1,\qquad r_8\le1.
+\end{aligned}
+\]
+For a cover over $\mathbb F_5[x]$ see [1, Section 4.2]. For $q\ge9$ we have $r_q=0$ by [2]. For $q=7,8$ the existence of a cover remains open. If covers exist over either ring, any two must share a modulus, since otherwise their union would be a two-fold cover.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{We follow the conventions of [3, Sections 2--4].} For the labelled branching spectrum $P$ of the monic irreducibles, $r_q=r_P(1)$. Each irreducible of degree $e$ gives a separate axis of arity $q^e$. A prefix of length $h$ specifies a class modulo its $h$th power. The Chinese remainder theorem combines the prefixes. Over the binary field the linear axes are $2,{}^*2$ and the unique quadratic axis is $4$. The expression $1$ fills the current node and uses the unit modulus only when used alone at the root.
+
+Section 2 gives the arrow constructions. Section 3 distorts the measure one axis at a time in order of degree to bound the expected hit count. Sections 4 and 5 retain the actual hit count on the linear axes to exclude a three-fold cover over the field of order five.
+
+\section{Finite multiple covers}
+
+On an axis of arity $N$ the digit $N-1$ continues the recursion. The arrow $P_l^\uparrow$ selects the first exit at digit $l$, and $P^\uparrow(B_0,\ldots,B_{N-2})$ places $B_l$ on that exit. For example,
+\[
+4_0^\uparrow8_4^\uparrow=\sum_{h,k\ge0}4_{3^h0}\,8_{7^k4}.
+\]
+Here $3^h$ and $7^k$ in subscripts denote strings of repeated digits. The terms have moduli $4^{h+1}8^{k+1}$, where the labels denote the respective irreducibles. Expanding the arrows over their nonrecursive branches gives products of single-exit arrows on distinct axes. Distinct supports suffice for distinct moduli. To count hits, read only the first nonrecursive digit on each axis. Subscripts $10,\ldots,14$ on a $16$-ary arrow denote single digits. For now we consider points that leave every recursive branch after finitely many steps. They form a set of measure one.
+
+Each example allows every proper modulus on the axes used and exhibits an unused modulus. The self-completion theorem [3, Theorem 2] and its multiplicity corollary then give a finite pointwise multiple cover on the original axes. Appendix A counts the classes in a separate construction using one extra axis.
+
+\subsection{A six-fold cover over the binary field}
+
+Start with
+\[
+2^\uparrow+{}^*2^\uparrow+2^\uparrow{}^*2^\uparrow
+\]
+for three hits. In subsequent groups of four use the respective factors
+\[
+(A_0,A_1,A_2,A_3)=(1,2^\uparrow,{}^*2^\uparrow,2^\uparrow{}^*2^\uparrow).
+\]
+First add
+\[
+\begin{aligned}
+&4^\uparrow(A_0+A_1,A_2,A_3)\\
+&{}+8^\uparrow(A_0,A_1,A_2,A_3,0,0,0)
++{}^*8^\uparrow(A_0,A_1,A_2,A_3,0,0,0)\\
+&{}+4^\uparrow(8_4^\uparrow A_0,8_4^\uparrow A_1+8_5^\uparrow A_2,8_4^\uparrow A_3)\\
+&{}+4^\uparrow(0,{}^*8_4^\uparrow A_0+{}^*8_5^\uparrow A_1,
+{}^*8_4^\uparrow A_2+{}^*8_5^\uparrow A_3)\\
+&{}+8_5^\uparrow({}^*8_5^\uparrow A_0+{}^*8_6^\uparrow A_1)
++8_6^\uparrow({}^*8_5^\uparrow A_2+{}^*8_6^\uparrow A_3)\\
+&{}+4_0^\uparrow(8_5^\uparrow A_0+8_6^\uparrow A_1){}^*8_4^\uparrow .
+\end{aligned}
+\]
+Within $4_0^\uparrow$ the first line gives two hits. If both octary branches lie in $4,5,6$, the third line supplies the missing hit when the first axis takes $4$. The last line does so when only the second takes $4$, and the penultimate line covers the other cases. Adding the contributions leaves exactly the following cells one hit short.
+\[
+\begin{array}{c|cc}
+4&8&{}^*8\\ \hline
+1,2&0,\ldots,4&6\\
+1,2&6&0,\ldots,4,6\\
+2&5&0,\ldots,4,6
+\end{array}
+\]
+Use three axes of arity $16$ to supply the missing hit. Use the same expression twice, with the two choices
+\[
+(P,Q,R,S)=(16,{}^*16,8,{}^*8),\quad
+({}^*16,{}^{**}16,{}^*8,8).
+\]
+For $0\le j<4$ define twelve inputs by
+\[
+B_j=A_j,\quad B_{4+j}=R_6^\uparrow A_j,\quad
+B_{8+j}=(4_1^\uparrow+4_2^\uparrow R_6^\uparrow)A_j.
+\]
+Copy the earlier inputs as in [3, Section 4.5], adding the following expression each time.
+\[
+\begin{aligned}
+P^\uparrow\Big(&B_0,\ldots,B_{11},\\
+&S^\uparrow(B_0,\ldots,B_6),\\
+&S^\uparrow(B_7,\ldots,B_{11},0,0),\\
+&Q^\uparrow(0,0,0,0,B_0,\ldots,B_{10})\Big).
+\end{aligned}
+\]
+Finally add
+\[
+\begin{aligned}
+&{}^{**}16^\uparrow(C_0,\ldots,C_{14})\\
+&{}+16_{13}^\uparrow{}^*16_{13}^\uparrow
+{}^{**}16^\uparrow(D_0,\ldots,D_{14}),
+\end{aligned}
+\]
+For $C$ and $D$ take the first fifteen entries of the respective rows below, running $j$ from $0$ to $3$ within each cell.
+\[
+\begin{array}{c|cccc}
+C&A_j&4_2^\uparrow A_j&8_5^\uparrow A_j&4_2^\uparrow8_5^\uparrow A_j\\
+D&A_j&8_6^\uparrow A_j&{}^*8_6^\uparrow A_j&8_6^\uparrow{}^*8_6^\uparrow A_j
+\end{array}
+\]
+The three rows of the table contain $10+12+6=28$ cells. The last deficient case is covered by $C$. In either of the first two cases at least one octary axis takes branch $6$. With this axis as $R$, all twelve inputs hit. Branch $14$ of $P$ misses only the first four branches of $Q$, covered by the first four entries of the next $16$-ary arrow. Branch $13$ misses only branches $5,6$ of $S$, of which only $6$ is possible in the table. Interchange the octary axes and repeat the argument. Only the case where $16,{}^*16$ both take branch $13$ remains, and $D$ covers it.
+
+Terms with the same support after removing the two binary axes have distinct factors $A_j$. No term uses just the first and third axes of arity $16$, so $16\,{}^{**}16$ is available for self-completion.
+
+\subsection{A three-fold cover over the ternary field}
+
+Start with
+\[
+\begin{aligned}
+&3_0^\uparrow+{}^*3_0^\uparrow+{}^{**}3_0^\uparrow\\
+&{}+3_1^\uparrow{}^*3_1^\uparrow
++{}^*3_1^\uparrow{}^{**}3_1^\uparrow
++3_0^\uparrow{}^{**}3_1^\uparrow
++3_1^\uparrow{}^*3_0^\uparrow{}^{**}3_1^\uparrow .
+\end{aligned}
+\]
+In the order $3,{}^*3,{}^{**}3$ precisely the five points $010,100,101,110,111$ lack one hit. Put
+\[
+\begin{aligned}
+A_0&=1,\\
+A_1&=3_1^\uparrow+3_0^\uparrow{}^*3_1^\uparrow{}^{**}3_0^\uparrow,\\
+A_2&={}^*3_1^\uparrow+3_1^\uparrow{}^*3_0^\uparrow,\\
+A_3&={}^{**}3_0^\uparrow+3_1^\uparrow{}^{**}3_1^\uparrow,\\
+A_4&={}^*3_1^\uparrow{}^{**}3_0^\uparrow.
+\end{aligned}
+\]
+Each of the first four expressions covers all five points. The fifth covers $010,110$. For each $P$ in $9,{}^*9,{}^{**}9$ use
+\[
+P^\uparrow(A_0,A_1,A_2,A_3,A_4,0,0,0).
+\]
+Next add
+\[
+\begin{aligned}
+\sum_{i,j=0}^1\Big(&9_{4+i}^\uparrow{}^*9_{4+j}^\uparrow
++9_{6+i}^\uparrow{}^{**}9_{4+j}^\uparrow\\
+&{}+{}^*9_{6+i}^\uparrow{}^{**}9_{6+j}^\uparrow
++9_5^\uparrow{}^*9_{6+i}^\uparrow{}^{**}9_{4+j}^\uparrow\Big)A_{2i+j}.
+\end{aligned}
+\]
+Put $L=\{4,5\},R=\{6,7\}$. The first three terms leave only $L\times R\times L$ and $R\times L\times R$. For $010,110$ the first box is filled by $9_4^\uparrow A_4$ and the last term. For the other three points keep both boxes, giving at most $2+3\cdot2=8$ boxes to cover.
+
+Assign a different $27$-ary axis to each box. For $010$, for instance, list
+\[
+1,\quad 3_0^\uparrow,\quad {}^*3_1^\uparrow,\quad
+3_0^\uparrow{}^*3_1^\uparrow
+\]
+followed by the same four terms multiplied by ${}^{**}3_0^\uparrow$. For other points change only the subscripts. Copy the list on each of the three $9$-ary axes in turn. If the two branches on this axis are $l,l+1$, pair consecutive entries from the beginning. Keep each pair $B,C$ in place and append
+\[
+P_l^\uparrow B+P_{l+1}^\uparrow C.
+\]
+Append in the original order. The list sizes are $8,12,18,27$. Each entry covers the required box. Place the first twenty-six entries on the nonrecursive branches of the $27$-ary arrow. At each step the new axis distinguishes new terms from old ones, while the original supports distinguish terms within the new group. No term uses two cubic axes, so $27\,{}^*27$ is available for self-completion.
+
+\subsection{A two-fold cover over the field of order four}
+
+Start with
+\[
+\begin{aligned}
+&4_0^\uparrow+{}^*4_0^\uparrow+{}^{**}4_0^\uparrow+{}^{***}4_0^\uparrow\\
+&{}+4_1^\uparrow{}^*4_1^\uparrow+4_1^\uparrow{}^{**}4_1^\uparrow+4_2^\uparrow{}^{***}4_1^\uparrow\\
+&{}+{}^*4_1^\uparrow{}^{**}4_1^\uparrow+{}^*4_2^\uparrow{}^{***}4_1^\uparrow+{}^{**}4_2^\uparrow{}^{***}4_2^\uparrow\\
+&{}+{}^*4_1^\uparrow{}^{**}4_2^\uparrow{}^{***}4_1^\uparrow
++4_2^\uparrow{}^{**}4_1^\uparrow{}^{***}4_2^\uparrow\\
+&{}+4_2^\uparrow{}^*4_2^\uparrow{}^{***}4_2^\uparrow
++4_1^\uparrow{}^*4_2^\uparrow{}^{**}4_2^\uparrow\\
+&{}+4_2^\uparrow{}^*4_1^\uparrow{}^{**}4_0^\uparrow{}^{***}4_2^\uparrow .
+\end{aligned}
+\]
+Read the four branches in order of increasing numbers of stars. Of the $81$ points, $73$ already have at least two hits. Each of the remaining eight needs one more hit. Use six $16$-ary axes to treat the following singletons and pairs in order.
+\[
+1021,\quad1202,\quad2122,\quad2210,\quad
+\{0212,1212\},\quad\{2120,2220\}.
+\]
+For $1021$ take all proper subproducts of $4_1^\uparrow{}^*4_0^\uparrow{}^{**}4_2^\uparrow{}^{***}4_1^\uparrow$, including the empty product $1$. Order them by number of factors and then lexicographically by axis. Place these fifteen terms in $16^\uparrow$ in order. Treat the other three singletons similarly.
+
+For the first pair take the eight subproducts on the last three axes, denoted in order by $A_0,\ldots,A_7$. Keep them and append
+\[
+4_0^\uparrow A_{2j}+4_1^\uparrow A_{2j+1},\qquad 0\le j<4.
+\]
+For the second pair use the first, third and fourth axes instead and append
+\[
+{}^*4_1^\uparrow A_{2j}+{}^*4_2^\uparrow A_{2j+1},\qquad 0\le j<4.
+\]
+Each list now has twelve entries. Obtain the remaining three by forming arrows on three of the first four $16$-ary axes. Each cell below lists the branches of the singleton arrow that already cover the pair using just its three fixed coordinates. A blank means that the axis is not used.
+\[
+\begin{array}{c|cccc}
+&16&{}^*16&{}^{**}16&{}^{***}16\\ \hline
+0212,1212&&0,2,4,9&0,4&0,2,3,8\\
+2120,2220&0,3&&0,1,3,6&0,1,4,7
+\end{array}
+\]
+Label the first twelve entries $A_0,\ldots,A_{11}$. Use the two axes with four listed branches in axis order, then the axis with two listed branches. Each time insert $0$ on the listed branches, copy the existing inputs in order onto the other branches and append the resulting arrow. For example, the thirteenth entry for the first pair is
+\[
+{}^*16^\uparrow(0,A_0,0,A_1,0,A_2,A_3,A_4,A_5,0,A_6,A_7,A_8,A_9,A_{10}).
+\]
+If all earlier singleton arrows miss, none of the listed branches can occur, so each new entry covers the pair in this case. Place the fifteen entries in order on the $16$-ary arrow for that pair. Each copying step adds a previously unused axis to the list, and the two outer arrows have distinct labels. No term uses only the first two $16$-ary axes, leaving $16\,{}^*16$ for self-completion.
+
+\subsection{A cover over the field of order five}
+
+Use the construction of [1, Section 4.2]. On the first four linear axes take
+\[
+\begin{aligned}
+&5_0^\uparrow+{}^*5_0^\uparrow+5_1^\uparrow{}^*5_1^\uparrow\\
+&{}+{}^{**}5^\uparrow(1,5_2^\uparrow,{}^*5_2^\uparrow+5_2^\uparrow{}^*5_1^\uparrow,0)\\
+&{}+{}^{***}5^\uparrow\Big(1,5_3^\uparrow,{}^*5_2^\uparrow+5_2^\uparrow{}^*5_1^\uparrow,\\
+&\qquad{}^{**}5_3^\uparrow+5_3^\uparrow{}^{**}5_1^\uparrow
++{}^*5_3^\uparrow{}^{**}5_2^\uparrow+5_3^\uparrow{}^*5_1^\uparrow{}^{**}5_2^\uparrow\Big).
+\end{aligned}
+\]
+Add the arrow $P^\uparrow(1,A_1,A_2,A_3)$ on the fifth linear axis, where $P={}^{****}5$ and
+\[
+\begin{aligned}
+A_1={}&5_1^\uparrow+5_2^\uparrow{}^{**}5_3^\uparrow
++{}^*5_3^\uparrow{}^{**}5_2^\uparrow+5_3^\uparrow{}^{***}5_2^\uparrow,\\
+A_2={}&{}^{***}5_1^\uparrow+5_1^\uparrow{}^{**}5_1^\uparrow{}^{***}5_3^\uparrow
++{}^*5_3^\uparrow{}^{***}5_2^\uparrow+5_3^\uparrow{}^*5_1^\uparrow{}^{***}5_2^\uparrow,\\
+A_3={}&5_1^\uparrow{}^*5_2^\uparrow{}^{**}5_1^\uparrow
++{}^{**}5_3^\uparrow+{}^*5_3^\uparrow\\
+&{}+{}^*5_1^\uparrow{}^{**}5_1^\uparrow{}^{***}5_2^\uparrow
++5_3^\uparrow{}^*5_1^\uparrow{}^{**}5_2^\uparrow{}^{***}5_2^\uparrow.
+\end{aligned}
+\]
+The first four axes leave $22$ branch vectors, all covered by each of $A_1,A_2,A_3$. The $29$ supports are distinct. The only missing nonempty supports are the triples of axes $1,2,5$ and $3,4,5$. Use $5\,{}^*5\,{}^{****}5$ for self-completion.
+
+The supply of irreducibles in each example follows from $q^e=\sum_{j\mid e}jI_q(j)$, where $I_q(j)$ counts monic irreducibles of degree $j$.
+
+\section{Expected number of hits}
+
+Order the axes by increasing degree, breaking ties arbitrarily but consistently. Assign each class to the last axis dividing its modulus. We can work modulo a common multiple and supply unused higher digits independently and uniformly.
+
+Fix the old coordinates. Let $N$ be the norm of the current axis and $Z$ the hit count in its layer. Under the uniform law on the new axis put $\alpha=\Pr(Z>0)$ and $a=\mathbb EZ$. Choose $0\le\delta<1$ with $c=(1-\delta)^{-1}\le N$, and set $g(t)=c(t-\delta)_+$. Give the hit set total probability $g(\alpha)$, keeping each part uniform internally. Subsequent layers preserve old marginals. Since $\alpha\le a$ and $g(t)/t$ is nondecreasing,
+\[
+\mathbb E_{\rm new}Z=a\,g(\alpha)/\alpha\le g(a).
+\]
+Take the value zero when $\alpha=0$. The new density relative to uniform measure is bounded by
+\[
+\kappa(a)=\frac1{1-\min(a,\delta)}\le c.
+\]
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Lemma 1.} For each old axis take an independent nonnegative integer $Y_i$ with $\Pr(Y_i\ge j)=c_iN_i^{-j}$ for $j\ge1$. Put $D=\prod_i(1+Y_i)$. The expected number of hits in the current layer under the distorted measure is at most
+\[
+\mathbb E g\left(\frac D{N-1}\right)
+=\frac c{N-1}\left(\mathbb ED-\mathbb E\min(D,\delta(N-1))\right). \tag{1}
+\]
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Proof.} On the old coordinates $a$ is a weighted sum of indicators of projected classes, with weight $N^{-e}$ for current exponent $e$. Starting with the last old axis, fix the preceding coordinates. A prefix of length $j$ has probability at most $c_iN_i^{-j}$. Replacing these events simultaneously by $\{Y_i\ge j\}$ can only increase the expectation of an increasing convex function of the sum.
+
+Indeed, first enlarge the marginal probabilities to their bounds. Among couplings maximizing the expectation choose one maximizing the second moment of the number of events occurring. If two incomparable hit sets have positive probability, transfer equal masses from them to their intersection and union. Convexity ensures that the expectation does not decrease, while the second moment strictly increases. Thus the events may be taken nested.
+
+Repeat in reverse order on the old axes. Distinctness of the moduli permits at most one contribution per exponent vector. After completing all vectors we have $D$ choices of old exponents and a factor $\sum_{e\ge1}N^{-e}=1/(N-1)$ on the current axis. \hfill$\square$
+
+Summation with the parameters in Appendix A gives
+\[
+\begin{array}{c|r|r}
+q&\mathbb E w\ \mathrm{(upper)}&r_q\ \mathrm{(upper)}\\ \hline
+2&11.889142543&11\\
+3&5.979434187&5\\
+4&3.995601198&3\\
+5&3.092253437&3\\
+7&1.919336077&1\\
+8&1.609607584&1
+\end{array}
+\]
+Since $\min w\le\mathbb Ew$ and the hit count is integral, this proves all the upper bounds of Theorem 1 except the one for $q=5$.
+
+\section{Conditional expectations over the field of order five}
+
+Take $q=5$. Call a modulus smooth if it splits into linear factors. Keep the five linear axes uniform, denote their values by $x$, and write $L(x)$ for the hit count of the smooth classes. Let $m$ be the sum of $5^{-\deg f}$ over all missing monic nonconstant smooth moduli $f$. Put $W_k=\mathbb E(L-k)_+$.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Lemma 2.} Under a single distorted measure there is an upper bound $F(x)$ on the conditional expected hit count from axes of degrees two through eight such that
+\[
+\begin{aligned}
+\mathbb E[w\mid x]&\le L(x)+F(x)+R(x),\\
+F(x)&\ge u=0.0029,\\
+\mathbb E[L+F+R]+m&\le3+J,\qquad J=0.030792,
+\end{aligned} \tag{2}
+\]
+where $R(x)$ is the actual conditional expected hit count from layers of degree at least nine.
+
+To see why the lower bound on $F$ matters, suppose that every point is covered at least three times. On $L<3$ we have $L+F+R\ge3$, while on $L\ge3$ we have $L+F+R\ge L+u$. Since $L$ is integral, $W_2-W_3=\Pr(L\ge3)$, and hence
+\[
+J\ge m+W_3+u\Pr(L\ge3)=m+(1-u)W_3+uW_2. \tag{3}
+\]
+The lower bound $u$ applies to the comparison function. Equation (3) holds even where no later layer hits.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Proof of Lemma 2.} We use the directionally convex comparison and two-branch recursion of Dai, Li, Li and Yi [4, Section 3]. We bound the current contribution by $g(a)$ from Section 3 and retain the dependence of the density bound $\kappa(a)$ on the current mean when estimating future layers.
+
+To define $F$, first truncate each axis of degree two through eight at a finite depth accommodating the original family. Fix $x$. Group rows whose largest irreducible factor degree is between two and eight by their nonzero exponent vectors on these axes. Include every vector within the truncation. In each component count the rows whose smooth part matches $x$. If the group has no row with smooth part $1$, add one to that component. Every component is then at least one and each smooth exponent vector still occurs at most once per group. This addition affects only the comparison.
+
+Work backwards from the zero function after the last axis. Write $p$ for the current norm. Group the nonnegative input vector by the current exponent $e$ and the remaining exponents. For zero remaining vector, sum the components with $e\ge1$ weighted by $p^{-e}$ to obtain an upper bound $a$ for the current mean. Denote the columns indexed by nonzero remaining vectors at each $e$ by $A_e$, including $A_0$. Put $S_k=\sum_{e=0}^k A_e$. For the next function $\Phi$ define
+\[
+B_p=\sum_{k\ge1}p^{-k}\big(\Phi(S_k)-\Phi(S_{k-1})\big),\quad
+K_r=\Phi(S_0)+rB_p .
+\]
+Set $A_e=0$ beyond the truncation depth. Use the following function at the current axis.
+\[
+g(a)+\max\{K_{\kappa(a)},\ K_c-(c-\kappa(a))/c\}.\tag{4}
+\]
+Here $K_r$ is the expectation of $\Phi(S_T)$ for $\Pr(T\ge k)=r/p^k$ when $k\ge1$. Each actual prefix of length $e$ has conditional probability at most $\kappa(a)/p^e$. For an increasing directionally convex function, replacing the indicators by nested events on one uniform variable can only increase the expectation. Indeed, enlarge the marginals to their bounds and maximize the expectation, then maximize the second moment of the hit count among maximizers. Equal masses on incomparable hit sets can be moved to their intersection and union. Directional convexity prevents any decrease of the expectation, and the second moment strictly increases. The first branch therefore dominates the actual conditional expectation. The second preserves directional convexity.
+
+Directional convexity means nonnegative mixed second differences along any two nonnegative vectors. The function $B_p$ is increasing in every column, by increasing differences for $A_0$ and summation by parts for the others. With $a$ fixed, both branches are positive kernels plus constants. The second minus the first is $(c-\kappa)(B_p-1/c)$, increasing in the columns, so taking the maximum preserves directional convexity. With columns fixed, the slope for $a<\delta$ is $\kappa^2\min(B_p,1/c)$ and for $a>\delta$ it is $c$. These slopes are nondecreasing in $a$ and in the columns, giving increasing differences also across variables. Nonnegative linear grouping now permits induction over the axes. Take the monotone limit in depth to define $F$.
+
+If every component indexed by a nonzero exponent vector equals $v$, then $a=v/(p-1)$ and every component of $S_k$ equals $(k+1)v$. Denote the resulting scalar recursion by $U(v)$, with rule (4) at each axis and terminal value zero.
+
+For fixed $x$ all components are at least one, so $F(x)\ge U_{2:8}(1)$, where the subscript specifies the degrees used. First compare with the all-ones vector at the same finite depth, then pass to the limit.
+
+To average over $x$, complete the missing smooth exponent vectors in each component and apply the same nesting comparison on the five linear axes. Each smooth exponent vector occurs only once per group. Every component thus becomes the same variable $V=\prod_{i=1}^5(1+T_i)$ with independent $T_i$ satisfying $\Pr(T_i\ge k)=5^{-k}$. Since $\mathbb EL+m=(5/4)^5-1=\mathbb E(V-1)$,
+\[
+\mathbb E[L+F]+m\le\mathbb E[V-1+U_{2:8}(V)]=U_{1:8}(1).
+\]
+All five linear axes use $\delta=0$. The pointwise lower bound is always applied at the original $x$.
+
+The rational calculations of Appendix A give
+\[
+U_{2:8}(1)\ge0.00292009326096,\quad
+U_{1:8}(1)\le3.03062445096,\quad
+\mathbb ER\le0.000167439.
+\]
+Adding the last two upper bounds gives $3.03079188996<3.030792$, proving (2). \hfill$\square$
+
+\section{Excluding three-fold covers over the field of order five}
+
+Suppose that every point has at least three hits. By (3), $m\le J<1/25$, so every linear modulus and every smooth quadratic modulus occurs. Call a smooth class supported on exactly two different linear factors a two-axis row. Denote the five monic linear factors by $p_1,\ldots,p_5$.
+
+Let $X_i$ count hits by pure powers on axis $i$, put $I_i=1_{\{X_i>0\}}$ and write $H=\sum I_i$. Call axis $i$ occupied if $I_i=1$. Set
+\[
+p=1/4,\quad s_i=\mathbb EI_i=p-d_i,\quad D=\sum d_i.
+\]
+Here $p$ is the total available mass of pure powers on one linear axis. The five axes are independent and $1/5\le s_i\le p$. Let $m_j$ be the missing smooth mass on supports of size $j$. Then $\sum_i\mathbb E(X_i-I_i)=D-m_1$.
+
+\subsection{Pure powers and two-axis rows}
+
+To bound $W_k$, count $(H-k)_+$ and, for each two-axis row, its hit indicator when at least $k$ of the other three axes are occupied. All these additional hits exceed the threshold $k$. At occupation probabilities $p$ with all two-axis rows present the sum of these contributions is
+\[
+\mathbb E(\operatorname{Bin}(5,p)-k)_+
++10p^2\Pr(\operatorname{Bin}(3,p)\ge k).
+\]
+The values for $k=2,3$ are $223/1024,27/1024$, respectively.
+
+For $k=2$ the loss per unit decrease in any occupation probability is at most $1+6p^2$. Each axis lies outside six pairs, and each event probability has slope at most one in that probability. Thus
+\[
+W_2\ge223/1024-(1+6p^2)D-m_2.\tag{5}
+\]
+For $k=3$ the first term loses at most the probability of at least three occupied axes among the other four per unit decrease. The second loses at most $6p^4$ per unit. Also count the extra pure-power hits $X_i-I_i$ on $H\ge3$. For a positive contribution only two other occupied axes are needed, with probability at least $h=\Pr(\operatorname{Bin}(4,1/5)\ge2)=0.1808$. Hence
+\[
+W_3\ge b-aD+h(D-m_1)-m_2/64,\qquad
+b=27/1024,\quad a=19/256 .\tag{6}
+\]
+Since $J\ge m+W_3$ and $h<1$, we have $D\le(J-b)/(h-a)<0.042$.
+
+\subsection{Deleting and pairing two-axis hits}
+
+Fix a pair of axes. If either endpoint is occupied, delete all hits on that pair. When both are free retain only the first hit, if any, in a fixed order. Deletion is solely for counting. With exactly two occupied outside axes, each deleted hit contributes to $W_3$. An occupied endpoint gives a third pure-power hit. With both endpoints free the retained row gives the third hit. Equation (6) counted two-axis hits only when all three outside axes were occupied. The probability of exactly two occupied outside axes is at least
+\[
+P=9/64-0.042/2 .
+\]
+Indeed, at $s_i\le1/4$ the derivative in each occupation probability is at most the probability that exactly one of the other two axes is occupied, at most $1/2$.
+
+Call the class modulo $p_ip_j$ a quadratic edge. If it uses the digit of a linear class at either endpoint, the entire edge is deleted, contributing an additional $P/25$. Equation (6) would give $J\ge b+P/25$, a contradiction. Thus every quadratic edge avoids both linear digits.
+
+On $H=2$ the retained hits on the three free axes form a simple graph. With $r$ edges we can count another $(r-1)_+$ beyond the deletions. Counting every pair of incident retained edges overcounts only a triangle, by one. For a fixed triangle the retention event depends only on its three axes. The probability of exactly one occupied outside axis is at least six times that of both being occupied, since $(1-s_i)/s_i\ge3$. We can therefore pay for the overcount on $H=1$. There the graph on four free axes with $r$ edges has at most $(r-2)_+$ triangles, as one verifies over the $64$ subsets of the six possible edges. Thus each incident pair may be counted by its intersection when both outside axes are occupied.
+
+\subsection{Four edges at a common centre}
+
+Fix a centre $i$. For each neighbour $j$ take all rows with moduli $p_ip_j^l$, $l\ge1$. Temporarily fill missing rows and treat them as deleted. Let $u_{jc}$ be the sum of the opposite endpoint masses $5^{-l}$ for rows using first digit $c$ at the centre. Let $t_c$ be the probability that the centre has digit $c$ and is occupied. Label the digit of the linear class zero. Then
+\[
+\sum_c u_{jc}=1/4,\qquad t_0=1/5,\qquad \sum_{c\ne0}t_c=1/20-d_i .
+\]
+At a free centre count pairs before deletion. The probability that both outside axes are occupied is at least $(1-4D)/16$ since $s_js_k=(1-4d_j)(1-4d_k)/16$. At an occupied centre count $1/16$ per hit. The resulting expression is
+\[
+\frac{1-4D}{16}\sum_c(1/5-t_c)\sum_{j<k}u_{jc}u_{kc}
++\frac1{16}\sum_c t_c\sum_j u_{jc}.\tag{7}
+\]
+We show that deleted hits compensate for lost pairs. At a free centre a deletion loses at most $M/16$ per unit of mass, where $M=3/4$ is the total available mass at the other three neighbours. Only quadratic edges occur at both ends. When both endpoints are free, $2M/16<P$. For the part of a quadratic edge with at least one occupied endpoint, write $R_0$ for its mass and $U_0$ for the sum of its occupied endpoint masses, counting double occupation twice. Conditional on the edge, the endpoints are independent and each has occupation probability at most $5\sum_{j\ge2}5^{-j}=1/4$ since the linear digits are avoided. Thus $R_0\ge7U_0/8$. The free endpoint mass is $2R_0-U_0$, and
+\[
+(P-2M/16)\cdot7/8+M/16\ge1/16 .
+\]
+It follows that $PR_0\ge U_0/16+M(2R_0-U_0)/16$, which covers both endpoint contributions. A temporarily inserted row occurs at only one centre. Its loss per unit of mass is at most $1/16$ when occupied and $M/16$ when free, so subtracting $m_2/16$ suffices. One may first truncate all sums and then pass to the limit.
+
+First compare locally with $D=d_i=0$. Expression (7) is separately affine in the distribution of nonzero occupation and in each neighbour's distribution. Thus for a minimum we may take $t_1=1/20$ and place the entire $1/4$ of each neighbour on a single digit. If any edge uses digit zero or one, the occupied term alone gives at least $B=1/1280$. Otherwise four neighbours use three digits, so two coincide and again give $B$. To restore the actual occupation, scale the nonzero mass up to $1/20$ and back down. The free term can only increase on scaling down. We retain at least $B(1-4D)(1-20d_i)$, trivially also when the nonzero mass vanishes. Summing over five centres gives at least $5B-40BD$. Combining with (6),
+\[
+W_3\ge b+5B-(a+40B)D+h(D-m_1)-5m_2/64 .\tag{8}
+\]
+\subsection{Combining the estimates}
+
+Substitute (5) and (8) into (3). Put
+\[
+A=(1-u)(a+40B)+u(1+6p^2).
+\]
+Since $A<(1-u)h<1$ and $(1-u)5/64+u<1$, the contribution from missing moduli and occupation deficits,
+\[
+m-Am_1-\big((1-u)5/64+u\big)m_2
++\big((1-u)h-A\big)(D-m_1)
+\]
+is nonnegative. Consequently
+\[
+0.030792=J\ge(1-u)(b+5B)+u\frac{223}{1024}
+=\frac{19723}{640000}=0.0308171875,
+\]
+a contradiction with gap $403/16000000$. This proves Theorem 1. \hfill$\square$
+
+\Needspace{7\baselineskip}
+\section*{Appendix A. Verification}
+\addcontentsline{toc}{section}{Appendix A. Verification}
+
+Run the following commands from the repository root with Python assertions enabled. The first two require only Python 3.10 or later. The third also needs g++ with C++17 and signed 128-bit integers.
+
+\begingroup\small
+\begin{verbatim}
+python -B verifier/checks/polynomial_multiplicity/fq_multicover.py
+python -B verifier/checks/polynomial_multiplicity/verify_pointwise_multiplicity.py
+python -B verifier/checks/polynomial_multiplicity/verify_f5_three_exclusion.py
+\end{verbatim}
+\endgroup
+
+\Needspace{7\baselineskip}
+\subsection*{A.1 Finite expansion of the arrows}
+\addcontentsline{toc}{subsection}{A.1 Finite expansion of the arrows}
+
+The first command checks supports, branch ranges and pointwise multiplicities. The labels in each group correspond to axes of the indicated arity in order of increasing numbers of stars.
+\[
+\begin{array}{c|c|c}
+q&\mathrm{Labels}&\mathrm{Arities}\\ \hline
+2&ab, z, tu, ijk&2,4,8,16\\
+3&abc, xyz, ijklmnop&3,9,27\\
+4&abcd, efghij&4,16\\
+5&abcde&5
+\end{array}
+\]
+For $q=2,5$ the program enumerates branch vectors directly. For $q=3$, once the linear and quadratic coordinates are fixed, each row involves at most one cubic axis, so the minima on the cubic axes are attained simultaneously. For $q=4$ it suffices to test whether all quadratic rows can be avoided at each of the eight deficient points. The input for $q=5$ comes from the repository's branch table for [1].
+
+To give explicit class counts, introduce an unused axis $H$ of arity $M$. A row now means a product of single-exit arrows. For target multiplicity $m$ truncate the arrows simultaneously by the ancestor pairing of [3, Section 5].
+
+Choose integers $b\ge2,J\ge1$ with $b^J\ge mM$. Put
+\[
+s_0=0,\qquad s_j=b+\cdots+b^j.
+\]
+For an axis starting with $h$ consecutive recursive digits, let $j$ be the largest index at most $J$ with $s_j\le h$. Take $j=J$ if the axis never leaves the recursive branch.
+
+For each row of support $S$, first expand the part with $\sum_{P\in S}j_P<J$. On axis $P$ take $s_{j_P}\le h_P<s_{j_P+1}$ recursive digits followed by the specified branch. The modulus is $\prod_{P\in S}P^{h_P+1}$. For fixed indices this gives $b^{|S|+\sum j_P}$ classes. The support and the lengths of the prefixes distinguish their moduli.
+
+Next list all vectors with $\sum j_P=J$ on any row support. Drop zero entries, keep the axis names and remove duplicates. For each resulting vector choose exponents in the ranges
+\[
+s_{j_P-1}<e_P\le s_{j_P}\qquad(j_P>0).
+\]
+There are $b^J$ exponent vectors. Choose $mM$ of them and divide them into $m$ groups of size $M$. Within each group assign all $M$ first digits of $H$ bijectively. Use recursive digits for all $e_P$ positions on each old axis. The new moduli $H\prod P^{e_P}$ determine all positive indices and are distinct from one another and from the previous moduli.
+
+If a point has index sum at least $J$ on some support, decrease indices componentwise until their sum is $J$. For that vector exactly one class in each group hits the point. Otherwise every axis used by a row has left the recursive branch, and every original hit survives.
+
+Take $H$ of degree $d$, so $M=q^d$. The table gives row counts, truncation parameters, numbers of classes and upper bounds on the degrees of the moduli.
+\[
+\begin{array}{c|r|rrr|rr}
+q&\mathrm{Rows}&d&b&J&\mathrm{Classes}&\deg_{\max}\\ \hline
+2&151&5&3&5&102884241&1497\\
+3&507&4&3&5&436237359&1110\\
+4&223&3&2&7&52017532&522\\
+5&29&2&3&3&96362&51
+\end{array}
+\]
+The last row uses the common truncation procedure. Using only linear axes, [1, Section 4.2] reduces the number of classes to $17194$.
+
+In the second step of this truncation the four tables give $731,1876,3646,35$ distinct vectors of positive indices, respectively. Each yields $mM$ classes. The first step counts by index sum without listing the entire finite cover.
+
+\Needspace{7\baselineskip}
+\subsection*{A.2 Summation within a degree}
+\addcontentsline{toc}{subsection}{A.2 Summation within a degree}
+
+The second command takes $100\delta$ from the table below. The last column gives the total number of degrees using the last entry in the row. From the next degree through degree $30$ use $32$ and only the second moment.
+\[
+\begin{array}{c|l|r}
+q&100\delta&\mathrm{Repeat}\\ \hline
+2&0,0,0,8,15,21,24,27,32&22\\
+3&0,8,17,24,28,32&19\\
+4&0,17,27,30,32&15\\
+5&0,25,32,38&11\\
+7,8&17,30,37,36&10
+\end{array}
+\]
+For a fixed degree $e$ put $N=q^e$. For $n$ consecutive axes with the same parameter let $M=\mathbb ED,H=\mathbb ED^2$ be the initial moments. The tails of Lemma 1 give the respective moment multipliers
+\[
+G=(1+c/(N-1))^n,\qquad
+G_2=(1+v)^n,\qquad v=c(3N-1)/(N-1)^2.
+\]
+Let $L$ be a lower bound for the sum of $\mathbb E\min(D,\delta(N-1))$ over the $n$ steps. Summing (1) and using $(t-\delta)_+\le t^2/(4\delta)$ gives the upper bound
+\[
+\min\left\{M(G-1)-\frac{cL}{N-1},
+\frac{H(G_2-1)}{4\delta(1-\delta)v(N-1)^2}\right\}.
+\]
+For $\delta=0$ use only the first term. To compute $L$, note that each axis has $Y>0$ with probability $c/N$. If $X$ counts these successes in $n$ steps, the expected number of steps after exactly $j$ successes up to and including the next success or the end of the block is $\Pr(X>j)/(c/N)$. This follows by summing the probability of the next success over the steps. Convolve the initial distribution with $j$ conditional multipliers $1+Y\mid Y>0$ for these steps.
+
+Round probabilities down in units of $10^{-22}$, retain only $j\le18$ and truncate $Y$ at the larger of $2$ and the least $k$ with $N^k\ge10^{18}$. Discarding small probabilities and large states can only reduce the subtraction. Round full moments up separately in units of $10^{-34}$.
+
+For $e>30$ we have $n=I_q(e)\le N/e$, so $nv\le5/e$ and $n/(N-1)^2\le2/(eq^e)$. By $1+t\le\exp(t)$ the second moment after degree $e$ satisfies $H_e\le H_{30}(e/30)^5$. Applying the second moment bound axis by axis and summing by the ratio of consecutive terms bounds the full remaining tail by
+\[
+\frac{3H_{30}\,31^4}{30^5q^{31}(1-(32/31)^4/q)}.
+\]
+\clearpage
+\subsection*{A.3 Two bounds over the field of order five}
+\addcontentsline{toc}{subsection}{A.3 Two bounds over the field of order five}
+
+The third command reads the blocks in \texttt{verify\_f5\_schedule.py} in the same directory. A pair $(n,t)$ assigns $\delta=t/10^5$ to $n$ consecutive axes. Check that the counts for each degree sum to $I_5(e)$. Use $0.45$ for degrees nine through fourteen and $0.32$ thereafter. Update the distribution and moments from the linear axes as in A.2, accumulating only the upper bounds from degree nine onwards. This gives $\mathbb ER\le0.000167439$.
+
+To bound $U_{1:8}(1)$ above, iterate (4) backwards. The scalar function $U$ is increasing and convex. The initial slope bound is zero. If the previous slope bound was $A$, the new one is $A+c(1+A)/(p-1)$. Indeed, for $x\ge\delta(p-1)$ both branches agree. The argument of the old function increases on average by a factor $1+c/(p-1)$ and the current slope adds $c/(p-1)$. Convexity extends the bound to the left.
+
+Store integers $1$ through $256$, then divide each doubling interval into $256$ equal parts up to $2^{18}$. Use chords inside the grid and the slope bound beyond it. Put $h=p-1$. Bound the remaining differences in $B_p$ by $Ax$ to obtain
+\[
+B_p(x)\le-\frac{U(x)}p+
+\sum_{k=2}^{K-1}\frac{hU(kx)}{p^k}
++\frac{U(Kx)+Ax/h}{p^{K-1}}.
+\]
+For degrees one through eight take $K=20,10,6,6,3,3,2,2$, respectively. Combining the negative term with $U(x)$ in $K_r$ leaves a nonnegative coefficient. Rounding up in units of $10^{-11}$ gives $U_{1:8}(1)\le3.03062445096$.
+
+For a lower bound on $U_{2:8}(1)$ keep only the fifty quadratic and cubic axes and the first branch of (4). Put $a=x/(p-1)$ and start from the zero table, using
+\[
+U_{\rm new}(x)=g(a)+U(x)+\kappa(a)
+\sum_{k=1}^{6}\frac{U(\min(256,(k+1)x))-U(\min(256,kx))}{p^k}.
+\]
+The truncation still gives a nonnegative probability mixture, so monotonicity gives a lower bound. Rounding down at each step in units of $10^{-14}$ gives $U_{2:8}(1)\ge0.00292009326096$. Finally the script checks the rational inequalities in Section 5, all $64$ edge sets on four vertices and all $5^4$ choices of first digits for four neighbours.
+
+\Needspace{14\baselineskip}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25118373}{Covering Systems with Large Minimum Degrees over Finite Fields}. Zenodo, 2026.
+\item Chunyin Zhao. \biblink{https://doi.org/10.5281/zenodo.25112939}{No Distinct Covering Systems over $\mathbb F_q[x]$ for $q\ge9$}. Zenodo, 2026.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Xiangjun Dai, Huixi Li, Junfeng Li and Shaoyun Yi. \biblink{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}. arXiv:2611.15110v1 (2026), Section 3.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 有限域上多项式环的覆盖重数\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+我们在 $\mathbb F_2[x],\mathbb F_3[x],\mathbb F_4[x]$ 上分别构造有限模互异的六重、三重、二重覆盖。排除单位模后，二、三、四、五、七、八元域上的覆盖重数分别至多为 $11,5,3,2,1,1$。五元域的证明利用只含一次因子的模数所产生的交叠，排除了逐点三重覆盖。
+
+核验程序见\par\noindent\url{https://github.com/Naszt/covering-system-papers}。
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，有限域，多项式环，覆盖重数，扭曲法。
+
+\section{引言}
+
+设 $\mathcal C$ 是 $\mathbb F_q[x]$ 中有限个剩余类 $a_i+f_i\mathbb F_q[x]$ 组成的族。模数 $f_i$ 为两两不同的首一非常数多项式，允许次数相同，允许不可约因子取任意次幂。记
+\[
+w_{\mathcal C}(x_0)=\#\{i:f_i\mid x_0-a_i\},\qquad
+r_q=\sup_{\mathcal C}\min_{x_0\in\mathbb F_q[x]}w_{\mathcal C}(x_0).
+\]
+若每点至少被覆盖 $m$ 次，就称为 $m$ 重覆盖。这里不要求能分拆成 $m$ 个覆盖。空族给出零重。若允许模 $1$ 出现一次，则每个 $r_q$ 恰增加一。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{定理 1}　有
+\[
+\begin{aligned}
+6\le r_2\le11,\qquad &3\le r_3\le5,\qquad 2\le r_4\le3,\\
+1\le r_5\le2,\qquad &r_7\le1,\qquad r_8\le1.
+\end{aligned}
+\]
+五元域的一重覆盖见 [1，§4.2]。当 $q\ge9$ 时，由 [2] 知 $r_q=0$。七、八元域的一重覆盖是否存在仍未确定。若存在，则任意两个覆盖必有公共模数，否则合并即得二重覆盖。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{本文沿用 [3，§§2–4] 的约定与记号。} 取 $P$ 为首一不可约多项式给出的有标号叉数谱，则 $r_q=r_P(1)$。每个 $e$ 次首一不可约多项式对应一根独立的 $q^e$ 叉轴。长度为 $h$ 的前缀指定模该多项式的 $h$ 次幂的一个剩余类，各轴由中国剩余定理合并。例如二元域的两根一次轴是 $2,{}^*2$，唯一的二次轴是 $4$。子式 $1$ 取满当前节点，只有在根上单独使用才占用单位模。
+
+第 2 节给出箭头构造。第 3 节按次数逐轴扭曲，估计命中次数的期望。第 4、5 节保留一次轴上的实际命中次数，排除五元域上的三重覆盖。
+
+\section{有限多重覆盖}
+
+在 $N$ 叉轴上以数字 $N-1$ 继续递归。$P_l^\uparrow$ 指第一次离开递归支时取数字 $l$，$P^\uparrow(B_0,\ldots,B_{N-2})$ 在第 $l$ 个非递归分支放入 $B_l$。例如
+\[
+4_0^\uparrow8_4^\uparrow=\sum_{h,k\ge0}4_{3^h0}\,8_{7^k4}.
+\]
+下标中的 $3^h,7^k$ 分别表示连续 $h$ 个 $3$ 和 $k$ 个 $7$。右边各项的模恰为 $4^{h+1}8^{k+1}$。下文把各箭头按非递归分支展开后，每一项都是不同轴上单分支箭头的乘积。检查模互异只须检查各项的支撑两两不同。检查重数时，各轴只读第一次离开递归支的数字，逐项计数。下标 $10,\ldots,14$ 在十六叉箭头中均表示一个数字。以下只考虑每根轴均在有限步内离开递归支的点，这些点的测度为一。
+
+各例均允许所用坐标上的全部真模，并指出一个未用模。由 [3，定理 2 及其保持覆盖重数的推论]，只用原坐标即可得到逐点多重覆盖。另加一根轴时的具体类数见附录 A。
+
+\subsection{二元域六重}
+
+先用
+\[
+2^\uparrow+{}^*2^\uparrow+2^\uparrow{}^*2^\uparrow
+\]
+得三重。以后各组四项依次配上
+\[
+(A_0,A_1,A_2,A_3)=(1,2^\uparrow,{}^*2^\uparrow,2^\uparrow{}^*2^\uparrow).
+\]
+先加
+\[
+\begin{aligned}
+&4^\uparrow(A_0+A_1,A_2,A_3)\\
+&{}+8^\uparrow(A_0,A_1,A_2,A_3,0,0,0)
++{}^*8^\uparrow(A_0,A_1,A_2,A_3,0,0,0)\\
+&{}+4^\uparrow(8_4^\uparrow A_0,8_4^\uparrow A_1+8_5^\uparrow A_2,8_4^\uparrow A_3)\\
+&{}+4^\uparrow(0,{}^*8_4^\uparrow A_0+{}^*8_5^\uparrow A_1,
+{}^*8_4^\uparrow A_2+{}^*8_5^\uparrow A_3)\\
+&{}+8_5^\uparrow({}^*8_5^\uparrow A_0+{}^*8_6^\uparrow A_1)
++8_6^\uparrow({}^*8_5^\uparrow A_2+{}^*8_6^\uparrow A_3)\\
+&{}+4_0^\uparrow(8_5^\uparrow A_0+8_6^\uparrow A_1){}^*8_4^\uparrow .
+\end{aligned}
+\]
+在 $4_0^\uparrow$ 内第一行已给两重。若两个八叉分支都在 $4,5,6$ 中，第一根取 $4$ 时由第三行补足，第二根单独取 $4$ 时由末行补足，其余由倒数第二行补足。逐行相加，恰有下列部分还差一重。
+\[
+\begin{array}{c|cc}
+4&8&{}^*8\\ \hline
+1,2&0,\ldots,4&6\\
+1,2&6&0,\ldots,4,6\\
+2&5&0,\ldots,4,6
+\end{array}
+\]
+用三根十六叉轴补这一重。以下同一个式子用两次，依次取
+\[
+(P,Q,R,S)=(16,{}^*16,8,{}^*8),\quad
+({}^*16,{}^{**}16,{}^*8,8).
+\]
+令 $0\le j<4$，取十二个输入
+\[
+B_j=A_j,\quad B_{4+j}=R_6^\uparrow A_j,\quad
+B_{8+j}=(4_1^\uparrow+4_2^\uparrow R_6^\uparrow)A_j.
+\]
+按 [3，§4.5] 复制前面的输入，每次加
+\[
+\begin{aligned}
+P^\uparrow\Big(&B_0,\ldots,B_{11},\\
+&S^\uparrow(B_0,\ldots,B_6),\\
+&S^\uparrow(B_7,\ldots,B_{11},0,0),\\
+&Q^\uparrow(0,0,0,0,B_0,\ldots,B_{10})\Big).
+\end{aligned}
+\]
+最后加
+\[
+\begin{aligned}
+&{}^{**}16^\uparrow(C_0,\ldots,C_{14})\\
+&{}+16_{13}^\uparrow{}^*16_{13}^\uparrow
+{}^{**}16^\uparrow(D_0,\ldots,D_{14}),
+\end{aligned}
+\]
+其中分别取下列两行的前十五项，每格内 $j$ 从 $0$ 到 $3$。
+\[
+\begin{array}{c|cccc}
+C&A_j&4_2^\uparrow A_j&8_5^\uparrow A_j&4_2^\uparrow8_5^\uparrow A_j\\
+D&A_j&8_6^\uparrow A_j&{}^*8_6^\uparrow A_j&8_6^\uparrow{}^*8_6^\uparrow A_j
+\end{array}
+\]
+表中三行共列出 $10+12+6=28$ 格。上面所列还差一重的三种情形中，最后一种由 $C$ 盖住。前两种至少有一根八叉轴取第 $6$ 支。以它为 $R$ 时，十二个输入全部命中。$P$ 的第 $14$ 支只漏 $Q$ 的前四支，恰由下一根十六叉箭头的前四项盖住。第 $13$ 支只漏 $S$ 的第 $5,6$ 支，表中只可能是 $6$。此时交换两根八叉轴再用同一论证，只剩 $16,{}^*16$ 同取第 $13$ 支，由 $D$ 盖住。
+
+去掉两根二叉轴后，同一支撑的各项由不同的 $A_j$ 区分。没有一项只用第一、第三根十六叉轴，故可取未用模 $16\,{}^{**}16$ 自收尾。
+
+\subsection{三元域三重}
+
+先取
+\[
+\begin{aligned}
+&3_0^\uparrow+{}^*3_0^\uparrow+{}^{**}3_0^\uparrow\\
+&{}+3_1^\uparrow{}^*3_1^\uparrow
++{}^*3_1^\uparrow{}^{**}3_1^\uparrow
++3_0^\uparrow{}^{**}3_1^\uparrow
++3_1^\uparrow{}^*3_0^\uparrow{}^{**}3_1^\uparrow .
+\end{aligned}
+\]
+按 $3,{}^*3,{}^{**}3$ 的顺序，恰有 $010,100,101,110,111$ 五点还差一重。取
+\[
+\begin{aligned}
+A_0&=1,\\
+A_1&=3_1^\uparrow+3_0^\uparrow{}^*3_1^\uparrow{}^{**}3_0^\uparrow,\\
+A_2&={}^*3_1^\uparrow+3_1^\uparrow{}^*3_0^\uparrow,\\
+A_3&={}^{**}3_0^\uparrow+3_1^\uparrow{}^{**}3_1^\uparrow,\\
+A_4&={}^*3_1^\uparrow{}^{**}3_0^\uparrow.
+\end{aligned}
+\]
+前四项各盖住这五点，第五项盖住 $010,110$。给 $9,{}^*9,{}^{**}9$ 各放一个箭头
+\[
+P^\uparrow(A_0,A_1,A_2,A_3,A_4,0,0,0).
+\]
+再加
+\[
+\begin{aligned}
+\sum_{i,j=0}^1\Big(&9_{4+i}^\uparrow{}^*9_{4+j}^\uparrow
++9_{6+i}^\uparrow{}^{**}9_{4+j}^\uparrow\\
+&{}+{}^*9_{6+i}^\uparrow{}^{**}9_{6+j}^\uparrow
++9_5^\uparrow{}^*9_{6+i}^\uparrow{}^{**}9_{4+j}^\uparrow\Big)A_{2i+j}.
+\end{aligned}
+\]
+令 $L=\{4,5\},R=\{6,7\}$。前三项只留下 $L\times R\times L$ 和 $R\times L\times R$。对 $010,110$，第一块由 $9_4^\uparrow A_4$ 和末项补齐。其余三点两块都保留，至多需补 $2+3\cdot2=8$ 块。
+
+每块各用一根不同的 $27$ 叉轴。以 $010$ 为例，先列出
+\[
+1,\quad 3_0^\uparrow,\quad {}^*3_1^\uparrow,\quad
+3_0^\uparrow{}^*3_1^\uparrow
+\]
+及这四项各乘第三根轴的箭头 ${}^{**}3_0^\uparrow$ 所得的四项。其他点只改下标。依次对三根九叉轴作如下复制。若该轴的两支为 $l,l+1$，把原列从头起两两分组，每组 $B,C$ 保留原位，另在末尾添一项
+\[
+P_l^\uparrow B+P_{l+1}^\uparrow C.
+\]
+每次新增项按原次序排列，输入数依次为 $8,12,18,27$。每项都盖住所需的块。取前二十六项放入 $27$ 叉箭头的全部非递归分支。每次复制由新轴区分新旧项，同批由原来的支撑区分。没有一项用两根三次轴，故可取 $27\,{}^*27$ 自收尾。
+
+\subsection{四元域二重}
+
+先取
+\[
+\begin{aligned}
+&4_0^\uparrow+{}^*4_0^\uparrow+{}^{**}4_0^\uparrow+{}^{***}4_0^\uparrow\\
+&{}+4_1^\uparrow{}^*4_1^\uparrow+4_1^\uparrow{}^{**}4_1^\uparrow+4_2^\uparrow{}^{***}4_1^\uparrow\\
+&{}+{}^*4_1^\uparrow{}^{**}4_1^\uparrow+{}^*4_2^\uparrow{}^{***}4_1^\uparrow+{}^{**}4_2^\uparrow{}^{***}4_2^\uparrow\\
+&{}+{}^*4_1^\uparrow{}^{**}4_2^\uparrow{}^{***}4_1^\uparrow
++4_2^\uparrow{}^{**}4_1^\uparrow{}^{***}4_2^\uparrow\\
+&{}+4_2^\uparrow{}^*4_2^\uparrow{}^{***}4_2^\uparrow
++4_1^\uparrow{}^*4_2^\uparrow{}^{**}4_2^\uparrow\\
+&{}+4_2^\uparrow{}^*4_1^\uparrow{}^{**}4_0^\uparrow{}^{***}4_2^\uparrow .
+\end{aligned}
+\]
+按星号个数递增读四个分支。$81$ 点中 $73$ 点已至少二重。其余八点各差一重，用六根十六叉轴，依次处理
+\[
+1021,\quad1202,\quad2122,\quad2210,\quad
+\{0212,1212\},\quad\{2120,2220\}.
+\]
+以 $1021$ 为例。把 $4_1^\uparrow{}^*4_0^\uparrow{}^{**}4_2^\uparrow{}^{***}4_1^\uparrow$ 的所有真子积按因子个数、再按轴序排列，包括空积 $1$，恰得十五项。将它们依次填入 $16^\uparrow$。其余三个单点同理。
+
+对第一对点，取后三根轴的八个子积，依次记为 $A_0,\ldots,A_7$。保留这八项，再添
+\[
+4_0^\uparrow A_{2j}+4_1^\uparrow A_{2j+1},\qquad 0\le j<4.
+\]
+第二对点改取第一、三、四根轴的子积，再添
+\[
+{}^*4_1^\uparrow A_{2j}+{}^*4_2^\uparrow A_{2j+1},\qquad 0\le j<4.
+\]
+这样各有十二项。还差三项，分别从前四根十六叉轴中取三根作箭头。下表每格列出单点箭头中仅靠三根固定位就已盖住这对点的分支。空格表示不用这一根轴。
+\[
+\begin{array}{c|cccc}
+&16&{}^*16&{}^{**}16&{}^{***}16\\ \hline
+0212,1212&&0,2,4,9&0,4&0,2,3,8\\
+2120,2220&0,3&&0,1,3,6&0,1,4,7
+\end{array}
+\]
+第一至十二项按顺序记为 $A_0,\ldots,A_{11}$。先用表中列出四个分支的两根轴，按轴序取，再用列出两个分支的一根轴。每次在列出的分支填 $0$，其余分支依次复制已有的输入，每次所得箭头添在末尾。例如第一对点的第十三项为
+\[
+{}^*16^\uparrow(0,A_0,0,A_1,0,A_2,A_3,A_4,A_5,0,A_6,A_7,A_8,A_9,A_{10}).
+\]
+若先前的单点箭头都未命中，则列出的分支都不可能出现，故新增三项也各盖住这对点。将十五项依次填入该对点的十六叉箭头。复制时每次都多一根此前未用的轴，两个外层箭头又各有自己的标签。没有一项只用前两根十六叉轴，故可取 $16\,{}^*16$ 自收尾。
+
+\subsection{五元域一重}
+
+取 [1，§4.2] 的五元域构造。先在前四根一次轴上取
+\[
+\begin{aligned}
+&5_0^\uparrow+{}^*5_0^\uparrow+5_1^\uparrow{}^*5_1^\uparrow\\
+&{}+{}^{**}5^\uparrow(1,5_2^\uparrow,{}^*5_2^\uparrow+5_2^\uparrow{}^*5_1^\uparrow,0)\\
+&{}+{}^{***}5^\uparrow\Big(1,5_3^\uparrow,{}^*5_2^\uparrow+5_2^\uparrow{}^*5_1^\uparrow,\\
+&\qquad{}^{**}5_3^\uparrow+5_3^\uparrow{}^{**}5_1^\uparrow
++{}^*5_3^\uparrow{}^{**}5_2^\uparrow+5_3^\uparrow{}^*5_1^\uparrow{}^{**}5_2^\uparrow\Big).
+\end{aligned}
+\]
+再加第五根一次轴的箭头 $P^\uparrow(1,A_1,A_2,A_3)$，其中 $P={}^{****}5$，
+\[
+\begin{aligned}
+A_1={}&5_1^\uparrow+5_2^\uparrow{}^{**}5_3^\uparrow
++{}^*5_3^\uparrow{}^{**}5_2^\uparrow+5_3^\uparrow{}^{***}5_2^\uparrow,\\
+A_2={}&{}^{***}5_1^\uparrow+5_1^\uparrow{}^{**}5_1^\uparrow{}^{***}5_3^\uparrow
++{}^*5_3^\uparrow{}^{***}5_2^\uparrow+5_3^\uparrow{}^*5_1^\uparrow{}^{***}5_2^\uparrow,\\
+A_3={}&5_1^\uparrow{}^*5_2^\uparrow{}^{**}5_1^\uparrow
++{}^{**}5_3^\uparrow+{}^*5_3^\uparrow\\
+&{}+{}^*5_1^\uparrow{}^{**}5_1^\uparrow{}^{***}5_2^\uparrow
++5_3^\uparrow{}^*5_1^\uparrow{}^{**}5_2^\uparrow{}^{***}5_2^\uparrow.
+\end{aligned}
+\]
+前四根轴留下 $22$ 个分支向量，$A_1,A_2,A_3$ 各自盖住这 $22$ 点。全部 $29$ 个支撑互异，恰好留下第一、二、五根轴和第三、四、五根轴组成的两个三元支撑。取 $5\,{}^*5\,{}^{****}5$ 自收尾即可。
+
+各例所用的素元数均可由 $q^e=\sum_{j\mid e}jI_q(j)$ 核对，其中 $I_q(j)$ 是 $j$ 次首一不可约多项式的个数。
+
+\section{命中次数的期望}
+
+按次数递增排列各轴，同次任取固定次序。每个类归入其模数所含的最后一根轴。所有计算都可在公倍式的剩余类环上进行，缺少的高位补以独立均匀数字。
+
+固定旧坐标。设当前轴范数为 $N$，本层命中次数为 $Z$，在新轴的均匀分布下记 $\alpha=\Pr(Z>0)$，$a=\mathbb EZ$。取 $0\le\delta<1$，$c=(1-\delta)^{-1}\le N$，令 $g(t)=c(t-\delta)_+$。将命中区的总概率改为 $g(\alpha)$，两区内部各自均匀。后续各层保持旧边缘。由于 $g(t)/t$ 递增，
+\[
+\mathbb E_{\rm new}Z=a\,g(\alpha)/\alpha\le g(a).
+\]
+当 $\alpha=0$ 时取零。新分布相对于均匀分布的密度至多为
+\[
+\kappa(a)=\frac1{1-\min(a,\delta)}\le c.
+\]
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{引理 1}　对每根旧轴独立取非负整数 $Y_i$，使 $\Pr(Y_i\ge j)=c_iN_i^{-j}$，$j\ge1$。记 $D=\prod_i(1+Y_i)$。本层在上述扭曲测度下的期望命中次数至多为
+\[
+\mathbb E g\left(\frac D{N-1}\right)
+=\frac c{N-1}\left(\mathbb ED-\mathbb E\min(D,\delta(N-1))\right). \tag{1}
+\]
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{证明}　对旧坐标上的点，$a$ 是各类旧投影指示函数的加权和，当前轴指数为 $e$ 的权重为 $N^{-e}$。从最后一根旧轴开始，固定此前坐标。指数为 $j$ 的前缀命中概率至多为 $c_iN_i^{-j}$。把这些事件同时换成 $\{Y_i\ge j\}$，递增凸函数的期望只会增加。
+
+事实上，先把边缘概率补到上界。在使期望最大的耦合中，再使同时发生的事件个数的二次矩最大。若两个不可比较的命中集合均有正概率，把等量概率移到交与并上，凸性保证期望不减，二次矩却严格增加。故可取嵌套事件。
+
+逐轴重复，因模互异，每个指数向量至多贡献一次。补齐所有指数向量后，旧指数有 $D$ 种选择，当前轴贡献 $\sum_{e\ge1}N^{-e}=1/(N-1)$。\hfill$\square$
+
+用附录 A 的参数求和得到
+\[
+\begin{array}{c|r|r}
+q&\mathbb E w\ \mathrm{(upper)}&r_q\ \mathrm{(upper)}\\ \hline
+2&11.889142543&11\\
+3&5.979434187&5\\
+4&3.995601198&3\\
+5&3.092253437&3\\
+7&1.919336077&1\\
+8&1.609607584&1
+\end{array}
+\]
+因为 $\min w\le\mathbb Ew$ 且命中次数为整数，除五元域外，定理 1 的上界都已得到。
+
+\section{五元域上的条件期望}
+
+以下设 $q=5$。称只含一次因子的模数为光滑模。五根一次轴保持均匀，记其取值为 $x$，光滑模的命中次数为 $L(x)$。记 $m$ 为所有缺失的首一非常数光滑模的密度之和，每个模 $f$ 按 $5^{-\deg f}$ 计入。置 $W_k=\mathbb E(L-k)_+$。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{引理 2}　在同一个扭曲测度下，存在二至八次轴的条件期望上界 $F(x)$，使得
+\[
+\begin{aligned}
+\mathbb E[w\mid x]&\le L(x)+F(x)+R(x),\\
+F(x)&\ge u=0.0029,\\
+\mathbb E[L+F+R]+m&\le3+J,\qquad J=0.030792,
+\end{aligned} \tag{2}
+\]
+其中 $R(x)$ 为九次及以上各层实际命中次数的条件期望。
+
+先说明保留 $F$ 的下界的用处。若处处三重，则在 $L<3$ 时有 $L+F+R\ge3$，在 $L\ge3$ 时有 $L+F+R\ge L+u$。因 $L$ 为整数，
+\[
+J\ge m+W_3+u\Pr(L\ge3)=m+(1-u)W_3+uW_2. \tag{3}
+\]
+这里 $u$ 是比较函数的下界。即使后续各层在某点完全没有命中，(3) 仍成立。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{引理 2 的证明}　采用 Dai、Li、Li 与 Yi [4，§3] 的方向凸比较和两分支递推。本层的费用用第 3 节的 $g(a)$ 估计，后续各层保留 $\kappa(a)$ 对本层平均重数的依赖。
+
+为定义 $F$，先给次数为二至八的各轴截一个足够容纳原族的有限深度。固定 $x$，按这些轴上非零的完整指数向量分组，只计最大素因子次数在二至八之间的行。每组记光滑部分匹配 $x$ 的行数。若该向量没有光滑部分为 $1$ 的行，就在此分量另加一。这样每个分量至少为一，每种光滑指数向量在每组仍至多贡献一次。补项只用于比较，不改变实际的条件分布。
+
+从末轴之后的零函数反推，记当前轴的范数为 $p$。当前输入是非负向量，按当前指数 $e$ 和剩余指数向量分块。剩余指数全零、当前指数 $e\ge1$ 的分量乘 $p^{-e}$ 求和给出本层平均重数的上界 $a$。剩余指数非零的列记为 $A_e$，包括 $A_0$。置 $S_k=\sum_{e=0}^k A_e$。若下一层函数为 $\Phi$，令
+\[
+B_p=\sum_{k\ge1}p^{-k}\big(\Phi(S_k)-\Phi(S_{k-1})\big),\quad
+K_r=\Phi(S_0)+rB_p .
+\]
+截断深度以外 $A_e=0$。本层取
+\[
+g(a)+\max\{K_{\kappa(a)},\ K_c-(c-\kappa(a))/c\}.\tag{4}
+\]
+这里 $K_r$ 是尾概率 $\Pr(T\ge k)=r/p^k$ 的期望核。实际行在本轴的条件命中概率至多 $\kappa(a)/p^e$。对递增方向凸函数，将所有指示量换成同一均匀变量的嵌套事件只增大期望。事实上先固定边缘概率并使期望最大，再使命中总数的二次矩最大，两个不可比较的指示集合若均有正质量，即可把等量质量移至交与并，方向凸性保证期望不减，二次矩严格增加。边缘不足可先放大。因此第一支足以支配实际条件期望，第二支用于保持方向凸性。
+
+具体地，方向凸指沿任意两个非负向量的混合二阶差分非负。$B_p$ 对各列递增，对 $A_0$ 用递增差分，对其余列用分部求和。固定 $a$ 时两支均为正核加常数，第二支减第一支为 $(c-\kappa)(B_p-1/c)$，随列递增，故取大保持方向凸性。固定列时，$a<\delta$ 上的斜率为 $\kappa^2\min(B_p,1/c)$，$a>\delta$ 上为 $c$，对 $a$ 和各列均不减。这也证明跨变量的递增差分。由非负线性分组可逐轴归纳。令深度趋于无穷，按单调极限定义 $F$。
+
+若每个剩余非零指数向量的分量均为 $v$，则 $a=v/(p-1)$，$S_k$ 的各分量均为 $(k+1)v$。记此时的标量递推为 $U(v)$，各轴用式 (4)，末值为零。
+
+对固定 $x$，各分量至少为一，故 $F(x)\ge U_{2:8}(1)$，下标表示所用的次数段。截断时先取相同有限深度的全一向量，再取极限。
+
+对 $x$ 求平均时，在每个分量中补齐缺少的光滑指数向量，再对五条一次轴作同一嵌套比较。每个具体光滑指数向量在每组只出现一次。于是各分量同时变为 $V=\prod_{i=1}^5(1+T_i)$，其中 $T_i$ 独立且 $\Pr(T_i\ge k)=5^{-k}$。又 $\mathbb EL+m=(5/4)^5-1=\mathbb E(V-1)$，故
+\[
+\mathbb E[L+F]+m\le\mathbb E[V-1+U_{2:8}(V)]=U_{1:8}(1).
+\]
+这里五根一次轴均取 $\delta=0$。逐点下界始终在原来的 $x$ 上使用。
+
+由附录 A 的有理数计算，
+\[
+U_{2:8}(1)\ge0.00292009326096,\quad
+U_{1:8}(1)\le3.03062445096,\quad
+\mathbb ER\le0.000167439.
+\]
+后两项上界之和为 $3.03079188996<3.030792$，这就证明了 (2)。\hfill$\square$
+
+\section{五元域上不存在三重覆盖}
+
+反设处处三重。由 (3)，$m\le J<1/25$，故所有一次模和光滑二次模均出现。称恰含两个不同一次因子的光滑模对应的类为双支撑行，记五个首一一次因子为 $p_1,\ldots,p_5$。
+
+记第 $i$ 轴上纯幂命中数为 $X_i$，$I_i=1_{\{X_i>0\}}$，$H=\sum I_i$。称 $I_i=1$ 为占用。令
+\[
+p=1/4,\quad s_i=\mathbb EI_i=p-d_i,\quad D=\sum d_i.
+\]
+此处 $p$ 表示一次轴的纯幂总质量。五轴独立，$1/5\le s_i\le p$。记 $m_j$ 为恰含 $j$ 种素因子的缺失光滑模质量，故 $\sum_i\mathbb E(X_i-I_i)=D-m_1$。
+
+\subsection{纯幂与双支撑行}
+
+计算 $W_k$ 时，先计 $(H-k)_+$，再计每个双支撑行命中且其余三轴至少 $k$ 轴占用的指示量。后者全是超过 $k$ 的额外命中。若占用率都是 $p$ 且双支撑行齐全，这两项之和为
+\[
+\mathbb E(\operatorname{Bin}(5,p)-k)_+
++10p^2\Pr(\operatorname{Bin}(3,p)\ge k).
+\]
+对 $k=2,3$ 分别为 $223/1024,27/1024$。
+
+对 $k=2$，降低每个占用率的损失系数至多 $1+6p^2$，因为每根轴在六对的外三轴中，单个事件概率对占用率的斜率至多一。于是
+\[
+W_2\ge223/1024-(1+6p^2)D-m_2.\tag{5}
+\]
+对 $k=3$，第一项每单位损失至多其余四轴至少三轴占用的概率，第二项至多损失 $6p^4$。另计 $H\ge3$ 时的纯幂额外命中 $X_i-I_i$，这只要求其余四轴至少两轴占用，概率至少 $h=\Pr(\operatorname{Bin}(4,1/5)\ge2)=0.1808$。故
+\[
+W_3\ge b-aD+h(D-m_1)-m_2/64,\qquad
+b=27/1024,\quad a=19/256 .\tag{6}
+\]
+由 $J\ge m+W_3$ 及 $h<1$ 得 $D\le(J-b)/(h-a)<0.042$。
+
+\subsection{双支撑行的删除与配对}
+
+固定一对轴。若某端占用，删除该对的全部命中。若两端空闲，按固定次序只保留一条命中。删除只用于计数。在外三轴恰两轴占用时，每删去一次命中都可计入 $W_3$。有端点占用时已经有三次纯幂命中，两端空闲时有两次纯幂和一条保留行。式 (6) 对双支撑行只用了外三轴全占用的情形。外三轴恰两轴占用的概率至少
+\[
+P=9/64-0.042/2 .
+\]
+这是因为在 $s_i\le1/4$ 下，每个占用率的增量系数至多另两轴恰一轴占用的概率，至多 $1/2$。
+
+称模 $p_ip_j$ 的类为二次边。若二次边 $p_ip_j$ 在某端用一次模首位，则整行必删，另得 $P/25$。由 (6) 得 $J\ge b+P/25$，矛盾。因此二次边在两端均避开一次模首位。
+
+在 $H=2$ 时，三条空闲轴上的保留行构成简单图。有 $r$ 条边时，除删行外还能计 $(r-1)_+$。将共端的保留边每对计一次，只有三角形多计一次。固定一个三角形，其保留事件只依赖内部三轴。外两轴恰一轴占用的概率至少为全占用概率的六倍，故可把多计部分转到 $H=1$。此时四条空闲轴上的简单图有 $r$ 条边时，三角形数至多 $(r-2)_+$，逐一检查六条可能边的 $64$ 种子集即可。故每个保留配对可按两个外轴均被占用时的交集计数。
+
+\subsection{同一中心的四条边}
+
+固定中心 $i$，每个相邻顶点 $j$ 取全部 $p_ip_j^l$，$l\ge1$。缺行临时补齐并视为删除。令 $u_{jc}$ 为中心首位为 $c$ 的这些行的另一端的质量 $5^{-l}$ 之和，$t_c$ 为中心取首位 $c$ 且占用的质量，零表示一次模首位。则
+\[
+\sum_c u_{jc}=1/4,\qquad t_0=1/5,\qquad \sum_{c\ne0}t_c=1/20-d_i .
+\]
+中心空闲时先按删除前的配对计，外两轴全占用概率至少 $(1-4D)/16$。中心占用时每单位命中计 $1/16$。所计入的量为
+\[
+\frac{1-4D}{16}\sum_c(1/5-t_c)\sum_{j<k}u_{jc}u_{kc}
++\frac1{16}\sum_c t_c\sum_j u_{jc}.\tag{7}
+\]
+下面证明删去的命中足以补偿配对的损失。中心空闲时每删去一次命中的配对损失至多 $M/16$，其中 $M=3/4$ 是另三个相邻顶点的总质量。只有二次边须同时考虑两端。两端空闲时 $2M/16<P$。对命中二次边且至少一端占用的部分，记其质量为 $R_0$，两端占用的关联质量和为 $U_0$。给定二次边命中，由于已避开一次模首位，两端独立且各自占用概率至多 $5\sum_{j\ge2}5^{-j}=1/4$，故 $R_0\ge7U_0/8$。空闲端关联质量为 $2R_0-U_0$，而
+\[
+(P-2M/16)\cdot7/8+M/16\ge1/16 .
+\]
+即 $PR_0\ge U_0/16+M(2R_0-U_0)/16$，这足以补偿两端的损失。临时补行只在一端使用，对每个缺失模，中心占用和空闲时的损失分别至多为其质量的 $1/16$ 和 $M/16$，故合计减去 $m_2/16$ 即可。所有求和可先作有限截断再取极限。
+
+令 $D=d_i=0$ 作局部比较。式 (7) 对非零占用的分配和各相邻顶点的分配分别仿射。故可令 $t_1=1/20$，并令每个相邻顶点的 $1/4$ 全在一个首位上。若有一条边用首位零或一，单靠占用项即得至少 $B=1/1280$。否则四个相邻顶点用三种首位，至少一对首位相同，也得 $B$。恢复实际占用时，先把非零占用按比例放大到 $1/20$ 再缩回，空闲项只增不减，故至少保留 $B(1-4D)(1-20d_i)$。五个中心总计至少 $5B-40BD$。结合 (6)，
+\[
+W_3\ge b+5B-(a+40B)D+h(D-m_1)-5m_2/64 .\tag{8}
+\]
+\subsection{合并估计}
+
+把 (5)、(8) 代入 (3)。令
+\[
+A=(1-u)(a+40B)+u(1+6p^2).
+\]
+因为 $A<(1-u)h<1$ 且 $(1-u)5/64+u<1$，缺模及占用缺额部分
+\[
+m-Am_1-\big((1-u)5/64+u\big)m_2
++\big((1-u)h-A\big)(D-m_1)
+\]
+非负。因此
+\[
+0.030792=J\ge(1-u)(b+5B)+u\frac{223}{1024}
+=\frac{19723}{640000}=0.0308171875,
+\]
+矛盾。两者相差 $403/16000000$。这就证明了定理 1。\hfill$\square$
+
+\Needspace{7\baselineskip}
+\section*{附录 A　复算}
+\addcontentsline{toc}{section}{附录 A　复算}
+
+从仓库根目录运行以下命令。前两条只需 Python 3.10 或以上版本，第三条还需支持有符号 128 位整数的 C++17 编译器 g++。保留 Python 断言。
+
+\begingroup\small
+\begin{verbatim}
+python -B verifier/checks/polynomial_multiplicity/fq_multicover.py
+python -B verifier/checks/polynomial_multiplicity/verify_pointwise_multiplicity.py
+python -B verifier/checks/polynomial_multiplicity/verify_f5_three_exclusion.py
+\end{verbatim}
+\endgroup
+
+\Needspace{7\baselineskip}
+\subsection*{A.1　箭头的有限展开}
+\addcontentsline{toc}{subsection}{A.1　箭头的有限展开}
+
+第一条命令检查各行的支撑、分支范围和逐点重数。程序按以下次序把轴名对应到树，同一叉数内按星号个数递增排列。
+\[
+\begin{array}{c|c|c}
+q&\mathrm{Labels}&\mathrm{Arities}\\ \hline
+2&ab, z, tu, ijk&2,4,8,16\\
+3&abc, xyz, ijklmnop&3,9,27\\
+4&abcd, efghij&4,16\\
+5&abcde&5
+\end{array}
+\]
+二、五元域直接枚举。三元域固定一次、二次坐标后，每行至多涉及一根三次轴，故各三次轴上的最小值可以同时取到。四元域只需对尚差一重的八个点检查能否同时避开所有二次轴上的行。五元域的输入取自仓库中 [1] 的分支表。
+
+为计算具体类数，另加一根未用的 $M$ 叉轴 $H$。下文的一行指一项单分支箭头的乘积。设目标为 $m$ 重，以下按 [3，§5] 的祖先配对同时截断各箭头。
+
+取整数 $b\ge2,J\ge1$，使 $b^J\ge mM$。记
+\[
+s_0=0,\qquad s_j=b+\cdots+b^j.
+\]
+若某轴开头连续出现 $h$ 个递归数字，令 $j$ 为满足 $s_j\le h$ 的最大下标，至多取 $J$。始终不离开递归分支时也取 $J$。
+
+对支撑为 $S$ 的每一行，先展开 $\sum_{P\in S}j_P<J$ 的部分。在 $P$ 轴上，取 $s_{j_P}\le h_P<s_{j_P+1}$ 个递归数字，再接指定分支。相应的模数为 $\prod_{P\in S}P^{h_P+1}$。给定各下标，共得到 $b^{|S|+\sum j_P}$ 个类。
+
+再列出各支撑上 $\sum j_P=J$ 的全部向量。删去零分量，保留轴名，相同向量只用一次。对每个这样的向量，取
+\[
+s_{j_P-1}<e_P\le s_{j_P}\qquad(j_P>0).
+\]
+共有 $b^J$ 个指数向量。任选其中 $mM$ 个分为 $m$ 组，每组依次配上 $H$ 的全部 $M$ 个首位。旧轴的前 $e_P$ 位均取递归数字。新模数为 $H\prod P^{e_P}$。由指数可以恢复所有正下标，故这些模数互异，也不与先前的模数相同。
+
+若一点在某行支撑上的下标和至少为 $J$，逐项减小到和为 $J$，则每组中恰有一项命中。否则所用各轴都已离开递归分支，原表的每次命中均被保留。
+
+取 $H$ 的次数为 $d$，即 $M=q^d$。下表依次列出分支表行数、收尾参数、展开后的类数和模次数上界。
+\[
+\begin{array}{c|r|rrr|rr}
+q&\mathrm{Rows}&d&b&J&\mathrm{Classes}&\deg_{\max}\\ \hline
+2&151&5&3&5&102884241&1497\\
+3&507&4&3&5&436237359&1110\\
+4&223&3&2&7&52017532&522\\
+5&29&2&3&3&96362&51
+\end{array}
+\]
+五元域这一行采用统一的收尾方法。[1，§4.2] 只用一次轴即可将类数减到 $17194$。
+
+上述收尾的第二步中，四张表去重后的正下标向量数依次为 $731,1876,3646,35$。每个向量给出 $mM$ 个类。第一步按各下标和计数，无须逐项列出整个有限覆盖。
+
+\Needspace{7\baselineskip}
+\subsection*{A.2　同次求和}
+\addcontentsline{toc}{subsection}{A.2　同次求和}
+
+第二条命令按下表取 $100\delta$。末列表示把该行最后一个数共用多少次。从下一次数起至次数 $30$ 均取 $32$，只用二阶矩。
+\[
+\begin{array}{c|l|r}
+q&100\delta&\mathrm{Repeat}\\ \hline
+2&0,0,0,8,15,21,24,27,32&22\\
+3&0,8,17,24,28,32&19\\
+4&0,17,27,30,32&15\\
+5&0,25,32,38&11\\
+7,8&17,30,37,36&10
+\end{array}
+\]
+固定次数 $e$，令 $N=q^e$。对连续采用同一参数的 $n$ 根轴，记开始前的两个矩为 $M=\mathbb ED,H=\mathbb ED^2$。由引理 1 的尾概率，两个矩分别乘以
+\[
+G=(1+c/(N-1))^n,\qquad
+G_2=(1+v)^n,\qquad v=c(3N-1)/(N-1)^2.
+\]
+令 $L$ 为这 $n$ 步中 $\mathbb E\min(D,\delta(N-1))$ 之和的下界。对 (1) 求和，并用 $(t-\delta)_+\le t^2/(4\delta)$，得到上界
+\[
+\min\left\{M(G-1)-\frac{cL}{N-1},
+\frac{H(G_2-1)}{4\delta(1-\delta)v(N-1)^2}\right\}.
+\]
+$\delta=0$ 时只取第一项。计算 $L$ 时，每轴以概率 $c/N$ 使 $Y>0$。若 $X$ 是这 $n$ 步中 $Y>0$ 的次数，则恰有 $j$ 次正值之后、下一次正值之前的步数期望为 $\Pr(X>j)/(c/N)$，计入下一次正值所在步。此式由逐步求下一次正值的概率得到。在这些步上，将初始分布与 $j$ 个条件乘子 $1+Y\mid Y>0$ 卷积即可。
+
+程序对概率以 $10^{-22}$ 为单位向下取整，只保留 $j\le18$，把 $Y$ 截到满足 $N^k\ge10^{18}$ 的最小 $k$ 与 $2$ 中的较大者。舍弃小概率项和过大状态只会减小扣除量。完整矩另以 $10^{-34}$ 为单位向上取整。
+
+当 $e>30$ 时，$n=I_q(e)\le N/e$，故 $nv\le5/e$，$n/(N-1)^2\le2/(eq^e)$。由 $1+t\le\exp(t)$，处理完次数 $e$ 的轴后 $H_e\le H_{30}(e/30)^5$。逐轴用二阶矩，以相邻项比值求和，全部余尾至多为
+\[
+\frac{3H_{30}\,31^4}{30^5q^{31}(1-(32/31)^4/q)}.
+\]
+\clearpage
+\subsection*{A.3　五元域的两个方向}
+\addcontentsline{toc}{subsection}{A.3　五元域的两个方向}
+
+第三条命令读取同目录 \texttt{verify\_f5\_schedule.py} 中的分批参数。每对 $(n,t)$ 表示连续 $n$ 根轴取 $\delta=t/10^5$。先检查每个次数的轴数之和等于 $I_5(e)$。九至十四次取 $0.45$，其后取 $0.32$。按 A.2 从一次轴起更新分布和矩，只累计九次起的上界，得到 $\mathbb ER\le0.000167439$。
+
+上估 $U_{1:8}(1)$ 时，按 (4) 从末轴反推。标量函数 $U$ 递增凸，初始斜率上界为零。若旧函数斜率至多为 $A$，则新上界为 $A+c(1+A)/(p-1)$。事实上，当 $x\ge\delta(p-1)$ 时两支相同，旧函数的自变量平均放大 $1+c/(p-1)$ 倍，再加本层斜率 $c/(p-1)$ 即可，由凸性也控制左侧。
+
+保存 $1$ 至 $256$ 的整数点，再将每个二倍区间等分为 $256$ 份，至 $2^{18}$ 为止。区间内用弦，区间外用斜率上界。记 $h=p-1$。将 $B_p$ 中超过 $K$ 的相邻差分以 $Ax$ 控制，得
+\[
+B_p(x)\le-\frac{U(x)}p+
+\sum_{k=2}^{K-1}\frac{hU(kx)}{p^k}
++\frac{U(Kx)+Ax/h}{p^{K-1}}.
+\]
+一至八次依次取 $K=20,10,6,6,3,3,2,2$。负项与 $K_r$ 中的 $U(x)$ 合并后系数非负。程序以 $10^{-11}$ 为单位向上取整，得到 $U_{1:8}(1)\le3.03062445096$。
+
+下估 $U_{2:8}(1)$ 时只保留二、三次共五十根轴，只用 (4) 第一支。令 $a=x/(p-1)$，从零表开始递推
+\[
+U_{\rm new}(x)=g(a)+U(x)+\kappa(a)
+\sum_{k=1}^{6}\frac{U(\min(256,(k+1)x))-U(\min(256,kx))}{p^k}.
+\]
+截断后仍是非负概率加权和，由单调性得到下界。各步以 $10^{-14}$ 为单位向下取整，得 $U_{2:8}(1)\ge0.00292009326096$。程序最后核验第 5 节的有理数不等式、四顶点图的 $64$ 种边集和四个相邻顶点的 $5^4$ 种首位选择。
+
+\Needspace{14\baselineskip}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25118373}{Covering Systems with Large Minimum Degrees over Finite Fields}. Zenodo, 2026.
+\item Chunyin Zhao. \biblink{https://doi.org/10.5281/zenodo.25112939}{No Distinct Covering Systems over $\mathbb F_q[x]$ for $q\ge9$}. Zenodo, 2026.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Xiangjun Dai, Huixi Li, Junfeng Li and Shaoyun Yi. \biblink{https://arxiv.org/abs/2611.15110v1}{On the moduli of distinct covering systems}. arXiv:2611.15110v1 (2026), Section 3.
+\end{enumerate}
+
+\end{document}
