@@ -49,6 +49,14 @@ The archived manuscript records the value $4979/4800$. After the archive we refi
 Let $\rho(6)$ be the infimum of the density sums of finite distinct covering systems of the integers with minimum modulus exactly $6$. We prove $\rho(6)>1.00250048$. The same uniform bound holds whenever the minimum modulus is at least $5$.
 This lower bound was obtained on 13 December 2026, after the archive.
 
+**[Density Bounds for Covering Systems with Small Minimum Moduli](papers/minimum-modulus-density-lower-bound/README.md)**
+
+Let $\mathcal K=\{5,6,8,9,10,12,14,15,16\}$. We prove that $\rho(k)\ge1.030933078776>\rho(6)$ for every $k\ge5$ outside $\mathcal K$, with a separate argument for $k=18$. Together with the preceding density bound, this gives $\min_{k\ge5}\rho(k)=\min_{k\in\mathcal K}\rho(k)>1.00250048$. We conjecture that the minimum occurs at $k=6$.
+
+We give individual bounds for the other eight candidates, including $\rho(5)>1.01270163$ and $\rho(16)>1.01681829$.
+
+For primes $p\ge7$ we prove $\rho(p)>1.04433809$. For $p\ge11$ we obtain $\rho(p)>1.06618654$, improving on $1+10^{-33}$ in [Filaseta, Kalogirou and Klein, Theorem 2](https://arxiv.org/abs/2610.34541v2) for the same range.
+
 **[Indecomposable Multiple Covering Systems with Distinct Moduli](papers/indecomposable-multiple-coverings/README.md)**
 
 A small set of completion classes serves several recursive layers at once. This gives finite double and triple covers of the integers with distinct moduli, each of which cannot be partitioned into two covers.  

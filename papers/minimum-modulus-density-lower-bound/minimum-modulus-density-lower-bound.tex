@@ -1,0 +1,1298 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\predisplaypenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+
+\hypersetup{pdftitle={Density Bounds for Covering Systems with Small Minimum Moduli / 指定最小模数的整数覆盖系统的密度下界},pdfauthor={Chunyin Zhao},pdfsubject={Sum of reciprocal moduli, DOI: 10.5281/zenodo.25453156},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25453156}{doi:10.5281/zenodo.25453156}}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao}
+\date{\small\paperdoi}
+\title{Density Bounds for Covering Systems\\with Small Minimum Moduli}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+
+\begin{abstract}
+For finite covering systems of the integers with distinct moduli, let $\rho(k)$ denote the infimum of the sum of reciprocal moduli when the minimum modulus is exactly $k$. We give lower bounds for eight values of $k$, including $\rho(5)>1.01270163$ and $\rho(16)>1.01681829$. We first bound the overlap of classes supported on the first four primes under uniform measure. Two estimates for truncated multiplicities then constrain the projections of the remaining classes. Together with a finite construction for minimum modulus six, these bounds give $\inf_{k\ge18}\rho(k)\ge1.030933078776>\rho(6)$ and reduce the minimization over $k\ge5$ to nine integers. For prime minimum modulus $p\ge7$ the sum exceeds $1.04433809$, and for $p\ge11$ it exceeds $1.06618654$.
+
+Verification code is available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} covering systems, minimum modulus, sum of reciprocal moduli, truncated multiplicity, resampling.
+
+\Needspace{6\baselineskip}
+\section{Introduction}
+
+Let $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ cover $\mathbb Z$, where $2\le m_1<\cdots<m_n$. Define
+\[
+\rho(\mathcal C)=\sum_i\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+\]
+We take the infimum of the empty set to be $+\infty$. On a common period, $\rho(\mathcal C)$ is the mean number of classes containing a uniformly chosen point. Filaseta and Kalogirou [1] proved that this mean is bounded uniformly away from one for $m_1\ge5$. By [2,3],
+\[
+1.00250048<\rho(6)<1.030933078776.
+\]
+The lower bound uses only $m_1\ge5$. Specifying $m_1=k$ also forces the presence of a class of density $1/k$. How much does this improve the bound?
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Theorem 1.} For each $k$ in the table, $\rho(k)>b_k$. Arbitrary prime powers are allowed.
+\[
+\begin{array}{c|cccc}
+k&5&8&9&10\\ \hline
+b_k&1.01270163&1.00563089&1.00563258&1.00620846\\[3pt]
+k&12&14&15&16\\ \hline
+b_k&1.00743371&1.01672795&1.01673709&1.01681829
+\end{array}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Conjecture.} $\rho(6)=\min_{k\ge5}\rho(k)$.
+
+All eight bounds fall below the known upper bound for $\rho(6)$, so Theorem 1 leaves these comparisons open.
+
+Write $\mu$ for uniform probability. By the Chinese remainder theorem the prime coordinates are independent, and a condition modulo $p^a$ fixes the first $a$ digits of the $p$-coordinate. An integer is $y$-smooth if all its prime factors are at most $y$. The mass of a family is the sum of its densities. Its overlap is its mass minus the density of its union.
+
+Put $R=\rho(\mathcal C)-1$. For the classes with $7$-smooth moduli write $R_0$ for the overlap, $U$ for the uncovered set and $u=\mu(U)$. The remaining classes have mass $u+R-R_0$. Section 2 shows that $u$ and $R_0$ cannot both be small. Sections 3 and 4 estimate the contribution of the remaining classes starting from $U$. Section 5 combines the estimates. Section 6 proves $\rho(k)>\rho(6)$ for all but nine values of $k\ge5$. Section 7 treats prime minima.
+
+\Needspace{6\baselineskip}
+\section{Seven-smooth moduli}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Lemma 2.} For minimum modulus exactly $k$, we have $u+LR_0\ge c$, where
+\[
+\begin{array}{c|cc}
+ k&L&c\\ \hline
+5&4&1/8\\
+8&8.75&1/16\\
+9&6&1/16\\
+10&6&13/192\\
+12&8.85&3023/38400\\
+14&8.85&6223/38400\\
+15&8.85&3113/19200\\
+16&8.85&3127/19200
+\end{array}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Proof.} For $k=5$ the reciprocals of all $7$-smooth multiples of five sum to $(35/8)/5=7/8$. Let $H$ be the mass of the other $7$-smooth classes. Insert the class modulo five first. Each modulus coprime to five places one fifth of its mass in this class. Thus $R_0\ge H/5$ and $u\ge1/8-H+R_0$.
+
+\Needspace{6\baselineskip}
+\subsection{Minimum moduli eight, nine and ten}
+
+Let $\Delta,R_3$ be the uncovered density and overlap for $3$-smooth moduli. Add the remaining $7$-smooth classes in three batches according as the modulus is divisible by five alone of the two primes five and seven, by seven alone, or by both. Denote the masses by $M,N,B$ and the increments in overlap by $X,Y,Z$. By [2, §2, (4) and the estimates that follow],
+\[
+\begin{aligned}
+u&\ge\Delta/8-6(X+Y+Z),\\
+4M+6N&\le3\Delta+12X+72Y,\qquad B\le\Delta/8+3Z.
+\end{aligned} \tag{1}
+\]
+These estimates use the original uniform measure, and $R_0=R_3+X+Y+Z$.
+
+For $k=9,10$ the $3$-smooth multiples of six have reciprocal sum at most $1/3$. The unions for pure powers of two and pure powers of three have densities $x,y$ with $xy\le R_3$. Hence
+\[
+\Delta+48R_3\ge2/3-x-y+49xy.
+\]
+In both cases $x\le1/8$, while $y\le1/6,1/18$, respectively. At the four corners of the corresponding rectangles the minimum on the right is $1/2,13/24$, respectively. Apply (1).
+
+For $k=8$ the even $3$-smooth moduli have capacity $1/4+1/3$. Odd moduli give classes independent of the class modulo eight, so $\Delta\ge5/12-8R_3$. If $2\cdot5^i$ occurs, the $3$-smooth union in its parity branch has unconditional mass at most $5^iX$, giving $\Delta\ge1/2-5^iX$ as well.
+
+Write the first batch of moduli as $l5^j$. Classes with odd $l$ are independent of the class modulo eight and have total mass at most $8X$. The reciprocals of even $3$-smooth $l\ne2$ sum to one. Set $i=1$ if ten occurs, $i=2$ if fifty occurs but ten is absent, and $i=0$ if both are absent. Then $M\le8X+C_i$, where
+\[
+(C_1,C_2,C_0)=(0.375,0.275,0.255).
+\]
+Substituting the second line of (1) into $u=\Delta-M-N-B+X+Y+Z$ gives
+\[
+\begin{aligned}
+u&\ge 3\Delta/8-M/3-X-11Y-2Z\\
+&\ge 5/32-C_i/3-3R_3-11X/3-11Y-2Z.\end{aligned} \tag{2}
+\]
+In the first line of (1) replace $\Delta$ by $1/2-5^iX$ for $i>0$ and by $5/12-8R_3$ otherwise. Give (2) weight $0,2/5,11/20$ for $i=1,2,0$, respectively, and the first line of (1) the remaining weight. The constant term is at least $1/16$ and each of the four overlap penalties is at most $8.75$.
+
+\Needspace{6\baselineskip}
+\subsection{Grouping by odd prime support}
+
+For the remaining four values of $k$, group moduli by their odd prime support $S\subseteq\{3,5,7\}$ and use three columns for exponents $0,1,\ge2$ of two. Obtain the capacities $a_S,b_S,c_S$ from
+\[
+(1,1/2,1/2)\prod_{p\in S}(p-1)^{-1}
+\]
+by subtracting in each column the reciprocals of moduli below $k$. Work conditionally on a parity branch $j$. The first column has union density $t_S$ independent of $j$. The second adds density $y_{jS}$ and the third has union density $w_{jS}$. Put $z_{jS}=t_S+y_{jS}$. All variables are nonnegative and
+\[
+t_S\le a_S,\quad y_{0S}+y_{1S}\le2b_S,\quad w_{0S}+w_{1S}\le2c_S.
+\]
+Suppress $j$ and write $r$ for the overlap in this branch. Set
+\[
+d_S=\sum_{T\cap S=\varnothing}z_T,\qquad
+H=\max_{p\in\{3,5,7\}}\sum_{p\notin S}(a_S+2b_S).
+\]
+Insert the third-column unions first, starting with empty support, and then the events of densities $z_S$. At each point mark every hit after the first. The total integral of the marks is at most $r$. When inserting $z_S$, the union of earlier events with support disjoint from $S$ is independent of it. Its density is at least the sum of their densities less their integrated marks. Every marked event has some odd prime $p$ in its support, so the coefficients of its integrated marks in these deductions sum to at most $H$. Thus
+\[
+\sum_S w_Sd_S+\tfrac12\sum_S z_Sd_S\le(1+H)r.
+\]
+Take $\lambda=\lfloor100(1+L)/(1+H)\rfloor/100$. Averaging over the two branches gives
+\[
+1-u-LR_0\le\mathbb E_j\sum_S z_{jS}(1-\lambda d_{jS}/2)
++\sum_S c_S[1-\lambda\min_j d_{jS}]_+ .
+\]
+Here we maximized over $w$ first. Since $a_\varnothing=b_\varnothing=0$ and no nonempty support is disjoint from itself, the right side is separately convex in each $t_S$ and each pair $(y_{0S},y_{1S})$. It suffices to test interval endpoints and triangle vertices. The routine \texttt{parity} checks $2^7 3^7$ choices and finds maximum $1-c$ in each case. \qed
+
+\Needspace{6\baselineskip}
+\section{Projections and truncated multiplicities}
+
+The $7$-smooth numbers have reciprocal sum $A=35/8$. Let $Q=\{11,13,17,19,23,29,31,37\}$. Start with the restriction of $\mu$ to $U$ without normalizing. Process $Q$ in a prescribed order, then the remaining primes through $10^8$ in increasing order. Assign each remaining class to the layer of the last prime $p$ processed among its prime factors.
+
+Given the old coordinates, group the layer by the exponent $e$ of $p$. If $h$ classes in a group satisfy the old conditions, designate $\min(g_p,h)$ of them. Resample the $p$-coordinate until all designated classes in all groups are avoided. Each trial fails with probability at most $g_p/(p-1)$. The old marginal is unchanged and the new conditional density is at most
+\[
+w_p=\frac{p-1}{p-1-g_p}.
+\]
+The conditional expected number of hits in the group is at most $w_p(h-g_p)_+/p^e$.
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Comparison valuations.} Fix the $7$-smooth coordinates. For previously processed $q>7$ take independent $T_q$ with $\Pr(T_q\ge j)=w_q/q^j$ for $j\ge1$. Put $N=\prod q^{T_q}$. Replacing the conditions on the part $d$ of each old modulus supported above seven by $d\mid N$ cannot decrease the integral of the positive part.
+
+Replace the old coordinates in reverse order. Given earlier coordinates, let $s_i$ be the event probabilities on the current coordinate. The expectation of $\min(h,g)$ is at least the sum of the largest $g$ probabilities, taking all if fewer are available. Nesting the events on one uniform variable attains equality. The positive part is total multiplicity minus truncated multiplicity, so we may nest and then enlarge each probability to its upper bound. Already replaced coordinates are independent and can be fixed at the next step.
+Write
+\[
+W(d)=d\Pr(d\mid N)=\prod_{q\mid d}w_q,\qquad
+L_p(d)=d\Pr(N=d)=
+\prod_{q\nmid d}(1-w_q/q)\prod_{q\mid d}w_q(1-1/q),
+\]
+with products over previously processed $q>7$.
+
+\Needspace{6\baselineskip}
+\subsection{The first eight primes after seven}
+
+Fix $p\in Q$ and $z=dp^e$. Let $I_z$ consist of the $7$-smooth $b$ for which $bz$ occurs. Write $h_d$ for the multiplicity of their $7$-smooth projections and $\alpha_{bz}$ for the fraction of the projected cylinder in $U^c$. On $N=d$ the truncated multiplicity is at least $\min(h_d,g_p)$. These events are disjoint for distinct $d$.
+Put
+\[
+\eta(b)=\frac{\mathbf1_{2\nmid b}}3+
+\frac{\mathbf1_{(6,b)=1}}5+\frac{\mathbf1_{(30,b)=1}}7,\qquad
+H_0=0,\quad H_1=1,\quad H_2(b)=3/2+\eta(b).
+\]
+For $g=0,1,2$ we have
+\[
+\int_U\min(h_d,g)\,d\mu\ge
+\sum_{b\in I_z}\frac{H_g(b)/A-\min(g,1)\alpha_{bz}}b. \tag{3}
+\]
+First nest along each coordinate on the whole space. This can only decrease the integral of the truncated multiplicity. The comparison integer now takes each $7$-smooth value $n$ with probability $1/(An)$. For each $b\in I_z$ count one if $n=bj$ and $j$ is among the first $g$ positive divisors of $n$. Distinctness bounds the count by the truncated multiplicity. The second divisor is the least prime factor, so $j=2$ always qualifies for the second slot. The conditions for $3,5,7$ give exactly the three terms in $\eta$. Subtracting the multiplicity integral on $U^c$ gives (3).
+
+Average over the eleven weighted orders and quotas in \texttt{plans}. Let $J$ be the prime support of $z$. Define $C_J,G_J,D_J$ as the respective averages of the following expressions, where $g=g_p$ and $h_g=0,1,3/2$ for $g=0,1,2$, respectively.
+\[
+w_p(W(d)-L_p(d)h_g/A),\quad
+w_pL_p(d)\mathbf1_{g=2}/A,\quad
+w_p(W(d)-L_p(d)\min(1,g)).
+\]
+Thus the contribution of this group to the bound on expected hits is
+\[
+\sum_{b\in I_z}\frac{C_J-G_J\eta(b)-D_J\alpha_{bz}}{bz}.
+\]
+We average coefficients of the same original modulus. The resampled measures may differ between plans.
+
+\Needspace{6\baselineskip}
+\subsection{Using two truncations together}
+
+Take $\beta=0.891189$. Call the cost of a class less $\beta$ times its original density its excess. Put $e_J=C_J-\beta$ and $d_J=\prod_{q\in J}(q-1)$. Only nonempty supports with $e_J>0$ need be considered.
+
+The left side of (3) is at most $gu$. Allocate $x_J,y_J\ge0$ with $x_J+y_J\le D_J$ from $D_J$ to the bounds for $g=1,2$, respectively. For the remainder use $\alpha_{bz}\ge r_b$. Take positive parts, extend $b$ to all $7$-smooth numbers and sum over all positive exponents in $z$. The excess is at most $tu+a$, where
+\[
+\begin{aligned}
+t&=\sum_J(x_J+2y_J)/d_J,\\
+a&=\sum_J\frac1{d_J}\sum_b\frac1b
+\left[e_J-G_J\eta(b)-(D_J-x_J-y_J)r_b
+-\frac{x_J+(3/2+\eta(b))y_J}{A}\right]_+ .
+\end{aligned} \tag{4}
+\]
+For example, when $k=5$ exactly one fifth of each projected cylinder with modulus coprime to five lies in the class modulo five. More generally, if $u\le U_0$, at most $U_0$ of the cylinder's total mass $1/b$ is uncovered. Thus we may take
+\[
+r_b=\max\left(0,1-bU_0,\frac{\mathbf1_{(b,k)=1}}k\right). \tag{5}
+\]
+The two bounds may count the same points, so we take their maximum.
+
+\Needspace{6\baselineskip}
+\section{Primes above thirty-seven}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Lemma 3.} Under the weighted average of the eleven plans, the total contribution from primes above thirty-seven is at most $\beta$ times the original mass of these classes plus $T=0.001128370$.
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Proof.} First take $37<p\le10^8$. In bounding the positive part of the multiplicity, extend $U$ to the whole $7$-smooth space and use comparison valuations with $w_q=1$ for the first four primes as well. Write a modulus in this layer as $lp^e=bdp^e$, where $b$ is $7$-smooth and $d$ is supported in $(7,p)$. For $m<p$ put
+\[
+H(l,g)=\sum_{j\le m}\frac1j\mathbf1_{\#\{i<j:i\mid lj\}<g}.
+\]
+When the comparison integer equals $lj$, count the first $g$ divisors as in §3.1. The probability of $lj$ is at least $L_p(d)/(Alj)$, since multiplying a value by an additional prime cannot decrease the product of that value and its point probability. Thus we may multiply each original density by
+\[
+w_p\big(W(d)-L_p(d)H(l,g_p)/A\big).
+\]
+Let $J$ be the support of $d$ in $Q$ and $V_J,L_J$ the mean divisibility and point probability coefficients after processing $Q$. Write
+\[
+B_p=\prod_{37<q<p}(1-w_q/q),\qquad Y=\prod_{q\mid dp,\ q>37}w_q .
+\]
+Since $1-1/q\ge1-w_q/q$, the mean coefficient is at most $Y(V_J-L_JB_pH/A)$.
+
+\Needspace{6\baselineskip}
+\subsection{Divisor ranks and finite summation}
+
+The arrays \texttt{ends} and \texttt{quotas} give successive right endpoints and quotas $g$. For left endpoint $P$ use $m=\min(P,\max(240,6g))$ for $g\le3800$, $m=\min(P,\max(110,2g))$ for $3800<g\le55000$, and $m=g$ thereafter.
+
+Classify $b$ by $\nu_q=\min(v_q(b),t_q)$ for $q=2,3,5,7$. Use cutoffs $(4,3,2,2)$ for $g\le600$ and $(2,2,1,1)$ thereafter. Each type has reciprocal sum $A\prod_q q^{-\nu_q}\prod_{\nu_q<t_q}(1-1/q)$. If $\nu_q<t_q$, then $i\mid lj$ requires $q^{1+\nu_q+v_q(j)}\nmid i$. Count the integers $i<j$ satisfying these necessary conditions by inclusion-exclusion.
+
+For $g\le3800$ also require the support of $i$ in $Q$ to lie in $J\cup\{q\in Q:q\mid j\}$. For larger $g$ with $m>g$, exclude only singleton supports $\{q\}$ with $q\notin J$ and $q\nmid j$, deducting the smallest $8-|J|$ of the eight singleton counts. This bounds the divisor count from above. If the bound is below $g$, include $1/j$ rounded down to a multiple of $10^{-12}$. Include the first $g$ terms directly.
+
+For each type and support, weight the positive part of the mean coefficient minus $\beta$ by the original density. Summing all powers in $Q$ gives the factor $1/d_J$. Each other large prime in the support contributes $1/(q-1)$. Divide each interval into twelve parts and use a common lower bound for $B_p$ at the end of each part. Round $Y$ up on the grid $(4001/4000)^i$. Write $k_q$ for the grid exponent of each new prime and $b_q=1/(q-1)$ for its weight. The generating function for terms whose largest prime factor enters in this part satisfies the coefficientwise bound
+\[
+\prod_q(1+b_q X^{k_q})-1
+\preceq\exp\left(\sum_q b_q X^{k_q}\right)-1.
+\]
+Truncate at order fourteen. The program checks $\sum b_q\le0.1$ and prior grid mass below $50$. The omitted mass is below $100\cdot10^{-15}/15!<10^{-22}$, so one rounding unit per cell suffices. Beyond cell $4000$ use the fortieth moment of $V_JY$ divided by the thirty-ninth power of the grid boundary. The grid sum is below $0.001105270790$ and the overflow below $2.13\cdot10^{-11}$.
+
+\Needspace{6\baselineskip}
+\subsection{The infinite tail}
+
+For the remaining layers use the distortion measure of [2, §6]. If the hit fraction in a layer is $\lambda$, assign conditional mass $(2\lambda-1)_+\le\lambda^2$ to the hit set, uniformly within each of the two parts. The conditional density is at most two. We need only bound the union in each layer, counting each point once.
+
+Let $p_i$ be the $i$th prime, $N=5761456$ and $J(q)=(3q-1)/(q-1)^2$. In the second moment expansion there are $2j+1$ pairs of old exponents with maximum $j$. Thus the mass of layer $i\ge N$ is at most
+\[
+\frac{\prod_{q<p_N}(1+w_qJ(q))\prod_{p_N\le q<p_i}(1+2J(q))}{(p_i-1)^2}.
+\]
+Since $1+J(q)=(1-q^{-2})(1-1/q)^{-3}$, the first product is at most $0.61\cdot33^3 B$, where $B$ is the maximum of $\prod_{q<p_N}(1+(w_q-1)J(q))$ over the plans, computed by sieving through $10^8$. The prime estimates in [2, §6] give $p_i-1>i(16.6+\log(i/N))$. Using the first term and integral estimate there with $L'=16.6$ bounds the entire tail by
+\[
+\frac{0.61\cdot33^3 B\cdot1.00001}{N(L')^2}
+\left(\frac1N+\sum_{j=0}^4\frac{4!}{(4-j)!(L')^j}\right)
+<0.000023098763 .
+\]
+The three bounds sum to less than $T$. \qed
+
+\Needspace{6\baselineskip}
+\section{Proof of Theorem 1}
+
+Each step preserves the old marginal, so the final measure has mass $u$ and is supported on $U$. Since the classes cover, the contributions from the first eight coordinates after seven and all subsequent layers sum to at least $u$. By (4) and Lemma 3,
+\[
+u\le\beta(u+R-R_0)+tu+a+T. \tag{6}
+\]
+For each row of Lemma 2 set $U_0=c+0.01$. If $u\le U_0$, use (5) in (4). Apart from $b\le1/U_0$, which we count separately, $r_b,\eta(b)$ depend only on $\gcd(b,210)$, so geometric series give exact sums. The program selects $x_J,y_J$ and verifies
+\[
+0<1-\beta-t,\qquad \ell=\frac{\beta}{1-\beta-t}\ge L.
+\]
+By (6) and Lemma 2,
+\[
+R\ge R_0+\frac u\ell-\frac{a+T}{\beta}
+\ge\frac c\ell-\frac{a+T}{\beta}. \tag{7}
+\]
+If $u>U_0$, drop the $\eta$ term. For fixed $z$ put $m=A^{-1}\sum_{b\in I_z}1/b$ and $r=A^{-1}\sum_{b\in I_z}\alpha_{bz}/b$. By (3),
+\[
+0\le m\le1,\qquad r\ge\max(0,m-u,3m/2-2u).
+\]
+Put $f_J(v)=[e_J-vD_J/A]_+$. As $m$ runs from zero to one, the upper bound for $e_Jm-D_Jr$ is piecewise linear with breakpoints at those of $u,2u$ in the interval. Keeping only positive slopes gives
+\[
+e_Jm-D_Jr\le u(f_J(0)+f_J(1))+[1-2u]_+ f_J(3/2).
+\]
+Multiply by $A/d_J$ and sum over supports. Denote the coefficients of $u$ and $[1-2u]_+$ by $T_0,T_1$. Substituting this bound for $tu+a$ in (6) gives
+\[
+\begin{aligned}
+R&\ge\frac{(1-\beta-T_0)u-T_1[1-2u]_+-T}{\beta}\\
+&\ge 0.1116294108\,U_0-0.001418979,
+\end{aligned} \tag{8}
+\]
+since $U_0<1/2$ and both slopes are positive.
+
+For instance, at $k=5$, (7) gives $R>0.0127016358$ and (8) gives $R>0.01365099$. In every case the program checks in rational arithmetic that the smaller right side exceeds $b_k-1$. Both bounds are independent of the covering, so $\rho(k)>b_k$ after taking the infimum. \qed
+
+\Needspace{6\baselineskip}
+\section{Comparison with minimum modulus six}
+Put
+\[
+\mathcal K=\{5,6,8,9,10,12,14,15,16\},\qquad B=1.030933078776 .
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Theorem 2.} We have
+\[
+\begin{aligned}
+\inf_{\substack{k\ge5\\ k\notin\mathcal K}}\rho(k)&\ge B>\rho(6),\\
+\inf_{k\ge19}\rho(k)&>1.03157758,\\
+\min_{k\ge5}\rho(k)&=\min_{k\in\mathcal K}\rho(k)>1.00250048 .
+\end{aligned}
+\]
+Thus only the eight comparisons in Theorem 1 remain open in the conjecture. More precisely, if $\rho(k)\le1.00563089$ for some $k\ge5$, then $k=6$.
+
+\Needspace{6\baselineskip}
+\subsection{A finite construction for comparison}
+
+Starting from a covering with minimum modulus exactly six, the authors of [3, §§3–7] rearrange the branches at seven and at auxiliary primes in succession. Let $C_*$ denote the reciprocal sum of the recursive part after the final merger. Each replacement takes the preceding output as input. The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_all.py}{construction verifier} checks moduli, branches and costs at each step and gives
+\[
+C_*<1.030933078775084 .
+\]
+To obtain a finite covering, assign distinct unused auxiliary primes to the finitely many tail cylinders as in [3, Lemma 1]. Fix these primes before increasing the truncation depths. The class modulo six remains, and the added classes have distinct new moduli with total cost below $8\cdot10^{-13}$. Thus a finite covering $\mathcal C_6$ satisfies
+\[
+\rho(6)\le\rho(\mathcal C_6)
+<1.030933078775084+8\cdot10^{-13}<B.
+\]
+It remains to exclude coverings with sum at most $B$ for the other candidates under consideration.
+
+\Needspace{6\baselineskip}
+\subsection{Prime minima and minima at least nineteen}
+
+The first line of (8) gives a bound independent of the minimum modulus. Write $s=0.1116294108$ and $a=0.001418979$. Since both slopes are positive,
+\[
+R-R_0\ge s\min(u,1/2)-a. \tag{9}
+\]
+This uses only estimates outside the $7$-smooth part. Section 3 allows every $7$-smooth quotient for each support, so (9) holds beyond the table in Theorem 1.
+
+If seven occurs, the reciprocals of $7$-smooth multiples of seven sum to $5/8$. The other $7$-smooth classes have mass at most $7R_0$. Thus $u+6R_0\ge3/8$. Since $6s<1$, (9) gives $R\ge3s/8-a>0.04044$.
+
+If $q\in\{11,13,17\}$ occurs as a modulus, its class is independent of the $7$-smooth union and intersects it in mass $(1-u)/q$. Adding this class first to that union gives $R-R_0\ge(1-u)/q$. For $u\le1/2$, eliminating $u$ with (9) yields
+\[
+R\ge\frac{s-a}{1+qs}\ge\frac{s-a}{1+17s}>0.03803 .
+\]
+For $u>1/2$ equation (9) directly gives a stronger bound.
+
+If the minimum modulus is at least nineteen, all $7$-smooth moduli are at least twenty. Split each parity branch of §2.2 modulo four, separating exponent two of two from exponents at least three. On a fixed branch modulo four the former classes depend only on odd prime coordinates, so disjoint supports again give independence. The appendix derives the grouping inequality. The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_prefix.py}{vertex verifier} computes the coefficients in reverse marking order. The first pass leaves $106$ vertices. Refinement tests $3228750$ vertices in all and gives
+\[
+V_{8.95}:=1-u-8.95R_0\le\frac{20287}{28800}.
+\]
+Since $8.95s<1$, (9) implies
+\[
+R\ge s\left(1-\frac{20287}{28800}\right)-a>0.03157758.
+\]
+
+\Needspace{6\baselineskip}
+\subsection{Why eighteen needs a separate argument}
+
+With eighteen allowed, a \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_packing.py}{seven-smooth construction} gives disjoint families with union density tending to $11/15$. Thus a uniform upper bound on $V_{8.95}$ alone can yield at most $4s/15-a$ from (9), below $B-1$. We also need the distribution of the covered set within projected cylinders.
+
+Suppose a covering with minimum modulus eighteen has $S=\rho(\mathcal C)\le B$. Write $V_\lambda=1-u-\lambda R_0$. By (6), when $1-\beta-t>0$,
+\[
+V_{\beta/(1-\beta-t)}
+\ge 1-\frac{\beta(S-1)+a'+T}{1-\beta-t}, \tag{10}
+\]
+where $a'$ is the constant in the current projection bound. For classes known to occur, replace (5) by a lower bound on their union density in each projected cylinder. If deleting a modulus lowers the maximum for the initial part below (10), that modulus is forced. Forbidding a single position can likewise force the position. Each stronger projection uses only previously forced classes.
+
+Let $\delta_m$ be the density of the intersection of the class modulo $m$ with the union of the other $7$-smooth classes. Deleting it reduces overlap by $\delta_m$, so
+\[
+V_\lambda^{\rm del}=V_\lambda-\frac1m+(1+\lambda)\delta_m. \tag{11}
+\]
+Here $V_\lambda$ is evaluated on a partial family. We impose no covering condition after deletion.
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Branch reduction (computer-assisted).} If $S\le B$, then $20,24,30,36$ all occur. Translate the class modulo eighteen to the even branch. The class modulo thirty-six is then even as well. The classes with moduli $24,30,42$ that occur, together with the class modulo eighteen, have pairwise distinct positions modulo six.
+
+Indeed, (9) and $8.95s<1$ give $V_{8.95}>0.71018$, since $u\ge1/2$ already contradicts (9) under our assumption. After deleting eighteen the bound of §6.2 applies, so
+\[
+\delta_{18}<\frac{20287/28800+1/18-0.71018}{9.95}<0.005421 .
+\]
+The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_trits.py}{initial calculation} gives $V_{8.95}\le0.705$ without twenty-four, and the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_without20.py}{calculation without twenty} gives $V_{8.95}\le0.7059$. Applying (11) separately forces both classes and gives $\delta_{24}<1/(9.95\cdot24)$ and $\delta_{20}<1/199$. In particular twenty and eighteen have opposite parities, since otherwise their intersection has mass $1/180$.
+
+Without thirty the initial capacity and compatibility tests force a common set of eighteen moduli. The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_p_projection88.py}{conditional projection calculation} with $\beta=22/25$ gives
+\[
+R>\frac{0.12(1-20767/28800)-0.004080-0.002108}{0.88}>B-1.
+\]
+The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_need36.py}{deletion and position tests} for thirty-six exclude absence and both odd positions modulo four. To bound the overlap at thirty, suppose $\delta_{30}\ge2/597$. By (11), deleting thirty leaves $V_{8.95}>0.7059$. The initial constraints without thirty then force both $42$ and $28$, whereas the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_28_and_30.py}{position constraints at twenty-eight} exclude $42$ from the original family when $28$ occurs. Thus $\delta_{30}<2/597$.
+
+The moduli $18,24,30,42$ have pairwise greatest common divisor six. Two classes in the same position modulo six would intersect in density equal to the reciprocal of their least common multiple, violating the overlap bounds. This restriction follows only after bounding the overlaps and cannot be assumed when excluding the case without thirty.
+
+Fix the position of eighteen. Each of twenty-four and thirty has six positions, and forty-two may also be absent. Distinctness leaves $5\cdot4\cdot(1+3)=80$ choices. Use the first applicable row below, where $O,E,-$ mean odd, even and absent, and a star allows any choice.
+\[
+\begin{array}{ccc|r|l}
+24&30&42&\#&\text{check}\\ \hline
+O&*&*&48&\text{odd24}\\
+E&*&O&18&\text{positions}\\
+E&O&-&6&\text{no42}\\
+E&E&-&2&\text{even30}\\
+E&O&E&6&\text{odd30}
+\end{array}
+\]
+The table checks the reduced positions modulo six. The first three rows also require separate deletion and projection tests described in the appendix. In row four, $18,24,30$ occupy all three positions modulo three in the even branch, excluding $42$. In row five these positions are occupied by $18,24,42$. In each case call the respective positions $A_3,B_3,C_3$. Normalize twenty to one modulo four and twenty-four to zero modulo eight.
+
+In row four, $28$ lies at three modulo four, while $36,72$ lie at two modulo four in $B_3$ with distinct positions modulo nine. In row five, $28$ is absent. The position of $84$ modulo four ($0,2$), that of $30$ modulo three ($B_3,C_3$), and that of $96$ (twelve modulo sixteen in the even branch or three modulo four in the odd branch) give eight projection patterns. The next section needs only the componentwise minimum of the nine bounds including row four.
+
+\Needspace{6\baselineskip}
+\subsection{Improving the first five intervals under the same resampling}
+
+Both remaining branches use the fourteen plans in the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_joint14_tail.py}{resampling program} with $\beta=22/25$. These parameters differ from those in Lemma 3. The original tail bound is $T_0=0.001734949$.
+
+Consider the allocation of truncated multiplicity. Fix a comparison integer $n$ for the old coordinates. For quota $g$ assign weights $\theta_{n,b}\in[0,1]$ to distinct divisors $b\mid n$ subject to $\sum_{b\mid n}\theta_{n,b}\le g$. The sum over divisors present is at most both the hit count and $g$. Choosing the first two divisors in §3 is one such allocation. The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_flex_finite.py}{two-representative calculation} varies the second slot by projection. The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_compare6.py}{multiple-representative calculation} uses several slots simultaneously for $41\le p\le131$, obtaining feasible weights by finite network flow. Capacities are checked separately for each comparison integer, with a remainder for all powers beyond the cutoff.
+
+The original bound includes more than $0.00090926$ through $131$. The new bound for this same part is below $0.000315$. We subtract only the amount already included in the original bound. The resampling order, quotas and weights are unchanged, so the old-coordinate distributions at later layers are unchanged and the original overflow and infinite tail estimates apply. Hence
+\[
+T_{\rm new}<T_0-0.00090926+0.000315=0.001140689.
+\]
+Put $\delta=B-1.03026$. Since
+\[
+0.00059426>\beta\delta=0.00059230932288,
+\]
+we have $\beta(S-1)+T_{\rm new}<\beta(1.03026-1)+T_0$. Thus every inequality obtained at threshold $1.03026$ in the two-representative calculation holds for $S\le B$. In particular, if the old calculation at $B$ gave $V_\lambda>v$, the new cost gives $V_\lambda>v+\lambda\delta$.
+
+When thirty is odd, all eight patterns force $126$. It lies in the even branch at $C_3$ and is disjoint from both $42$ and $84$. The capacity bound in the two-representative calculation and $R_0\ge0$ give
+\[
+0.73334\ge V_{7.33}\ge V_{7.46}>
+0.72909+7.46\delta>0.73334 .
+\]
+When thirty is even, the four successive projections give
+\[
+\begin{array}{c|c|c}
+\lambda&v&v+\lambda\delta\ \text{exceeds}\\ \hline
+7.81&0.72553&0.72964\\
+7.48&0.72891&0.73360\\
+7.37&0.73233&0.73725\\
+7.33&0.73522&0.74007
+\end{array}
+\]
+The first step forces $56,84,96,105$. The second also forces $80,100,108,120,60,90,45,126$. The third forces $75,112,144,162,168,180,192,210,216$. Including their projections, the fourth gives $V_{7.33}>0.74007$, contradicting the capacity bound $V_{7.33}\le0.74007$ in this branch.
+
+Thus every finite covering with minimum modulus eighteen has $S>B$. Taking the infimum gives only $\rho(18)\ge B$, but the strict construction bound of §6.1 suffices for $\rho(18)>\rho(6)$.
+
+\Needspace{6\baselineskip}
+\subsection{The uniform bound and the remaining candidates}
+
+We have shown that every $k\ge5$ outside $\mathcal K$ satisfies $\rho(k)\ge B>\rho(6)$. It therefore suffices to minimize over the finite set $\mathcal K$. Theorem 1 and the lower bound for $\rho(6)$ in [2] give
+\[
+\boxed{\min_{k\ge5}\rho(k)>1.00250048.}
+\]
+This proves Theorem 2. The uniform bound itself also follows directly from [2]. The comparison restricts the possible minimizers to nine integers.
+
+\Needspace{6\baselineskip}
+\section{Prime minimum moduli}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Theorem 3.} For finite coverings of the integers with distinct moduli and arbitrary prime powers,
+\[
+\boxed{\begin{aligned}
+\inf_{\substack{p\ge7\\p\ \mathrm{prime}}}\rho(p)&>1.04433809,\\
+\inf_{\substack{p\ge11\\p\ \mathrm{prime}}}\rho(p)&>1.06618654.
+\end{aligned}}
+\]
+Filaseta, Kalogirou and Klein [4, Theorem 2] give the lower bound $1+10^{-33}$ for prime minimum modulus $p\ge11$. The second inequality improves this value under the same hypotheses. The first includes seven, whose class is part of the $7$-smooth family and requires a separate argument.
+
+\Needspace{6\baselineskip}
+\subsection{Minimum modulus seven}
+
+By §6.2, $u+6R_0\ge3/8$. For $7\nmid b$ the class modulo seven occupies exactly one seventh of every projected cylinder modulo $b$. Use the fourteen plans of §6.4 with $\beta=0.88$ and $T=0.001734949$. We use only their bounds outside the $7$-smooth part. Their coefficients allow all $7$-smooth quotients and all positive exponents, independently of the restriction to minimum modulus eighteen.
+
+Partition $[0,1]$ at the right endpoints below. On each interval $[l,h]$ take in (4)
+\[
+r_b=\max\left(0,1-bh,\frac{\mathbf1_{7\nmid b}}7\right).
+\]
+Denote the constant in (4) by $a'$ and put $\ell=\beta/(1-\beta-t)$. We verify $\ell\ge6$ on each interval. By (6),
+\[
+R\ge R_0+\frac u\ell-\frac{T+a'}{\beta}
+\ge\frac{\max(l,3/8)}{\ell}-\frac{T+a'}{\beta}.
+\]
+The last column gives strict lower bounds for the right side computed in rational arithmetic.
+\[
+\begin{array}{c|c}
+h&R\\ \hline
+0.375001&0.044338098\\
+0.37501&0.044338215\\
+0.3751&0.044339252\\
+0.38&0.044343010\\
+1&0.044721615
+\end{array}
+\]
+The first interval includes $u<3/8$. There the inequality uses the lower bound on overlap and makes no assumption that $u\ge3/8$.
+
+\Needspace{6\baselineskip}
+\subsection{Isolating the class modulo the prime}
+
+Return to the eleven plans of §§3–5 and $\beta=0.891189$. Put
+\[
+f(u)=0.1116294108\min(u,1/2)+0.111[u-1/2]_+-0.001418979.
+\]
+The two slopes in the first line of (8) give $R\ge R_0+f(u)$. We improve this inequality when a prime $11\le p\le79$ occurs as a modulus.
+
+At exponent one of $p$, separate all classes with modulus $bp$ for $7$-smooth $b$. Call these the selected group. Keep each order and quota unchanged. As in §3, the comparison integer $N$ contains only primes above seven processed before $p$. Write
+\[
+w=\overline{w_p},\quad
+h=\overline{w_p\Pr(N=1)\mathbf1_{g_p\ge1}},\quad
+j=\overline{w_p\Pr(N=1)\mathbf1_{g_p\ge2}},
+\]
+where bars denote weighted means over plans. Here $\Pr(N=1)=\prod_{q\prec p,\ q>7}(1-w_q/q)$. After $Q$ the quotas through $47,61,79$ are $3,4,5$, respectively.
+
+The class modulo $p$ is active at every old point. Let $K$ be the multiplicity of the $7$-smooth projections of the other selected classes and put
+\[
+M=\int K\,d\mu=\sum_{b>1:\,bp\ \mathrm{in\ group}}\frac1b,
+\qquad D=\int_{U^c}K\,d\mu .
+\]
+On $N=1$ no other group at this exponent is active. A quota of at least one allows us to count one hit in the truncation, and a quota of at least two allows another $\min(K,1)$. By (3),
+\[
+\int_U\min(K,1)\,d\mu\ge M/A-D.
+\]
+On $N\ne1$ bound the selected group by its total multiplicity and keep the positive-part estimate for the others, using $(x+y-g)_+\le x+(y-g)_+$. On $N=1$ the others have multiplicity zero, so the original argument applies to them over the whole space. In particular, when $p>37$ we can isolate the selected group before compressing the $7$-smooth coordinates of the others as in §4.
+
+Thus $p$ times the expected number of selected hits is at most
+\[
+(w-h)u+w(M-D)-j(M/A-D).
+\]
+After deducting $\beta(1+M)$ the remainder is at most
+\[
+(w-h)u-\beta+(w-\beta-j/A)M-(w-j)D.
+\]
+Since $M/A-D\le u$ and the program checks $w\ge A(w-\beta)\ge0$ in each case, the last two terms sum to at most $[A(w-\beta)-j]_+u$. Indeed, if the coefficient of $M$ is nonpositive, drop both terms. Otherwise substitute $M\le A(u+D)$, leaving coefficient $A(w-\beta)-w\le0$ on $D$.
+
+The original nonnegative excess bounds still apply to the other groups because they already allow every admissible modulus. For the selected group we retain a possibly negative excess. Writing
+\[
+C_p=w-h+[A(w-\beta)-j]_+,
+\]
+and substituting in the total cost comparison preceding (8) gives
+\[
+R\ge R_0+F_p(u),\qquad
+F_p(u)=\frac1p+f(u)-\frac{C_p}{\beta p}u. \tag{12}
+\]
+The term $1/p$ comes from the mandatory class. We have counted no additional intersection from the independence argument of §6.2.
+
+\Needspace{6\baselineskip}
+\subsection{Uniform constants from seven-smooth capacities}
+
+For $p=11,13$ use $R_0\ge0$ and minimize $F_p$ over $0,1/2,1$. For $17\le p\le79$ both slopes lie in $[0,1/8.95]$. The vertex calculation of §2.2 gives $u+8.95R_0\ge c_p$, using instead $c_{19}=1-20287/28800$ from §6.2 at $p=19$. Hence $R\ge F_p(c_p)$. For example, $c_{17}=251/1200$ and $C_{17}<1.055118331$ give $R>0.06618654$.
+
+For minimum modulus at least $83$ the same vertex calculation gives
+\[
+u+8.95R_0\ge1-\frac{185580119}{483840000}.
+\]
+Apply $f$ directly, with no primality assumption in this range. The strict bounds are as follows.
+\[
+\begin{array}{c|c}
+p&R\\ \hline
+11&0.08947054\\
+13&0.07550409\\
+17&0.06618654\\
+19&0.06799480\\
+23&0.06636909\\
+29\le p\le79&0.06751160\\
+p\ge83&0.06732092
+\end{array}
+\]
+Each range has a positive margin independent of the covering. Combining with §7.1 and taking infima proves Theorem 3.
+
+\Needspace{6\baselineskip}
+\section*{Numerical verification}
+\addcontentsline{toc}{section}{Numerical verification}
+
+Each row of \texttt{plans} in the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_small_moduli.py}{verifier} gives the weight multiplied by $10^8$, the quota string in increasing prime order and the zero-based processing order. The first row has weight $17972040/10^8$, quotas one for the first five primes and two for the last three, and increasing order.
+
+The program uses NumPy to enumerate the vertices of §2.2, clearing denominators by $400D^2$ for a common denominator $D$ of the three columns. Linear programming in §3 only selects parameters in (4). Round the nonnegative solution down to multiples of $10^{-10}$ and clip successively to $[0,D_J]$ and $[0,D_J-x_J]$. Rational verification requires only feasibility. Each \texttt{gap} row reports $k,c,\ell$, the values of (7) and (8), and the integer part of $10^8$ times the smaller value.
+
+Run the following commands from the repository root with Python, NumPy and SciPy. The first uses the constant of Lemma 3. The second also recomputes its interval sums, overflow moment and infinite tail.
+{\small\begin{verbatim}
+python -B verifier/checks/verify_small_moduli.py
+python -B verifier/checks/verify_small_moduli.py --full
+\end{verbatim}}
+
+Theorem 2 uses the construction at six and the uniform lower bound. In the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/verify.py}{verifier for eighteen}, \texttt{audit} checks only the classification modulo six, the transfer of constants and program entry points. The option \texttt{all} runs the numerical checks including the fourteen-plan tail. Each program takes known moduli, position restrictions and rational comparison values for its branch. It verifies the inequalities under those assumptions. Section 6 derives the assumptions.
+{\small\begin{verbatim}
+python -B verifier/checks/minimum_modulus_6/verify_all.py
+python -B verifier/checks/verify_density_lower_bound.py
+python -B verifier/checks/minimum_modulus_18/verify.py audit
+python -B verifier/checks/minimum_modulus_18/verify.py all
+python -B verifier/checks/verify_prime_minima.py
+\end{verbatim}}
+
+The last command checks the bounds by range in Theorem 3. The full check of Theorem 1 and the \texttt{tails} group for eighteen recompute the eleven-plan and fourteen-plan tails, respectively.
+
+\Needspace{6\baselineskip}
+\section*{Appendix. Justification of the finite checks}
+\addcontentsline{toc}{section}{Appendix. Justification of the finite checks}
+
+\Needspace{6\baselineskip}
+\subsection*{Grouping modulo four}
+\addcontentsline{toc}{subsection}{Grouping modulo four}
+
+Use the supports and notation of §2.2. Split the column for exponents at least two of the prime two into exponent two and exponents at least three, with capacities $l_i,e_i$. At a fixed position modulo four denote the conditional union densities by $Y_i,X_i$. Their sums over the four positions are at most $4l_i,4e_i$, respectively. Insert $X$ first with empty support first, then $Y$ in a prescribed order and finally $z$ from §2.2. With the position modulo four fixed, each $Y,z$ depends only on its odd prime support.
+
+For event $i$ write $x_i$ for its mass, $d_i$ for its added overlap and $P_i$ for the set of earlier events depending on coordinates disjoint from its own. For $Y,z$ we have
+\[
+x_i\sum_{j\in P_i}x_j\le d_i+x_i\sum_{j\in P_i}d_j .
+\]
+Indeed the union of these earlier events is independent of event $i$, and deleting other events can only reduce overlap. Take $P_i$ empty for $X$. Given $x_i\le M_i$, choose nonnegative weights $w_i$ so that for every event $j$ that may receive marks,
+\[
+w_j+\sum_{i:\,j\in P_i}w_iM_i\le1+\lambda,
+\]
+Summing the weighted inequalities and averaging over the four positions gives
+\[
+V_\lambda\le\mathbb E_{h\bmod4}
+\left(\sum_i x_i-\sum_i w_ix_i\sum_{j\in P_i}x_j\right).
+\]
+The right side is separately affine in the capacity variables for each support. The program enumerates interval and simplex vertices, including breakpoints for additional positive-part conditions. When a relaxed bound eliminates vertices, only the survivors are refined. Equation (11) allows absence, position restrictions and overlap of one row with the others to be tested in the same inequality.
+
+\Needspace{6\baselineskip}
+\subsection*{Projections and branches}
+\addcontentsline{toc}{subsection}{Projections and branches}
+
+In a projected cylinder modulo $b$, a compatible class modulo $m$ occupies a fraction $\gcd(b,m)/m$. For a simultaneous hit replace the two moduli by their least common multiple. Sum known compatible terms and subtract upper bounds for pairwise intersections still possible to bound the conditional union density below. Omit any term whose compatibility cannot be determined from the known digits. Minimize over cylinder positions to obtain $r_b$ in (4). The required binary depth depends on $\gcd(b,m)$, so a common shallow cutoff need not suffice.
+
+The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/verify.py}{verification driver} groups checks by their role. The group \texttt{prefix} tests the initial part and missing moduli. The group \texttt{positions} checks $20,28,36,42$. The group \texttt{odd24} splits by the presence of $56$ and the position of $32$, then conditions on the first binary separation of $24$ and $48$. With $30$ odd and $42$ absent, \texttt{no42} splits by the positions of $36,72$. Their greatest common divisor is $36$, so equal positions modulo nine with different positions modulo four remain possible. The groups \texttt{even30} and \texttt{odd30} check forced rows and positions in the last two branches. The group \texttt{end} recomputes the costs of §6.4 using common projections and compares the two branch bounds.
+
+\Needspace{6\baselineskip}
+\subsection*{Divisor allocation}
+\addcontentsline{toc}{subsection}{Divisor allocation}
+
+Fix an old quotient $d$ and a new prime power $p^e$ as in §3. Let $k_d$ be the corresponding $7$-smooth projection multiplicity. Allocate slots as in §6.4. After alignment on the full space the comparison integer equals $n$ with probability $1/(An)$. On $U^c$ subtract the total multiplicity at the original positions. Thus
+\[
+\int_U\min(k_d,g)\,d\mu
+\ge \sum_{b\in I_d}\left(
+\frac1A\sum_{n:\,b\mid n}\frac{\theta_{n,b}}n-\frac{\alpha_b}b
+\right).
+\]
+Fix $0\le h\le L/V$, where $V=w_p\overline{W(d)}$ and $L=w_p\overline{L_p(d)}$. Lower the coefficient of the truncated term to $hV$. The excess is at most $V/(dp^e)$ times the following expression evaluated at $x=1-\beta/V$.
+\[
+F_g(x,h)=\inf_\theta\sum_b
+\left[\frac{x-(1-h)r_b}{b}
+-\frac hA\sum_{n:\,b\mid n}\frac{\theta_{n,b}}n\right]_+ .
+\]
+Convex combinations of feasible allocations remain feasible, so $F_g$ is convex in $x$ and chords between adjacent grid points give upper bounds. For $n\le60000$ the program adds edges only for $b\mid n$, checking each flow, the total capacity at each integer and the actual deduction. Feasibility suffices. For $n>60000$ allocate one slot to $b=n/j$ for each $j\mid n$ with $1\le j\le g$. Since $g\le7$, all such $j$ are $7$-smooth. Account for unenumerated $7$-smooth numbers by subtracting the finite sum from the full reciprocal sum over all powers.
+
+\Needspace{6\baselineskip}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Michael Filaseta and Alexandros Kalogirou. \biblink{https://arxiv.org/abs/2407.15280v1}{Covering systems with the sum of the reciprocals of the moduli close to 1}.
+\item Chunyin Zhao. \biblink{https://doi.org/10.5281/zenodo.25142662}{A Lower Bound on the Density Sum of Covering Systems with Minimum Modulus 6}.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25119897}{An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6}.
+\item Michael Filaseta, Alexandros Kalogirou and Jonah Klein. \biblink{https://arxiv.org/abs/2610.34541v2}{Results for distinct covering systems with a prime minimum modulus $q\ge11$}, v2, Theorem 2.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 指定最小模数的整数覆盖系统的密度下界\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+
+\begin{abstract}
+对有限模互异整数覆盖，我们研究指定最小模数时模数倒数和的下确界。我们给出八个最小模数的下界，其中 $\rho(5)>1.01270163$，$\rho(16)>1.01681829$。证明把只含前四个素数的模数分离出来，先在均匀测度下估计它们的重复覆盖量，再用两个截断重数估计约束其余各类的投影。结合最小模数六的有限构造，我们证明 $\inf_{k\ge18}\rho(k)\ge1.030933078776>\rho(6)$，并将 $k\ge5$ 时的最小值问题归约到九个整数。当最小模数为素数 $p\ge7$ 时，倒数和大于 $1.04433809$，若 $p\ge11$ 则大于 $1.06618654$。
+
+核验程序见\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+\noindent\textbf{关键词：}覆盖系统，最小模数，模数倒数和，截断重数，重抽样。
+
+\Needspace{6\baselineskip}
+\section{引言}
+
+设 $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ 覆盖 $\mathbb Z$，其中 $2\le m_1<\cdots<m_n$。定义
+\[
+\rho(\mathcal C)=\sum_i\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+\]
+空族的下确界取 $+\infty$。在公周期上均匀取一点，$\rho(\mathcal C)$ 就是覆盖该点的平均次数。Filaseta 与 Kalogirou [1] 证明，$m_1\ge5$ 时此平均数与一之间有一致的正间隔。文献 [2,3] 给出
+\[
+1.00250048<\rho(6)<1.030933078776.
+\]
+其中左端的估计只用到 $m_1\ge5$。若知道 $m_1=k$，我们还知道有一个密度为 $1/k$ 的剩余类必定出现。这个条件能把下界提高多少？
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{定理 1。} 对表中每个 $k$，有 $\rho(k)>b_k$。模数允许含任意次素数幂。
+\[
+\begin{array}{c|cccc}
+k&5&8&9&10\\ \hline
+b_k&1.01270163&1.00563089&1.00563258&1.00620846\\[3pt]
+k&12&14&15&16\\ \hline
+b_k&1.00743371&1.01672795&1.01673709&1.01681829
+\end{array}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{猜想。} $\rho(6)=\min_{k\ge5}\rho(k)$。
+
+表中各界仍低于已知的 $\rho(6)$ 上界，因此定理 1 尚不能解决这些比较问题。
+
+以下用 $\mu$ 表示均匀概率。按中国剩余定理，各素数对应的坐标独立，一个模 $p^a$ 的条件固定该坐标的前 $a$ 位。称素因子均不超过 $y$ 的正整数为 $y$ 光滑数。对一族剩余类，称其密度之和减去并集密度为重复量。
+
+记 $R=\rho(\mathcal C)-1$。只取七光滑模数的类，记其重复量为 $R_0$，未覆盖集为 $U$，$u=\mu(U)$。其余类的密度和恰为 $u+R-R_0$。§2 说明 $u$ 与 $R_0$ 不能同时太小。§§3–4 从 $U$ 出发估计其余类的贡献，§5 合并两部分。§6 证明除九个候选值外，所有 $k\ge5$ 均有 $\rho(k)>\rho(6)$。§7 给出素数最小模数的下界。
+
+\Needspace{6\baselineskip}
+\section{七光滑模数}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{引理 2。} 最小模数恰为 $k$ 时，$u+LR_0\ge c$，其中
+\[
+\begin{array}{c|cc}
+ k&L&c\\ \hline
+5&4&1/8\\
+8&8.75&1/16\\
+9&6&1/16\\
+10&6&13/192\\
+12&8.85&3023/38400\\
+14&8.85&6223/38400\\
+15&8.85&3113/19200\\
+16&8.85&3127/19200
+\end{array}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{证明。} 先看 $k=5$。含因子五的七光滑数的倒数和为 $(35/8)/5=7/8$。设其余七光滑类的密度和为 $H$。将模五的类先放入，每一个与五互素的模数都把自身密度的五分之一放在这个类内。因此 $R_0\ge H/5$，而 $u\ge1/8-H+R_0$。
+
+\Needspace{6\baselineskip}
+\subsection{模八、九、十}
+
+记三光滑类的漏集密度及重复量为 $\Delta,R_3$。其后依次加入模数含五而不含七、含七而不含五、同时含五和七的三批七光滑类。各批密度和记为 $M,N,B$，新增重复量记为 $X,Y,Z$。由 [2, §2，式 (4) 及其后的估计]，
+\[
+\begin{aligned}
+u&\ge\Delta/8-6(X+Y+Z),\\
+4M+6N&\le3\Delta+12X+72Y,\qquad B\le\Delta/8+3Z.
+\end{aligned} \tag{1}
+\]
+这些估计使用原均匀概率，且 $R_0=R_3+X+Y+Z$。
+
+当 $k=9,10$ 时，同时含二、三的三光滑模数的倒数和至多为 $1/3$。纯二幂与纯三幂两族并集的密度 $x,y$ 满足 $xy\le R_3$，故
+\[
+\Delta+48R_3\ge2/3-x-y+49xy.
+\]
+两种情形都有 $x\le1/8$，而 $y$ 分别至多为 $1/6,1/18$。右边在矩形四个顶点的最小值分别为 $1/2,13/24$。代入 (1) 即可。
+
+当 $k=8$ 时，三光滑偶模数的容量为 $1/4+1/3$，奇模数的类与模八的类独立，故 $\Delta\ge5/12-8R_3$。若出现模 $2\cdot5^i$ 的类，其所在奇偶支内三光滑并集的无条件质量至多为 $5^iX$，故另有 $\Delta\ge1/2-5^iX$。
+
+将第一批的模数写成 $l5^j$。奇数 $l$ 对应的类与模八的类独立，合计密度至多为 $8X$。所有偶数 $l\ne2$ 的三光滑倒数和为一。分三种情形，模十出现时记 $i=1$，模十缺席而模五十出现时记 $i=2$，两者都缺席时记 $i=0$。于是 $M\le8X+C_i$，其中
+\[
+(C_1,C_2,C_0)=(0.375,0.275,0.255).
+\]
+将 (1) 第二行代入 $u=\Delta-M-N-B+X+Y+Z$ 得
+\[
+\begin{aligned}
+u&\ge 3\Delta/8-M/3-X-11Y-2Z\\
+&\ge 5/32-C_i/3-3R_3-11X/3-11Y-2Z.\end{aligned} \tag{2}
+\]
+在 (1) 第一行中，若 $i>0$ 用 $1/2-5^iX$ 代替 $\Delta$，否则用 $5/12-8R_3$。取 (2) 的权重为 $0,2/5,11/20$，分别对应 $i=1,2,0$，余权给 (1) 第一行。常数项至少为 $1/16$，四项重复量的扣减系数均至多为 $8.75$。
+
+\Needspace{6\baselineskip}
+\subsection{按奇素因子分组}
+
+对其余四个 $k$，按奇素因子集合 $S\subseteq\{3,5,7\}$ 分组，再按二的指数为 $0,1,\ge2$ 分三列。各列容量 $a_S,b_S,c_S$ 由
+\[
+(1,1/2,1/2)\prod_{p\in S}(p-1)^{-1}
+\]
+减去相应列中小于 $k$ 的模数的倒数得到。固定奇偶支 $j$，以下用支内条件密度。第一列并集的密度 $t_S$ 与 $j$ 无关，第二列新增密度为 $y_{jS}$，第三列并集密度为 $w_{jS}$。令 $z_{jS}=t_S+y_{jS}$。所有变量非负，且
+\[
+t_S\le a_S,\quad y_{0S}+y_{1S}\le2b_S,\quad w_{0S}+w_{1S}\le2c_S.
+\]
+略去 $j$，令 $r$ 为该支重复量。置
+\[
+d_S=\sum_{T\cap S=\varnothing}z_T,\qquad
+H=\max_{p\in\{3,5,7\}}\sum_{p\notin S}(a_S+2b_S).
+\]
+先加入第三列各并集，空支集在先，再加入各 $z_S$ 事件。每点除第一次命中外，每次命中作一标记。标记总积分至多为 $r$。加入 $z_S$ 时，此前支集与 $S$ 不交的事件的并与它独立。该并的密度至少为这些事件密度和减去它们的标记积分。每个被标记的事件都含某个奇素数 $p$，故在上述扣减中它的标记积分所乘系数之和至多为 $H$。由此
+\[
+\sum_S w_Sd_S+\tfrac12\sum_S z_Sd_S\le(1+H)r.
+\]
+取 $\lambda=\lfloor100(1+L)/(1+H)\rfloor/100$。以两支平均记为 $\mathbb E_j$，则
+\[
+1-u-LR_0\le\mathbb E_j\sum_S z_{jS}(1-\lambda d_{jS}/2)
++\sum_S c_S[1-\lambda\min_j d_{jS}]_+ .
+\]
+这里先对 $w$ 取最大值。因 $a_\varnothing=b_\varnothing=0$，每个非空支集不与自身相离，右边关于每个 $t_S$ 或每对 $(y_{0S},y_{1S})$ 分别凸。故只需取区间端点和三角形顶点。程序 parity 枚举 $2^7 3^7$ 组，所得最大值依次为 $1-c$。\qed
+
+\Needspace{6\baselineskip}
+\section{投影与截断重数}
+
+令 $A=35/8$ 为七光滑数的倒数和，$Q=\{11,13,17,19,23,29,31,37\}$。从 $\mu$ 在 $U$ 上的限制出发，不归一化。先按给定次序处理 $Q$，再按递增次序处理至 $10^8$。每个剩余类归入其模数中最后处理的素数 $p$ 所在的一层。
+
+给定旧坐标，将本层按 $p$ 的指数 $e$ 分组。若一组有 $h$ 个类满足旧坐标条件，从中指定 $\min(g_p,h)$ 个。重抽 $p$ 坐标直至避开各组全部指定类。每次失败的概率至多为 $g_p/(p-1)$，旧边缘不变，新轴的条件密度至多为
+\[
+w_p=\frac{p-1}{p-1-g_p}.
+\]
+该组条件期望命中数至多为 $w_p(h-g_p)_+/p^e$。
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{比较赋值。} 固定七光滑坐标。对先前处理的 $q>7$ 取相互独立的 $T_q$，使 $\Pr(T_q\ge j)=w_q/q^j$，$j\ge1$。令 $N=\prod q^{T_q}$。将旧模数中大于七的部分 $d$ 对应的条件改为 $d\mid N$，则上述正部的积分不减。
+
+事实上，从最后处理的旧轴向前替换。给定更早各轴，设本轴上各事件概率为 $s_i$。截断重数 $\min(h,g)$ 的期望至少为最大的 $g$ 个概率之和，不足 $g$ 个时全取。把事件在同一均匀变量上嵌套便取等。总重数减去截断重数即为正部，故嵌套后再放大到各自的概率上限即可。已替换的轴独立，可以固定后继续倒推。
+写
+\[
+W(d)=d\Pr(d\mid N)=\prod_{q\mid d}w_q,\qquad
+L_p(d)=d\Pr(N=d)=
+\prod_{q\nmid d}(1-w_q/q)\prod_{q\mid d}w_q(1-1/q),
+\]
+积只遍及已处理的 $q>7$。
+
+\Needspace{6\baselineskip}
+\subsection{前八个素数}
+
+固定 $p\in Q$ 及 $z=dp^e$。令 $I_z$ 为使 $bz$ 出现的七光滑数 $b$ 的集合，$h_d$ 为相应七光滑投影的重数，$\alpha_{bz}$ 为投影柱内落在 $U^c$ 的比例。在 $N=d$ 上，截断重数至少为 $\min(h_d,g_p)$。不同 $d$ 对应的事件互斥。
+令
+\[
+\eta(b)=\frac{\mathbf1_{2\nmid b}}3+
+\frac{\mathbf1_{(6,b)=1}}5+\frac{\mathbf1_{(30,b)=1}}7,\qquad
+H_0=0,\quad H_1=1,\quad H_2(b)=3/2+\eta(b).
+\]
+对 $g=0,1,2$，有
+\[
+\int_U\min(h_d,g)\,d\mu\ge
+\sum_{b\in I_z}\frac{H_g(b)/A-\min(g,1)\alpha_{bz}}b. \tag{3}
+\]
+先在全空间逐轴嵌套，截断重数的积分只会减小。此时比较整数取七光滑数 $n$ 的概率为 $1/(An)$。对每个 $b\in I_z$，若 $n=bj$ 且 $j$ 在 $n$ 的前 $g$ 个正约数中，便记一次。模数互异保证总次数至多为截断重数。第二个约数为最小素因子，故 $j=2$ 恒可用，$3,5,7$ 各自的条件正是 $\eta$ 中的三项。最后扣除 $U^c$ 上的重数积分，即得 (3)。
+
+按程序 plans 的十一种次序与额度取加权平均。令 $J$ 为 $z$ 的素因子集合，$C_J,G_J,D_J$ 分别为下列三项的平均值，其中 $g=g_p$，$h_g=0,1,3/2$ 分别对应 $g=0,1,2$。
+\[
+w_p(W(d)-L_p(d)h_g/A),\quad
+w_pL_p(d)\mathbf1_{g=2}/A,\quad
+w_p(W(d)-L_p(d)\min(1,g)).
+\]
+因此本组期望命中数的上界在合计时可写成
+\[
+\sum_{b\in I_z}\frac{C_J-G_J\eta(b)-D_J\alpha_{bz}}{bz}.
+\]
+这里平均的是同一原模数的系数，各方案的实际重抽样测度可以不同。
+
+\Needspace{6\baselineskip}
+\subsection{同时使用两个截断}
+
+取 $\beta=0.891189$。从各类的费用中减去其原密度的 $\beta$ 倍，余量称为超额。记 $e_J=C_J-\beta$，$d_J=\prod_{q\in J}(q-1)$。只需考虑 $e_J>0$ 的非空支集。
+
+由 (3) 左边至多为 $gu$，可将 $D_J$ 分出 $x_J,y_J\ge0$，$x_J+y_J\le D_J$，分别用于 $g=1,2$。余下部分用 $\alpha_{bz}\ge r_b$。取正部后将 $b$ 扩大到全部七光滑数，将 $z$ 的每个正指数求和。得到超额上界 $tu+a$，其中
+\[
+\begin{aligned}
+t&=\sum_J(x_J+2y_J)/d_J,\\
+a&=\sum_J\frac1{d_J}\sum_b\frac1b
+\left[e_J-G_J\eta(b)-(D_J-x_J-y_J)r_b
+-\frac{x_J+(3/2+\eta(b))y_J}{A}\right]_+ .
+\end{aligned} \tag{4}
+\]
+例如 $k=5$ 时，每个与五互素的投影柱恰有五分之一落在模五的类中。一般地，若 $u\le U_0$，柱的总密度是 $1/b$，其中至多有 $U_0$ 未被覆盖。故可取
+\[
+r_b=\max\left(0,1-bU_0,\frac{\mathbf1_{(b,k)=1}}k\right). \tag{5}
+\]
+两个估计可能来自相同的点，故只取最大值。
+
+\Needspace{6\baselineskip}
+\section{大于三十七的素数}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{引理 3。} 对上述十一种方案，大于三十七的素数所对应的总贡献至多为这些类的原密度和乘 $\beta$ 再加 $T=0.001128370$。
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{证明。} 先处理 $37<p\le10^8$。在求重数正部时，从 $U$ 扩至整个七光滑空间，并把前四个素数也作比较赋值，取 $w_q=1$。设本层模数为 $lp^e=bdp^e$，其中 $b$ 七光滑，$d$ 的素因子均在 $(7,p)$。对 $m<p$，置
+\[
+H(l,g)=\sum_{j\le m}\frac1j\mathbf1_{\#\{i<j:i\mid lj\}<g}.
+\]
+若比较整数等于 $lj$，就按 §3.1 的方法数前 $g$ 个约数。比较整数取 $lj$ 的概率至少为 $L_p(d)/(Alj)$，因为增加素因子只会增大恰等概率乘整数所得的系数。故合计时每个原密度可乘
+\[
+w_p\big(W(d)-L_p(d)H(l,g_p)/A\big).
+\]
+令 $J$ 为 $d$ 在 $Q$ 内的支集，$V_J,L_J$ 为处理完 $Q$ 后相应整除与恰等系数的平均。记
+\[
+B_p=\prod_{37<q<p}(1-w_q/q),\qquad Y=\prod_{q\mid dp,\ q>37}w_q .
+\]
+因 $1-1/q\ge1-w_q/q$，平均系数至多为 $Y(V_J-L_JB_pH/A)$。
+
+\Needspace{6\baselineskip}
+\subsection{约数名次和有限求和}
+
+程序 ends、quotas 顺次给出区间右端和额度 $g$。以区间左端 $P$ 为界，$g\le3800$ 时取 $m=\min(P,\max(240,6g))$，$3800<g\le55000$ 时取 $m=\min(P,\max(110,2g))$，其后只取 $m=g$。
+
+对 $q=2,3,5,7$ 按 $\nu_q=\min(v_q(b),t_q)$ 分型。$g\le600$ 时截点为 $(4,3,2,2)$，其后为 $(2,2,1,1)$。各型的倒数和为 $A\prod_q q^{-\nu_q}\prod_{\nu_q<t_q}(1-1/q)$。若 $\nu_q<t_q$，则 $i\mid lj$ 要求 $q^{1+\nu_q+v_q(j)}\nmid i$。用容斥数出 $i<j$ 中满足这些必要条件的整数。
+
+当 $g\le3800$ 时再要求 $i$ 在 $Q$ 内的支集包含于 $J\cup\{q\in Q:q\mid j\}$。其后若 $m>g$，只排除支集恰为单个 $q\notin J$ 且 $q\nmid j$ 的整数，按八种单素数计数中最小的 $8-|J|$ 项扣除。这样得到约数个数的上界。上界小于 $g$ 时将 $1/j$ 向下舍入至 $10^{-12}$ 后计入，前 $g$ 项直接计入。
+
+对每一型和支集，求平均系数减去 $\beta$ 的正部，以原密度加权。$Q$ 内的全幂质量因子为 $1/d_J$，其余大素数每个出现的支集因子为 $1/(q-1)$。程序把每段分为十二份，以份末的 $B_p$ 下界统一扣减。用 $(4001/4000)^i$ 向上包住 $Y$，每个新素数的格点指数为 $k_q$，对应权重 $b_q=1/(q-1)$。每份中新出现的最大素因子对应的生成函数因子逐项满足
+\[
+\prod_q(1+b_q X^{k_q})-1
+\preceq\exp\left(\sum_q b_q X^{k_q}\right)-1.
+\]
+保留至十四阶。程序核验 $\sum b_q\le0.1$，此前格点总质量小于 $50$，故遗漏质量小于 $100\cdot 10^{-15}/15!<10^{-22}$，每格补一个舍入单位即可。超过第 $4000$ 格的项，用 $V_JY$ 的四十阶矩除以格界的三十九次幂控制。格点和小于 $0.001105270790$，溢出小于 $2.13\cdot10^{-11}$。
+
+\Needspace{6\baselineskip}
+\subsection{无穷尾}
+
+余下各层采用 [2, §6] 的扭曲测度。若本层命中比例为 $\lambda$，给命中部分条件质量 $(2\lambda-1)_+\le\lambda^2$，两部分内部均匀。条件密度至多为二。以下只需估计每层并集，无须数其中的重复命中。
+
+记 $p_i$ 为第 $i$ 个素数，$N=5761456$，$J(q)=(3q-1)/(q-1)^2$。展开二阶矩，两个旧指数的最大值为 $j$ 时有 $2j+1$ 种可能，故第 $i\ge N$ 层的质量至多为
+\[
+\frac{\prod_{q<p_N}(1+w_qJ(q))\prod_{p_N\le q<p_i}(1+2J(q))}{(p_i-1)^2}.
+\]
+首积由 $1+J(q)=(1-q^{-2})(1-1/q)^{-3}$ 至多为 $0.61\cdot33^3 B$，其中 $B$ 是各方案的 $\prod_{q<p_N}(1+(w_q-1)J(q))$ 的最大值，程序直接筛至 $10^8$。由 [2, §6] 所用素数估计，$p_i-1>i(16.6+\log(i/N))$。用该节的首项加积分估计，令 $L'=16.6$，全尾至多为
+\[
+\frac{0.61\cdot33^3 B\cdot1.00001}{N(L')^2}
+\left(\frac1N+\sum_{j=0}^4\frac{4!}{(4-j)!(L')^j}\right)
+<0.000023098763 .
+\]
+三项之和小于 $T$。\qed
+
+\Needspace{6\baselineskip}
+\section{定理 1 的证明}
+
+各步保留旧边缘，最终测度仍有质量 $u$，支撑在 $U$ 上。由覆盖性，前八轴及后续各层的贡献之和至少为 $u$。由 (4) 和引理 3，
+\[
+u\le\beta(u+R-R_0)+tu+a+T. \tag{6}
+\]
+对引理 2 的每一行取 $U_0=c+0.01$。当 $u\le U_0$ 时，在 (4) 采用 (5)。除 $b\le1/U_0$ 需单独计数外，$r_b,\eta(b)$ 仅依赖 $\gcd(b,210)$，可按几何级数精确求和。程序选取 $x_J,y_J$ 后核验
+\[
+0<1-\beta-t,\qquad \ell=\frac{\beta}{1-\beta-t}\ge L.
+\]
+由 (6) 及引理 2，
+\[
+R\ge R_0+\frac u\ell-\frac{a+T}{\beta}
+\ge\frac c\ell-\frac{a+T}{\beta}. \tag{7}
+\]
+当 $u>U_0$ 时，舍去 $\eta$ 项。固定 $z$，记 $m=A^{-1}\sum_{b\in I_z}1/b$，$r=A^{-1}\sum_{b\in I_z}\alpha_{bz}/b$。由 (3)，
+\[
+0\le m\le1,\qquad r\ge\max(0,m-u,3m/2-2u).
+\]
+置 $f_J(v)=[e_J-vD_J/A]_+$。函数 $e_Jm-D_Jr$ 的上界在 $m$ 从零增至一时分段线性，分点为落在区间内的 $u,2u$。只累加正斜率部分得
+\[
+e_Jm-D_Jr\le u(f_J(0)+f_J(1))+[1-2u]_+ f_J(3/2).
+\]
+对各支集分别乘 $A/d_J$ 后求和，记两项的系数为 $T_0,T_1$。用此式代替 (6) 中的 $tu+a$，得到
+\[
+\begin{aligned}
+R&\ge\frac{(1-\beta-T_0)u-T_1[1-2u]_+-T}{\beta}\\
+&\ge 0.1116294108\,U_0-0.001418979,
+\end{aligned} \tag{8}
+\]
+其中用到了 $U_0<1/2$ 及两段斜率均为正。
+
+例如 $k=5$ 时，(7) 给出 $R>0.0127016358$，(8) 给出 $R>0.01365099$。一般地，程序用有理数检验两式右端的较小者严格大于 $b_k-1$。这两个右端都与具体覆盖无关，故取下确界后仍有 $\rho(k)>b_k$。\qed
+
+\Needspace{6\baselineskip}
+\section{与最小模数六的比较}
+置
+\[
+\mathcal K=\{5,6,8,9,10,12,14,15,16\},\qquad B=1.030933078776 .
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{定理 2。} 有
+\[
+\begin{aligned}
+\inf_{\substack{k\ge5\\ k\notin\mathcal K}}\rho(k)&\ge B>\rho(6),\\
+\inf_{k\ge19}\rho(k)&>1.03157758,\\
+\min_{k\ge5}\rho(k)&=\min_{k\in\mathcal K}\rho(k)>1.00250048 .
+\end{aligned}
+\]
+因此，猜想只剩定理 1 的八项比较。还可以把统一下界的来源说得更精确些。若有一个 $k\ge5$ 满足 $\rho(k)\le1.00563089$，则 $k=6$。
+
+\Needspace{6\baselineskip}
+\subsection{比较所用的有限构造}
+
+文献 [3, §§3–7] 从最小模数恰为六的覆盖出发，逐次重排七叉分支和辅助素数分支。用 $C_*$ 表示最后一次合并后递归主体的倒数和。各次替换以前一步的输出为输入。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_6/verify_all.py}{构造核验程序}逐项核对模数、分支和费用，得到
+\[
+C_*<1.030933078775084 .
+\]
+这里还需从递归主体得到有限覆盖。按 [3, 引理 1] 给有限个尾柱分别选取未用的互异辅助素数，先固定这些素数，再将相应截断加深。保留模六的类，截断所加的类具有互异的新模数，补全费用可小于 $8\cdot10^{-13}$。于是存在有限覆盖 $\mathcal C_6$ 满足
+\[
+\rho(6)\le\rho(\mathcal C_6)
+<1.030933078775084+8\cdot10^{-13}<B.
+\]
+下文只需排除倒数和不超过 $B$ 的其他候选覆盖。
+
+\Needspace{6\baselineskip}
+\subsection{素数最小模及至少十九的情形}
+
+从 (8) 第一行可得一个与最小模数无关的估计。写 $s=0.1116294108$，$a=0.001418979$。由于两段斜率均为正，
+\[
+R-R_0\ge s\min(u,1/2)-a. \tag{9}
+\]
+此处只用了七光滑模数以外的估计。§3 对每个支集允许全部七光滑商，故 (9) 也适用于定理 1 表外的最小模数。
+
+若模七出现，含七的七光滑数的倒数和为 $5/8$，其余七光滑类的密度和至多为 $7R_0$。故 $u+6R_0\ge3/8$。因 $6s<1$，(9) 给出 $R\ge3s/8-a>0.04044$。
+
+若模 $q\in\{11,13,17\}$ 出现，该类与七光滑并集独立，交集质量为 $(1-u)/q$。先加入这一类可知 $R-R_0\ge(1-u)/q$。当 $u\le1/2$ 时，将此式与 (9) 消去 $u$，得
+\[
+R\ge\frac{s-a}{1+qs}\ge\frac{s-a}{1+17s}>0.03803 .
+\]
+当 $u>1/2$ 时，(9) 直接给出更强的界。
+
+若最小模数至少为十九，则七光滑模数至少为二十。在 §2.2 的奇偶支内再按模四分支，将二指数恰为二的类与二指数至少为三的类分开。前者在固定模四支内只依赖奇素数坐标，可以再次使用支集互素时的独立性。附录给出分组不等式，系数由\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_prefix.py}{顶点核验程序}按标记顺序反向求出。第一轮只留下 $106$ 个顶点，细分后共检验 $3228750$ 个顶点，得到
+\[
+V_{8.95}:=1-u-8.95R_0\le\frac{20287}{28800}.
+\]
+由 $8.95s<1$ 和 (9) 得
+\[
+R\ge s\left(1-\frac{20287}{28800}\right)-a>0.03157758.
+\]
+
+\Needspace{6\baselineskip}
+\subsection{十八需要另外处理}
+
+若允许模十八，\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_packing.py}{七光滑构造}给出并集密度趋于 $11/15$ 的不交族。因此，仅用 $V_{8.95}$ 的统一上界，(9) 能给出的下界至多为 $4s/15-a$，小于 $B-1$。还需要利用已覆盖部分在各投影柱中的分布。
+
+设有最小模数十八的覆盖，且 $S=\rho(\mathcal C)\le B$。下文写 $V_\lambda=1-u-\lambda R_0$。由 (6)，若 $1-\beta-t>0$，则
+\[
+V_{\beta/(1-\beta-t)}
+\ge 1-\frac{\beta(S-1)+a'+T}{1-\beta-t}, \tag{10}
+\]
+其中 $a'$ 是当前投影估计的常数项。固定一组已知出现的类，用它们在每个投影柱中的并集密度下界代替 (5)。若删除某个模数后，前段的最大值已低于 (10)，则该模数必出现。若只禁止它占据某一位置，同一比较也可以强制它的位置。每次增强的投影都只使用已经强制的类。
+
+记 $\delta_m$ 为模 $m$ 的类同其余七光滑类并集的交量。删去这一类后，重复量减少 $\delta_m$，故
+\[
+V_\lambda^{\rm del}=V_\lambda-\frac1m+(1+\lambda)\delta_m. \tag{11}
+\]
+这一步只对部分覆盖计算 $V_\lambda$。删去一类后不再假设余下各类覆盖整数。
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{分支归约（计算机辅助）。} 若 $S\le B$，则模数 $20,24,30,36$ 均出现。平移使模十八的类在偶支，则模三十六的类也在偶支。模二十四、三十、四十二的类若出现，连同模十八的类，在模六下的位置两两不同。
+
+说明归约的依据。由 (9) 及 $8.95s<1$，有 $V_{8.95}>0.71018$。若 $u\ge1/2$，则 (9) 已经给出矛盾。删去模十八的类后，§6.2 的上界适用，故
+\[
+\delta_{18}<\frac{20287/28800+1/18-0.71018}{9.95}<0.005421 .
+\]
+\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_trits.py}{前段计算}在缺模二十四时给出 $V_{8.95}\le0.705$，\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_without20.py}{缺模二十的计算}给出 $V_{8.95}\le0.7059$。分别应用 (11)，这两类都必须出现，且 $\delta_{24}<1/(9.95\cdot24)$，$\delta_{20}<1/199$。特别地，模二十的类与模十八的类分居两支，否则交量为 $1/180$。
+
+若缺模三十，前段容量和相容性检验强制一组共同的十八个模数。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_p_projection88.py}{条件投影计算}在 $\beta=22/25$ 下给出
+\[
+R>\frac{0.12(1-20767/28800)-0.004080-0.002108}{0.88}>B-1.
+\]
+模三十六的\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_need36.py}{删行和定位检验}分别排除缺席和两个奇数模四位置。还需要控制模三十的交量。若 $\delta_{30}\ge2/597$，由 (11) 知删除该类后仍有 $V_{8.95}>0.7059$。对余下七光滑类，缺模三十时的前段条件迫使 $42,28$ 同时出现；而\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_28_and_30.py}{模二十八的位置限制}表明原族含 $28$ 时必缺 $42$。故 $\delta_{30}<2/597$。
+
+四个模数 $18,24,30,42$ 两两最大公约数为六。若其中两个类在模六下同位，交量为相应最小公倍数的倒数，违反上述交量界。这就给出模六位置限制。它是在取得交量界以后使用的，不能预先用来排除缺模三十的情形。
+
+固定模十八的位置，模二十四、三十各有六种位置，模四十二另可缺席。排除同位后，余下 $5\cdot4\cdot(1+3)=80$ 种位置。按下表自上而下取第一个适用的条件。表中 $O,E,-$ 分别表示奇支、偶支和缺席，星号表示任意。
+\[
+\begin{array}{ccc|r|l}
+24&30&42&\#&\text{check}\\ \hline
+O&*&*&48&\text{odd24}\\
+E&*&O&18&\text{positions}\\
+E&O&-&6&\text{no42}\\
+E&E&-&2&\text{even30}\\
+E&O&E&6&\text{odd30}
+\end{array}
+\]
+这张表用于核对归约后的模六位置。前三类还需要各自的删行和投影检验，见附录。第四类中，偶支的三个模三位置已分别由 $18,24,30$ 占据，故 $42$ 缺席。第五类中这三个位置分别由 $18,24,42$ 占据。两种情形下的模三位置依次记为 $A_3,B_3,C_3$。将模二十的类归一至模四位置一，模二十四的类归一至模八位置零。
+
+在第四类中，$28$ 在模四位置三，$36,72$ 均在 $B_3$ 的模四位置二，模九位置不同。在第五类中，$28$ 缺席。分别按 $84$ 的模四位置 $0,2$，$30$ 的模三位置 $B_3,C_3$，以及 $96$ 在偶支的模十六位置十二或奇支的模四位置三，得到八组投影。下节只用这八组与第四类共九组投影下界的逐项最小值。
+
+\Needspace{6\baselineskip}
+\subsection{同一重抽样下改进前五段}
+
+最后两支均使用\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_joint14_tail.py}{重抽样程序}中的十四组方案，$\beta=22/25$。这一组参数与引理 3 不同。原尾项上界为 $T_0=0.001734949$。
+
+先看截断重数的分配。固定旧坐标的比较整数 $n$。若额度为 $g$，可给不同的约数 $b\mid n$ 分别赋权 $\theta_{n,b}\in[0,1]$，只要 $\sum_{b\mid n}\theta_{n,b}\le g$。对实际出现的约数求和，所得数既不超过实际命中数，也不超过 $g$。§3 选取前两个约数是其中一种分配。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_flex_finite.py}{双代表计算} 按投影改变第二个名额的分配，\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/reciprocal_min18_compare6.py}{多代表计算} 则把多个名额同时用于 $41\le p\le131$，以有限网络流给出可行权重。每个比较整数的容量分开核验，截点外另加全幂余项。
+
+原上界中截至 $131$ 的部分和大于 $0.00090926$，新计法对同一部分给出小于 $0.000315$ 的上界。这里减去的是原计算中已计入的上界份额。重抽样顺序、额度及权重均未改变，故后续各层的旧坐标分布不变，原溢出估计和无穷尾仍适用。于是
+\[
+T_{\rm new}<T_0-0.00090926+0.000315=0.001140689.
+\]
+令 $\delta=B-1.03026$。由于
+\[
+0.00059426>\beta\delta=0.00059230932288,
+\]
+有 $\beta(S-1)+T_{\rm new}<\beta(1.03026-1)+T_0$。因此双代表计算中以 $1.03026$ 为门槛得到的每一步不等式，在 $S\le B$ 下都能使用。具体地，若原来以 $B$ 算得 $V_\lambda>v$，换用新费用后可取 $V_\lambda>v+\lambda\delta$。
+
+在奇支，八组投影都强制模 $126$ 出现。它在偶支 $C_3$，并与模 $42,84$ 的类分别不交。由双代表计算中的容量上界及 $R_0\ge0$，
+\[
+0.73334\ge V_{7.33}\ge V_{7.46}>
+0.72909+7.46\delta>0.73334 .
+\]
+在偶支，四次投影分别给出
+\[
+\begin{array}{c|c|c}
+\lambda&v&v+\lambda\delta\ \text{exceeds}\\ \hline
+7.81&0.72553&0.72964\\
+7.48&0.72891&0.73360\\
+7.37&0.73233&0.73725\\
+7.33&0.73522&0.74007
+\end{array}
+\]
+第一步强制 $56,84,96,105$。第二步再强制 $80,100,108,120,60,90,45,126$。第三步强制 $75,112,144,162,168,180,192,210,216$。加入这些类的投影后，第四步给出 $V_{7.33}>0.74007$，与同一分支的容量上界 $V_{7.33}\le0.74007$ 矛盾。
+
+故最小模数为十八的每个有限覆盖均满足 $S>B$。取下确界只得 $\rho(18)\ge B$，而 §6.1 的严格构造界已足以推出 $\rho(18)>\rho(6)$。
+
+\Needspace{6\baselineskip}
+\subsection{统一下界与素数最小模}
+
+由前面各节，$\mathcal K$ 以外的全部 $k\ge5$ 都满足 $\rho(k)\ge B>\rho(6)$。故在有限集 $\mathcal K$ 中取最小值即可。由定理 1 及 [2] 对 $\rho(6)$ 的下界，
+\[
+\boxed{\min_{k\ge5}\rho(k)>1.00250048.}
+\]
+定理 2 得证。这里的统一下界也可直接由 [2] 得到。比较定理进一步把可能取得最小值的指标限制在九个整数中。
+
+\Needspace{6\baselineskip}
+\section{素数最小模}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{定理 3。} 对有限模互异整数覆盖，允许任意次素数幂，有
+\[
+\boxed{\begin{aligned}
+\inf_{\substack{p\ge7\\p\ \mathrm{prime}}}\rho(p)&>1.04433809,\\
+\inf_{\substack{p\ge11\\p\ \mathrm{prime}}}\rho(p)&>1.06618654.
+\end{aligned}}
+\]
+Filaseta、Kalogirou 与 Klein [4, 定理 2] 对素数最小模 $p\ge11$ 给出的下界为 $1+10^{-33}$。第二式在相同假设下改进了这一数值。第一式还包含七，此时模七的类属于七光滑部分，须单独处理。
+
+\Needspace{6\baselineskip}
+\subsection{最小模数七}
+
+由 §6.2，$u+6R_0\ge3/8$。对不含七的投影模数 $b$，模七的类在每个投影柱内恰占七分之一。采用§6.4的十四组方案，$\beta=0.88$，$T=0.001734949$。只用其中对七光滑部分以外各层的估计。各组系数按全部七光滑商及全部正指数计算，没有使用最小模数十八的限制。
+
+将 $[0,1]$ 依下表的右端点分段。设一段为 $[l,h]$，在式 (4) 中取
+\[
+r_b=\max\left(0,1-bh,\frac{\mathbf1_{7\nmid b}}7\right).
+\]
+记该式的常数项为 $a'$，$\ell=\beta/(1-\beta-t)$。每段均核验 $\ell\ge6$。由 (6)，
+\[
+R\ge R_0+\frac u\ell-\frac{T+a'}{\beta}
+\ge\frac{\max(l,3/8)}{\ell}-\frac{T+a'}{\beta}.
+\]
+下表末列为右端的严格下界，计算使用有理数。
+\[
+\begin{array}{c|c}
+h&R\\ \hline
+0.375001&0.044338098\\
+0.37501&0.044338215\\
+0.3751&0.044339252\\
+0.38&0.044343010\\
+1&0.044721615
+\end{array}
+\]
+第一段同时含有 $u<3/8$ 的情形。上式在这一部分使用了重复量的下界，并未假定 $u\ge3/8$。
+
+\Needspace{6\baselineskip}
+\subsection{单独计入模 \texorpdfstring{$p$}{p} 的类}
+
+以下恢复 §§3–5 的十一组方案及 $\beta=0.891189$。令
+\[
+f(u)=0.1116294108\min(u,1/2)+0.111[u-1/2]_+-0.001418979.
+\]
+由 (8) 第一行的两段斜率，$R\ge R_0+f(u)$。当 $11\le p\le79$ 为素数且模 $p$ 的类出现时，下面改进这一不等式。
+
+在处理素数 $p$ 的一次幂时，单独取出所有模数为 $bp$ 且 $b$ 七光滑的类，称为本组。保持每个方案的次序和额度不变。沿用 §3 的比较整数 $N$，只含在 $p$ 以前处理的、大于七的素因子。记
+\[
+w=\overline{w_p},\quad
+h=\overline{w_p\Pr(N=1)\mathbf1_{g_p\ge1}},\quad
+j=\overline{w_p\Pr(N=1)\mathbf1_{g_p\ge2}},
+\]
+横线表示按方案权重平均。这里 $\Pr(N=1)=\prod_{q\prec p,\ q>7}(1-w_q/q)$。在 $Q$ 之后，至 $47,61,79$ 的三段额度依次为 $3,4,5$。
+
+本组中模 $p$ 的类在每个旧点都活动。记本组其余类的七光滑投影重数为 $K$，置
+\[
+M=\int K\,d\mu=\sum_{b>1:\,bp\ \mathrm{in\ group}}\frac1b,
+\qquad D=\int_{U^c}K\,d\mu .
+\]
+在 $N=1$ 上没有其他组活动。额度至少为一时，截断重数至少为一；额度至少为二时，还可以再计 $\min(K,1)$。由 (3)，
+\[
+\int_U\min(K,1)\,d\mu\ge M/A-D.
+\]
+在 $N\ne1$ 上，将本组按总重数上估，其他组仍用原来的正部估计。这是因为 $(x+y-g)_+\le x+(y-g)_+$。在 $N=1$ 上其他组重数为零，故对其他组仍能在全空间使用原证明。特别地，$p>37$ 时可先分离本组，再仅对其余组作 §4 的七光滑坐标压缩。
+
+于是本组的期望命中数乘以 $p$ 至多为
+\[
+(w-h)u+w(M-D)-j(M/A-D).
+\]
+扣去 $\beta(1+M)$ 后，余量至多为
+\[
+(w-h)u-\beta+(w-\beta-j/A)M-(w-j)D.
+\]
+因 $M/A-D\le u$，且程序逐个核验 $w\ge A(w-\beta)\ge0$，末两项至多为 $[A(w-\beta)-j]_+u$。事实上，若 $M$ 的系数非正，直接舍去两项即可；否则代入 $M\le A(u+D)$，余下 $D$ 的系数为 $A(w-\beta)-w\le0$。
+
+其余各组仍可用原来的非负超额上界，因为计算这些上界时已放宽到全部允许模数。模 $p$ 这一组的超额可以保留负值。写
+\[
+C_p=w-h+[A(w-\beta)-j]_+,
+\]
+代入 (8) 前的总费用比较得到
+\[
+R\ge R_0+F_p(u),\qquad
+F_p(u)=\frac1p+f(u)-\frac{C_p}{\beta p}u. \tag{12}
+\]
+这里的 $1/p$ 来自本组中必定出现的类。§6.2 的独立性交量没有再次相加。
+
+\Needspace{6\baselineskip}
+\subsection{由七光滑容量得到统一常数}
+
+对 $p=11,13$，用 $R_0\ge0$，取 $F_p$ 在 $0,1/2,1$ 的最小值。对 $17\le p\le79$，两段斜率均在 $[0,1/8.95]$ 中。按 §2.2 的顶点计算取 $u+8.95R_0\ge c_p$，其中 $p=19$ 时改用 §6.2 的 $c_{19}=1-20287/28800$。故 $R\ge F_p(c_p)$。例如 $p=17$ 时 $c_{17}=251/1200$，$C_{17}<1.055118331$，得 $R>0.06618654$。
+
+当最小模数至少为 $83$ 时，按同一顶点计算有
+\[
+u+8.95R_0\ge1-\frac{185580119}{483840000}.
+\]
+直接应用 $f$ 即可，此处不要求最小模数为素数。各段的严格下界如下。
+\[
+\begin{array}{c|c}
+p&R\\ \hline
+11&0.08947054\\
+13&0.07550409\\
+17&0.06618654\\
+19&0.06799480\\
+23&0.06636909\\
+29\le p\le79&0.06751160\\
+p\ge83&0.06732092
+\end{array}
+\]
+每段均有独立于具体覆盖的正余量。与 §7.1 合并，取下确界即得定理 3。
+
+\Needspace{6\baselineskip}
+\section*{数值核验}
+\addcontentsline{toc}{section}{数值核验}
+
+\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/verify_small_moduli.py}{核验程序}中的 plans 每行依次给出权重乘 $10^8$、按素数递增顺序排列的额度串、从零编号的处理次序。例如首行的权重为 $17972040/10^8$，前五个素数的额度为一，后三个为二，按递增次序处理。
+
+程序用 NumPy 枚举 §2.2 的顶点，以 $400D^2$ 清除分母，其中 $D$ 是三列容量的公分母。§3 的线性规划只用于选择 (4) 中的参数。先将非负解向下取到 $10^{-10}$ 的倍数，再依次限制到 $[0,D_J]$ 和 $[0,D_J-x_J]$。有理数核验只需可行性，不用最优性。输出 gap 各行依次列出 $k,c,\ell$、(7) 和 (8) 的数值以及较小值乘 $10^8$ 后的整数部分。
+
+从仓库根目录运行以下命令。第一条采用引理 3 的常数，第二条还复算该引理的分段和、溢出矩和无穷尾。需要 Python、NumPy 和 SciPy。
+{\small\begin{verbatim}
+python -B verifier/checks/verify_small_moduli.py
+python -B verifier/checks/verify_small_moduli.py --full
+\end{verbatim}}
+
+定理 2 使用模六的构造核验和统一下界核验。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/verify.py}{模十八核验入口}的 audit 选项只检查模六位置分类、常数传递及程序入口；all 逐项运行数值检验，包括十四组尾项。各程序的输入为相应分支已知的模数、位置限制和待比较的有理数。程序检查这些输入下的不等式，分支假设的推导仍须结合 §6 阅读。
+{\small\begin{verbatim}
+python -B verifier/checks/minimum_modulus_6/verify_all.py
+python -B verifier/checks/verify_density_lower_bound.py
+python -B verifier/checks/minimum_modulus_18/verify.py audit
+python -B verifier/checks/minimum_modulus_18/verify.py all
+python -B verifier/checks/verify_prime_minima.py
+\end{verbatim}}
+
+最后一条核验定理 3 的分段估计。十一组和十四组尾项分别由定理 1 的完整核验和模十八的 tails 组重算。
+
+\Needspace{6\baselineskip}
+\section*{附录　有限核验的依据}
+\addcontentsline{toc}{section}{附录　有限核验的依据}
+
+\Needspace{6\baselineskip}
+\subsection*{模四分组}
+\addcontentsline{toc}{subsection}{模四分组}
+
+沿用 §2.2 的支集和记号。将二指数至少为二的一列拆为恰为二及至少为三的两列，容量记为 $l_i,e_i$。固定模四位置，记两列的条件并集密度为 $Y_i,X_i$。在四个位置上，$Y_i,X_i$ 的总和分别至多为 $4l_i,4e_i$。先加入 $X$，空支集在先，再按给定顺序加入 $Y$，最后加入 §2.2 的 $z$。在固定模四位置后，$Y,z$ 各自只依赖其奇素因子支集。
+
+对每个事件 $i$ 记其质量为 $x_i$，新增重复量为 $d_i$。记 $P_i$ 为在它以前加入、且所依赖坐标与它不交的事件集合。对 $Y,z$ 有
+\[
+x_i\sum_{j\in P_i}x_j\le d_i+x_i\sum_{j\in P_i}d_j .
+\]
+这是因为前面这些事件的并与事件 $i$ 独立，而删去其他事件只会减少重复量。对 $X$ 取空集 $P_i$。若 $x_i\le M_i$，选非负权重 $w_i$ 使每个可能带标记的事件 $j$ 满足
+\[
+w_j+\sum_{i:\,j\in P_i}w_iM_i\le1+\lambda,
+\]
+则上式加权求和并对四个位置取平均，得到
+\[
+V_\lambda\le\mathbb E_{h\bmod4}
+\left(\sum_i x_i-\sum_i w_ix_i\sum_{j\in P_i}x_j\right).
+\]
+右边在每一支集的容量变量上分别仿射。程序枚举区间和单纯形的顶点；有额外正部条件时也取相应折点。若先用放宽上界筛去一部分顶点，只对余下顶点细分。式 (11) 允许在同一不等式中测试缺席、位置限制以及一行与其他行的交量。
+
+\Needspace{6\baselineskip}
+\subsection*{投影与分支}
+\addcontentsline{toc}{subsection}{投影与分支}
+
+给定模 $b$ 的投影柱，模 $m$ 的类若与它相容，在柱内所占比例为 $\gcd(b,m)/m$。两类同时命中时以它们的最小公倍数代替 $m$。因此保留已知相容的单项，再扣去尚不能排除的两两交量上界，就得到条件并集密度的下界。若已知的代表元位数不足以判断相容性，不计该单项。最后对柱的位置取最小值，作为式 (4) 的 $r_b$。所用二进深度取决于 $\gcd(b,m)$，不能对所有模数固定同一浅层截点。
+
+\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_18/verify.py}{核验入口}按证明中的作用组织分项程序。prefix 检查前段和缺模条件，positions 检查模二十、二十八、三十六和四十二的位置。odd24 先按模五十六是否出现和模三十二的位置细分，再按模二十四与四十八在二进轴上的首次分离位置取条件投影。no42 在模三十位于奇支且缺模四十二时细分模三十六、七十二的位置。二者的最大公约数为三十六，故模九同位且模四异位仍须保留。even30 和 odd30 分别检验最后两支的强制行和位置，end 用共同投影重算 §6.4 的费用并比较两支上界。
+
+\Needspace{6\baselineskip}
+\subsection*{约数分配}
+\addcontentsline{toc}{subsection}{约数分配}
+
+固定 §3 的旧商 $d$ 和新素数幂 $p^e$，记相应的七光滑投影重数为 $k_d$。按 §6.4 分配名额。全空间对齐后，比较整数取 $n$ 的概率为 $1/(An)$；在 $U^c$ 上用原位置的总重数作扣减。因此
+\[
+\int_U\min(k_d,g)\,d\mu
+\ge \sum_{b\in I_d}\left(
+\frac1A\sum_{n:\,b\mid n}\frac{\theta_{n,b}}n-\frac{\alpha_b}b
+\right).
+\]
+固定 $0\le h\le L/V$，其中 $V=w_p\overline{W(d)}$，$L=w_p\overline{L_p(d)}$。将截断项的系数降至 $hV$ 后，超额至多为 $V/(dp^e)$ 乘下式在 $x=1-\beta/V$ 的值，
+\[
+F_g(x,h)=\inf_\theta\sum_b
+\left[\frac{x-(1-h)r_b}{b}
+-\frac hA\sum_{n:\,b\mid n}\frac{\theta_{n,b}}n\right]_+ .
+\]
+可行分配的凸组合仍然可行，故 $F_g$ 对 $x$ 凸，可在相邻网格点间用弦作上界。对 $n\le60000$，程序只在 $b\mid n$ 时连边，逐边复核流量、每个整数的总容量和实际扣减额。可行性已足够，无须证明最大流最优。对 $n>60000$，给 $b=n/j$ 分配一个名额，其中 $j\mid n$ 且 $1\le j\le g$。这里 $g\le7$，所以这些 $j$ 全是七光滑数。未显式枚举的七光滑数按全幂倒数和减去有限部分计入。
+
+\Needspace{6\baselineskip}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item Michael Filaseta and Alexandros Kalogirou. \biblink{https://arxiv.org/abs/2407.15280v1}{Covering systems with the sum of the reciprocals of the moduli close to 1}.
+\item Chunyin Zhao. \biblink{https://doi.org/10.5281/zenodo.25142662}{最小模数为 6 的覆盖系统的密度下界}.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25119897}{最小模数为 6 的覆盖系统的密度上界}.
+\item Michael Filaseta, Alexandros Kalogirou and Jonah Klein. \biblink{https://arxiv.org/abs/2610.34541v2}{Results for distinct covering systems with a prime minimum modulus $q\ge11$}, v2, Theorem 2.
+\end{enumerate}
+
+\end{document}
