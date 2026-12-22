@@ -8,8 +8,6 @@ Chunyin Zhao · [doi:10.5281/zenodo.25142662](https://doi.org/10.5281/zenodo.251
 
 Compile the TeX source twice with XeLaTeX in this directory for the bilingual PDF.
 
-This lower bound was obtained on 13 December 2026, after the archive.
-
 Let $\rho(6)$ be the infimum of the density sums of finite distinct covering systems of the integers with minimum modulus exactly $6$. We prove $\rho(6)>1.00250048$. The same uniform bound holds whenever the minimum modulus is at least $5$.
 
 Let $\mathcal C$ be a finite distinct covering system of the integers. Arbitrary prime powers are allowed. Put $R=\sum_i1/m_i-1$. Retain only classes with moduli of the form $2^a3^b$. Let $\Delta$ be the uncovered density and $R_3$ the sum of the densities of the retained classes minus the density of their union.

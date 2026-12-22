@@ -6,8 +6,6 @@ Chunyin Zhao · [doi:10.5281/zenodo.25118010](https://doi.org/10.5281/zenodo.251
 
 [英文全文](minimum-modulus-gap.pdf) · [中文全文](minimum-modulus-gap.pdf#page=10) · [TeX 源码](minimum-modulus-gap.tex)
 
-模数间隔问题及这两个界均为 2026 年 9 月 6 日封存后的工作。
-
 设 $\mathcal C$ 是由 $a_i+n_i\mathbb Z$ 组成的有限整数覆盖，$1<n_1<\cdots<n_k$。记
 
 $$

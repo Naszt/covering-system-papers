@@ -1,0 +1,611 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+
+\hypersetup{pdftitle={Upper Bounds on the Density Sum of Covering Systems with Prescribed Minimum Modulus / 指定最小模数的整数覆盖系统的密度上界},pdfauthor={Chunyin Zhao and Jiachen Bi},pdfsubject={Sum of reciprocal moduli, DOI: 10.5281/zenodo.25503315},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25503315}{doi:10.5281/zenodo.25503315}}
+\newsavebox{\formulaBox}
+\newcommand{\fitmath}[1]{\sbox{\formulaBox}{$\displaystyle #1$}%
+  \ifdim\wd\formulaBox>\linewidth
+  \resizebox{\linewidth}{!}{\usebox{\formulaBox}}%
+  \else\usebox{\formulaBox}\fi}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao \and Jiachen Bi}
+\date{\small\paperdoi}
+\title{Upper Bounds on the Density Sum of\\Covering Systems with Prescribed\\Minimum Modulus}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+\begin{abstract}
+For every $5\le k\le48$ we construct a finite covering system of the integers with distinct moduli and minimum modulus exactly $k$. For $k=5$ we reduce the overlap within a residue class by four successive replacements, obtaining $\rho(5)\le2765136169/2483712000$. Grouping moduli by their prime exponents and assigning residues in reverse order gives $\rho(8)\le9/8$ and $\rho(10)\le59/48$. For $13\le k\le39$ we start from a construction with minimum modulus $42$ and remove branches that smaller moduli can replace. Four fixed constructions and the addition of single classes give the remaining bounds for $40\le k\le48$.
+
+Verification code is available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+
+\noindent\textbf{Keywords:} covering systems, sum of reciprocal moduli, minimum modulus, products of trees.
+
+\Needspace{5\baselineskip}
+\section{Introduction}
+
+Let $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ cover $\mathbb Z$, where $1<m_1<\cdots<m_n$. Write
+\[
+\rho(\mathcal C)=\sum_{i=1}^n\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+\]
+Over a common period, $\rho(\mathcal C)-1$ is the mean number of times a point is covered beyond the first. Once the minimum modulus is prescribed, how should we arrange the classes to minimize this excess? For example, replacing many small classes by a larger one frees their moduli but may introduce overlap in a region already covered.
+
+\Needspace{10\baselineskip}\smallskip\noindent\textbf{Theorem 1.} For each $k$ in the following table and every $\varepsilon>0$, there exists a finite covering system $\mathcal C$ with distinct moduli and minimum modulus exactly $k$ such that $\rho(\mathcal C)<C_k+\varepsilon$. In particular, $\rho(k)\le C_k$.
+\[
+\renewcommand{\arraystretch}{1.55}
+\begin{array}{c|r|r}
+k&C_k&\lceil 10^{10}C_k\rceil/10^{10}\\ \hline
+5&\frac{2765136169}{2483712000}&1.1133078912\\
+8&\frac{9}{8}&1.1250000000\\
+9&\frac{551}{432}&1.2754629630\\
+10&\frac{59}{48}&1.2291666667\\
+12&\frac{61}{48}&1.2708333334\\
+14&\frac{4898951708819713}{1960304467968000}&2.4990769490\\
+15&\frac{231424576509661}{93347831808000}&2.4791639188\\
+16&\frac{222845902783307}{85880005263360}&2.5948519927
+\end{array}
+\]
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Theorem 2.} We also have
+\[
+\rho(7)\le\frac{29}{24}<1.2083333334,\qquad
+\rho(11)\le\frac{719}{528}<1.3617424243.
+\]
+For $13\le k\le48$ we have $\rho(k)<U_k$, where
+\[
+\renewcommand{\arraystretch}{1.07}
+\begin{array}{c|r|c|r|c|r}
+k&U_k&k&U_k&k&U_k\\ \hline
+13&2.5103322838&25&3.0904808158&37&3.7282869316\\
+14&2.4990769490&26&3.1811848145&38&3.7265926249\\
+15&2.4791639188&27&3.1659738102&39&3.7244526230\\
+16&2.5948519927&28&3.1863321064&40&3.7409229181\\
+17&2.6095004718&29&3.1934974845&41&3.7403131620\\
+18&2.5868161959&30&3.1774035350&42&3.7159229181\\
+19&2.5966490200&31&3.4396509693&43&4.2064854084\\
+20&2.5815418075&32&3.4195233748&44&4.1832295945\\
+21&2.9856339113&33&3.6019286648&45&5.8778650648\\
+22&2.9856934171&34&3.6058651328&46&6.4663564080\\
+23&2.9959590850&35&3.6004774149&47&6.4658938733\\
+24&2.9686479625&36&3.5926298387&48&6.4446172775
+\end{array}
+\]
+Together with $\rho(6)<1.030933078776$ from [2], these results give individual upper bounds for every $k$ from $5$ to $48$. We conjecture that $\rho(6)$ is the minimum over all $k\ge5$ for which such a finite covering exists. Comparing the sums of the constructions alone cannot prove this conjecture.
+
+Section 2 shows how to pass from recursive constructions to finite covers. Section 3 calculates the savings from successive replacements for minimum modulus five. Section 4 constructs the remaining branch tables. Section 5 verifies the constructions and proves both theorems.
+
+\Needspace{5\baselineskip}
+\section{Arrows and finite covers}
+
+We use the product of trees notation of [1]. Read the base-$p$ digits of an integer from least to most significant. The word $u=u_0\cdots u_{\ell-1}$ specifies a cylinder $p_u$ corresponding to
+\[
+\sum_{i=0}^{\ell-1}u_i p^i+p^\ell\mathbb Z.
+\]
+For example, $5_{40}$ denotes $4+25\mathbb Z$. Multiplication concatenates digits on the same coordinate and takes intersections on different coordinates. The Chinese remainder theorem gives a single residue class. Addition lists terms together, charging each term separately even where they overlap. Write $0$ for the empty table and $1$ for one unrestricted term.
+
+On the ternary tree take branches $0,1$ and repeat the operation on branch $2$. This gives
+\[
+\begin{aligned}
+3^\uparrow(E,F)
+ &=3_0E+3_1F+3_2 3^\uparrow(E,F)\\
+ &=3_0E+3_1F+3_{20}E+3_{21}F+\cdots .
+\end{aligned}
+\]
+In general, put $t=p-1$ and let $t^r$ in a word denote $r$ consecutive copies of the digit $t$. Define
+\[
+\begin{aligned}
+p(E_0,\ldots,E_{p-1})&=\sum_{j=0}^{p-1}p_j E_j,\\
+p^\uparrow(E_0,\ldots,E_{p-2})&=\sum_{r\ge0}\sum_{j=0}^{p-2}p_{t^r j}E_j .
+\end{aligned}
+\]
+Abbreviate $2^\uparrow(1)$ to $2^\uparrow$. Let $c$ denote the sum of reciprocal moduli over all terms. An ordinary branch costs $\sum_j c(E_j)/p$ and an arrow costs $\sum_j c(E_j)/(p-1)$, since $\sum_{r\ge0}p^{-r-1}=1/(p-1)$.
+
+We first cover points with infinitely many digits other than the last digit $p-1$ on each coordinate in use. Call these points \emph{exitable}. Every arrow reaches an exit at such a point. The integer $-1$ follows the last branch on every coordinate, so we must still fill the gaps left by truncation.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Lemma.} Let $E$ be a finite expression in which each path encounters at most one arrow on each coordinate. If $E$ covers all exitable points and its expansion has distinct moduli with minimum $k$, then $\rho(k)\le c(E)$.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Proof.} Substitute all referenced subexpressions. The word $u$ read on the $p$-coordinate before each $p$-arrow is fixed. For each distinct pair $(p,u)$ choose a different new prime $q$ larger than $k$ and all the original primes. Choose $D$ larger than all these $q$ and retain only terms with $0\le r<D$ in each arrow.
+
+Write $\ell=|u|$, $v=u(p-1)^D$, and let $v|_h$ denote the first $h$ digits. Add
+\[
+\sum_{j=0}^{q-1}q_j\,p_{v|_{\ell+D-j}} .
+\]
+Every point exiting late on this coordinate begins with $v$. Its first digit at $q$ selects a covering term. The new moduli $qp^{\ell+D-j}$ are distinguished within each group by the exponent and across groups and from the old table by the new prime. Taking every exit at the first level minimizes the modulus along a path, so truncation retains $k$.
+
+The finite table covers all exitable points. If it missed an integer, we could keep the digits up to the maximum depth read on each coordinate and fill all subsequent positions with zeros. This would give an uncovered exitable point. The cost added per group is at most
+\[
+\sum_{j=0}^{q-1}\frac1{qp^{\ell+D-j}}\le p^{-(\ell+D-q+1)}.
+\]
+The number of groups is fixed. Letting $D$ tend to infinity proves the lemma. \qed
+
+\Needspace{5\baselineskip}
+\section{Minimum modulus five}
+
+On exitable points each of the following expressions covers precisely the even integers, once each, at cost $1/2$.
+\[
+2_0,\qquad 2_0 2^\uparrow,\qquad
+3^\uparrow(2_0,2_0 2^\uparrow).
+\]
+The first uses only modulus $2$, the second only $2^a$ with $a\ge2$, and the third only $2^a3^b$ with $a,b\ge1$. Thus three branches at five can each cover the even integers by a different expression while retaining distinct moduli. Take
+\[
+\begin{aligned}
+ &3^\uparrow(2_1,2_1 2^\uparrow)\\
+ &+5_0+5_1\,2_0+5_2\,2_0 2^\uparrow
+      +5_3\,3^\uparrow(2_0,2_0 2^\uparrow)\\
+ &+5_4\,5^\uparrow\bigl(1,2_0,2_0 2^\uparrow,
+                       3^\uparrow(2_0,2_0 2^\uparrow)\bigr).
+\end{aligned}
+\]
+The first line covers the odd integers. The other two cover the even integers according to the first digit at five. The exponents of five in the three lines are zero, one and at least two, respectively. Within each line the inputs have disjoint exponent ranges. The term $5_0$ gives the minimum modulus. The cost is
+\[
+\frac12+\frac15+\frac3{10}+\frac{1+3/2}{20}=\frac98.
+\]
+On its first level the arrow at five in the last line gives $5_{40}$ at exit zero. The first line already covers its odd points, so removing $5_{40}$ leaves only $2_0\,5_{40}$ to cover there. Replace $5_{40}$ by
+\[
+\begin{aligned}
+7^\uparrow\Bigl(&2_0\,5_{40},\quad 2_0 2^\uparrow\,5_{40},\quad 5_{40},\\
+ &5_{40}\,5^\uparrow\bigl(2_0,2_0 2^\uparrow,1,
+                          3^\uparrow(2_0,2_0 2^\uparrow)\bigr),\\
+ &5_{40}\,3^\uparrow(2_0,2_0 2^\uparrow),\quad
+  3^\uparrow(5_{40},2_0\,5_4)\Bigr).
+\end{aligned}
+\]
+Each of the six inputs covers $2_0\,5_{40}$. The first three have exponent two at five and zero at three, while the fourth has exponent at least three at five. Both remaining inputs have positive exponent at three. The fifth has exponent two at five and positive exponent at two. In the sixth, $5_{40}$ has exponent zero at two, while $2_0\,5_4$ has exponent only one at five. All new terms contain the factor seven, separating them from the retained terms. In units of $1/50$, the inputs before merging cost
+\[
+1+1+2+\frac54+1+\frac{2+5}{2}=\frac{39}4.
+\]
+After merging we pay only $13/8$ units, reducing the total to $9/8-(2-13/8)/50=447/400$.
+
+In the sixth input, $2_0\,5_4$ costs five times as much as $2_0\,5_{40}$. When the arrows at seven and three exit to this term at depths $d,b$, respectively, we need only cover
+\[
+2_0\,5_{40}\,7_{6^{d-1}5}\,3_{2^{b-1}1}.
+\]
+In units of the reciprocal modulus of this target, the original cost is $5$. At each of the four positions below introduce a $q$-arrow. Write $S$ for the total cost of its $q-1$ inputs.
+\[
+\begin{array}{cc|r|r}
+d&b&q&S\\ \hline
+1&1&11&4332641/228096\\
+1&2&13&1397101/50688\\
+2&1&17&120095/2376\\
+1&3&19&11929/176
+\end{array}
+\]
+Shortening the target prefix by one digit at three, five or seven multiplies the cost by three, five or seven, respectively. We may also merge several inputs into an arrow on a new prime coordinate. In each group the least prime factor above seven is the indicated $q$, so different groups cannot share a modulus. The file \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/k05.nrec}{k05.nrec} gives the inputs and residues. Section 5 verifies the full construction. Together the four replacements give
+\[
+\begin{aligned}
+C_5&=\frac{447}{400}-\sum_{(d,b)}
+\frac{5-S/(q-1)}{50\cdot7^d3^b}\\
+&=\frac{2765136169}{2483712000}<1.113307892 .
+\end{aligned}
+\]
+
+\Needspace{5\baselineskip}
+\section{The remaining minimum moduli}
+
+\Needspace{5\baselineskip}
+\subsection{Recovering residues from moduli}
+
+For $k=7,8,10,12$ first choose the prime coordinates and their maximum depths. Use an arrow at the last level of each coordinate and ordinary branches at earlier levels. A depth vector $x$ gives minimum modulus and cost
+\[
+m(x)=\prod_p p^{x_p},\qquad
+c(x)=\frac1{m(x)}\prod_{p\in T(x)}\frac p{p-1},
+\]
+where $T(x)$ consists of the coordinates reaching the arrow level. Two distinct vectors have disjoint exponent ranges on at least one coordinate. Take each vector with $m(x)\ge k$ at most once and retain a vector with $m(x)=k$.
+
+A class covering a cylinder covers every descendant. Thus we can assign an input of depth $x$ to a position $y\ge x$ and require it to cover just that piece. Merge $p$ pieces into one at an ordinary level and $p-1$ at an arrow level until one piece remains at the root. Reversing the process, assign distinct digits to siblings starting at the root. This determines the target prefixes. For each original input keep only the prefix it needs and charge its full cost $c(x)$.
+
+For example, the first six definitions in the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/k08.nrec}{table for eight} combine to give
+\[
+5^\uparrow(3_0 2_{000}2^\uparrow,0,0,0).
+\]
+This path family uses moduli $2^{4+r}3\cdot5^{1+s}$ for $r,s\ge0$. Its cost is $1/(8\cdot3\cdot4)=1/96$. Summing over the $39$ path families in the table gives $C_8=9/8$. The four tables give the following counts $N$ and costs.
+\[
+\begin{array}{c|rrrr}
+k&7&8&10&12\\ \hline
+N&41&39&46&48\\
+C_k&29/24&9/8&59/48&61/48
+\end{array}
+\]
+Adding $0+11\mathbb Z$ to the table for twelve gives the table for eleven, so $C_{11}=61/48+1/11=719/528$.
+
+\Needspace{5\baselineskip}
+\subsection{Four regions left for minimum modulus nine}
+
+Start with $3^\uparrow(2_1,2_1 2^\uparrow)+2_{01}2^\uparrow$. It covers the exitable points among the odd integers and in $2+4\mathbb Z$. Remove the two terms of smallest modulus, $2_1\,3_0$ and $2_{010}$, and add $3_{00}$. The resulting expression is
+\[
+3_2 3^\uparrow(2_1,0)+3^\uparrow(0,2_1 2^\uparrow)+2_{011}2^\uparrow+3_{00}.
+\]
+Its minimum modulus is nine and its cost is $1/2+1/4-1/6-1/8+1/9=11/24+1/9$. It remains to cover
+\[
+2_{00},\qquad 2_1\,3_{01},\qquad 2_1\,3_{02},\qquad 2_{010}.
+\]
+In the first and fourth regions we allow points already covered by $3_{00}$ to be covered again. The rest of the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/k09.nrec}{table for nine} covers these four regions at cost $305/432$, bringing the total to $551/432$.
+
+\Needspace{5\baselineskip}
+\subsection{Working down from a larger minimum modulus}
+
+For $13\le k\le39$ start with a fixed choice of branches in a variant of the minimum-$42$ construction of Owens [3]. If removing a subtree leaves a point $x$ uncovered, the only single class modulo $k$ that could fill the gap is $x+k\mathbb Z$. First use this condition to screen residues. Then remove all subtrees proposed for replacement by the same class and check coverage again. Two individually removable subtrees may have covered the same point for each other, so the joint check is essential.
+
+After adjoining $a+m\mathbb Z$ we can remove old terms contained in it by matching one digit at a time. For each prime power $p^e$ dividing $m$, follow only the branches matching the first $e$ digits of $a$. On reaching an arrow, split off its first level and retain the same arrow on the last branch. Once all required digits match on all coordinates, remove the entire remaining subtree. This also allows selected levels of an arrow to be removed separately.
+
+For instance, the three additions for minimum modulus thirty are $32+36\mathbb Z$, $15+32\mathbb Z$ and $23+30\mathbb Z$. For thirty-nine the addition is $33+39\mathbb Z$. We supply the complete modified expressions, so verification is independent of the pruning order.
+
+\Needspace{5\baselineskip}
+\subsection{Minimum moduli forty through forty-eight}
+
+For $k<b$, adjoining $0+k\mathbb Z$ to a finite covering with minimum modulus $b$ preserves coverage and introduces a new modulus. Taking infima gives
+\[
+\rho(k)\le\rho(b)+\frac1k.
+\]
+We use four fixed constructions. For $42$ we take the variant of Owens's construction with fixed branches. For $44$ we use Jiachen Bi's replacement applied to that variant [4]. For $45$ we remove the first-level class $2_{00}11_0$ from the construction for $44$, keep its descendants, rearrange the inputs at nineteen and sixty-seven, and form one outer table for each of the $49$ primes from $89$ to $359$. For $48$ we take the construction in [4] containing $22+48\mathbb Z$.
+
+The four costs follow directly from the branch expressions. For the remaining five values take
+\[
+\begin{aligned}
+ C_{40}&=C_{42}+1/40,& C_{41}&=C_{42}+1/41,\\
+ C_{43}&=C_{44}+1/43,\\
+ C_{46}&=C_{48}+1/46,& C_{47}&=C_{48}+1/47.
+\end{aligned}
+\]
+For example, $C_{48}<6.444617277497746$, giving $\rho(46)<6.466356407933$. We add the class after finite completion. The added class need not be essential to the covering.
+
+\Needspace{5\baselineskip}
+\section{Verification of the constructions and proofs of the theorems}
+
+Each \texttt{.nrec} file specifies a construction by finitely many subexpression definitions and a final sum. Substitute the shared expressions, leaving only the repetition counts of arrows as variables. For each path to $1$ the possible depths on each coordinate form a singleton $\{h\}$ or an integer interval $[h,\infty)$. The latter corresponds to an arrow, with the exit digit included in $h$. Different repetition counts give different exponents. Two path families share a modulus exactly when their depth sets intersect on every coordinate. The program checks pairwise disjointness of these Cartesian products and takes the minimum of the shallowest moduli over all paths.
+
+Coverage also admits a finite test. Divide the digits on each coordinate into successive blocks $(p-1)^r j$ with $j<p-1$. After reading $s$ copies of the last digit in the current block, an ordinary branch need only test whether $r>s$. An arrow reads the exit $j$ directly. The answers within one block must be monotone in the threshold. A finite expression asks about only finitely many thresholds. Every consistent set of answers is realized by a finite $r$, and subsequent unspecified blocks may be filled with zeros.
+
+Require the root expression to miss. A sum misses if all its summands miss. An ordinary branch or an arrow misses if the selected child misses. The unit term cannot miss and the empty term always misses. Thus an uncovered point satisfies the Boolean conditions. Conversely, a satisfying assignment gives an uncovered exitable point by reconstructing the blocks. The program checks each learned clause in the unsatisfiability derivation by reverse unit propagation.
+
+Run the following commands from the repository root. With MinGW-w64, append \texttt{-lshell32} to both compilation commands and use the \texttt{.exe} suffix for both executables throughout.
+{\footnotesize\begin{verbatim}
+g++ -std=c++23 -O2 -pthread \
+  verifier/checks/minimum_modulus_density/verify_fixed_cover.cpp -o verify_fixed_cover
+g++ -std=c++23 -O2 -pthread \
+  verifier/checks/minimum_modulus_density/verify_bi45.cpp -o verify_bi45
+python -B verifier/checks/minimum_modulus_density/verify.py \
+  ./verify_fixed_cover ./verify_bi45
+python -B verifier/lean48/verify.py
+\end{verbatim}}
+
+The first Python command in the \biblink{https://github.com/Naszt/covering-system-papers/tree/main/verifier/checks/minimum_modulus_density}{verification instructions} recomputes all $44$ minimum moduli and exact costs. It invokes two C++ programs to check coverage and distinctness for $38$ recursive expressions. For $45$ the second program checks distinctness using compressed exponent sets without expanding all path families. Each row reports $k$, the number of path families and $\lfloor10^{10}C_k\rfloor+1$. Omit both executable arguments to check the arithmetic alone.
+
+The second Python command replays the proofs of coverage and distinctness with Lean 4.33.1 as described in the \biblink{https://doi.org/10.5281/zenodo.25115245}{paper on minimum modulus 48}. The cost calculation reads the same \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/lean48/tree.dat}{node table}.
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{Proof of Theorems 1 and 2.} For the $38$ recursive expressions with $5\le k\le39$ or $k=42,44,45$, the coverage check returns \texttt{FULL\_ON\_FINITE\_EXITS}, the modulus check returns \texttt{moduli\_distinct=yes} and the minimum modulus equals the indicated $k$. For $48$, [4] proves coverage and distinctness. Nodes $0,1$ in the table denote the empty and unit terms. Evaluate all remaining nodes in increasing order. Add costs at a sum node and divide the sum of input costs by $p$ at an ordinary branch or by $p-1$ at an arrow. Together with the five additions in Section 4.4, rational arithmetic gives the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/exact.json}{table of exact values}. For comparison only, the entry for six uses the simpler expression of [2, §3.3] with cost $497/480$.
+
+The lemma and the inequality for adjoining a class give $\rho(k)\le C_k$. For the decimal table in Theorem 2 put
+\[
+U_k=\frac{\lfloor10^{10}C_k\rfloor+1}{10^{10}}>C_k .
+\]
+Taking the cost of completion in the lemma below $U_k-C_k$ gives the required strict bound. \qed
+
+\Needspace{5\baselineskip}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25119897}{An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6}. Zenodo, 2026.
+\item T. E. Owens. \biblink{https://scholarsarchive.byu.edu/etd/4329/}{A Covering System with Minimum Modulus 42}. Master's thesis, Brigham Young University, 2014.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25115245}{An Integer Covering System with Minimum Modulus 48}. Zenodo, 2026.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 指定最小模数的整数覆盖系统的密度上界\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\qquad Jiachen Bi\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+\begin{abstract}
+我们对 $5\le k\le48$ 逐一构造最小模数恰为 $k$ 的有限模互异整数覆盖。模五的构造把一个剩余类中重复覆盖的部分分四次削减，得到 $\rho(5)\le2765136169/2483712000$。把不同模数按素因子指数分组并反向分配余数，得到 $\rho(8)\le9/8$ 和 $\rho(10)\le59/48$。对 $13\le k\le39$，从一份最小模数为 $42$ 的构造中删去可由较小模数替代的分支。对 $40\le k\le48$，利用四份固定构造及添类法补齐其余上界。
+
+核验程序见\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+
+\noindent\textbf{关键词：}覆盖系统，模数倒数和，最小模数，乘积树。
+
+\Needspace{5\baselineskip}
+\section{引言}
+
+设 $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ 覆盖 $\mathbb Z$，其中 $1<m_1<\cdots<m_n$。记
+\[
+\rho(\mathcal C)=\sum_{i=1}^n\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C).
+\]
+在一个公周期内，$\rho(\mathcal C)-1$ 恰为每点多受覆盖的平均次数。指定最小模数以后，如何安排剩余类，才能使这个量尽可能小？例如用一个较大的类替换许多小类时，虽然能省去原来的模数，却可能在已经覆盖的部分引入重叠。
+
+\Needspace{10\baselineskip}\smallskip\noindent\textbf{定理 1。} 对下表中的每一个 $k$ 和任意 $\varepsilon>0$，存在最小模数恰为 $k$ 的有限模互异覆盖 $\mathcal C$，使得 $\rho(\mathcal C)<C_k+\varepsilon$。特别地，$\rho(k)\le C_k$。
+\[
+\renewcommand{\arraystretch}{1.55}
+\begin{array}{c|r|r}
+k&C_k&\lceil 10^{10}C_k\rceil/10^{10}\\ \hline
+5&\frac{2765136169}{2483712000}&1.1133078912\\
+8&\frac{9}{8}&1.1250000000\\
+9&\frac{551}{432}&1.2754629630\\
+10&\frac{59}{48}&1.2291666667\\
+12&\frac{61}{48}&1.2708333334\\
+14&\frac{4898951708819713}{1960304467968000}&2.4990769490\\
+15&\frac{231424576509661}{93347831808000}&2.4791639188\\
+16&\frac{222845902783307}{85880005263360}&2.5948519927
+\end{array}
+\]
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{定理 2。} 还有
+\[
+\rho(7)\le\frac{29}{24}<1.2083333334,\qquad
+\rho(11)\le\frac{719}{528}<1.3617424243.
+\]
+对 $13\le k\le48$，有 $\rho(k)<U_k$，其中
+\[
+\renewcommand{\arraystretch}{1.07}
+\begin{array}{c|r|c|r|c|r}
+k&U_k&k&U_k&k&U_k\\ \hline
+13&2.5103322838&25&3.0904808158&37&3.7282869316\\
+14&2.4990769490&26&3.1811848145&38&3.7265926249\\
+15&2.4791639188&27&3.1659738102&39&3.7244526230\\
+16&2.5948519927&28&3.1863321064&40&3.7409229181\\
+17&2.6095004718&29&3.1934974845&41&3.7403131620\\
+18&2.5868161959&30&3.1774035350&42&3.7159229181\\
+19&2.5966490200&31&3.4396509693&43&4.2064854084\\
+20&2.5815418075&32&3.4195233748&44&4.1832295945\\
+21&2.9856339113&33&3.6019286648&45&5.8778650648\\
+22&2.9856934171&34&3.6058651328&46&6.4663564080\\
+23&2.9959590850&35&3.6004774149&47&6.4658938733\\
+24&2.9686479625&36&3.5926298387&48&6.4446172775
+\end{array}
+\]
+结合文献 [2] 的 $\rho(6)<1.030933078776$，这给出从 $5$ 到 $48$ 的逐项上界。我们猜想，在存在最小模数恰为 $k$ 的有限模互异覆盖的所有 $k\ge5$ 中，$\rho(6)$ 最小。比较构造的倒数和还不能证明这个猜想。
+
+第 2 节给出从递归构造过渡到有限覆盖的引理。第 3 节以模五为例，计算逐次替换节省的倒数和。第 4 节说明其余分支表的构造，第 5 节核验两定理。
+
+\Needspace{5\baselineskip}
+\section{箭头与有限覆盖}
+
+沿用文献 [1] 的乘积树记号。把整数按素数 $p$ 的进制从低位向高位读出。字 $u=u_0\cdots u_{\ell-1}$ 所定的柱集 $p_u$ 对应
+\[
+\sum_{i=0}^{\ell-1}u_i p^i+p^\ell\mathbb Z.
+\]
+例如 $5_{40}$ 是 $4+25\mathbb Z$。同轴相乘表示接续数字，异轴相乘表示取交，由中国剩余定理得到一个剩余类。加号并列各项，重叠处仍分别计费。用 $0$ 表示空表，$1$ 表示无任何限制的一项。
+
+在三叉树上依次取出第 $0,1$ 支，沿第 $2$ 支重复同一操作，得到
+\[
+\begin{aligned}
+3^\uparrow(E,F)
+ &=3_0E+3_1F+3_2 3^\uparrow(E,F)\\
+ &=3_0E+3_1F+3_{20}E+3_{21}F+\cdots .
+\end{aligned}
+\]
+一般地，令 $t=p-1$，字中的 $t^r$ 表示连续 $r$ 个数字 $t$。定义
+\[
+\begin{aligned}
+p(E_0,\ldots,E_{p-1})&=\sum_{j=0}^{p-1}p_j E_j,\\
+p^\uparrow(E_0,\ldots,E_{p-2})&=\sum_{r\ge0}\sum_{j=0}^{p-2}p_{t^r j}E_j .
+\end{aligned}
+\]
+简写 $2^\uparrow=2^\uparrow(1)$。以 $c$ 记所有项的模数倒数和。普通分支和箭头的费用分别为 $\sum_j c(E_j)/p$ 和 $\sum_j c(E_j)/(p-1)$，后一式由 $\sum_{r\ge0}p^{-r-1}=1/(p-1)$ 得到。
+
+以下先覆盖每条所用轴上都有无穷多个非末支数字的点，称为可退出点。一个箭头在这样的点上总能读到出口。整数 $-1$ 在每条轴上都只走末支，因此还须处理截断后的缺口。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{引理。} 设有限表达式的每条路径在同一轴上至多经过一个箭头。若它覆盖全部可退出点，展开后模数互异且最小模数为 $k$，则 $\rho(k)\le c(E)$。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{证明。} 把表达式中引用的子式逐次代入。每个 $p$ 轴箭头之前在该轴上读到的字 $u$ 是固定的。对每个不同的 $(p,u)$ 选一个互异的新素数 $q$，大于 $k$ 和原来用到的全部素数。取 $D$ 大于所有这些 $q$，各箭头仅保留 $0\le r<D$ 的项。
+
+记 $\ell=|u|$，$v=u(p-1)^D$，$v|_h$ 为前 $h$ 位。加入
+\[
+\sum_{j=0}^{q-1}q_j\,p_{v|_{\ell+D-j}} .
+\]
+每个晚退出点在此轴上均以 $v$ 开头，按其 $q$ 轴首位即可找到覆盖它的一项。新增模数 $qp^{\ell+D-j}$ 在组内由指数区分，在组间及与原表之间由新素因子区分。首层退出给出最小模数，因而截断仍保留 $k$。
+
+所得有限表覆盖全部可退出点。若有整数未被覆盖，只需保留各轴上有限表读到的最大位数，其后全填零，便得到一个未覆盖的可退出点，矛盾。每组新增费用至多为
+\[
+\sum_{j=0}^{q-1}\frac1{qp^{\ell+D-j}}\le p^{-(\ell+D-q+1)}.
+\]
+组数固定，令 $D$ 趋于无穷即得结论。\qed
+
+\Needspace{5\baselineskip}
+\section{最小模数五}
+
+在可退出点上，以下三式都恰好覆盖偶数一次，费用均为 $1/2$：
+\[
+2_0,\qquad 2_0 2^\uparrow,\qquad
+3^\uparrow(2_0,2_0 2^\uparrow).
+\]
+第一式只用模数 $2$，第二式只用 $2^a$（$a\ge2$），第三式只用 $2^a3^b$（$a,b\ge1$）。因此，五叉树上需要覆盖偶数的三个分支可以各用一式，所得模数仍互异。取
+\[
+\begin{aligned}
+ &3^\uparrow(2_1,2_1 2^\uparrow)\\
+ &+5_0+5_1\,2_0+5_2\,2_0 2^\uparrow
+      +5_3\,3^\uparrow(2_0,2_0 2^\uparrow)\\
+ &+5_4\,5^\uparrow\bigl(1,2_0,2_0 2^\uparrow,
+                       3^\uparrow(2_0,2_0 2^\uparrow)\bigr).
+\end{aligned}
+\]
+第一行覆盖奇数。其余两行按五叉树的首位覆盖偶数。三行的五指数依次为零、一、至少二，每行各输入的指数范围又互不相交。最小模数由 $5_0$ 给出，费用为
+\[
+\frac12+\frac15+\frac3{10}+\frac{1+3/2}{20}=\frac98.
+\]
+最后一行的五叉箭头在首层第零支给出 $5_{40}$。其中的奇数已由第一行覆盖，删去 $5_{40}$ 后只需补 $2_0\,5_{40}$。用下式替换 $5_{40}$：
+\[
+\begin{aligned}
+7^\uparrow\Bigl(&2_0\,5_{40},\quad 2_0 2^\uparrow\,5_{40},\quad 5_{40},\\
+ &5_{40}\,5^\uparrow\bigl(2_0,2_0 2^\uparrow,1,
+                          3^\uparrow(2_0,2_0 2^\uparrow)\bigr),\\
+ &5_{40}\,3^\uparrow(2_0,2_0 2^\uparrow),\quad
+  3^\uparrow(5_{40},2_0\,5_4)\Bigr).
+\end{aligned}
+\]
+六个输入各自覆盖 $2_0\,5_{40}$。前三份的五指数为二且三指数为零，第四份的五指数至少为三。最后两份的三指数均为正。第五份的五指数为二，二指数为正。第六份中，$5_{40}$ 的二指数为零，$2_0\,5_4$ 的五指数仅为一。新增项均带因子七，故与保留项分离。以 $1/50$ 为单位，合并前的总费用为
+\[
+1+1+2+\frac54+1+\frac{2+5}{2}=\frac{39}4.
+\]
+合并后只付 $13/8$ 个单位，故总费用降为 $9/8-(2-13/8)/50=447/400$。
+
+第六份中，$2_0\,5_4$ 的费用是 $2_0\,5_{40}$ 的五倍。若七叉、三叉箭头分别在第 $d,b$ 层退出到这一项，实际只需覆盖
+\[
+2_0\,5_{40}\,7_{6^{d-1}5}\,3_{2^{b-1}1}.
+\]
+以该目标的倒数和为单位，原费用为 $5$。在下列四处各引入一个 $q$ 叉箭头，记 $S$ 为它的 $q-1$ 个输入的总费用。
+\[
+\begin{array}{cc|r|r}
+d&b&q&S\\ \hline
+1&1&11&4332641/228096\\
+1&2&13&1397101/50688\\
+2&1&17&120095/2376\\
+1&3&19&11929/176
+\end{array}
+\]
+构造输入时，可将目标在三、五、七轴上的前缀退去一位，分别付出三、五、七倍的费用。也可沿新的素数轴把若干输入合并为一个箭头。四组用到的大于七的最小素因子分别为表中的 $q$，故组间不会共用模数。各输入及其余数由 \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/k05.nrec}{k05.nrec} 给出，整体核验见第 5 节。四处合计得到
+\[
+\begin{aligned}
+C_5&=\frac{447}{400}-\sum_{(d,b)}
+\frac{5-S/(q-1)}{50\cdot7^d3^b}\\
+&=\frac{2765136169}{2483712000}<1.113307892 .
+\end{aligned}
+\]
+
+\Needspace{5\baselineskip}
+\section{其余最小模数}
+
+\Needspace{5\baselineskip}
+\subsection{从模数反推余数}
+
+对 $k=7,8,10,12$，先选素数轴和每轴的最大深度。每轴最后一层用箭头，之前各层用普通分支。一个深度向量 $x$ 对应的最小模数和费用分别为
+\[
+m(x)=\prod_p p^{x_p},\qquad
+c(x)=\frac1{m(x)}\prod_{p\in T(x)}\frac p{p-1},
+\]
+其中 $T(x)$ 是到达箭头层的轴集。不同向量至少在一轴上具有互不相交的指数范围。每个满足 $m(x)\ge k$ 的向量至多取一次，并保留一个 $m(x)=k$ 的向量。
+
+若某个类覆盖一个柱集，它也覆盖该柱集的每个后代。因此可把深度 $x$ 的输入送到 $y\ge x$ 的位置，只要求它负责其中一块。沿普通层每 $p$ 份合为一份，沿箭头层每 $p-1$ 份合为一份，直至根得到一份。反过来从根给各组兄弟分配不同的数字，就得到各目标的前缀。对原输入只保留它所需的前缀，按 $c(x)$ 全额计费。
+
+例如 \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/k08.nrec}{模八表} 的前六个定义依次接出
+\[
+5^\uparrow(3_0 2_{000}2^\uparrow,0,0,0).
+\]
+这一个路径族使用模数 $2^{4+r}3\cdot5^{1+s}$，其中 $r,s\ge0$。其费用为 $1/(8\cdot3\cdot4)=1/96$。把同表的 $39$ 个路径族求和，得 $C_8=9/8$。四份表的结果为
+\[
+\begin{array}{c|rrrr}
+k&7&8&10&12\\ \hline
+N&41&39&46&48\\
+C_k&29/24&9/8&59/48&61/48
+\end{array}
+\]
+模十二表再添 $0+11\mathbb Z$ 即得模十一表，故 $C_{11}=61/48+1/11=719/528$。
+
+\Needspace{5\baselineskip}
+\subsection{模九留下的四块}
+
+从 $3^\uparrow(2_1,2_1 2^\uparrow)+2_{01}2^\uparrow$ 出发。它覆盖奇数和 $2+4\mathbb Z$ 中的可退出点。删掉最小的两项 $2_1\,3_0$ 和 $2_{010}$，再添 $3_{00}$。留下的表达式为
+\[
+3_2 3^\uparrow(2_1,0)+3^\uparrow(0,2_1 2^\uparrow)+2_{011}2^\uparrow+3_{00}.
+\]
+其最小模数为九，费用为 $1/2+1/4-1/6-1/8+1/9=11/24+1/9$。此时只需覆盖
+\[
+2_{00},\qquad 2_1\,3_{01},\qquad 2_1\,3_{02},\qquad 2_{010}.
+\]
+这里第一块和第四块中已被 $3_{00}$ 覆盖的点可以重复覆盖。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/k09.nrec}{模九表} 的其余部分补齐这四块，费用为 $305/432$，合计 $551/432$。
+
+\Needspace{5\baselineskip}
+\subsection{从较大最小模数向下构造}
+
+对 $13\le k\le39$，以 Owens [3] 的最小模数 $42$ 构造的一种固定分支变体为起点。试删一棵子树后，若出现漏点 $x$，则能单独补齐缺口的模 $k$ 剩余类只能是 $x+k\mathbb Z$。先用这个条件筛选余数，再把拟由同一类代替的子树一起删去，重验覆盖性。单独可删的两棵子树可能原来在同一处互相补偿，因此联合检查不可省。
+
+添入 $a+m\mathbb Z$ 后，还可逐位删去完全包含在其中的旧项。对 $p^e\mid m$，只沿与 $a$ 的前 $e$ 位相符的分支继续匹配。遇到箭头就拆出第一层，在末支保留同一箭头。各素数轴所需的数字全部匹配后，余下的整棵子树均可删除。这样即使原来的一个箭头只有部分层可以省去，也能分别处理。
+
+例如模三十表中加入的三项是 $32+36\mathbb Z$、$15+32\mathbb Z$ 和 $23+30\mathbb Z$，模三十九表中加入的是 $33+39\mathbb Z$。随文给出删改后的完整表达式，核验时无需重现删枝次序。
+
+\Needspace{5\baselineskip}
+\subsection{最小模数四十至四十八}
+
+若 $k<b$，在最小模数为 $b$ 的有限覆盖中添入 $0+k\mathbb Z$，覆盖性不变，新模数与原有模数都不同。取下确界得
+\[
+\rho(k)\le\rho(b)+\frac1k.
+\]
+我们用四份固定构造。模 $42$ 取 Owens 的固定分支变体，模 $44$ 取毕嘉宸的替换在该变体上的版本 [4]。模 $45$ 删去模 $44$ 的首层类 $2_{00}11_0$，保留其后代，重排十九叉和六十七叉的输入，再用从 $89$ 到 $359$ 的 $49$ 个素数各作一张外表。模 $48$ 取文献 [4] 中含 $22+48\mathbb Z$ 的构造。
+
+四份主体费用分别由分支式直接求出。其余五项取
+\[
+\begin{aligned}
+ C_{40}&=C_{42}+1/40,& C_{41}&=C_{42}+1/41,\\
+ C_{43}&=C_{44}+1/43,\\
+ C_{46}&=C_{48}+1/46,& C_{47}&=C_{48}+1/47.
+\end{aligned}
+\]
+例如 $C_{48}<6.444617277497746$，故 $\rho(46)<6.466356407933$。添类在有限化之后进行，不要求新增的类是覆盖所必需的。
+
+\Needspace{5\baselineskip}
+\section{构造的核验与定理的证明}
+
+每个 \texttt{.nrec} 文件以有限个子式定义和一个总和式指定构造。将共享的子式逐次代入，只把箭头的重复次数留作变量。对每条通向 $1$ 的路径，每轴上可能的深度为单点 $\{h\}$ 或整数区间 $[h,\infty)$，后者对应一个箭头，$h$ 包括出口数字。不同重复次数给出不同指数，两个路径族的模数相交当且仅当各轴深度集合逐一相交。程序检查这些直积两两不交，并取各路径最浅模数的最小值。
+
+覆盖性也只需有限判定。将每轴的数字串分成连续的 $(p-1)^r j$，其中 $j<p-1$。普通分支在本段已读过 $s$ 个末支时只需询问 $r>s$，箭头直接读取出口 $j$。同一段的比较结果须随阈值单调。有限表达式只问到有限多个阈值，任何相容的答案都可由有限的 $r$ 实现，未指定的后续各段可全部填零。
+
+令根式未命中。对于和式，要求所有子式未命中。对于普通分支和箭头，要求所选子式未命中。单位项不允许未命中，空项总是未命中。于是漏点给出这组布尔条件的解，反过来一个解也能按段还原为可退出漏点。程序对不可满足性推导中的学习子句逐条作反向单位传播检查。
+
+从仓库根目录运行以下命令。使用 MinGW-w64 时，在两条编译命令末尾各加上 -lshell32，所有可执行文件名均加上 .exe。
+{\footnotesize\begin{verbatim}
+g++ -std=c++23 -O2 -pthread \
+  verifier/checks/minimum_modulus_density/verify_fixed_cover.cpp -o verify_fixed_cover
+g++ -std=c++23 -O2 -pthread \
+  verifier/checks/minimum_modulus_density/verify_bi45.cpp -o verify_bi45
+python -B verifier/checks/minimum_modulus_density/verify.py \
+  ./verify_fixed_cover ./verify_bi45
+python -B verifier/lean48/verify.py
+\end{verbatim}}
+
+\biblink{https://github.com/Naszt/covering-system-papers/tree/main/verifier/checks/minimum_modulus_density}{核验目录}中的第一条 Python 命令复算 $44$ 个最小模数及其精确费用，并调用两个 C++ 程序检查 $38$ 份递归式的覆盖性和模数互异性。模 $45$ 用压缩的指数集合检查互异性，无需展开全部路径族。每行依次输出 $k$、路径族数和 $\lfloor 10^{10}C_k\rfloor+1$。省略两个可执行文件参数可单独复算数值。
+
+第二条 Python 命令按\biblink{https://doi.org/10.5281/zenodo.25115245}{模 48 专篇}的说明用 Lean 4.33.1 重放覆盖性与互异性证明。费用计算直接读取同一份\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/lean48/tree.dat}{节点表}。
+
+\Needspace{5\baselineskip}\smallskip\noindent\textbf{证明定理 1、2。} 对 $5\le k\le39$ 以及 $k=42,44,45$ 的 $38$ 份递归式，覆盖检查均返回 \texttt{FULL\_ON\_FINITE\_EXITS}，模数检查均返回 \texttt{moduli\_distinct=yes}，最小模数均为文件所标的 $k$。模 $48$ 的覆盖性和模数互异性由文献 [4] 的证明给出。对该节点表，编号 $0,1$ 依次为空项和单位项，其余节点按编号递增求值。和节点直接相加，普通分支与箭头分别除以 $p$ 与 $p-1$。结合第 4.4 节的五次添类，逐项作有理数运算，得到 \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_density/exact.json}{精确值表}。其中模六采用文献 [2] 第 3.3 节的简式，费用为 $497/480$，仅供复核。
+
+由引理及添类不等式，$\rho(k)\le C_k$。对定理 2 的小数表取
+\[
+U_k=\frac{\lfloor10^{10}C_k\rfloor+1}{10^{10}}>C_k .
+\]
+在引理中取补费小于 $U_k-C_k$，即得所需严格上界。\qed
+
+\Needspace{5\baselineskip}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{抽象覆盖系统框架}. Zenodo, 2026.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25119897}{一个最小模数为 6 的覆盖系统密度上界}. Zenodo, 2026.
+\item T. E. Owens. \biblink{https://scholarsarchive.byu.edu/etd/4329/}{A Covering System with Minimum Modulus 42}. Master's thesis, Brigham Young University, 2014.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.25115245}{最小模数为 48 的整数覆盖系统}. Zenodo, 2026.
+\end{enumerate}
+
+\end{document}

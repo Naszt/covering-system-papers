@@ -6,8 +6,6 @@ Chunyin Zhao · [doi:10.5281/zenodo.25118010](https://doi.org/10.5281/zenodo.251
 
 [PDF](minimum-modulus-gap.pdf) · [Chinese version, p. 10](minimum-modulus-gap.pdf#page=10) · [TeX source](minimum-modulus-gap.tex)
 
-We studied this gap problem and obtained both bounds after the September 6, 2026 archive.
-
 Let $\mathcal C$ be a finite covering of the integers by classes $a_i+n_i\mathbb Z$, with $1<n_1<\cdots<n_k$. Write
 
 $$

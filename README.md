@@ -36,18 +36,20 @@ We subsequently raised the minimum to $48$ by rearranging branches at small prim
 
 **[The Minimum Gap Between Moduli in Integer Covering Systems](papers/minimum-modulus-gap/README.md)**
 
-Every finite covering of the integers with distinct moduli greater than one contains two moduli differing by at most $36$. A finite covering with minimum gap exactly $6$ exists.  
-We studied this gap problem and obtained both bounds after the September 6, 2026 archive.
+Every finite covering of the integers with distinct moduli greater than one contains two moduli differing by at most $36$. A finite covering with minimum gap exactly $6$ exists.
 
 **[An Upper Bound on the Density Sum of Covering Systems with Minimum Modulus 6](papers/minimum-modulus-6-density/README.md)**
 
 The sum of reciprocal moduli $\rho(\mathcal C)=\sum_i 1/m_i$ is the average covering multiplicity over one period. We construct a finite distinct covering system of the integers with minimum modulus exactly $6$ and $\rho(\mathcal C)<1.030933078776$.
 The archived manuscript records the value $4979/4800$. After the archive we refined Jiachen Bi’s six-exit construction by redistributing overlap and reusing auxiliary primes at different depths.
 
+**[Upper Bounds on the Density Sum of Covering Systems with Prescribed Minimum Modulus](papers/minimum-modulus-density/README.md)**
+
+For each $5\le k\le48$ we construct finite distinct covering systems with minimum modulus exactly $k$. In particular, $\rho(5)\le2765136169/2483712000$, $\rho(8)\le9/8$ and $\rho(10)\le59/48$.
+
 **[A Lower Bound on the Density Sum of Covering Systems with Minimum Modulus 6](papers/minimum-modulus-6-density-lower-bound/README.md)**
 
 Let $\rho(6)$ be the infimum of the density sums of finite distinct covering systems of the integers with minimum modulus exactly $6$. We prove $\rho(6)>1.00250048$. The same uniform bound holds whenever the minimum modulus is at least $5$.
-This lower bound was obtained on 13 December 2026, after the archive.
 
 **[Density Bounds for Covering Systems with Small Minimum Moduli](papers/minimum-modulus-density-lower-bound/README.md)**
 
