@@ -57,6 +57,10 @@ P. Erdős 于 1950 年引入整数上的覆盖系统。它由有限个同余类 
 
 对素数 $p\ge7$，我们证明 $\rho(p)>1.04433809$。若 $p\ge11$，则 $\rho(p)>1.06618654$，改进了 [Filaseta、Kalogirou 与 Klein 的定理 2](https://arxiv.org/abs/2610.34541v2) 在同一范围内给出的 $1+10^{-33}$。
 
+**[最小模数至少为一万的整数覆盖系统的密度下界](papers/minimum-modulus-10000-density-lower-bound/README_CN.md)**
+
+若有限整数覆盖的模数两两不同且均不小于 $10000$，则模数倒数和严格大于 $2.1096$。更精确地，$\inf_{k\ge10000}\rho(k)>2.10962138$。
+
 **[多重模互异覆盖系统的不可分解性](papers/indecomposable-multiple-coverings/README_CN.md)**
 
 利用少数收尾类同时处理多层递归覆盖，构造有限、模互异的二重与三重整数覆盖。两例都无法划分成两个覆盖整数全体的子族。  

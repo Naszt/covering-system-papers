@@ -1,0 +1,686 @@
+% Compile twice with XeLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{fontspec}
+\IfFontExistsTF{Latin Modern Roman}{\setmainfont{Latin Modern Roman}}{}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]}{\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolFang-Regular.otf}}
+\usepackage{microtype,booktabs,array,tabularx,enumitem,needspace,graphicx}
+\usepackage{xcolor}
+\usepackage[unicode,pdfencoding=auto,hidelinks]{hyperref}
+\newcommand{\biblink}[2]{\href{#1}{\textcolor{blue}{#2}}}
+\setlength{\emergencystretch}{2em}
+\setlist{leftmargin=2.2em,itemsep=2pt,topsep=4pt}
+\predisplaypenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-3.25ex \@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}{\normalfont\large\bfseries}}
+\makeatother
+\allowdisplaybreaks[1]
+\urlstyle{same}
+
+\hypersetup{pdftitle={A Density Lower Bound for Covering Systems with Minimum Modulus at Least 10,000 / 最小模数至少为一万的整数覆盖系统的密度下界},pdfauthor={Chunyin Zhao},pdfsubject={Sum of reciprocal moduli, DOI: 10.5281/zenodo.25537312},bookmarksnumbered=true}
+\newcommand{\paperdoi}{\href{https://doi.org/10.5281/zenodo.25537312}{doi:10.5281/zenodo.25537312}}
+\setlength{\arraycolsep}{4pt}
+\raggedbottom
+\author{Chunyin Zhao}
+\date{\small\paperdoi}
+\title{A Density Lower Bound for Covering Systems\\with Minimum Modulus at Least 10,000}
+\begin{document}
+\renewcommand{\theHsection}{EN.\arabic{section}}
+\pdfbookmark[0]{English text}{editionEN}
+\maketitle
+
+
+\begin{abstract}
+Let $\mathcal C$ be a finite covering system of the integers with distinct moduli all at least $10000$. We prove that the sum of their reciprocals exceeds $2.10962138$. We group the moduli by largest prime factor and first bound the total contribution of all admissible moduli to the probability of coverage under a distorted measure. At each realization of a comparison integer, we use divisor counts to allocate the deduction available for absent moduli. For each modulus $m$ present in the covering we then need to add back at most $0.115/m$. Integer arithmetic verifies the finite ranges, and a third moment estimate controls the infinite tail.
+
+Verification code is available at\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+
+\noindent\textbf{Keywords:} covering systems, minimum modulus, sum of reciprocal moduli, distorted measures.
+
+\Needspace{5\baselineskip}
+\section{Introduction}
+
+Let $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ cover $\mathbb Z$, where $2\le m_1<\cdots<m_n$. Write
+\[
+\rho(\mathcal C)=\sum_{i=1}^n\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C),\qquad
+F(K)=\inf_{k\ge K}\rho(k).
+\]
+We take the infimum of the empty set to be $+\infty$. Over a common period, $\rho(\mathcal C)$ is the mean number of classes containing an integer. Can this mean remain close to one when all the moduli are large?
+
+\Needspace{8\baselineskip}\smallskip\noindent\textbf{Theorem 1.} If $m_1\ge10000$, then
+\[
+\rho(\mathcal C)\ge B>2.10962138,
+\]
+where $B$ is the uniform rational bound given in Section 5. In particular,
+\[
+\boxed{\rho(10000)\ge F(10000)>2.10962138.}
+\]
+We allow arbitrary prime powers and redundant classes. The theorem gives a necessary condition for such a covering to exist. Even after we discard redundant classes, any remaining cover must have mean multiplicity greater than two.
+
+In bounding the minimum modulus, Hough [1] and Balister et al. [2] sought a point missed by every class. In the product of trees model of [3, Appendix A], such a point exists if the upper bounds on the hit probabilities of the groups sum to less than one. At the threshold $10000$, the bound we obtain by allowing every admissible modulus still exceeds one. We therefore ask how large the reciprocal sum of the moduli actually present must be for the sum of the bounds to reach one.
+
+Section 2 bounds the hit probabilities by counting divisors of random integers formed from independent valuations. Section 3 treats all absent moduli simultaneously at each realization, giving a linear inequality in $\rho(\mathcal C)$. Section 4 bounds the deduction from below and the costs in successive ranges from above. Section 5 combines the bounds and describes how to verify them.
+
+\Needspace{5\baselineskip}
+\section{From residue classes to random divisors}
+
+\Needspace{5\baselineskip}
+\subsection{Grouping by largest prime factor}
+
+Throughout, $p,q$ denote primes and $P^+(m)$ is the largest prime factor of $m$, with $P^+(1)=1$. Put $S=\rho(\mathcal C)$. First consider classes with $P^+(m_i)\le31$. Since the moduli are distinct, their reciprocal sum satisfies
+\[
+s=\sum_{P^+(m_i)\le31}\frac1{m_i}
+\le a=\prod_{q\le31}\frac q{q-1}
+-\sum_{\substack{u<10000\\P^+(u)\le31}}\frac1u
+<0.189475148 .
+\]
+Write each remaining modulus uniquely as $lp^e$ with $p\ge37$, $e\ge1$ and $P^+(l)<p$. Let
+\[
+I_{p,e}=\{l:lp^e\in\{m_1,\ldots,m_n\},\ P^+(l)<p\}.
+\]
+Decompose a common period into prime power coordinates by the Chinese remainder theorem. Choose the coordinates for $q\le31$ independently and uniformly. Then extend the measure one coordinate at a time in increasing prime order. We may enlarge the period to include missing primes. Set $\delta_q=0$ for $q\le31$. For $37\le p\le119993$ take $\delta_p$ to be the corresponding integer in the parameter table of [4] divided by $10^6$. Thereafter take
+\[
+\delta_p=
+\begin{cases}
+0.44,&119993<p\le10^7,\\
+1/2,&p>10^7.
+\end{cases}
+\qquad c_p=\frac1{1-\delta_p}.
+\]
+Fix the old coordinates. Let $\alpha$ be the uniform fraction of the new coordinate covered by classes with largest prime factor $p$. Give the covered set mass $c_p(\alpha-\delta_p)_+$ and the uncovered set the remaining mass, distributing mass uniformly within each part and assigning zero to the empty set. Here $t_+=\max(t,0)$. If $\alpha\le\delta_p$, the density on the uncovered set is $1/(1-\alpha)\le c_p$. If $\alpha>\delta_p$, its mass is exactly $c_p(1-\alpha)$. The density on the covered set is also at most $c_p$.
+
+Thus, given the earlier coordinates, the conditional probability of any prescribed first $j$ digits at $p$ is at most $c_p/p^j$. Each extension preserves the old marginal, so the hit probabilities of earlier groups remain unchanged.
+
+\Needspace{5\baselineskip}
+\subsection{Comparison with independent valuations}
+
+Take independent nonnegative integer-valued random variables $V_q$ with
+\[
+\Pr(V_q\ge j)=\frac{c_q}{q^j}\quad(j\ge1),\qquad
+N_p=\prod_{q<p}q^{V_q}.
+\]
+For any given set of moduli define
+\[
+A_p(n;I)=\sum_{e\ge1}\frac1{p^e}
+\sum_{l\in I_{p,e}}\mathbf1_{l\mid n}.
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Lemma 1.} Every covering as above satisfies
+\[
+1\le s+\sum_{p\ge37}c_p\,\mathbb E
+\bigl(A_p(N_p;I)-\delta_p\bigr)_+ . \tag{1}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Proof.} Given the old point, only classes satisfying the old coordinate restrictions can hit on the new coordinate. Summing their uniform fractions $p^{-e}$ on this coordinate bounds $\alpha$ from above.
+
+Replace the old coordinates in reverse order. Fix the earlier actual coordinates and the later coordinates already replaced by independent variables. The sum to be compared has the form $H=b+\sum_i w_i\mathbf1_{E_i}$, where $w_i\ge0$ and $E_i$ prescribes $j_i$ digits at $q$. For any event $D$ of conditional probability $v$,
+\[
+\mathbb E[(H-\delta_p)\mathbf1_D]
+\le (b-\delta_p)v+\sum_i w_i\min(v,c_q/q^{j_i}).
+\]
+Replace each $E_i$ by $\{U\le c_q/q^{j_i}\}$ using a common uniform variable $U$ on $[0,1]$. Taking $D=\{U\le v\}$ then attains all the bounds simultaneously. Since $\mathbb E X_+=\sup_D\mathbb E[X\mathbf1_D]$, the replacement cannot decrease the expected positive part. These nested events are precisely $V_q\ge j_i$. Working backwards ensures that we always use the probability bound conditional on the earlier coordinates.
+
+After all replacements, the old restrictions of a class become the single condition $l\mid N_p$. The group hit probabilities sum to at least one and the initial hit probability is at most $s$. This proves (1). \qed
+
+\Needspace{5\baselineskip}
+\section{Deductions for absent moduli}
+
+Replace $I_{p,e}$ by the set of all $l$ satisfying $P^+(l)<p$ and $lp^e\ge10000$. Denote this choice by an asterisk and put
+\[
+C=\sum_{p\ge37}c_p\,\mathbb E
+\bigl(A_p(N_p;*)-\delta_p\bigr)_+ .
+\]
+We make deductions only for absent moduli with $37\le p\le30000$ and $e=1$. We retain all other contributions in $C$.
+
+\Needspace{5\baselineskip}
+\subsection{Allocation at a fixed comparison integer}
+
+Given $n=N_p$, put
+\[
+D_p(n)=\{d:d\mid n,\ dp\ge10000\},\qquad k=|D_p(n)|.
+\]
+If $b$ of these divisors do not belong to $I_{p,1}$, the difference of the positive parts is at least
+\[
+\min\left\{\frac bp,\bigl(A_p(n;*)-\delta_p\bigr)_+\right\}.
+\]
+A single absence can account for at most $1/p$ and the total deduction cannot exceed the original positive part. Since $A_p(n;*)\ge k/p$, any allocation $0\le f_p(n,l)\le1$ to the elements $l\in D_p(n)$ with sum at most $(k-p\delta_p)_+$ gives
+\[
+\begin{aligned}
+&(A_p(n;*)-\delta_p)_+-(A_p(n;I)-\delta_p)_+\\
+&\qquad\ge\frac1p\sum_{l\in D_p(n)\setminus I_{p,1}} f_p(n,l).
+\end{aligned}\tag{2}
+\]
+Write $\tau(d)$ for the number of positive divisors of $d$. Order $D_p(n)$ by decreasing $\tau(d)$. Remove $p\delta_p$ units starting at the front, sharing the removal equally within each group of ties until the available units are exhausted. Explicitly, put
+\[
+\begin{aligned}
+g&=\#\{d\in D_p(n):\tau(d)>\tau(l)\},\\
+h&=\#\{d\in D_p(n):\tau(d)=\tau(l)\},\\
+f_p(n,l)&=\min\left(1,\frac{(g+h-p\delta_p)_+}{h}\right).
+\end{aligned}\tag{3}
+\]
+The allocation to each group is the length of the portion of $(g,g+h]$ to the right of $p\delta_p$. The allocations thus sum to $(k-p\delta_p)_+$. For fixed $l$, adding other divisors can only increase $g$ or $h$ or leave both unchanged, so (3) cannot decrease. This allows us to compute a lower bound using only some of the divisors.
+
+For example, if $p=37$ and $n=2^{11}$, the eligible divisors in order are $2048,1024,512$. Since $37\delta_{37}=2.217447$, they receive $0,0,0.782553$, respectively. If $37\cdot512$ is absent, we can deduct $0.782553/37$ at this comparison point alone. Even if all three moduli are absent, we use the total allocation in (3) only once.
+
+\Needspace{5\baselineskip}
+\subsection{From absent moduli to the reciprocal sum}
+
+Independence gives
+\[
+W(l)=\prod_{q\mid l}c_q,\qquad
+\Pr(l\mid N_p)=\frac{W(l)}l .
+\]
+Thus when $lp$ is absent, the expected deduction supplied by (2), including the factor $c_p$, is $\gamma_{p,l}/(lp)$, where
+\[
+\gamma_{p,l}=c_p W(l)\,\mathbb E\bigl[f_p(N_p,l)\mid l\mid N_p\bigr].
+\]
+Let $\mathcal L$ be a finite set of admissible pairs $(p,l)$ in the range under consideration. For $0<\beta<1$ put
+\[
+G_\beta=\sum_{(p,l)\in\mathcal L}
+\frac{\min(\beta,\gamma_{p,l})}{lp}.
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Lemma 2.} We have
+\[
+1\le (1-\beta)a+C-G_\beta+\beta S. \tag{4}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Proof.} First subtract $G_\beta$ from $s+C$. For each absent modulus, (2) ensures that the deduction does not exceed the actual decrease in contribution. For each modulus $lp$ present we need to add back at most $\beta/(lp)$. Since $p$ is the largest prime factor, distinct pairs $(p,l)$ give distinct moduli. The total added back is therefore at most $\beta(S-s)$. Substituting into (1) and using $s\le a$ gives (4). \qed
+
+In (3) we must first allocate at a common $n$, then take the conditional expectation for each $l$, and finally cap the result at $\beta$ after including the weights. Choosing the most favorable ordering separately for each modulus could deduct the same portion of the positive part more than once.
+
+\Needspace{5\baselineskip}
+\section{Three numerical estimates}
+
+Take $\beta=115/1000$. We describe what each program computes and how it rounds each bound. All truncations apply to the comparison variables. The primes and exponents in the original covering are unrestricted.
+
+\Needspace{5\baselineskip}
+\subsection{A lower bound for the deduction}
+
+The program \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/credit.cpp}{credit.cpp} takes $l=xQ$, where $x\le35000$, $P^+(x)\le31$, and $Q$ is a product of $r\le5$ distinct primes in $[37,p)$. The empty product is one. Treat the primes $37\le p<271$ individually. Thereafter start each block at the smallest unprocessed prime $p_0$ and continue through $\min(30000,\lfloor1.05p_0\rfloor)$. Count each individual prime as a singleton block. Set $b=\lfloor9999/p_0\rfloor$ and retain only terms with $37^r x>b$. This specifies $\mathcal L$.
+
+Condition on $l\mid N_p$. For $q\le31$, after subtracting the exponent already in $x$, the remaining exponent still has geometric tail $q^{-j}$. Multiply these prime factors in increasing order, stopping just before the product would exceed $65000$. Denote the product at that point by $U$. For a positive integer $u\le65000$ with $P^+(u)\le31$,
+\[
+\Pr(U=u)=\frac1u
+\prod_{\substack{q\le31\\q<P^+(u)\ \lor\ uq\le65000}}
+(1-1/q).
+\]
+The primes in the product must have exactly the prescribed exponents. For the other primes it suffices to reach those exponents, since one more factor would exceed the cutoff.
+
+For $q\ge37$, first retain one copy of each prime dividing $Q$. Among $37\le q<p_0$ outside the support of $Q$, each coordinate independently supplies a new prime with probability $c_q/q$. For a lower bound uniform in $Q$, delete the $r$ largest success probabilities, or all if fewer are available. The program checks that each of the first five probabilities is at least as large as every subsequent one. Pair the remaining probabilities in order of size and couple each pair using a common uniform variable. The resulting number of successes is at most the actual count. Cap it at six and call the result $s'$.
+
+We now have $xu$ and $r+s'$ distinct large prime factors. For $d\mid xu$, adjoining $j$ of the large primes gives the following number of distinct divisors and divisor count per divisor, respectively.
+\[
+\binom{r+s'}j,\qquad
+\tau(d)2^j.
+\]
+With threshold $t=\tau(x)2^r$, let $g_0,y_0$ count the choices satisfying $\tau(d)2^j>t$ and $\tau(d)2^j\ge t$, respectively. For $p<271$ exclude from both counts the choices with $j=0,d\le b$ or $j=1,37d\le b$. All retained divisors are admissible and they include $l$. Use the corrected counts as $g,g+h$ in (3), rounding $p\delta_p$ up to the next multiple of $10^{-3}$.
+
+For $p\ge271$ only $j=0$ can give an inadmissible divisor. Let $J$ be the set of primes in the block and put
+\[
+z=\left\lceil\max_{p\in J}p\delta_p\right\rceil
++\#\{1\le d\le b:\tau(d)\ge t\}.
+\]
+For $0\le v<1$, if $g_0+v(y_0-g_0)\ge z$, then $g+vh\ge p\delta_p$ even after the inadmissible terms are removed. The set of $v$ in the unit interval satisfying the latter condition has length (3). We may thus use a lower sum for the first condition at the left endpoints of $24$ equal subintervals. The program keeps only contributions with $z\le12000$ and $y_0>80$.
+
+Finally group terms by $r$ and a lower bound for $W(Q)$. Read the primes $p$ in order. First record the contribution from each existing group by dividing its $\sum_Q1/Q$ by $p$. Then insert the terms that include $p$ into the groups for subsequent steps. The grid for $W(Q)$ starts at one. Multiply each grid point by $1.03$ and round up to a multiple of $10^{-6}$ to obtain the next point. When grouping, multiply the old grid point by $c_p$, round down to the grid and cap at its largest point. Multiply the lower bound for the conditional expectation by the smallest $c_p$ in the block and by the group grid point, cap at $\beta$, then multiply by the group weight and divide by $x$. Round conditional expectations and group weights down in units of $10^{-12}$ and $10^{-15}$, respectively. Monotonicity in (3) gives
+\[
+G_\beta\ge G^-=\frac{318937797522550}{10^{15}}. \tag{5}
+\]
+
+\Needspace{5\baselineskip}
+\subsection{Largest prime factor at most 119993}
+
+Put $D_b(n)=\#\{d\mid n:d\le b\}$ and $x=\tau(n)$. Since $37^3>9999$, at $n=N_p$ we have
+\[
+A_p(n;*)=
+\frac{x-D_{\lfloor9999/p\rfloor}(n)}p+
+\frac{x-D_{\lfloor9999/p^2\rfloor}(n)}{p^2}
++\frac{x}{p^2(p-1)}. \tag{6}
+\]
+The last term includes every power with $e\ge3$. After adjoining the $p$-coordinate, the divisor count becomes $x(1+V_p)$. Let the sum of conditional expected costs of the later groups be $v$ when $V_p=0$ and $v_j$ when $V_p=j-1$ for $j\ge2$. Working backwards from the last prime, the cost of the current and subsequent groups is
+\[
+c_p(A_p(n;*)-\delta_p)_+
++(1-c_p/p)v+\frac{c_p}p\sum_{j\ge2}\frac{p-1}{p^{j-1}}v_j .
+\]
+If the cost from step $i+1$ onwards is at most $\ell_{i+1}x$, then $\mathbb E(1+V_p)=1+c_p/(p-1)$ allows us to take
+\[
+\ell_i=\ell_{i+1}+\frac{c_p}{p-1}(1+\ell_{i+1}),
+\]
+with terminal slope zero. The program \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/finite.cpp}{finite.cpp} retains $v_2,v_3,v_4$. It assigns the entire conditional probability for $j\ge4$ to $v_4$ and also pays the full linear bound for $j\ge5$. Since
+\[
+\mathbb E[(1+V_p)\mathbf1_{V_p\ge4}]
+=\frac{c_p}{p^4}\left(5+\frac1{p-1}\right)
+\]
+the cost of the current and subsequent groups is at most
+\[
+\begin{gathered}
+v+c_p\left((a_p-\delta_p)_++\frac{(y-v)_+}{p}
++\frac{6x\ell_{i+1}}{p^4}\right),
+\\
+y=\frac{p-1}p v_2+\frac{p-1}{p^2}v_3+\frac1{p^2}v_4.
+\end{gathered}
+\]
+Here $a_p$ is any upper bound for (6). Since $c_p/p<1$, the expression is nondecreasing in each of $v,v_2,v_3,v_4$.
+
+When tracking only $x$, take $a_p=x/(p-1)-\mathbf1_{p<10000}/p$. With this choice the cost in the exact recursion is increasing and convex in $x$, since taking positive parts, scaling by positive constants and forming nonnegative weighted sums preserve both properties. Chords between adjacent grid points thus give upper bounds. The program stores each integer below $256$, divides each subsequent doubling interval into $128$ cells and uses $\ell_i x$ beyond the grid.
+
+To exploit more of the small divisors in (6), enumerate $n_0=N_{37}\le10^{12}$. If $n_0\le3\cdot10^8$, $p<5000$ and $x/\tau(n_0)\le16$, keep both divisor counts supplied by $n_0$ in (6). For $p<271$, if a first prime $q\ge37$ with positive exponent has already occurred, let $b$ be the least of $47,61,89,137,199,269$ that is at least $q$. In the first numerator we may subtract a further $D_{\lfloor9999/(pb)\rfloor}(n_0)$ divisors, since none of the corresponding $qd$ were counted among the divisors of $n_0$. Otherwise revert to the estimate tracking only $x$.
+
+Put $z=\prod_{q\le31}(1-1/q)$. Independence gives $\Pr(N_{37}=n_0)=z/n_0$ on the support and $\mathbb E\tau(N_{37})=1/z$. The cost of the unenumerated part is at most
+\[
+\ell_0\left(\frac1z-\sum_{n_0\le10^{12},\ P^+(n_0)\le31}
+\frac{z\tau(n_0)}{n_0}\right).
+\]
+Round the first term in parentheses up and the sum subtracted from it down. Rounding the recursive values up in units of $10^{-10}$ gives the upper bound $1044852317186925592/2^{60}$ for this range.
+
+\Needspace{5\baselineskip}
+\subsection{The remaining primes}
+
+For $p>119993$ use $A_p(N_p;*)\le X/(p-1)$ with $X=\tau(N_p)$. Starting at the first coordinate, \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/tail.cpp}{tail.cpp} propagates the first moment mass $x\Pr(X=x)$. For $a<x<b$ distribute this mass between the adjacent grid points $a,b$ in the respective proportions
+\[
+\frac{a(b-x)}{x(b-a)},\qquad
+\frac{b(x-a)}{x(b-a)}.
+\]
+This amounts to applying the chord bound to ordinary probabilities and then multiplying by the grid values. Each subsequent step multiplies by an independent nonnegative variable, so the upper bound for the positive part remains valid. Charge mass above the grid endpoint $2^{27}$ at the linear bound. For each integer $b\ge1$, the contribution to the first moment from multipliers $1+V_q>b$ is
+\[
+c_q q^{-b}\left(b+1+\frac1{q-1}\right).
+\]
+Keep multipliers up to $60$ in the initial range and up to $12$ thereafter through $119993$. Use the preceding expression for the remainders.
+
+Beyond this point start a block at its first prime $p$ and continue through $p+\lfloor p/500\rfloor$, splitting at $10^7$ and $10^8$. Within the block $\delta_q=\delta_p$. Applying all the multipliers in the block before charging can only increase $X$. The cost per unit of first moment mass is at most
+\[
+\left(1-\frac{\delta_p(p-1)}x\right)_+
+\sum_{q\in J}\frac{c_q}{q-1}.
+\]
+Here $J$ is the set of primes in the block. Combine the first moment masses for multipliers $3,4$ at $4$, since the bound is nondecreasing in $x$. Charge larger multipliers outside the grid with first moment at most $6c_q/q^4$. For the product of the multipliers in the block keep only $1,2,4,8,16$, charging the rest outside the grid as well. Rounding up in units of $2^{-56}$ gives the bound $2727973991011344/2^{60}$ for $119993<p\le10^8$.
+
+Finally let $p_i$ be the $i$th prime and $N=\pi(10^8)=5761455$. Summing the geometric tails gives
+\[
+M_3=\mathbb E\,\tau(N_{p_{N+1}})^3
+=\prod_{q\le10^8}\left(1+c_q\frac{7q^2-2q+1}{(q-1)^3}\right)
+\le\frac{357421770719183}{256}.
+\]
+The program rounds each increment over one up to a multiple of $2^{-48}$ and each successive product up to a multiple of $2^{-8}$. Rosser's bound [5] gives $p_i>i\log i$. Since $e^{15}<(11/4)^{15}<N$, we have $p_i-1\ge15i$ for $i>N$. Moreover, for $q>10^8$,
+\[
+2\frac{7q^2-2q+1}{(q-1)^3}\le\frac{15}{q-1}.
+\]
+Thus the third moment before step $i$ is at most $M_3\prod_{j=N+1}^{i-1}(1+1/j)=M_3 i/(N+1)$. Using $(2y-1)_+\le(32/27)y^3$ for $y\ge0$ and $\sum_{i>N}i^{-2}\le1/N$, we obtain
+\[
+\sum_{i>N}2\,\mathbb E\bigl(A_{p_i}(N_{p_i};*)-1/2\bigr)_+
+\le\frac{32M_3}{27\cdot15^3N^2}.
+\]
+This also proves convergence of $C$.
+
+\Needspace{5\baselineskip}
+\section{Proof of the theorem and verification}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{Proof of Theorem 1.} Adding the three upper bounds from Section 4 gives
+\[
+\begin{aligned}
+C\le C^+={}&\frac{1044852317186925592+2727973991011344}{2^{60}}\\
+&+\frac{32\cdot357421770719183}{27\cdot256\cdot15^3\cdot5761455^2}.
+\end{aligned}
+\]
+Substituting (5) and this bound into (4) yields
+\[
+S\ge B=\frac{1-(1-\beta)a-C^++G^-}{\beta}
+=2.10962138545344\ldots>2.10962138 .
+\]
+The right side is independent of the covering. Taking the infimum over all coverings with $m_1\ge10000$ therefore gives $F(10000)\ge B$. \qed
+
+Run the following command from the repository root with Python 3.10 or later and a version of GCC supporting C++17, OpenMP and \texttt{unsigned \_\_int128}. Keep assertions enabled in both Python and C++.
+{\small\begin{verbatim}
+python -B verifier/checks/minimum_modulus_10000_density/check.py
+\end{verbatim}}
+
+The \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/check.py}{driver} checks the SHA-256 digest of the \biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/deltas_final.txt}{parameter table}, builds three executables in a temporary directory, verifies their integer outputs and compares the final bounds using exact fractions. The parameters come from \biblink{https://github.com/abdulrahimiqbal/verified-world-records/tree/dff144873dda1618c5ab75ef59016c7622393479/examples/covering_90a}{Iqbal's covering\_90a}.
+
+The three modules verify (5), the cost of the finite range, and the cost of the middle range together with the third moment, respectively. The final strict inequality is checked by comparing fractions directly. The printed decimals are for convenience only.
+
+\Needspace{12\baselineskip}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item B. Hough. \biblink{https://annals.math.princeton.edu/2015/181-1/p06}{Solution of the minimum modulus problem for covering systems}. \emph{Annals of Mathematics} \textbf{181} (2015), 361–382.
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, M. Tiba. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}. \emph{Inventiones Mathematicae} \textbf{228} (2022), 377–414.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{A Framework for Abstract Covering Systems}. Zenodo, 2026, Appendix A.
+\item A. R. Iqbal. \biblink{https://github.com/abdulrahimiqbal/verified-world-records/tree/dff144873dda1618c5ab75ef59016c7622393479/examples/covering_90a}{\texttt{covering\_90a}}, \texttt{deltas\_final.txt}.
+\item J. B. Rosser. \biblink{https://doi.org/10.1112/plms/s2-45.1.21}{The $n$-th Prime is Greater than $n\log n$}. \emph{Proceedings of the London Mathematical Society} \textbf{45} (1939), 21–44.
+\end{enumerate}
+
+\clearpage
+\setcounter{section}{0}
+\renewcommand{\theHsection}{ZH.\arabic{section}}
+\renewcommand{\abstractname}{摘要}
+\pdfbookmark[0]{中文全文}{editionZH}
+\begin{center}
+{\LARGE 最小模数至少为一万的整数覆盖系统的密度下界\par}
+\medskip{\small 中文全文\par}
+\medskip{\large Chunyin Zhao\par}
+\smallskip{\small\paperdoi\par}
+\end{center}
+
+
+\begin{abstract}
+设 $\mathcal C$ 是整数的有限覆盖，模数两两不同且均不小于 $10000$。我们证明其模数倒数和严格大于 $2.10962138$。证明先按最大素因子分组，在扭曲测度下估计所有允许模数对覆盖概率的总贡献。对每个比较点，按约数个数分配未出现模数可以扣除的贡献，再将每个实际模数 $m$ 的补回量限制在 $0.115/m$ 以内。有限段用整数运算核验，无穷尾由三阶矩控制。
+
+核验程序见\par\noindent\url{https://github.com/Naszt/covering-system-papers}.
+\end{abstract}
+
+
+\noindent\textbf{关键词：}覆盖系统，最小模数，模数倒数和，扭曲测度。
+
+\Needspace{5\baselineskip}
+\section{引言}
+
+设 $\mathcal C=\{a_i+m_i\mathbb Z:1\le i\le n\}$ 覆盖 $\mathbb Z$，其中 $2\le m_1<\cdots<m_n$。记
+\[
+\rho(\mathcal C)=\sum_{i=1}^n\frac1{m_i},\qquad
+\rho(k)=\inf_{m_1=k}\rho(\mathcal C),\qquad
+F(K)=\inf_{k\ge K}\rho(k).
+\]
+空族的下确界取 $+\infty$。在一个公周期内，$\rho(\mathcal C)$ 就是每个整数受到覆盖的平均次数。若所有模数都很大，这个平均次数能否仍然接近一？
+
+\Needspace{8\baselineskip}\smallskip\noindent\textbf{定理 1。} 若 $m_1\ge10000$，则
+\[
+\rho(\mathcal C)\ge B>2.10962138,
+\]
+其中 $B$ 是第 5 节给出的统一有理数。因而
+\[
+\boxed{\rho(10000)\ge F(10000)>2.10962138.}
+\]
+允许任意次素数幂，也允许冗余的剩余类。定理给出这类覆盖存在的必要条件。即使取掉所有可删的类，若余下的类仍覆盖整数，其平均覆盖次数也必须超过二。
+
+Hough [1] 及 Balister 等 [2] 研究最小模数上界时，目标是找出一个没有被覆盖的点。沿用文献 [3] 附录 A 的乘积树表示，若各组命中概率的上界之和小于一，这样的点就存在。在一万这一门槛，把所有允许模数都放入估计，本文得到的上界仍大于一。于是问题变为，若要使这个和达到一，实际出现的模数至少要有多大的倒数和？
+
+第 2 节把各组的命中概率化成独立随机整数的约数计数。第 3 节在同一个随机整数上同时处理所有缺席模数，得到关于 $\rho(\mathcal C)$ 的线性不等式。第 4 节分别下估扣减量和上估各段费用，第 5 节合并并给出复算方法。
+
+\Needspace{5\baselineskip}
+\section{从剩余类到随机约数}
+
+\Needspace{5\baselineskip}
+\subsection{按最大素因子分组}
+
+以下 $p,q$ 均表示素数，$P^+(m)$ 为最大素因子，约定 $P^+(1)=1$。记 $S=\rho(\mathcal C)$。先处理 $P^+(m_i)\le31$ 的剩余类。由模数互异，其倒数和满足
+\[
+s=\sum_{P^+(m_i)\le31}\frac1{m_i}
+\le a=\prod_{q\le31}\frac q{q-1}
+-\sum_{\substack{u<10000\\P^+(u)\le31}}\frac1u
+<0.189475148 .
+\]
+其余模数唯一写成 $lp^e$，其中 $p\ge37$，$e\ge1$，$P^+(l)<p$。记
+\[
+I_{p,e}=\{l:lp^e\in\{m_1,\ldots,m_n\},\ P^+(l)<p\}.
+\]
+取一个公周期，按中国剩余定理分解成各素数幂坐标。先在 $q\le31$ 的坐标上独立均匀取点，此后依素数递增逐轴延拓。缺少的素数可以补入公周期。取 $\delta_q=0$（$q\le31$），$37\le p\le119993$ 时令 $\delta_p$ 为文献 [4] 参数表中相应整数除以 $10^6$，其后取
+\[
+\delta_p=
+\begin{cases}
+0.44,&119993<p\le10^7,\\
+1/2,&p>10^7.
+\end{cases}
+\qquad c_p=\frac1{1-\delta_p}.
+\]
+固定旧坐标。设最大素因子为 $p$ 的这一组在新坐标上覆盖的均匀比例为 $\alpha$。给命中部分总质量 $c_p(\alpha-\delta_p)_+$，其余质量分给未命中部分，两部分各自均匀，空集分得零。这里 $t_+=\max(t,0)$。若 $\alpha\le\delta_p$，未命中部分的密度为 $1/(1-\alpha)\le c_p$。若 $\alpha>\delta_p$，未命中部分的质量正好是 $c_p(1-\alpha)$。命中部分的密度也至多为 $c_p$。
+
+因此给定此前各轴，在 $p$ 轴指定前 $j$ 位的条件概率至多为 $c_p/p^j$。每次延拓都保持旧坐标的边缘分布，所以已经处理的组的命中概率不再改变。
+
+\Needspace{5\baselineskip}
+\subsection{独立比较}
+
+另取相互独立的非负整数 $V_q$，令
+\[
+\Pr(V_q\ge j)=\frac{c_q}{q^j}\quad(j\ge1),\qquad
+N_p=\prod_{q<p}q^{V_q}.
+\]
+对任意给定的模数集合，置
+\[
+A_p(n;I)=\sum_{e\ge1}\frac1{p^e}
+\sum_{l\in I_{p,e}}\mathbf1_{l\mid n}.
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{引理 1。} 对任意上述覆盖，
+\[
+1\le s+\sum_{p\ge37}c_p\,\mathbb E
+\bigl(A_p(N_p;I)-\delta_p\bigr)_+ . \tag{1}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{证明。} 给定旧点，只有满足旧坐标限制的类能在新轴上命中。把这些类在新轴上的均匀比例 $p^{-e}$ 相加，得到 $\alpha$ 的上界。
+
+从最后一条旧轴开始倒序替换。固定更早的实际坐标和已经换成独立变量的后续坐标，待比较的和形如 $H=b+\sum_i w_i\mathbf1_{E_i}$，其中 $w_i\ge0$，$E_i$ 在 $q$ 轴上指定 $j_i$ 位。对条件概率为 $v$ 的任意事件 $D$，有
+\[
+\mathbb E[(H-\delta_p)\mathbf1_D]
+\le (b-\delta_p)v+\sum_i w_i\min(v,c_q/q^{j_i}).
+\]
+取同一个均匀变量 $U\in[0,1]$，以 $U\le c_q/q^{j_i}$ 替代各 $E_i$，再令 $D=\{U\le v\}$，右端便同时取到。由 $\mathbb E X_+=\sup_D\mathbb E[X\mathbf1_D]$，替换后正部的期望不会减小。上述嵌套事件正是 $V_q\ge j_i$。倒序替换保证所用的始终是给定更早坐标的条件概率上界。
+
+全部替换后，一个类的旧坐标限制恰成为 $l\mid N_p$。各组命中概率之和至少为一，初段的命中概率至多为 $s$，故得 (1)。\qed
+
+\Needspace{5\baselineskip}
+\section{未出现的模数能扣去多少}
+
+把 $I_{p,e}$ 换成全部满足 $P^+(l)<p$、$lp^e\ge10000$ 的 $l$，以星号表示这项替换。记
+\[
+C=\sum_{p\ge37}c_p\,\mathbb E
+\bigl(A_p(N_p;*)-\delta_p\bigr)_+ .
+\]
+下文只对 $37\le p\le30000$ 且 $e=1$ 的缺席模数作扣减。其余各项全部保留在 $C$ 中。
+
+\Needspace{5\baselineskip}
+\subsection{同一点上的分配}
+
+给定 $n=N_p$，令
+\[
+D_p(n)=\{d:d\mid n,\ dp\ge10000\},\qquad k=|D_p(n)|.
+\]
+若其中有 $b$ 个 $d$ 不属于 $I_{p,1}$，则正部之差至少为
+\[
+\min\left\{\frac bp,\bigl(A_p(n;*)-\delta_p\bigr)_+\right\}.
+\]
+少掉一个模数至多能按 $1/p$ 扣减，全部扣减又不能超过原来的正部。由于 $A_p(n;*)\ge k/p$，只要给每个 $l\in D_p(n)$ 分配 $0\le f_p(n,l)\le1$，且总和不超过 $(k-p\delta_p)_+$，便有
+\[
+\begin{aligned}
+&(A_p(n;*)-\delta_p)_+-(A_p(n;I)-\delta_p)_+\\
+&\qquad\ge\frac1p\sum_{l\in D_p(n)\setminus I_{p,1}} f_p(n,l).
+\end{aligned}\tag{2}
+\]
+记 $\tau(d)$ 为正约数个数。把 $D_p(n)$ 按 $\tau(d)$ 递减排列，先从前端扣去 $p\delta_p$ 个单位，同值的一组平均分担。具体地，令
+\[
+\begin{aligned}
+g&=\#\{d\in D_p(n):\tau(d)>\tau(l)\},\\
+h&=\#\{d\in D_p(n):\tau(d)=\tau(l)\},\\
+f_p(n,l)&=\min\left(1,\frac{(g+h-p\delta_p)_+}{h}\right).
+\end{aligned}\tag{3}
+\]
+每组所得总量是区间 $(g,g+h]$ 在 $p\delta_p$ 右侧的长度，故总和恰为 $(k-p\delta_p)_+$。固定 $l$，增加其他约数只会使 $g$ 或 $h$ 增大，(3) 不会减小。这使我们可以只用一部分约数计算下界。
+
+例如 $p=37$，$n=2^{11}$ 时，满足条件的约数依次为 $2048,1024,512$。由 $37\delta_{37}=2.217447$，三项分别分得 $0,0,0.782553$。若模数 $37\cdot512$ 缺席，单在这个比较点上就可扣去 $0.782553/37$。即使三项同时缺席，按 (3) 分配的总量也只用一次。
+
+\Needspace{5\baselineskip}
+\subsection{从缺席模数回到倒数和}
+
+独立性给出
+\[
+W(l)=\prod_{q\mid l}c_q,\qquad
+\Pr(l\mid N_p)=\frac{W(l)}l .
+\]
+因此模数 $lp$ 缺席时，(2) 给出的期望扣减量为 $\gamma_{p,l}/(lp)$，其中
+\[
+\gamma_{p,l}=c_p W(l)\,\mathbb E\bigl[f_p(N_p,l)\mid l\mid N_p\bigr].
+\]
+取有限个允许的 $(p,l)$ 组成 $\mathcal L$，对 $0<\beta<1$ 记
+\[
+G_\beta=\sum_{(p,l)\in\mathcal L}
+\frac{\min(\beta,\gamma_{p,l})}{lp}.
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{引理 2。} 有
+\[
+1\le (1-\beta)a+C-G_\beta+\beta S. \tag{4}
+\]
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{证明。} 先从 $s+C$ 减去 $G_\beta$。对每个缺席模数，(2) 保证减去的量不超过实际减少的贡献。对实际出现的模数 $lp$，至多需要补回 $\beta/(lp)$。由于 $p$ 是最大素因子，各对 $(p,l)$ 对应不同的完整模数，补回量之和至多为 $\beta(S-s)$。代入 (1)，再用 $s\le a$ 即得 (4)。\qed
+
+在 (3) 中必须先对同一个 $n$ 分配，再对每个 $l$ 取条件期望，最后截到 $\beta$。若逐个模数单独选择对它最有利的次序，同一段正部可能被重复扣除。
+
+\Needspace{5\baselineskip}
+\section{三个数值估计}
+
+取 $\beta=115/1000$。本节给出各程序所计算的量以及不等号方向。所有截断都在比较变量上进行，原覆盖中的素数和指数没有上限。
+
+\Needspace{5\baselineskip}
+\subsection{下估扣减量}
+
+\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/credit.cpp}{credit.cpp} 取 $l=xQ$，其中 $x\le35000$，$P^+(x)\le31$，$Q$ 是 $r\le5$ 个不同的 $[37,p)$ 内素数的积。空积为一。将 $37\le p<271$ 的素数逐个处理。此后从尚未处理的最小素数 $p_0$ 起，取至 $\min(30000,\lfloor1.05p_0\rfloor)$ 为一段。单个素数也视为一段。令 $b=\lfloor9999/p_0\rfloor$，仅取 $37^r x>b$ 的项。这就确定了 $\mathcal L$。
+
+条件于 $l\mid N_p$。对 $q\le31$，扣去 $x$ 中已有的指数后，剩余指数仍有几何尾 $q^{-j}$。按递增顺序乘入这些素因子，第一次将超过 $65000$ 时停止，记停止时的乘积为 $U$。对 $P^+(u)\le31$ 且 $u\le65000$ 的正整数 $u$，有
+\[
+\Pr(U=u)=\frac1u
+\prod_{\substack{q\le31\\q<P^+(u)\ \lor\ uq\le65000}}
+(1-1/q).
+\]
+乘积中的素数要求指数恰好取到指定值。其余素数只需达到指定指数，因为再乘一次便已越界。
+
+对 $q\ge37$，先保留 $Q$ 的各素因子一次。在 $37\le q<p_0$ 中，除去 $Q$ 的素因子，其余各轴独立地以概率 $c_q/q$ 给出一个新素因子。为了得到对所有 $Q$ 通用的下界，删去最大的 $r$ 个成功概率，不足时全部删去。程序检查前五个概率依次不小于其后的各项。把剩余概率按大小配对，用相同的均匀变量决定是否成功，所得成功数不超过实际成功数。再将它截到六，记为 $s'$。
+
+现在有 $xu$ 及 $r+s'$ 个不同的大素因子。对 $d\mid xu$，选其中 $j$ 个大素因子，所得不同约数的数目及各自的 $\tau$ 值分别为
+\[
+\binom{r+s'}j,\qquad
+\tau(d)2^j.
+\]
+以 $t=\tau(x)2^r$ 为门槛，分别统计 $\tau(d)2^j>t$ 和 $\tau(d)2^j\ge t$ 的选择数 $g_0,y_0$。若 $p<271$，在两项统计中去掉 $j=0,d\le b$ 及 $j=1,37d\le b$ 的选择。保留的约数都合法且含 $l$。用修正后的两数作 $g,g+h$，将 $p\delta_p$ 向上取到千分位后代入 (3)。
+
+若 $p\ge271$，只有 $j=0$ 可能不合法。记本段素数集为 $J$，取
+\[
+z=\left\lceil\max_{p\in J}p\delta_p\right\rceil
++\#\{1\le d\le b:\tau(d)\ge t\}.
+\]
+对 $0\le v<1$，若 $g_0+v(y_0-g_0)\ge z$，则去掉不合法项后仍有 $g+vh\ge p\delta_p$。后一个条件在单位区间上所占的长度就是 (3)。故可对前一个条件取 $24$ 等分的左端点下和。程序只保留 $z\le12000$ 且 $y_0>80$ 的贡献。
+
+最后按 $r$ 和 $W(Q)$ 的下界归组。依次读入素数 $p$，先以已有各组的 $\sum_Q1/Q$ 除以 $p$ 记录本次贡献，再把选入 $p$ 的各项加入后续各组。$W(Q)$ 的格点从一开始，逐次乘 $1.03$ 向上取至百万分位。实际归组时，将旧格点乘 $c_p$ 后向下落格，超过顶格的取顶格。将条件期望的下界乘本段最小的 $c_p$ 和该组格点，截至 $\beta$，再乘组内权重并除以 $x$。条件期望和组内权重分别以 $10^{-12}$ 和 $10^{-15}$ 为单位向下舍入。由 (3) 的单调性得到
+\[
+G_\beta\ge G^-=\frac{318937797522550}{10^{15}}. \tag{5}
+\]
+
+\Needspace{5\baselineskip}
+\subsection{最大素因子不超过 119993 的部分}
+
+令 $D_b(n)=\#\{d\mid n:d\le b\}$，$x=\tau(n)$。由于 $37^3>9999$，在 $n=N_p$ 处有
+\[
+A_p(n;*)=
+\frac{x-D_{\lfloor9999/p\rfloor}(n)}p+
+\frac{x-D_{\lfloor9999/p^2\rfloor}(n)}{p^2}
++\frac{x}{p^2(p-1)}. \tag{6}
+\]
+最后一项已计入 $e\ge3$ 的全部幂次。加入 $p$ 轴后，约数个数变为 $x(1+V_p)$。设以后各组的条件期望之和在 $V_p=0$ 时为 $v$，在 $V_p=j-1$ 时为 $v_j$。从最后一个素数向前递推，当前费用连同后续费用为
+\[
+c_p(A_p(n;*)-\delta_p)_+
++(1-c_p/p)v+\frac{c_p}p\sum_{j\ge2}\frac{p-1}{p^{j-1}}v_j .
+\]
+若第 $i+1$ 步起的费用至多为 $\ell_{i+1}x$，由 $\mathbb E(1+V_p)=1+c_p/(p-1)$，从第 $i$ 步起可取
+\[
+\ell_i=\ell_{i+1}+\frac{c_p}{p-1}(1+\ell_{i+1}),
+\]
+末端斜率为零。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/finite.cpp}{finite.cpp} 保留 $v_2,v_3,v_4$。把 $j\ge4$ 的条件概率全给 $v_4$，再用线性上界另付 $j\ge5$ 的全部费用。由
+\[
+\mathbb E[(1+V_p)\mathbf1_{V_p\ge4}]
+=\frac{c_p}{p^4}\left(5+\frac1{p-1}\right)
+\]
+可得当前费用与后续费用之和至多为
+\[
+\begin{gathered}
+v+c_p\left((a_p-\delta_p)_++\frac{(y-v)_+}{p}
++\frac{6x\ell_{i+1}}{p^4}\right),
+\\
+y=\frac{p-1}p v_2+\frac{p-1}{p^2}v_3+\frac1{p^2}v_4.
+\end{gathered}
+\]
+其中 $a_p$ 是 (6) 的任一上界。由于 $c_p/p<1$，上式对 $v,v_2,v_3,v_4$ 均非减。
+
+只记录 $x$ 时，取 $a_p=x/(p-1)-\mathbf1_{p<10000}/p$。此时精确递推的费用关于 $x$ 递增且凸，因为正部、正数伸缩和非负加权求和都保持这两个性质。故可在相邻格点之间用弦上估。程序在 $256$ 以下逐点保存，以后每个倍增区间分 $128$ 格，超出范围时用 $\ell_i x$。
+
+为利用 (6) 中更多的小约数，枚举 $n_0=N_{37}\le10^{12}$。若 $n_0\le3\cdot10^8$、$p<5000$ 且 $x/\tau(n_0)\le16$，保留 (6) 中由 $n_0$ 给出的两项约数计数。在 $p<271$ 时，若已出现第一个正指数的素数 $q\ge37$，取 $47,61,89,137,199,269$ 中不小于 $q$ 的最小值 $b$。第一项还可多扣 $D_{\lfloor9999/(pb)\rfloor}(n_0)$ 个约数，因为相应的 $qd$ 均未计入 $n_0$ 的约数。其余情形回到只记录 $x$ 的估计。
+
+令 $z=\prod_{q\le31}(1-1/q)$。由独立性，$\Pr(N_{37}=n_0)=z/n_0$，且 $\mathbb E\tau(N_{37})=1/z$。未枚举部分的费用至多为
+\[
+\ell_0\left(\frac1z-\sum_{n_0\le10^{12},\ P^+(n_0)\le31}
+\frac{z\tau(n_0)}{n_0}\right).
+\]
+括号内的被减数向上舍入，减数向下舍入。递推值以 $10^{-10}$ 为单位向上舍入，合计得到这一段的上界 $1044852317186925592/2^{60}$。
+
+\Needspace{5\baselineskip}
+\subsection{其余素数}
+
+当 $p>119993$ 时，用 $A_p(N_p;*)\le X/(p-1)$，其中 $X=\tau(N_p)$。\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/tail.cpp}{tail.cpp} 从第一条轴开始递推一阶矩质量 $x\Pr(X=x)$。若 $a<x<b$，把该质量按下列比例放到相邻格点 $a,b$：
+\[
+\frac{a(b-x)}{x(b-a)},\qquad
+\frac{b(x-a)}{x(b-a)}.
+\]
+这就是对普通概率作凸弦上估后再乘格点。以后各步均乘独立非负变量，故对正部的上界仍然有效。超过格端 $2^{27}$ 的质量按线性上界计算。对任何整数 $b\ge1$，乘数 $1+V_q$ 超过 $b$ 的一阶矩为
+\[
+c_q q^{-b}\left(b+1+\frac1{q-1}\right).
+\]
+初段保留乘数至 $60$，其后至 $119993$ 保留至 $12$，余项均用上式处理。
+
+再往后，以首素数 $p$ 起段，止于 $p+\lfloor p/500\rfloor$，在 $10^7,10^8$ 处分段。段内 $\delta_q=\delta_p$。先乘完本段全部乘数再计费，只会使 $X$ 增大。每单位一阶矩质量的费用至多为
+\[
+\left(1-\frac{\delta_p(p-1)}x\right)_+
+\sum_{q\in J}\frac{c_q}{q-1}.
+\]
+这里 $J$ 是本段素数集。乘数 $3,4$ 的一阶矩质量合放在 $4$，因为上式关于 $x$ 非减。更大的乘数按至多 $6c_q/q^4$ 的一阶矩计入格外。段内乘数积只保留 $1,2,4,8,16$，其余也计入格外。按 $2^{-56}$ 向上舍入，得到 $119993<p\le10^8$ 的上界 $2727973991011344/2^{60}$。
+
+最后设 $p_i$ 为第 $i$ 个素数，$N=\pi(10^8)=5761455$。对几何尾求和得
+\[
+M_3=\mathbb E\,\tau(N_{p_{N+1}})^3
+=\prod_{q\le10^8}\left(1+c_q\frac{7q^2-2q+1}{(q-1)^3}\right)
+\le\frac{357421770719183}{256}.
+\]
+程序将各因子的增量向上取到 $2^{-48}$，并将每次乘积向上取到 $2^{-8}$。由 Rosser 的估计 [5]，$p_i>i\log i$。因 $e^{15}<(11/4)^{15}<N$，对 $i>N$ 有 $p_i-1\ge15i$。又当 $q>10^8$ 时，
+\[
+2\frac{7q^2-2q+1}{(q-1)^3}\le\frac{15}{q-1}.
+\]
+故第 $i$ 步以前的三阶矩至多为 $M_3\prod_{j=N+1}^{i-1}(1+1/j)=M_3 i/(N+1)$。由 $(2y-1)_+\le(32/27)y^3$（$y\ge0$）及 $\sum_{i>N}i^{-2}\le1/N$，
+\[
+\sum_{i>N}2\,\mathbb E\bigl(A_{p_i}(N_{p_i};*)-1/2\bigr)_+
+\le\frac{32M_3}{27\cdot15^3N^2}.
+\]
+这也证明了 $C$ 收敛。
+
+\Needspace{5\baselineskip}
+\section{定理的证明与复核}
+
+\Needspace{4\baselineskip}\smallskip\noindent\textbf{证明定理 1。} 把第 4 节的三个上界相加，得到
+\[
+\begin{aligned}
+C\le C^+={}&\frac{1044852317186925592+2727973991011344}{2^{60}}\\
+&+\frac{32\cdot357421770719183}{27\cdot256\cdot15^3\cdot5761455^2}.
+\end{aligned}
+\]
+将 (5) 和上式代入 (4)，得
+\[
+S\ge B=\frac{1-(1-\beta)a-C^++G^-}{\beta}
+=2.10962138545344\ldots>2.10962138 .
+\]
+右端与具体覆盖无关，故对所有 $m_1\ge10000$ 的覆盖取下确界后仍有 $F(10000)\ge B$。\qed
+
+在仓库根目录运行下列命令。需要 Python 3.10 或以上版本和支持 C++17、OpenMP、\texttt{unsigned \_\_int128} 的 GCC。保留 Python 和 C++ 的断言。
+{\small\begin{verbatim}
+python -B verifier/checks/minimum_modulus_10000_density/check.py
+\end{verbatim}}
+
+\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/check.py}{核验程序}检查\biblink{https://github.com/Naszt/covering-system-papers/blob/main/verifier/checks/minimum_modulus_10000_density/deltas_final.txt}{参数表}的 SHA-256，在临时目录生成三个可执行文件，核对整数结果，最后用有理数比较下界。参数取自 \biblink{https://github.com/abdulrahimiqbal/verified-world-records/tree/dff144873dda1618c5ab75ef59016c7622393479/examples/covering_90a}{Iqbal 的 covering\_90a}。
+
+三个模块分别核对 (5)、有限段费用以及中段费用和三阶矩。最后的严格不等式直接比较分数，输出的小数仅供阅读。
+
+\Needspace{12\baselineskip}
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+\begin{enumerate}[label={[\arabic*]}]
+\item B. Hough. \biblink{https://annals.math.princeton.edu/2015/181-1/p06}{Solution of the minimum modulus problem for covering systems}. \emph{Annals of Mathematics} \textbf{181} (2015), 361–382.
+\item P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, M. Tiba. \biblink{https://doi.org/10.1007/s00222-021-01087-5}{On the Erdős covering problem: the density of the uncovered set}. \emph{Inventiones Mathematicae} \textbf{228} (2022), 377–414.
+\item Chunyin Zhao and Jiachen Bi. \biblink{https://doi.org/10.5281/zenodo.24838013}{抽象覆盖系统框架}. Zenodo, 2026，附录 A。
+\item A. R. Iqbal. \biblink{https://github.com/abdulrahimiqbal/verified-world-records/tree/dff144873dda1618c5ab75ef59016c7622393479/examples/covering_90a}{\texttt{covering\_90a}}, \texttt{deltas\_final.txt}.
+\item J. B. Rosser. \biblink{https://doi.org/10.1112/plms/s2-45.1.21}{The $n$-th Prime is Greater than $n\log n$}. \emph{Proceedings of the London Mathematical Society} \textbf{45} (1939), 21–44.
+\end{enumerate}
+
+\end{document}

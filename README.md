@@ -57,6 +57,10 @@ We give individual bounds for the other eight candidates, including $\rho(5)>1.0
 
 For primes $p\ge7$ we prove $\rho(p)>1.04433809$. For $p\ge11$ we obtain $\rho(p)>1.06618654$, improving on $1+10^{-33}$ in [Filaseta, Kalogirou and Klein, Theorem 2](https://arxiv.org/abs/2610.34541v2) for the same range.
 
+**[A Density Lower Bound for Covering Systems with Minimum Modulus at Least 10,000](papers/minimum-modulus-10000-density-lower-bound/README.md)**
+
+Every finite covering system of the integers with distinct moduli all at least $10000$ has reciprocal sum greater than $2.1096$. More precisely, $\inf_{k\ge10000}\rho(k)>2.10962138$.
+
 **[Indecomposable Multiple Covering Systems with Distinct Moduli](papers/indecomposable-multiple-coverings/README.md)**
 
 A small set of completion classes serves several recursive layers at once. This gives finite double and triple covers of the integers with distinct moduli, each of which cannot be partitioned into two covers.  
